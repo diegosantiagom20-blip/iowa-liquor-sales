@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Datos pesados: viven fuera del repo, en ~/Datos/iowa_liquor_sales/ (ver README)
+*.zip
+*.zip.part
+data/*.csv
+!data/cpi_fred.csv
+data/mensual_tienda_categoria.parquet
+
+# Claude Code local
+.claude/

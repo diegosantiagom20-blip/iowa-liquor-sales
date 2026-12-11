@@ -1,0 +1,100 @@
+# Ron Bacardi en Iowa — proyecto de Aprendizaje Estadístico
+
+Pronosticar la venta de una marca de destilados para 2027 y convertir el pronóstico en un caso de negocio: cuánto cae o crece, por qué, y qué palancas comerciales lo corrigen. Usamos datos públicos (no de nuestros trabajos).
+
+## La propuesta
+
+Usamos **Iowa Liquor Sales**, un dataset público del gobierno de Iowa. Iowa es el único mayorista de destilados de su estado y publica cada venta que le hace a cada tienda: fecha, tienda, condado, categoría, proveedor, producto, tamaño de botella, botellas, litros y dólares, de 2012 a 2026 (~35 millones de registros).
+
+Tomamos una marca (de arranque, el **ron Bacardi**), pronosticamos su venta de 2027 y la descomponemos en KPIs: **tiendas que la venden × venta por tienda × precio por litro**, más su share dentro de la categoría. Tratamos a cada tienda como una "cuenta" para detectar cuáles están en riesgo y estimar cuánto se recupera con palancas comerciales (portafolio, formatos, canal, ejecución).
+
+Limitaciones que van en el reporte: son ventas del estado a tiendas (*sell-in*), no al consumidor; sin bares ni restaurantes; solo Iowa.
+
+## Lo que encontramos hasta ahora
+
+| | 2012 | 2025 |
+|---|---|---|
+| Mercado total de destilados en Iowa | $255M | $425M (+66%) |
+| Ron como % del mercado | 14% | 8% |
+| Venta del ron Bacardi | $7.4M | **$5.0M (−32%)** |
+| Litros del ron Bacardi | 515 mil | **329 mil (−36%)** |
+| Share de Bacardi dentro del ron | 20% | 15% |
+| Tiendas que compran ron Bacardi | 1,196 | 1,885 (+58%) |
+| Venta por tienda | ~$6,170 | ~$2,640 (−57%) |
+
+- **El ron es una categoría estancada.** Pierde litros (−19% desde 2012, −21% desde 2021). El tequila casi duplicó su volumen y lo rebasó en dólares en 2022.
+- **No es un problema de precio.** Los mismos productos de Bacardi subieron 6% contra 40% de inflación: en términos reales es 24% más barato y aun así pierde volumen. El tequila sí se premiumizó (su mix subió 42%).
+- **No es distribución, es rotación.** Bacardi está en más tiendas que nunca, pero cada una le vende menos de la mitad.
+- **Bacardi se encogió a su ron blanco.** El especiado es el 58% de los litros de ron y Bacardi tiene el 0.3% de ese segmento; Bacardi Spiced (2020) vendió 3 mil litros contra 901 mil de Captain Morgan. Malibu (sabores) subió de 8% a 12.5% del ron.
+- **Formatos y canal:** los minis ya son 21% de las botellas del mercado y solo 4.7% de las de Bacardi. La conveniencia (Casey's, Kum & Go) creció 162% en litros y ahí Bacardi bajó de 17% a 11% del ron.
+- **Bacardi USA como empresa** compensa con Patrón (1.26× el ron Bacardi), aunque Patrón también cae desde 2023.
+
+Los reportes completos están en `reports/` (abrir en el navegador):
+
+- `reports/historia_bacardi.html`: la historia de Bacardi, capítulo por capítulo.
+- `reports/vias_litros.html`: las vías de negocio vistas en litros.
+- `reports/eda_iowa.html`: el EDA técnico (variables, calidad de datos, series).
+
+## Estructura
+
+```
+src/
+  00_descargar.py          baja los zips anuales del Iowa Data Hub (~9 GB, ~30 min)
+  01_convertir_parquet.py  zips -> un Parquet por año, sin duplicados
+  02_eda_html.py           -> reports/eda_iowa.html
+  03_historia_bacardi.py   -> reports/historia_bacardi.html
+  04_vias_litros.py        -> reports/vias_litros.html
+  05_exportar_dataset.py   -> dataset limpio consolidado + tablas mensuales en data/
+data/
+  DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
+  iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal
+  iowa_mensual_tienda_ron.parquet  mes × tienda × marca de ron (para el modelo de "cuentas")
+  mensual_*.parquet                series mensuales agregadas (total, categoría, Bacardi)
+  cpi_fred.csv                     inflación de EE.UU. (FRED) para precios reales
+reports/                           HTML generados
+```
+
+## Cómo arrancar
+
+```bash
+pip install -r requirements.txt
+```
+
+**Para modelar no hace falta descargar nada:** las tablas de `data/` ya traen todo agregado por mes.
+
+```python
+import pandas as pd
+marca = pd.read_parquet("data/iowa_mensual_marca.parquet")
+tiendas = pd.read_parquet("data/iowa_mensual_tienda_ron.parquet")
+bacardi = marca[(marca.familia == "Ron") & (marca.marca == "Bacardi")].groupby("mes")[["venta_usd", "litros"]].sum()
+```
+
+**Para regenerar los reportes o trabajar a nivel factura** hace falta el dato completo, que no cabe en GitHub. Vive en `~/Datos/iowa_liquor_sales/parquet/` (un Parquet por año, ~730 MB). Dos opciones:
+
+1. Pedir la carpeta `parquet/` por Drive y copiarla a `~/Datos/iowa_liquor_sales/parquet/`.
+2. Bajarla desde cero: `python3 src/00_descargar.py` y luego `python3 src/01_convertir_parquet.py`.
+
+Después, cualquiera de `02` a `05` corre en segundos o pocos minutos.
+
+## Ojo con los datos
+
+- El export de 2021 y 2025 trae **filas duplicadas exactas** (~15–18%). `01` ya las quita.
+- `sales_liters` viene redondeado: usar `litros_calc` (botellas × ml / 1000).
+- `state_bottle_cost` y `state_bottle_retail` vienen **vacías** de 2012 a mediados de 2025: el precio se calcula como dólares / litros.
+- Hasta 2019 los **minis se registraban como paquetes** (500–600 ml o dispensadores): los litros son comparables, las botellas mini solo desde 2020.
+- Iowa **cambió sus categorías en 2016** (de origen a estilo), por eso las familias y segmentos se asignan por palabras clave.
+- Patrón aparece con otro proveedor antes de 2020 (Bacardi lo compró en 2018).
+- 2026 está incompleto (hasta el 30 de octubre).
+
+## Pendiente de decidir
+
+- Frecuencia del pronóstico: mensual o quincenal (semanal solo si hace falta más detalle).
+- ¿Cortamos a post-pandemia o dejamos toda la serie con una variable de COVID?
+- Variable objetivo: dólares o litros (o ambos).
+- Qué técnicas del curso usamos para el pronóstico y para el modelo de tiendas en riesgo.
+
+## Para no pisarnos
+
+- Una rama por tarea (`git checkout -b modelo-pronostico`), y se junta a `main` con un pull request.
+- No subir datos pesados: el `.gitignore` ya excluye zips y CSV grandes.
+- Si cambias la limpieza en `01` o `05`, avisa: cambia los números de todos los reportes.
