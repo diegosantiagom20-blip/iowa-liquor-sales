@@ -268,6 +268,20 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-12 (noche): ajustes al EDA (Diego)
+
+**Qué cambió en `src/02_eda_html.py`** (no toca la limpieza ni las tablas de `data/`):
+- Gráfica nueva: litros vendidos por año y categoría, debajo de la de dólares.
+- Sección de proveedores corregida. El estado reescribió los nombres de proveedor en 2016 (y algunos después): la gráfica anterior partía a un mismo proveedor en dos y hacía parecer que Sazerac, Pernod Ricard o Brown-Forman "nacían" en 2016. Ahora se juntan por el inicio del nombre (lista `PROVEEDORES`), Bacardi siempre aparece y hay una segunda gráfica de participación de mercado. El texto de la sección se calcula con los datos.
+- Sección de ron Bacardi: se añadieron volumen en litros y precio por litro (con el precio de todo el ron de referencia). Son seis paneles.
+- Arreglos de formato: los títulos ya no se enciman con las leyendas y las gráficas en dos columnas ya no se salen de su tarjeta.
+
+**Trampa nueva para §4:** `vendor_name` cambia de nombre en 2016 igual que las categorías. No agrupar por el nombre crudo para comparar proveedores entre años. El filtro `ILIKE '%BACARDI%'` sí abarca los dos nombres de Bacardi.
+
+**Ojo con la definición:** la sección "Ron Bacardi" del EDA es todo el ron del proveedor Bacardi (marca Bacardi más Castillo y Havana Club); B y C usan solo la marca Bacardi, por eso sus totales son un poco menores.
+
+**Pendiente:** `reports/eda_iowa.html` todavía es el anterior. Hay que regenerarlo con `python3 src/02_eda_html.py` en una máquina que tenga el dato completo (`~/Datos/iowa_liquor_sales/parquet/`); desde la sesión en la nube no se pudo bajar. El script se probó completo con datos sintéticos del mismo esquema, y las figuras nuevas con las tablas de `data/`.
+
 ### 2026-12-12: bloque C terminado (Diego)
 
 **Hecho**
