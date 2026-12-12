@@ -268,6 +268,15 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-11 (tarde): material del curso en `clase/`
+
+**Hecho**
+- Se copió el repo del curso (zip `AE_ML_ITAM_fall26-main`) a `clase/`: los 19 notebooks, las tareas 1–14, los lineamientos del proyecto y las láminas de GBM. `notas_completas.pdf` se quedó fuera porque pesa 60 MB (límite: 20 MB).
+- `clase/APUNTES_CLASE.md`: resumen de la teoría por tema, qué notebook sirve en cada bloque (B, C, D) y una lista de errores para revisar el código.
+- Conclusiones para el código: la validación del curso es aleatoria (`KFold`), pero aquí debe ser temporal; árboles y KNN no extrapolan la tendencia; un intervalo conformal en la serie solo es aproximado (no hay intercambiabilidad); en C, usar PR-AUC, umbral por capacidad comercial y split por periodo.
+
+**Siguiente paso:** usar los apuntes al arrancar B1/B2.
+
 ### 2026-12-11: sesión de Miranda (rama `rama_miranda`)
 
 **Hecho**

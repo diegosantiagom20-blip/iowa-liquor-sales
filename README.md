@@ -67,6 +67,7 @@ data/
   mensual_*.parquet                series mensuales agregadas (total, categoría, Bacardi)
   cpi_fred.csv                     inflación de EE.UU. (FRED) para precios reales
 reports/                           HTML generados
+clase/                             material del curso (notebooks, tareas) y APUNTES_CLASE.md: teoría aplicada al proyecto
 ```
 
 ## Cómo arrancar
