@@ -258,6 +258,34 @@ Pégalo tal cual en Claude Code (con Opus 5.5 seleccionado):
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### ⚠️ Requisitos del profesor (PDF "Proyecto Final", ITAM, ago–dic 2026)
+
+**Fechas**
+- **Reporte escrito y repositorio: domingo 13 de diciembre de 2026, 10:00 AM.**
+- Presentación: el día del examen final que fije el ITAM. Son 15 minutos de exposición y 5 de preguntas, y participan los 4 integrantes.
+
+**Calificación:** reporte, repo y presentación valen 33.3% cada uno.
+
+**El repo debe tener**
+- código organizado y legible;
+- un README con descripción e instrucciones de ejecución;
+- las dependencias listadas;
+- el código de preparación de datos;
+- el código de **entrenamiento y evaluación**;
+- la documentación de las fuentes de datos;
+- semillas fijas;
+- resultados del código que coincidan con los del reporte.
+
+**El reporte debe:**
+- seguir 15 secciones, de la portada a los anexos, con un *baseline* y la prevención de fuga de información;
+- incluir referencias bibliográficas;
+- numerar las tablas y figuras;
+- ser autocontenido.
+
+**Lema del profesor:** "entre más minimalista, mejor".
+
+**Brecha al 11 de diciembre:** el código de entrenamiento y evaluación (bloques B y C) todavía no existe, y tampoco el reporte escrito.
+
 ### 2026-12-11: sesión de Miranda (rama `rama_miranda`)
 
 **Hecho**
