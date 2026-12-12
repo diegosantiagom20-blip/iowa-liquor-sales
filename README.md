@@ -34,6 +34,8 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 - `reports/historia_bacardi.html`: la historia de Bacardi, capítulo por capítulo.
 - `reports/vias_litros.html`: las vías de negocio vistas en litros.
 - `reports/eda_iowa.html`: el EDA técnico (variables, calidad de datos, series).
+- `reports/b_pronostico.html`: el pronóstico de 2027 y su validación (bloque B).
+- `reports/c_riesgo.html`: las tiendas en riesgo, la validación de los modelos y qué explica el riesgo (bloque C).
 
 ## Plan de trabajo
 
@@ -62,6 +64,8 @@ src/
   05_exportar_dataset.py   -> dataset limpio consolidado + tablas mensuales en data/
   b_pronostico/            bloque B: serie.py -> validacion.py -> pronostico.py -> graficas.py
                            (-> data/pronostico_2027.parquet, reports/b_pronostico.html)
+  c_riesgo/                bloque C: panel.py -> validacion.py -> riesgo.py -> graficas.py
+                           (-> data/tiendas_riesgo.parquet, reports/c_riesgo.html)
 data/
   DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
   iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal

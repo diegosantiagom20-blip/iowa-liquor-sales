@@ -64,7 +64,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 | Persona | Bloque | Entrega |
 |---|---|---|
 | **1. Miranda** | Preparar el repo y el **B. Pronóstico 2027** | `src/b_pronostico/`, `data/pronostico_2027.parquet` |
-| **2.** _(nombre)_ | **C. Tiendas en riesgo** | `src/c_riesgo/`, `data/tiendas_riesgo.parquet` |
+| **2. Diego** | **C. Tiendas en riesgo** | `src/c_riesgo/`, `data/tiendas_riesgo.parquet` |
 | **3.** _(nombre)_ | **D. Caso de negocio** y la **presentación** | `src/d_negocio/`, las láminas |
 | **4.** _(nombre)_ | El **reporte escrito** y la **integración final** (README, revisar que todo corra) | `docs/reporte.pdf` |
 
@@ -94,11 +94,11 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 - [x] Mandar al reporte una tabla de métricas y una gráfica del pronóstico.
 
 ## Persona 2: tiendas en riesgo (C)
-- [ ] C1. Panel tienda-periodo (periodos de nov a oct) y un test de que no hay fuga de datos del futuro.
-- [ ] C2. Modelos: la **logística como baseline** y Random Forest o Gradient Boosting, con `random_state=42`.
-- [ ] C3. Validación temporal: AUC, PR-AUC y precisión en el top 100.
-- [ ] C4. `data/tiendas_riesgo.parquet` (columnas de `HANDOFF.md` §3) y las variables que más explican el riesgo.
-- [ ] Mandar al reporte una tabla de métricas y la importancia de las variables.
+- [x] C1. Panel tienda-periodo (periodos de nov a oct) y un test de que no hay fuga de datos del futuro.
+- [x] C2. Modelos: la **logística como baseline** y Random Forest o Gradient Boosting, con `random_state=42`.
+- [x] C3. Validación temporal: AUC, PR-AUC y precisión en el top 100.
+- [x] C4. `data/tiendas_riesgo.parquet` (columnas de `HANDOFF.md` §3) y las variables que más explican el riesgo.
+- [x] Mandar al reporte una tabla de métricas y la importancia de las variables: `reports/c_riesgo.html` y los `reports/c_*.csv` (resumen en la bitácora de `HANDOFF.md` §8).
 
 ## Persona 3: caso de negocio (D) y presentación
 - [ ] D1. Escenario base. Mientras llega B, usar un supuesto marcado (por ejemplo, −8% anual).

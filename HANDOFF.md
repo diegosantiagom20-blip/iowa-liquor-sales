@@ -36,7 +36,7 @@ Limitaciones que van en el reporte:
 - **Formatos:** los minis son el 21% de las botellas del mercado y solo el 4.7% de las de Bacardi.
 - **Canal:** en tiendas de conveniencia (que crecieron 162% en litros), Bacardi bajó de 17% a 11% del ron.
 
-**Estado:** el bloque A (datos y EDA) está hecho. Faltan B (pronóstico), C (tiendas en riesgo) y D (caso de negocio), más la integración del reporte final.
+**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. Faltan D (caso de negocio) y la integración del reporte final.
 
 ---
 
@@ -267,6 +267,33 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 ## 8. Bitácora de avance (se actualiza en cada sesión)
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-12: bloque C terminado (Diego)
+
+**Hecho**
+- `src/c_riesgo/`: `panel.py` (C1), `modelos.py` (C2), `validacion.py` (C3), `riesgo.py` (C4) y `graficas.py`. Se corren en ese orden desde la raíz del repo. `validacion.py` tarda ~35 s y `riesgo.py` ~15 s.
+- Panel: una fila por tienda y periodo nov–oct (el periodo se nombra por el año en que termina), de 2015 a 2026: 20,422 filas y 3,142 tiendas. Universo: tiendas con compra de Bacardi mayor a $0 en el periodo. El objetivo (cae más de 20% o deja de comprar en t+1) pasó de 36% de las tiendas en 2015 a 46% en 2025.
+- Modelos: logística (baseline), Random Forest y `HistGradientBoostingClassifier`, con `random_state=42` y el preprocesamiento dentro de un `Pipeline`. Los hiperparámetros se eligen con el último periodo del entrenamiento como validación.
+- Validación: para probar en T se entrena con los periodos anteriores a T. Se probó en 2023, 2024 y 2025.
+- **Gana Gradient Boosting:** PR-AUC promedio 0.671 y AUC 0.689, contra 0.620 y 0.659 de la logística (al azar, el PR-AUC sería la prevalencia, 0.472). Le gana a la logística en los 3 cortes. Precisión en el top 100: 86%; en el top 300: 74%.
+- **Lista final (nov 2025 – oct 2026): 1,946 tiendas, $4.83M de compra de Bacardi y $1.50M de venta en riesgo (31%).** Las 100 tiendas con más venta en riesgo concentran $644K (43% del total en riesgo).
+- Lo que más explica el riesgo (importancia por permutación): los meses sin compra al cierre del periodo, el share de Bacardi en el ron de la tienda, la parte de la venta que cayó en mayo–octubre y el cambio del ron total de la tienda. Por canal, la conveniencia tiene el mayor % de venta en riesgo (48%), pero el mayor monto está en supermercados ($550K).
+- Salidas: `data/tiendas_riesgo.parquet` (contrato C4), `reports/c_riesgo.html` y los `reports/c_*.csv` (validación, calibración, importancia, coeficientes, canal, top de tiendas y perfil).
+- `tests/test_c_riesgo.py`: 8 pruebas (una fila por tienda-periodo, variables sin fuga del futuro, objetivo con datos sintéticos, partición temporal y contrato). Pasan.
+
+**Advertencias para el reporte y para D**
+- El modelo **subestima** el riesgo: en la validación predijo 40% de tiendas en riesgo y cayó 47%. Aprende de años en que caían menos tiendas, así que los $1.50M son conservadores. Es la misma señal que en B: la caída se ha acelerado.
+- Para ordenar por dólares, el modelo ayuda poco: su top 100 capturó 27% de la pérdida real, contra 24% de elegir las 100 tiendas más grandes. Sirve más para ordenar por probabilidad que para encontrar los dólares.
+- Las tiendas de mayor probabilidad son chicas y ya dejaron de comprar en los últimos meses. Para la palanca de ejecución de D conviene ordenar por `venta_en_riesgo`, no por `prob_riesgo`.
+- La tabla por tienda no trae formato. El mix de formatos se resume con el precio por litro relativo, que casi no pesa en el modelo.
+- La importancia y los coeficientes describen al modelo; no son efectos causales.
+
+**Entorno**
+- `requirements.txt` ahora pide `statsmodels>=0.14,<0.15`. Con statsmodels 0.15.0 (lo que instala hoy `pip install -r requirements.txt` en un entorno nuevo), `src/b_pronostico/modelos.py` falla en `simulate(random_state=...)` y 2 pruebas de B no pasan. Con 0.14.6 pasan las 15 pruebas (B y C).
+
+**Pendiente**
+- La rama `rama_miranda` tiene un commit que no está en `main` (`24a0081`: Ridge con rezagos y conformal). Falta su pull request.
+- D puede sustituir su supuesto por `data/pronostico_2027.parquet` y `data/tiendas_riesgo.parquet`.
 
 ### 2026-12-12: bloque B terminado (rama `rama_miranda`)
 
