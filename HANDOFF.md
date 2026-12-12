@@ -251,3 +251,27 @@ Pégalo tal cual en Claude Code (con Opus 5.5 seleccionado):
 - Quién toma cada bloque.
 - Variable principal del titular: dólares o litros.
 - Requisitos del profesor: técnicas obligatorias, formato, declaración del uso de IA.
+
+---
+
+## 8. Bitácora de avance (se actualiza en cada sesión)
+
+Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-11: sesión de Miranda (rama `rama_miranda`)
+
+**Hecho**
+- Repo clonado en `C:\Users\miran\Documents\iowa-liquor-sales`, en Windows y fuera de OneDrive.
+- Entorno: Python 3.13.9 de **Anaconda** en `C:\Users\miran\anaconda3\python.exe`. Ese Python no está en el PATH: hay que usar *Anaconda Prompt* o la ruta completa. Donde el HANDOFF dice `python3`, aquí es `python`.
+- `requirements.txt`: se añadieron `statsmodels`, `scikit-learn` y `pytest`. Todo está instalado (incluido `duckdb` 2.0.1).
+- **Pruebas de cordura de la sección 2: pasan** (Bacardi 2025 = $4.98M y 329 mil litros; mercado = $424.8M; 178 meses).
+- Agentes `programador` y `revisor` creados en `.claude/agents/`. **Solo son locales:** `.gitignore` excluye `.claude/`.
+- Reglas nuevas: preguntar antes de actuar si algo es incierto (README) y revisar a los agentes que tarden demasiado (sección 5.2).
+- Git: autor `Miranda`, rama `rama_miranda` subida a GitHub (commit `6b36905`). Un hook local `pre-push` bloquea los push a `main`.
+
+**Pendiente / siguiente paso**
+- Abrir el PR de `rama_miranda` → `main` (no se ha abierto).
+- Decisiones de equipo de la sección 7, sin resolver: el bloque de Miranda, la variable del titular y los requisitos del profesor.
+- Aclarar qué documento manda cuando `PLAN.md` y `HANDOFF.md` no coinciden (cortes de validación de B, columnas de los contratos). Propuesta: manda el HANDOFF.
+- Preguntado y sin respuesta: copiar a `AGENTS.md` las reglas de preguntar antes de actuar y de vigilar a los agentes.
+- Después: arrancar el bloque que le toque a Miranda con el prompt de la sección 5.3.
