@@ -35,6 +35,10 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 - `reports/vias_litros.html`: las vías de negocio vistas en litros.
 - `reports/eda_iowa.html`: el EDA técnico (variables, calidad de datos, series).
 
+## Plan de trabajo
+
+Los 4 bloques (datos, pronóstico, tiendas en riesgo, caso de negocio), sus entregables y el reparto del equipo están en `PLAN.md`.
+
 ## Estructura
 
 ```

@@ -1,6 +1,6 @@
 # Guía para agentes de IA (Claude, Codex, Gemini…)
 
-Proyecto escolar de Aprendizaje Estadístico. Lee también `README.md` (propuesta, hallazgos, pendientes) y `data/DICCIONARIO.md` (columnas y limpieza).
+Proyecto escolar de Aprendizaje Estadístico. Lee también `README.md` (propuesta, hallazgos, pendientes), `PLAN.md` (los 4 bloques, entregables y reparto) y `data/DICCIONARIO.md` (columnas y limpieza).
 
 ## Qué es
 Pronosticar la venta de 2027 del ron Bacardi en Iowa con datos públicos (Iowa Liquor Sales, 2012–2026) y convertir el pronóstico en un caso de negocio: venta = tiendas que la venden × venta por tienda × precio por litro; cada tienda es una "cuenta"; las palancas comerciales (portafolio, formatos, canal, ejecución) son las acciones a cuantificar.
