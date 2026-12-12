@@ -109,6 +109,8 @@ Después, cualquiera de `02` a `05` corre en segundos o pocos minutos.
 
 ## Para no pisarnos
 
+- **Si algo es incierto o confuso, pregunta antes de actuar.** Aplica a personas y a agentes de IA. Esto incluye datos raros, instrucciones ambiguas, documentos que se contradicen (por ejemplo `PLAN.md` contra `HANDOFF.md`) o una decisión que no está tomada. No hay que suponer ni elegir por tu cuenta.
+
 - Una rama por tarea (`git checkout -b modelo-pronostico`), y se junta a `main` con un pull request.
 - No subir datos pesados: el `.gitignore` ya excluye zips y CSV grandes.
 - Si cambias la limpieza en `01` o `05`, avisa: cambia los números de todos los reportes.

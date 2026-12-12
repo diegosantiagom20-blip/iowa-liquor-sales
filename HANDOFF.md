@@ -216,6 +216,12 @@ Devuelve una lista priorizada: bloqueantes, importantes, menores. Cada punto con
 
 1. **Opus planea:** toma una tarea del outline (por ejemplo, B1) y la convierte en un encargo con ruta, entradas, salidas y criterio de terminado.
 2. **Opus lanza al `programador`** en un *worktree* aislado. B y C son independientes, así que sus tareas pueden correr **en paralelo**, un agente por bloque.
+   - **Si un agente tarda demasiado** (más de ~15 minutos en una tarea, o más de lo que debería tardar su script; los de B deben correr en menos de 2 minutos), Opus revisa qué está haciendo:
+     - mira los cambios en su *worktree* (`git status`, `git diff`);
+     - revisa si hay un script corriendo y la salida que va dejando;
+     - y, si hace falta, le pregunta su avance con un mensaje.
+
+     Si está atorado (en un ciclo, esperando algo, o resolviendo algo fuera de su tarea), lo detiene, avisa al usuario de lo que encontró y vuelve a encargar la tarea más acotada.
 3. **Opus verifica por su cuenta:** corre el script él mismo, compara los números contra lo que dijo el agente y contra las pruebas de cordura de la sección 2. Nunca acepta un número que no haya visto salir del código.
 4. **Revisión independiente:** en tareas de modelado (B2–B4, C1–C4) Opus lanza además al `revisor` con contexto limpio, y cruza ese reporte con su propia revisión.
 5. **Correcciones:** los bloqueantes regresan al `programador` con instrucciones concretas. Se repite hasta que no queden bloqueantes.
@@ -225,7 +231,7 @@ Devuelve una lista priorizada: bloqueantes, importantes, menores. Cada punto con
 
 Pégalo tal cual en Claude Code (con Opus 5.5 seleccionado):
 
-> Lee AGENTS.md, PLAN.md y HANDOFF.md. Vas a orquestar el bloque [B / C / D] siguiendo la sección 5 del HANDOFF: tú planeas y revisas; el código lo escriben agentes `programador`, y en tareas de modelado pide además una revisión al agente `revisor`. Primero corre las pruebas de cordura de la sección 2 y dime si pasan. Luego muéstrame el plan de tareas del bloque, con el orden y lo que puede ir en paralelo, y espera mi visto bueno antes de lanzar agentes. No hagas push a GitHub sin que te lo pida.
+> Lee AGENTS.md, PLAN.md y HANDOFF.md. Vas a orquestar el bloque [B / C / D] siguiendo la sección 5 del HANDOFF: tú planeas y revisas; el código lo escriben agentes `programador`, y en tareas de modelado pide además una revisión al agente `revisor`. Primero corre las pruebas de cordura de la sección 2 y dime si pasan. Luego muéstrame el plan de tareas del bloque, con el orden y lo que puede ir en paralelo, y espera mi visto bueno antes de lanzar agentes. Si un agente tarda demasiado, revisa qué está haciendo y avísame. Si algo es incierto o confuso, pregúntame antes de actuar. No hagas push a GitHub sin que te lo pida.
 
 ### 5.4 Plantilla de encargo para un programador
 
