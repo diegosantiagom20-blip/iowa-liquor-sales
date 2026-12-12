@@ -104,8 +104,10 @@ for s_ in m.segmento_ron.dropna().unique():
     entidades.append((f"seg:{s_}", "Ron por línea", f"Ron {s_.lower()}", paquete(m[m.segmento_ron == s_], [("Marca", "marca", 8)] + BASICOS)))
 top_marcas = m[m.anio == ANIO_FIN].groupby("marca").venta_usd.sum().nlargest(MARCAS_EXPLORADOR).index.tolist()
 for marca in sorted(set(top_marcas) | set(MARCAS_RON)):
+    de_marca = m[m.marca == marca]
+    con_ron = [("Línea de ron", "segmento_ron", 4)] if de_marca.segmento_ron.notna().any() else []
     entidades.append((f"marca:{marca}", f"Marcas (las {MARCAS_EXPLORADOR} más grandes de {ANIO_FIN} y las de ron)", marca,
-                      paquete(m[m.marca == marca], BASICOS)))
+                      paquete(de_marca, con_ron + BASICOS)))
 CUBO = {"meses": [f"{d:%Y-%m}" for d in MESES], "anios": [int(a) for a in ANIOS], "base": ANIO_BASE,
         "ents": [{"id": i, "grupo": g, "nombre": n} for i, g, n, _ in entidades],
         "series": {i: p for i, _, _, p in entidades}}
@@ -212,18 +214,61 @@ rl = m[(m.familia == "Ron") & m.anio.isin(ANIOS)].groupby(["anio", "segmento_ron
 bl = m[es_ron_bacardi & m.anio.isin(ANIOS)].groupby(["anio", "segmento_ron"])[["venta_usd", "litros"]].sum().reset_index()
 
 
-def lineas_segmento(df, titulo):
+def lineas_segmento(df, titulo, alto=380):
     fig = go.Figure()
     for x, c in zip(LINEAS, [C[1], C[0], C[4], C[3]]):
         d = df[df.segmento_ron == x].sort_values("anio")
+        if d.litros.sum() < 0.005 * df.litros.sum():      # líneas con menos de 0.5% de los litros: solo estorban
+            continue
         fig.add_scatter(x=d.anio, y=d.litros, name=x, mode="lines+markers", line=dict(color=c, width=2), marker=dict(size=6, line=dict(color=SURF, width=1.5)),
                         hovertemplate="%{y:,.3s} L")
-    base(fig, 380, titulo, ",.2s"); fig.update_layout(hovermode="x unified")
+    base(fig, alto, titulo, ",.2s"); fig.update_layout(hovermode="x unified"); fig.update_yaxes(rangemode="tozero")
     return fig
 
 
 figs["ron_lineas"] = lineas_segmento(rl, "Litros de ron por línea: todo el ron")
 figs["bac_lineas"] = lineas_segmento(bl, "Litros de ron por línea: solo Bacardi")
+
+# lo mismo para las otras marcas grandes de ron, y al revés: quién vende cada línea
+ron_ml = m[(m.familia == "Ron") & m.anio.isin(ANIOS)].groupby(["anio", "marca", "segmento_ron"])[["venta_usd", "litros"]].sum().reset_index()
+OTRAS_RON = [x for x in MARCAS_RON if x != "Bacardi"]
+for x in OTRAS_RON:
+    figs[f"lineas_{x}"] = lineas_segmento(ron_ml[ron_ml.marca == x], f"Litros de ron por línea: solo {x}", 320)
+fin_ml = ron_ml[ron_ml.anio == ANIO_FIN]
+OTROS_COLORES = ["#00a3b4", "#8a5a2b", "#b0489f", "#6b8e23", "#c98a00", "#5b6b8a"]
+color_marca = dict(color_ron)
+for x in LINEAS:
+    lider = fin_ml[fin_ml.segmento_ron == x].nlargest(5, "litros").marca.tolist()
+    for marca in lider:
+        if marca not in color_marca:
+            color_marca[marca] = OTROS_COLORES[(len(color_marca) - len(color_ron)) % len(OTROS_COLORES)]
+    d = ron_ml[ron_ml.segmento_ron == x]
+    d = d.assign(grupo=d.marca.where(d.marca.isin(lider), "Resto")).groupby(["anio", "grupo"]).litros.sum().reset_index()
+    fig = go.Figure()
+    for g in lider + ["Resto"]:
+        dd = d[d.grupo == g].sort_values("anio")
+        if len(dd):
+            fig.add_scatter(x=dd.anio, y=dd.litros, name=g, mode="lines+markers", hovertemplate="%{y:,.3s} L",
+                line=dict(color=GRIS if g == "Resto" else color_marca[g], width=3.5 if g == "Bacardi" else 2, dash="dot" if g == "Resto" else None),
+                marker=dict(size=7 if g == "Bacardi" else 5, line=dict(color=SURF, width=1)))
+    base(fig, 340, f"Ron {x.lower()}: litros por marca", ",.2s"); fig.update_layout(hovermode="x unified"); fig.update_yaxes(rangemode="tozero")
+    figs[f"linea_{x}"] = fig
+
+tot_linea = fin_ml.groupby("segmento_ron").litros.sum()
+tot_marca = fin_ml.groupby("marca").litros.sum()
+partes_marca = []
+for x in MARCAS_RON:
+    d = fin_ml[fin_ml.marca == x].set_index("segmento_ron").litros
+    if len(d):
+        partes_marca.append(f"{x} es {d.max() / d.sum():.0%} {d.idxmax().lower()}")
+partes_linea = []
+for x in LINEAS:
+    d = fin_ml[fin_ml.segmento_ron == x].set_index("marca").litros
+    bac = d.get("Bacardi", 0.0) / d.sum()
+    partes_linea.append(f"{x.lower()} ({tot_linea[x] / tot_linea.sum():.0%} del ron): {d.idxmax()} {d.max() / d.sum():.0%}"
+                        + ("" if d.idxmax() == "Bacardi" else f", Bacardi {bac:.1%}" if bac < 0.01 else f", Bacardi {bac:.0%}"))
+texto_lineas = (f"En {ANIO_FIN}, medido en litros: {'; '.join(partes_marca)}. Cada marca grande vive casi entera en una sola línea, "
+    f"así que competir por línea es competir contra una marca. Quién manda en cada una: {'; '.join(partes_linea)}.")
 
 # índice en litros: mercado, ron, ron sin Bacardi y ron Bacardi
 f = go.Figure()
@@ -616,7 +661,12 @@ En los desgloses se muestran los más grandes de {ANIO_FIN} y el resto junto. La
 <div class="card">{fig_html("ron_litros")}</div>
 <div class="grid2"><div class="card">{fig_html("ron_share")}</div><div class="card">{fig_html("ron_share_l")}</div></div>
 <div class="card">{fig_html("ron_indice")}</div>
-<div class="grid2"><div class="card">{fig_html("ron_lineas")}</div><div class="card">{fig_html("bac_lineas")}</div></div>
+<h3 class="ft" style="margin-top:22px;font-size:16px">Por línea de ron: cada marca y cada línea</h3>
+<div class="callout">{texto_lineas}</div>
+<div class="grid2"><div class="card">{fig_html("ron_lineas")}</div><div class="card">{fig_html("bac_lineas")}</div>
+{"".join(f'<div class="card">{fig_html(f"lineas_{x}")}</div>' for x in OTRAS_RON)}</div>
+<p class="note" style="margin:14px 0 6px">Al revés: dentro de cada línea, quién vende los litros (las 5 marcas más grandes de {ANIO_FIN} y el resto).</p>
+<div class="grid2">{"".join(f'<div class="card">{fig_html(f"linea_{x}")}</div>' for x in LINEAS)}</div>
 <p class="note">Marcas: las {N_RON} de ron más grandes de {ANIO_FIN}; el resto va junto. Líneas de ron según <code>segmento_ron</code> de la tabla (especiado, blanco, saborizado, oro / añejo).</p></section>
 
 <section id="marcas"><h2>Marcas: quién es grande, quién crece</h2>
