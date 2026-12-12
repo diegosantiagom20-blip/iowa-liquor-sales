@@ -1,7 +1,7 @@
 # Tareas del equipo
 
 > **Este archivo es la fuente de verdad** del reparto, las fechas, el alcance y las decisiones. Si `PLAN.md` o `HANDOFF.md` dicen otra cosa, manda este archivo.
-> **Entrega del reporte y del repo: domingo 13 de diciembre de 2026, 10:00 AM.**
+> **Entrega del reporte y del repo: domingo 13 de diciembre de 2026, 11:59 PM.** (Se recorrió: antes era a las 10:00 AM. Aviso de Diego, 12 de diciembre.)
 
 Marca `[x]` cuando termines una tarea. Si algo no queda claro, **pregunta al equipo antes de actuar**.
 
@@ -9,7 +9,7 @@ Marca `[x]` cuando termines una tarea. Si algo no queda claro, **pregunta al equ
 Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 **Entregables y fechas**
-- **Reporte escrito y repositorio:** domingo 13 de diciembre de 2026, 10:00 AM.
+- **Reporte escrito y repositorio:** domingo 13 de diciembre de 2026, 11:59 PM (el PDF dice 10:00 AM; la hora se recorrió).
 - **Presentación ejecutiva:** el día del examen final. Son 15 minutos de exposición y 5 de preguntas, y participan los 4.
 - Cada entregable vale 33.3% de la calificación.
 
@@ -82,8 +82,10 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 | **Sábado 12, 2 PM** | B y C entregan resultados: el parquet y sus métricas. |
 | **Sábado 12, 2–8 PM** | D usa los números de B y C. El reporte agrega metodología y resultados. |
 | **Sábado 12, 10 PM** | **Se congela el código.** Persona 4 corre el repo de cero y revisa que los números coincidan con el reporte. |
-| **Domingo 13, 8 AM** | Revisión final entre todos. Se entrega antes de las 10:00 AM. |
+| **Domingo 13, 8 AM** | Revisión final entre todos. Se entrega antes de las 11:59 PM. |
 | Después | Ensayar la presentación: 15 min de exposición y 5 de preguntas, y hablan los 4. |
+
+> Las horas intermedias (congelar el código el sábado a las 10 PM, revisión el domingo a las 8 AM) se pusieron cuando la entrega era a las 10:00 AM. Con la entrega a las 11:59 PM el equipo puede recorrerlas; **falta que el equipo decida las nuevas**.
 
 ## Persona 1: preparar el repo y el pronóstico (B)
 - [ ] Juntar a `main` el PR de `rama_miranda` (requirements, reglas y este archivo).

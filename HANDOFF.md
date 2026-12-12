@@ -270,6 +270,8 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 
 ### 2026-12-12 (noche): ajustes al EDA (Diego)
 
+**Cambio de fecha:** la entrega del reporte y del repo pasó a **domingo 13 de diciembre, 11:59 PM** (antes 10:00 AM; aviso de Diego). `TAREAS.md` ya lo refleja; las horas intermedias del calendario quedan por decidir.
+
 **Qué cambió en `src/02_eda_html.py`** (no toca la limpieza ni las tablas de `data/`):
 - Gráfica nueva: litros vendidos por año y categoría, debajo de la de dólares.
 - Sección de proveedores corregida. El estado reescribió los nombres de proveedor en 2016 (y algunos después): la gráfica anterior partía a un mismo proveedor en dos y hacía parecer que Sazerac, Pernod Ricard o Brown-Forman "nacían" en 2016. Ahora se juntan por el inicio del nombre (lista `PROVEEDORES`), Bacardi siempre aparece y hay una segunda gráfica de participación de mercado. El texto de la sección se calcula con los datos.
