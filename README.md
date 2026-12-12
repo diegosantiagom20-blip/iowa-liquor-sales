@@ -34,7 +34,6 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 - `reports/historia_bacardi.html`: la historia de Bacardi, capítulo por capítulo.
 - `reports/vias_litros.html`: las vías de negocio vistas en litros.
 - `reports/eda_exploracion.html`: explorador interactivo de series (por familia, marca, canal y formato), el ron por marca, ranking de marcas, qué series se dejan pronosticar, tiendas y condados. Sale solo de `data/`, sin el dato completo.
-- `reports/eda_iowa.html`: el EDA técnico (variables, calidad de datos, series).
 - `reports/b_pronostico.html`: el pronóstico de 2027 y su validación (bloque B).
 - `reports/c_riesgo.html`: las tiendas en riesgo, la validación de los modelos y qué explica el riesgo (bloque C).
 
@@ -59,7 +58,7 @@ Si vas a escribir código con agentes de IA (Claude Code u otros), **empieza por
 src/
   00_descargar.py          baja los zips anuales del Iowa Data Hub (~9 GB, ~30 min)
   01_convertir_parquet.py  zips -> un Parquet por año, sin duplicados
-  02_eda_html.py           -> reports/eda_iowa.html
+  02_eda_html.py           -> tablas mensuales chicas en data/ (su reporte HTML ya no se versiona; el EDA es el de 06)
   03_historia_bacardi.py   -> reports/historia_bacardi.html
   04_vias_litros.py        -> reports/vias_litros.html
   05_exportar_dataset.py   -> dataset limpio consolidado + tablas mensuales en data/

@@ -583,7 +583,7 @@ ul{{max-width:840px}} li{{margin:4px 0}} .muted{{color:var(--txt2)}} code{{font-
 <li><b>Empresa:</b> Bacardi USA compensa con Patrón, así que la pregunta de negocio es si vale la pena invertir para reactivar el ron.</li>
 </ul>
 <div class="take"><b>Para el modelo:</b> pronosticar la venta mensual del ron Bacardi a 2027 (tendencia + estacionalidad + efecto pandemia), descomponerla en tiendas × venta por tienda, e identificar las tiendas donde la rotación cae más rápido.</div>
-<p class="sub">Notas: ventas del estado a tiendas Clase E (no consumidor final, sin bares). Se eliminaron filas duplicadas del export (2021 y 2025). Marcas asignadas por la descripción del producto. Precios en USD nominales salvo donde dice "real". Detalle técnico en <a href="eda_iowa.html">eda_iowa.html</a>.</p>
+<p class="sub">Notas: ventas del estado a tiendas Clase E (no consumidor final, sin bares). Se eliminaron filas duplicadas del export (2021 y 2025). Marcas asignadas por la descripción del producto. Precios en USD nominales salvo donde dice "real". Detalle técnico en <a href="eda_exploracion.html">eda_exploracion.html</a>.</p>
 </main></body></html>"""
 OUT.write_text(page, encoding="utf-8")
 print("OK ->", OUT)

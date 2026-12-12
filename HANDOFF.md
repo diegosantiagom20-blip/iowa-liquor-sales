@@ -286,7 +286,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 
 **Ojo con la definición:** la sección "Ron Bacardi" del EDA es todo el ron del proveedor Bacardi (marca Bacardi más Castillo y Havana Club); B y C usan solo la marca Bacardi, por eso sus totales son un poco menores.
 
-**Pendiente:** `reports/eda_iowa.html` todavía es el anterior. Hay que regenerarlo con `python3 src/02_eda_html.py` en una máquina que tenga el dato completo (`~/Datos/iowa_liquor_sales/parquet/`); desde la sesión en la nube no se pudo bajar. El script se probó completo con datos sintéticos del mismo esquema, y las figuras nuevas con las tablas de `data/`.
+**EDA viejo retirado:** `reports/eda_iowa.html` se quitó del repo por decisión de Diego (12 de diciembre, noche). El EDA del proyecto es `reports/eda_exploracion.html`. El script `src/02_eda_html.py` se conserva porque genera las tablas `data/mensual_*.parquet`; si alguien lo corre vuelve a escribir ese HTML, que ya no se sube. Lo que traía solo el EDA viejo (diccionario de variables con nulos, calidad de datos, top de productos, concentración de tiendas) queda en el historial de git y, en lo esencial, en `data/DICCIONARIO.md`. En `reports/historia_bacardi.html` el enlace al EDA viejo se cambió por el del nuevo, con el mismo cambio en `src/03_historia_bacardi.py` (única edición directa a un HTML, porque ese reporte no se puede regenerar sin el dato completo).
 
 ### 2026-12-12: bloque C terminado (Diego)
 

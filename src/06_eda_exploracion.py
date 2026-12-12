@@ -1,6 +1,6 @@
 """Exploración de los datos -> reports/eda_exploracion.html
 
-Complementa a 02 (EDA general), 03 (historia del ron Bacardi) y 04 (vías en litros). A diferencia de esos,
+Es el EDA del proyecto; lo complementan 03 (historia del ron Bacardi) y 04 (vías en litros). A diferencia de esos,
 este reporte sale SOLO de las tablas chicas de data/, así que cualquiera lo puede regenerar sin el dato completo.
 Sirve para "ver los datos" antes de decidir qué pregunta contestar: un explorador de series, el ranking de marcas,
 qué tan pronosticable es cada serie y cómo se comportan las tiendas.
@@ -673,7 +673,7 @@ code{{font-size:12px}} ul{{margin:6px 0;padding-left:20px}} a{{color:var(--acc)}
 <h1>Iowa Liquor Sales — exploración de los datos</h1>
 <p class="lead">Para ver los datos antes de decidir qué pregunta contestar. Sale solo de las tablas de <code>data/</code>
 (venta mensual por marca, formato y canal; y por tienda para el ron). Los otros reportes cuentan la historia ya armada:
-<a href="eda_iowa.html">EDA general</a>, <a href="historia_bacardi.html">historia del ron Bacardi</a> y <a href="vias_litros.html">vías en litros</a>.
+<a href="historia_bacardi.html">historia del ron Bacardi</a> y <a href="vias_litros.html">vías en litros</a>.
 Todo es venta del estado a las tiendas (sell-in), en dólares corrientes. {ULTIMO_MES.year} llega a {NOMBRE_MES[ULTIMO_MES.month - 1].lower()}, así que las comparaciones por año usan {ANIO_INI}–{ANIO_FIN}.</p>
 <nav><a href="#explorador">Explorador</a><a href="#ron">Dentro del ron</a><a href="#marcas">Marcas</a><a href="#pronosticable">¿Qué se deja pronosticar?</a><a href="#mapa">Bacardi dentro del ron</a><a href="#tiendas">Tiendas</a><a href="#condados">Condados</a><a href="#estacionalidad">Estacionalidad</a><a href="#alcance">Qué aguantan los datos</a></nav>
 <div class="tiles">{fichas}</div>
