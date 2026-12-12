@@ -56,7 +56,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 ## Pendiente de decidir
 - La variable del titular: dólares, litros o ambos.
-- Si se usa toda la serie con una variable de pandemia o se corta en 2022. Se decide con la validación de B.
+- ~~Si se usa toda la serie con una variable de pandemia o se corta en 2022.~~ Propuesta de B: toda la serie con la indicadora de pandemia. Cortar en 2022 no es viable: el primer corte de validación tendría solo 12 meses de entrenamiento y los modelos estacionales necesitan varios años. **Falta que el equipo lo confirme.**
 - Si hay que declarar el uso de IA. El PDF no lo pide; hay que preguntarle al profesor.
 
 ## Reparto (propuesta, pendiente de que el equipo la confirme)
@@ -87,11 +87,11 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 ## Persona 1: preparar el repo y el pronóstico (B)
 - [ ] Juntar a `main` el PR de `rama_miranda` (requirements, reglas y este archivo).
-- [ ] B1. Serie mensual del ron Bacardi, en dólares y litros, con variables de calendario.
-- [ ] B2. Modelos: el **baseline ingenuo estacional**, Holt-Winters y SARIMA.
-- [ ] B3. Validación temporal con origen móvil (probar en 2023, 2024 y 2025): MAPE, RMSE y MASE.
-- [ ] B4. Pronóstico de 2027 con intervalos → `data/pronostico_2027.parquet` (columnas de `HANDOFF.md` §3) y la cifra del titular.
-- [ ] Mandar al reporte una tabla de métricas y una gráfica del pronóstico.
+- [x] B1. Serie mensual del ron Bacardi, en dólares y litros, con variables de calendario.
+- [x] B2. Modelos: el **baseline ingenuo estacional**, Holt-Winters y SARIMA.
+- [x] B3. Validación temporal con origen móvil (probar en 2023, 2024 y 2025): MAPE, RMSE y MASE.
+- [x] B4. Pronóstico de 2027 con intervalos → `data/pronostico_2027.parquet` (columnas de `HANDOFF.md` §3) y la cifra del titular.
+- [x] Mandar al reporte una tabla de métricas y una gráfica del pronóstico.
 
 ## Persona 2: tiendas en riesgo (C)
 - [ ] C1. Panel tienda-periodo (periodos de nov a oct) y un test de que no hay fuga de datos del futuro.

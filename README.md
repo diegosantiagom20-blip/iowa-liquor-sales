@@ -60,6 +60,8 @@ src/
   03_historia_bacardi.py   -> reports/historia_bacardi.html
   04_vias_litros.py        -> reports/vias_litros.html
   05_exportar_dataset.py   -> dataset limpio consolidado + tablas mensuales en data/
+  b_pronostico/            bloque B: serie.py -> validacion.py -> pronostico.py -> graficas.py
+                           (-> data/pronostico_2027.parquet, reports/b_pronostico.html)
 data/
   DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
   iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal

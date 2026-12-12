@@ -268,6 +268,25 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-12: bloque B terminado (rama `rama_miranda`)
+
+**Hecho**
+- `src/b_pronostico/`: `serie.py` (B1), `modelos.py` (B2), `validacion.py` (B3), `pronostico.py` (B4) y `graficas.py`. Se corren en ese orden desde la raíz del repo. `validacion.py` tarda ~1 min y `pronostico.py` ~20 s.
+- Octubre de 2026 está completo: $450.8K, contra $417.0K de octubre de 2025 ($21.5K contra $19.0K por día hábil).
+- Modelos: ingenuo estacional, Holt-Winters (ETS amortiguado), SARIMA (órdenes por AIC solo con entrenamiento; exógenas: días hábiles y pandemia) y regresión OLS (tendencia, mes, días hábiles, pandemia). Cada uno en log y en niveles.
+- **Validación 2023–2025 (MASE promedio): gana SARIMA en log**, con 0.57 en dólares y 0.47 en litros, contra 0.78 y 0.68 del ingenuo. Le gana al ingenuo en los 3 años, en las dos variables. Órdenes con toda la serie: (0,1,2)(1,1,1,12).
+- **Titular: 2027 contra 2025, −7.4% en dólares** (IC 80%: −11.9% a −2.4%; IC 95%: −14.2% a −0.1%) y **−8.2% en litros** (IC 80%: −12.3% a −3.6%). 2027: $4.61M y 302 mil litros.
+- Salidas: `data/pronostico_2027.parquet` (contrato B4, columnas `li_80, ls_80, li_95, ls_95`), `reports/b_pronostico_anual.csv`, `reports/b_validacion_resumen.csv`, `reports/b_validacion_detalle.csv` y `reports/b_pronostico.html`.
+- `tests/test_b_pronostico.py`: 7 pruebas (serie, calendario, sin fuga temporal en los 4 modelos, contrato). Pasan.
+
+**Advertencias para el reporte**
+- En la validación, todos los modelos **sobreestimaron** el total anual (SARIMA en log: +4.0% en dólares y +3.8% en litros en promedio). La caída se ha acelerado, así que el −7.4% puede quedarse corto.
+- El intervalo al 80% del total anual contuvo el valor real en 2 de 3 años en dólares y en 1 de 3 en litros: es más angosto de lo que debería. Los intervalos mensuales sí cubren bien: en dólares, 89% con el de 80% y 97% con el de 95%; en litros, 92% y 100%.
+
+**Pendiente**
+- Que el equipo confirme: toda la serie con indicadora de pandemia (ver `TAREAS.md`).
+- Abrir el PR de `rama_miranda` a `main`.
+
 ### 2026-12-11 (tarde): material del curso en `clase/`
 
 **Hecho**
