@@ -1,5 +1,7 @@
 # Handoff: lo que falta del proyecto y cómo hacerlo con agentes
 
+> **El reparto, las fechas, el alcance y las decisiones vigentes están en [`TAREAS.md`](TAREAS.md).** Si algo de este documento lo contradice, manda `TAREAS.md`.
+
 Para quien toma el proyecto. Léelo completo antes de escribir código. Complementa a `README.md` (datos y hallazgos), `PLAN.md` (los 4 bloques y el reparto) y `AGENTS.md` (reglas para cualquier IA).
 
 ---
@@ -41,7 +43,7 @@ Limitaciones que van en el reporte:
 ## 2. Antes de empezar
 
 1. **Clonar** el repo o el bundle en una carpeta **fuera de iCloud/OneDrive**. Las carpetas sincronizadas mandan archivos a la nube y los scripts se cuelgan al escribir.
-2. **Instalar dependencias:** `pip install -r requirements.txt`. Para modelar añadir `statsmodels>=0.14` y `scikit-learn>=1.5` a `requirements.txt`.
+2. **Instalar dependencias:** `pip install -r requirements.txt`. Ya incluye `statsmodels`, `scikit-learn` y `pytest` para modelar.
    - **No usar LightGBM ni XGBoost en Mac:** piden `libomp` y en las Macs del equipo da problemas. Usar `sklearn.ensemble.HistGradientBoostingClassifier`.
 3. **Dato completo**, solo si vas a tocar el bloque A o regenerar los reportes: correr `python3 src/00_descargar.py` (unos 30 min y 9 GB) y luego `python3 src/01_convertir_parquet.py`. **B, C y D no lo necesitan:** usan las tablas de `data/`.
 4. **Abrir Claude Code en la carpeta con Opus 5.5:** en la app, seleccionar el modelo Opus 5.5; en terminal, `claude --model claude-opus-5-5`. `CLAUDE.md` carga `AGENTS.md` solo.
@@ -82,6 +84,9 @@ Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las ruta
 - [ ] Variables de calendario: mes, días hábiles del mes, festivos de EE.UU. (4 de julio, Thanksgiving, Navidad, Año Nuevo) y una indicadora de pandemia (mar 2020 – dic 2021).
 
 **B2. Modelos** (`src/b_pronostico/modelos.py`)
+
+> Alcance mínimo para la entrega: baseline, Holt-Winters y SARIMA (ver `TAREAS.md`). El resto es opcional.
+
 - [ ] **Base ingenuo estacional:** el valor del mismo mes del año anterior.
 - [ ] **Holt-Winters:** `statsmodels.tsa.holtwinters.ExponentialSmoothing`, con tendencia aditiva amortiguada y estacionalidad multiplicativa de 12 meses.
 - [ ] **SARIMA:** `statsmodels.tsa.statespace.SARIMAX`. Elegir órdenes con AIC sobre el set de entrenamiento únicamente.
@@ -117,6 +122,9 @@ Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las ruta
 - [ ] Terminado cuando: hay una fila por tienda-periodo y se comprueba que ninguna variable usa datos de *t+1* (escribir un test que lo verifique).
 
 **C2. Modelos** (`src/c_riesgo/modelos.py`)
+
+> Alcance mínimo para la entrega: la logística y Random Forest o HistGradientBoosting (ver `TAREAS.md`). El resto es opcional.
+
 - [ ] Regresión logística (base) con variables estandarizadas.
 - [ ] Logística con Lasso (`penalty="l1"`, `solver="saga"`) para seleccionar variables.
 - [ ] Árbol de decisión poco profundo (`max_depth` ≤ 4), para tener reglas explicables.
@@ -145,13 +153,18 @@ Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las ruta
 - [ ] Terminado cuando: cada número del caso apunta a un archivo de `data/` o a un supuesto listado.
 
 ### Integración final
-- [ ] Reporte final: resumen ejecutivo → datos → diagnóstico → pronóstico → tiendas en riesgo → escenarios y ROI → recomendación → limitaciones. Se puede generar en HTML reutilizando el estilo de `src/03_historia_bacardi.py`.
+- [ ] Reporte final con las 15 secciones que pide el profesor (ver `TAREAS.md`, "Requisitos del profesor").
 - [ ] El repo corre de cero siguiendo el README.
 
 ---
 
 ## 4. Trampas que el código debe respetar
 
+Esta es la lista completa. README y AGENTS apuntan aquí.
+
+0. **Ya resueltas por la limpieza** (no rehacerlas):
+   - los exports de 2021 y 2025 traen ~15–18% de filas duplicadas, que `01` ya quita;
+   - 2026 está incompleto (llega al 30 de octubre), así que no se compara como año completo.
 1. Usar `litros_calc` o `litros`, **nunca** `sales_liters` (viene redondeado).
 2. El precio es dólares ÷ litros. Las columnas de precio por botella están vacías casi todo el periodo.
 3. **Minis:** hasta 2019 se registraban como paquetes. Los litros son comparables entre años; las botellas mini, solo desde 2020.
@@ -216,32 +229,92 @@ Devuelve una lista priorizada: bloqueantes, importantes, menores. Cada punto con
 
 1. **Opus planea:** toma una tarea del outline (por ejemplo, B1) y la convierte en un encargo con ruta, entradas, salidas y criterio de terminado.
 2. **Opus lanza al `programador`** en un *worktree* aislado. B y C son independientes, así que sus tareas pueden correr **en paralelo**, un agente por bloque.
+   - **Si un agente tarda demasiado** (más de ~15 minutos en una tarea, o más de lo que debería tardar su script; los de B deben correr en menos de 2 minutos), Opus revisa qué está haciendo:
+     - mira los cambios en su *worktree* (`git status`, `git diff`);
+     - revisa si hay un script corriendo y la salida que va dejando;
+     - y, si hace falta, le pregunta su avance con un mensaje.
+
+     Si está atorado (en un ciclo, esperando algo, o resolviendo algo fuera de su tarea), lo detiene, avisa al usuario de lo que encontró y vuelve a encargar la tarea más acotada.
 3. **Opus verifica por su cuenta:** corre el script él mismo, compara los números contra lo que dijo el agente y contra las pruebas de cordura de la sección 2. Nunca acepta un número que no haya visto salir del código.
 4. **Revisión independiente:** en tareas de modelado (B2–B4, C1–C4) Opus lanza además al `revisor` con contexto limpio, y cruza ese reporte con su propia revisión.
 5. **Correcciones:** los bloqueantes regresan al `programador` con instrucciones concretas. Se repite hasta que no queden bloqueantes.
-6. **Cierre:** commit en la rama del bloque con un mensaje que diga qué hace y qué números produce.
+6. **Cierre:** commit en la rama de la persona (`rama_<nombre>`) con un mensaje que diga qué hace y qué números produce.
 
 ### 5.3 Prompt para arrancar la sesión de Opus
 
 Pégalo tal cual en Claude Code (con Opus 5.5 seleccionado):
 
-> Lee AGENTS.md, PLAN.md y HANDOFF.md. Vas a orquestar el bloque [B / C / D] siguiendo la sección 5 del HANDOFF: tú planeas y revisas; el código lo escriben agentes `programador`, y en tareas de modelado pide además una revisión al agente `revisor`. Primero corre las pruebas de cordura de la sección 2 y dime si pasan. Luego muéstrame el plan de tareas del bloque, con el orden y lo que puede ir en paralelo, y espera mi visto bueno antes de lanzar agentes. No hagas push a GitHub sin que te lo pida.
+> Lee AGENTS.md, PLAN.md y HANDOFF.md. Vas a orquestar el bloque [B / C / D] siguiendo la sección 5 del HANDOFF: tú planeas y revisas; el código lo escriben agentes `programador`, y en tareas de modelado pide además una revisión al agente `revisor`. Primero corre las pruebas de cordura de la sección 2 y dime si pasan. Luego muéstrame el plan de tareas del bloque, con el orden y lo que puede ir en paralelo, y espera mi visto bueno antes de lanzar agentes. Si un agente tarda demasiado, revisa qué está haciendo y avísame. Si algo es incierto o confuso, pregúntame antes de actuar. No hagas push a GitHub sin que te lo pida.
 
 ### 5.4 Plantilla de encargo para un programador
 
-> Tarea **B2** del HANDOFF.md. Implementa `src/b_pronostico/modelos.py` con los cinco modelos listados, usando la serie de `src/b_pronostico/serie.py`. Entradas: `data/iowa_mensual_marca.parquet`. No escribas archivos en `data/` (eso es B4). Terminado cuando: cada modelo ajusta sobre ene 2012 – dic 2022 y pronostica 2023 sin errores, y `pytest tests/test_b_modelos.py` pasa. Respeta la sección 4. Responde con el formato de cierre de tu definición.
+> Tarea **B2** del HANDOFF.md. Implementa `src/b_pronostico/modelos.py` con los modelos del alcance de `TAREAS.md`, usando la serie de `src/b_pronostico/serie.py`. Entradas: `data/iowa_mensual_marca.parquet`. No escribas archivos en `data/` (eso es B4). Terminado cuando: cada modelo ajusta sobre ene 2012 – dic 2022 y pronostica 2023 sin errores, y `pytest tests/test_b_modelos.py` pasa. Respeta la sección 4. Responde con el formato de cierre de tu definición.
 
 ---
 
 ## 6. Ramas y entrega
 
-- Una rama por bloque: `b-pronostico`, `c-riesgo`, `d-negocio`. Cada integrante hace commit con **su** cuenta.
+- Una rama por persona: `rama_<nombre>` (por ejemplo, `rama_miranda`). Cada integrante hace commit con **su** cuenta.
 - Cada bloque entra a `main` por pull request revisado por otro integrante.
 - Los archivos de `data/` que producen B y C son el contrato. Si cambia una columna, se avisa antes del merge.
 
 ## 7. Pendiente de decidir en equipo
 
-- Fecha de entrega y calendario.
-- Quién toma cada bloque.
-- Variable principal del titular: dólares o litros.
-- Requisitos del profesor: técnicas obligatorias, formato, declaración del uso de IA.
+Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pendiente de decidir".
+
+---
+
+## 8. Bitácora de avance (se actualiza en cada sesión)
+
+Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-12: bloque B terminado (rama `rama_miranda`)
+
+**Hecho**
+- `src/b_pronostico/`: `serie.py` (B1), `modelos.py` (B2), `validacion.py` (B3), `pronostico.py` (B4) y `graficas.py`. Se corren en ese orden desde la raíz del repo. `validacion.py` tarda ~1 min y `pronostico.py` ~20 s.
+- Octubre de 2026 está completo: $450.8K, contra $417.0K de octubre de 2025 ($21.5K contra $19.0K por día hábil).
+- Modelos: ingenuo estacional, Holt-Winters (ETS amortiguado), SARIMA (órdenes por AIC solo con entrenamiento; exógenas: días hábiles y pandemia) y regresión OLS (tendencia, mes, días hábiles, pandemia). Cada uno en log y en niveles.
+- **Validación 2023–2025 (MASE promedio): gana SARIMA en log**, con 0.57 en dólares y 0.47 en litros, contra 0.78 y 0.68 del ingenuo. Le gana al ingenuo en los 3 años, en las dos variables. Órdenes con toda la serie: (0,1,2)(1,1,1,12).
+- **Titular: 2027 contra 2025, −7.4% en dólares** (IC 80%: −11.9% a −2.4%; IC 95%: −14.2% a −0.1%) y **−8.2% en litros** (IC 80%: −12.3% a −3.6%). 2027: $4.61M y 302 mil litros.
+- Salidas: `data/pronostico_2027.parquet` (contrato B4, columnas `li_80, ls_80, li_95, ls_95`), `reports/b_pronostico_anual.csv`, `reports/b_validacion_resumen.csv`, `reports/b_validacion_detalle.csv` y `reports/b_pronostico.html`.
+- `tests/test_b_pronostico.py`: 7 pruebas (serie, calendario, sin fuga temporal en los 4 modelos, contrato). Pasan.
+
+**Advertencias para el reporte**
+- En la validación, todos los modelos **sobreestimaron** el total anual (SARIMA en log: +4.0% en dólares y +3.8% en litros en promedio). La caída se ha acelerado, así que el −7.4% puede quedarse corto.
+- El intervalo al 80% del total anual contuvo el valor real en 2 de 3 años en dólares y en 1 de 3 en litros: es más angosto de lo que debería. Los intervalos mensuales sí cubren bien: en dólares, 89% con el de 80% y 97% con el de 95%; en litros, 92% y 100%.
+
+**Pendiente**
+- Que el equipo confirme: toda la serie con indicadora de pandemia (ver `TAREAS.md`).
+- Abrir el PR de `rama_miranda` a `main` (la rama ya está en GitHub, al día con la copia local).
+
+### 2026-12-11 (tarde): material del curso en `clase/`
+
+**Hecho**
+- Se copió el repo del curso (zip `AE_ML_ITAM_fall26-main`) a `clase/`: los 19 notebooks, las tareas 1–14, los lineamientos del proyecto y las láminas de GBM. `notas_completas.pdf` se quedó fuera porque pesa 60 MB (límite: 20 MB).
+- `clase/APUNTES_CLASE.md`: resumen de la teoría por tema, qué notebook sirve en cada bloque (B, C, D) y una lista de errores para revisar el código.
+- Conclusiones para el código: la validación del curso es aleatoria (`KFold`), pero aquí debe ser temporal; árboles y KNN no extrapolan la tendencia; un intervalo conformal en la serie solo es aproximado (no hay intercambiabilidad); en C, usar PR-AUC, umbral por capacidad comercial y split por periodo.
+
+**Siguiente paso:** usar los apuntes al arrancar B1/B2.
+
+### 2026-12-11: sesión de Miranda (rama `rama_miranda`)
+
+**Hecho**
+- Repo clonado en `C:\Users\miran\Documents\iowa-liquor-sales`, en Windows y fuera de OneDrive.
+- Entorno: Python 3.13.9 de **Anaconda** en `C:\Users\miran\anaconda3\python.exe`. Ese Python no está en el PATH: hay que usar *Anaconda Prompt* o la ruta completa. Donde el HANDOFF dice `python3`, aquí es `python`.
+- `requirements.txt`: se añadieron `statsmodels`, `scikit-learn` y `pytest`. Todo está instalado (incluido `duckdb` 2.0.1).
+- **Pruebas de cordura de la sección 2: pasan** (Bacardi 2025 = $4.98M y 329 mil litros; mercado = $424.8M; 178 meses).
+- Agentes `programador` y `revisor` creados en `.claude/agents/`. **Solo son locales:** `.gitignore` excluye `.claude/`.
+- Reglas nuevas: preguntar antes de actuar si algo es incierto (README) y revisar a los agentes que tarden demasiado (sección 5.2).
+- Git: autor `Miranda`, rama `rama_miranda`. Un hook local `pre-push` bloquea los push a `main`. Sin coautoría de Claude en los commits (decisión de Miranda).
+- Se leyó el PDF del profesor. **Entrega: domingo 13 de diciembre, 10:00 AM.** Los requisitos están resumidos en `TAREAS.md`.
+- `TAREAS.md` creado como fuente de verdad: reparto (propuesta), calendario, alcance recortado, decisiones y pendientes.
+- Se revisó la coherencia entre documentos. PLAN y HANDOFF ahora apuntan a `TAREAS.md`. Las ramas quedan por persona (`rama_<nombre>`), la validación de B prueba en 2023–2025 y las columnas de salida son las de HANDOFF §3. La lista de trampas queda solo en HANDOFF §4.
+
+**Brecha:** el código de entrenamiento y evaluación (B y C) todavía no existe, y tampoco el reporte escrito.
+
+**Pendiente / siguiente paso**
+- ~~Push forzado de `rama_miranda`, para quitar la coautoría del commit que ya se había subido.~~ Hecho el 2026-12-12 con autorización de Miranda (`--force-with-lease`; GitHub quedó en `d0cfff1`).
+- Abrir el PR de `rama_miranda` → `main`.
+- Que el equipo confirme el reparto de `TAREAS.md`.
+- Preguntado y sin respuesta: copiar a `AGENTS.md` las reglas de preguntar antes de actuar y de vigilar a los agentes.
+- Siguiente: Miranda arranca el bloque B (B1: la serie mensual y el baseline).

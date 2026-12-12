@@ -37,7 +37,8 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 
 ## Plan de trabajo
 
-Los 4 bloques (datos, pronóstico, tiendas en riesgo, caso de negocio), sus entregables y el reparto del equipo están en `PLAN.md`.
+- **[`TAREAS.md`](TAREAS.md): la fuente de verdad del equipo.** Reparto, calendario, requisitos del profesor, alcance, decisiones y pendientes.
+- `PLAN.md`: los 4 bloques (datos, pronóstico, tiendas en riesgo y caso de negocio) y su enfoque.
 
 ### Para agentes de código: `HANDOFF.md`
 
@@ -59,6 +60,8 @@ src/
   03_historia_bacardi.py   -> reports/historia_bacardi.html
   04_vias_litros.py        -> reports/vias_litros.html
   05_exportar_dataset.py   -> dataset limpio consolidado + tablas mensuales en data/
+  b_pronostico/            bloque B: serie.py -> validacion.py -> pronostico.py -> graficas.py
+                           (-> data/pronostico_2027.parquet, reports/b_pronostico.html)
 data/
   DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
   iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal
@@ -66,6 +69,7 @@ data/
   mensual_*.parquet                series mensuales agregadas (total, categoría, Bacardi)
   cpi_fred.csv                     inflación de EE.UU. (FRED) para precios reales
 reports/                           HTML generados
+clase/                             material del curso (notebooks, tareas) y APUNTES_CLASE.md: teoría aplicada al proyecto
 ```
 
 ## Cómo arrancar
@@ -92,23 +96,16 @@ Después, cualquiera de `02` a `05` corre en segundos o pocos minutos.
 
 ## Ojo con los datos
 
-- El export de 2021 y 2025 trae **filas duplicadas exactas** (~15–18%). `01` ya las quita.
-- `sales_liters` viene redondeado: usar `litros_calc` (botellas × ml / 1000).
-- `state_bottle_cost` y `state_bottle_retail` vienen **vacías** de 2012 a mediados de 2025: el precio se calcula como dólares / litros.
-- Hasta 2019 los **minis se registraban como paquetes** (500–600 ml o dispensadores): los litros son comparables, las botellas mini solo desde 2020.
-- Iowa **cambió sus categorías en 2016** (de origen a estilo), por eso las familias y segmentos se asignan por palabras clave.
-- Patrón aparece con otro proveedor antes de 2020 (Bacardi lo compró en 2018).
-- 2026 está incompleto (hasta el 30 de octubre).
+- **La limpieza aplicada** (duplicados, litros recalculados, precios, minis, categorías) está documentada en [`data/DICCIONARIO.md`](data/DICCIONARIO.md).
+- **Las trampas que debe respetar el código** están en [`HANDOFF.md`](HANDOFF.md) §4. Ahí está la lista completa.
 
 ## Pendiente de decidir
 
-- Frecuencia del pronóstico: mensual o quincenal (semanal solo si hace falta más detalle).
-- ¿Cortamos a post-pandemia o dejamos toda la serie con una variable de COVID?
-- Variable objetivo: dólares o litros (o ambos).
-- Qué técnicas del curso usamos para el pronóstico y para el modelo de tiendas en riesgo.
+Ver [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pendiente de decidir".
 
 ## Para no pisarnos
 
-- Una rama por tarea (`git checkout -b modelo-pronostico`), y se junta a `main` con un pull request.
+- **Si algo es incierto o confuso, pregunta antes de actuar.** Aplica a personas y a agentes de IA. Esto incluye datos raros, instrucciones ambiguas, documentos que se contradicen (por ejemplo `PLAN.md` contra `HANDOFF.md`) o una decisión que no está tomada. No hay que suponer ni elegir por tu cuenta.
+- Una rama por persona (`git checkout -b rama_<tu-nombre>`), y se junta a `main` con un pull request. Nunca se trabaja directo en `main`.
 - No subir datos pesados: el `.gitignore` ya excluye zips y CSV grandes.
 - Si cambias la limpieza en `01` o `05`, avisa: cambia los números de todos los reportes.
