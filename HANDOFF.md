@@ -271,22 +271,26 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 ### 2026-12-12: bloque C terminado (Diego)
 
 **Hecho**
-- `src/c_riesgo/`: `panel.py` (C1), `modelos.py` (C2), `validacion.py` (C3), `riesgo.py` (C4) y `graficas.py`. Se corren en ese orden desde la raíz del repo. `validacion.py` tarda ~35 s y `riesgo.py` ~15 s.
+- `src/c_riesgo/`: `panel.py` (C1), `modelos.py` (C2), `validacion.py` (C3), `riesgo.py` (C4) y `graficas.py`. Se corren en ese orden desde la raíz del repo. `validacion.py` tarda ~35 s y `riesgo.py` ~15 s. No correrlos al mismo tiempo: usan todos los núcleos.
 - Panel: una fila por tienda y periodo nov–oct (el periodo se nombra por el año en que termina), de 2015 a 2026: 20,422 filas y 3,142 tiendas. Universo: tiendas con compra de Bacardi mayor a $0 en el periodo. El objetivo (cae más de 20% o deja de comprar en t+1) pasó de 36% de las tiendas en 2015 a 46% en 2025.
 - Modelos: logística (baseline), Random Forest y `HistGradientBoostingClassifier`, con `random_state=42` y el preprocesamiento dentro de un `Pipeline`. Los hiperparámetros se eligen con el último periodo del entrenamiento como validación.
 - Validación: para probar en T se entrena con los periodos anteriores a T. Se probó en 2023, 2024 y 2025.
-- **Gana Gradient Boosting:** PR-AUC promedio 0.671 y AUC 0.689, contra 0.620 y 0.659 de la logística (al azar, el PR-AUC sería la prevalencia, 0.472). Le gana a la logística en los 3 cortes. Precisión en el top 100: 86%; en el top 300: 74%.
-- **Lista final (nov 2025 – oct 2026): 1,946 tiendas, $4.83M de compra de Bacardi y $1.50M de venta en riesgo (31%).** Las 100 tiendas con más venta en riesgo concentran $644K (43% del total en riesgo).
-- Lo que más explica el riesgo (importancia por permutación): los meses sin compra al cierre del periodo, el share de Bacardi en el ron de la tienda, la parte de la venta que cayó en mayo–octubre y el cambio del ron total de la tienda. Por canal, la conveniencia tiene el mayor % de venta en riesgo (48%), pero el mayor monto está en supermercados ($550K).
-- Salidas: `data/tiendas_riesgo.parquet` (contrato C4), `reports/c_riesgo.html` y los `reports/c_*.csv` (validación, calibración, importancia, coeficientes, canal, top de tiendas y perfil).
-- `tests/test_c_riesgo.py`: 8 pruebas (una fila por tienda-periodo, variables sin fuga del futuro, objetivo con datos sintéticos, partición temporal y contrato). Pasan.
+- **Gana Gradient Boosting:** PR-AUC promedio 0.669 y AUC 0.688, contra 0.620 y 0.659 de la logística (al azar, el PR-AUC sería la prevalencia, 0.472). Le gana a la logística en los 3 cortes. Con Random Forest es un empate (PR-AUC 0.664).
+- De las 100 tiendas con mayor probabilidad, 86% cayó de verdad; de las 300, 74%.
+- **Lista final (nov 2025 – oct 2026): 1,946 tiendas y $4.83M de compra de Bacardi.** Venta en riesgo (probabilidad × venta): $1.51M (31%). **Pérdida esperada: $0.68M a $0.72M** (ver la primera advertencia).
+- Lo que más explica el riesgo (importancia por permutación): los meses sin compra al cierre del periodo, el share de Bacardi en el ron de la tienda, el cambio del ron total de la tienda y la parte de la venta que cayó en mayo–octubre. Por canal, la conveniencia tiene el mayor % de venta en riesgo (48%), pero el mayor monto está en supermercados ($554K).
+- Salidas: `data/tiendas_riesgo.parquet` (contrato C4), `reports/c_riesgo.html` y los `reports/c_*.csv` (validación, calibración, importancia, coeficientes, canal, top de tiendas, perfil y resumen de la lista).
+- `tests/test_c_riesgo.py`: 8 pruebas. La principal reconstruye todo el flujo como si el dato terminara en octubre de 2025 y comprueba que la predicción de 2025 no cambia. Pasan.
+- Revisión independiente (agente con contexto limpio): sin bloqueantes y sin fuga de información. Sus 4 observaciones importantes ya están atendidas y son las advertencias de abajo.
 
 **Advertencias para el reporte y para D**
-- El modelo **subestima** el riesgo: en la validación predijo 40% de tiendas en riesgo y cayó 47%. Aprende de años en que caían menos tiendas, así que los $1.50M son conservadores. Es la misma señal que en B: la caída se ha acelerado.
-- Para ordenar por dólares, el modelo ayuda poco: su top 100 capturó 27% de la pérdida real, contra 24% de elegir las 100 tiendas más grandes. Sirve más para ordenar por probabilidad que para encontrar los dólares.
-- Las tiendas de mayor probabilidad son chicas y ya dejaron de comprar en los últimos meses. Para la palanca de ejecución de D conviene ordenar por `venta_en_riesgo`, no por `prob_riesgo`.
-- La tabla por tienda no trae formato. El mix de formatos se resume con el precio por litro relativo, que casi no pesa en el modelo.
-- La importancia y los coeficientes describen al modelo; no son efectos causales.
+- **`venta_en_riesgo` no son dólares perdidos.** Es la venta de las tiendas que probablemente caen. En la validación fue 28% a 30% de la venta del periodo, pero los dólares que de verdad se perdieron en las tiendas que cayeron fueron 13.4% a 13.5%: una tienda que cae rara vez pierde toda su venta. Para el caso de negocio hay que usar la pérdida esperada ($0.68M a $0.72M), que es la venta en riesgo por la razón "dólares perdidos / venta en riesgo" de los 3 cortes (0.45 a 0.48). Supuesto: esa razón se mantiene. Si D aplica "recuperar una fracción" sobre los $1.51M, infla la palanca al doble.
+- **El orden por `venta_en_riesgo` es casi el orden por tamaño.** De las 100 tiendas con más venta en riesgo, 78 están entre las 100 más grandes. En la validación ese top 100 tuvo 27% de los dólares perdidos, contra 24% de las 100 más grandes sin modelo, y solo 32% de esas tiendas cayó. El modelo sirve para ordenar por probabilidad; para encontrar dólares ayuda poco.
+- **Las tiendas de mayor probabilidad son chicas** y casi todas ya habían dejado de comprar en los últimos meses del periodo.
+- El modelo **subestima cuántas tiendas caen**: en la validación predijo 40% y cayó 47%. Aprende de años en que caían menos tiendas. Es la misma señal que en B: la caída se ha acelerado.
+- Los coeficientes de la logística no se leen uno por uno: la venta y los litros de Bacardi son casi la misma variable (correlación de 0.99 en logaritmos) y sus coeficientes se compensan. Para "qué variables explican el riesgo" se usa la importancia por permutación. Ninguna de las dos es un efecto causal.
+- La tabla por tienda no trae formato. El mix de formatos se resume con el precio por litro relativo, que no pesa en el modelo.
+- El modelo se eligió con los mismos 3 cortes con los que se reportan las métricas, así que son algo optimistas.
 
 **Entorno**
 - `requirements.txt` ahora pide `statsmodels>=0.14,<0.15`. Con statsmodels 0.15.0 (lo que instala hoy `pip install -r requirements.txt` en un entorno nuevo), `src/b_pronostico/modelos.py` falla en `simulate(random_state=...)` y 2 pruebas de B no pasan. Con 0.14.6 pasan las 15 pruebas (B y C).

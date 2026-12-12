@@ -7,16 +7,37 @@ import pandas as pd
 import pytest
 
 RAIZ = Path(__file__).resolve().parents[1]
-# Los bloques B y C tienen módulos con el mismo nombre (modelos, validacion). Se quitan
-# los de B de la caché para que aquí se importen los de src/c_riesgo.
-for _nombre in ("modelos", "validacion"):
-    sys.modules.pop(_nombre, None)
-sys.path.insert(0, str(RAIZ / "src" / "c_riesgo"))
 
-from modelos import ajustar, probabilidad  # noqa: E402
-from panel import (FUTURAS, VARIABLES, cargar_tiendas, construir_panel,  # noqa: E402
-                   etiqueta_periodo)
-from validacion import partir  # noqa: E402
+
+def _importar_bloque_c():
+    """Importa los módulos de src/c_riesgo sin dejar rastro en sys.modules ni en sys.path.
+
+    Los bloques B y C tienen módulos con el mismo nombre (modelos, validacion). Así las
+    pruebas de los dos bloques pueden correr juntas, en cualquier orden.
+    """
+    ruta = str(RAIZ / "src" / "c_riesgo")
+    nombres = ("panel", "modelos", "validacion")
+    previos = {nombre: sys.modules.pop(nombre, None) for nombre in nombres}
+    sys.path.insert(0, ruta)
+    try:
+        import modelos
+        import panel
+        import validacion
+        return modelos, panel, validacion
+    finally:
+        sys.path.remove(ruta)
+        for nombre in nombres:
+            sys.modules.pop(nombre, None)
+            if previos[nombre] is not None:
+                sys.modules[nombre] = previos[nombre]
+
+
+_modelos, _panel, _validacion = _importar_bloque_c()
+ajustar, matriz, probabilidad = _modelos.ajustar, _modelos.matriz, _modelos.probabilidad
+FUTURAS, VARIABLES = _panel.FUTURAS, _panel.VARIABLES
+cargar_tiendas, construir_panel = _panel.cargar_tiendas, _panel.construir_panel
+etiqueta_periodo = _panel.etiqueta_periodo
+partir = _validacion.partir
 
 PERIODO_CORTE = 2024  # nov 2023 – oct 2024
 
@@ -39,15 +60,17 @@ def _fila(mes, tienda, marca, venta):
 
 def test_una_fila_por_tienda_periodo(panel):
     assert not panel.duplicated(["tienda", "periodo"]).any()
-    assert panel["periodo"].min() == 2015 and panel["periodo"].max() == 2026
+    assert panel["periodo"].min() == 2015
     assert (panel["venta_bacardi"] > 0).all()  # universo: compra de Bacardi mayor a $0
-    ultimo = panel["periodo"] == 2026
+    ultimo = panel["periodo"] == panel["periodo"].max()
     assert panel.loc[ultimo, FUTURAS].isna().all().all()  # el último periodo no tiene t+1
     assert panel.loc[~ultimo, "riesgo"].isin([0, 1]).all()
 
 
-def test_las_variables_no_incluyen_columnas_del_futuro():
+def test_las_variables_no_incluyen_columnas_del_futuro(panel):
     assert not set(VARIABLES) & set(FUTURAS)
+    # Lo que entra al modelo son exactamente las variables declaradas, ni una columna más.
+    assert set(matriz(panel).columns) == set(VARIABLES)
 
 
 def test_variables_sin_fuga_del_futuro(tiendas, panel):
@@ -91,17 +114,24 @@ def test_particion_temporal(panel):
     assert entrenamiento["riesgo"].notna().all()
 
 
-def test_modelo_no_ve_el_periodo_de_prueba(panel):
-    """La predicción de 2025 no cambia si se alteran el objetivo y las ventas de 2025 en adelante."""
-    entrenamiento, prueba = partir(panel, 2025)
-    modelo, _ = ajustar("logistica", entrenamiento, {"C": 1.0})
-    alterado = panel.copy()
-    futuro = alterado["periodo"] >= 2025
-    alterado.loc[futuro, "venta_bacardi"] *= 10
-    alterado.loc[futuro & alterado["riesgo"].notna(), "riesgo"] = 1.0
-    entrenamiento_alt, _ = partir(alterado, 2025)
-    modelo_alt, _ = ajustar("logistica", entrenamiento_alt, {"C": 1.0})
-    assert np.allclose(probabilidad(modelo, prueba), probabilidad(modelo_alt, prueba))
+def test_prediccion_sin_fuga_de_punta_a_punta(tiendas, panel):
+    """La predicción del periodo T es la misma si el dato terminara en octubre de T.
+
+    Recorre todo el flujo (panel, elección de hiperparámetros, preprocesamiento y modelo).
+    Si alguna parte usara información posterior a T, las dos predicciones serían distintas.
+    """
+    periodo = 2025
+    entrenamiento, prueba = partir(panel, periodo)
+    modelo, parametros = ajustar("logistica", entrenamiento)
+
+    panel_corto = construir_panel(tiendas[tiendas["periodo"] <= periodo])
+    assert panel_corto.loc[panel_corto["periodo"] == periodo, FUTURAS].isna().all().all()
+    entrenamiento_corto, prueba_corta = partir(panel_corto, periodo)
+    modelo_corto, parametros_corto = ajustar("logistica", entrenamiento_corto)
+
+    assert parametros == parametros_corto
+    assert list(prueba["tienda"]) == list(prueba_corta["tienda"])
+    assert np.allclose(probabilidad(modelo, prueba), probabilidad(modelo_corto, prueba_corta))
 
 
 def test_ajustar_rechaza_filas_sin_objetivo(panel):
@@ -117,9 +147,10 @@ def test_contrato_tiendas_riesgo(panel):
     assert list(r.columns) == ["tienda", "periodo", "prob_riesgo", "venta_actual",
                                "venta_en_riesgo", "canal", "condado"]
     assert r["tienda"].is_unique
-    assert set(r["periodo"]) == {etiqueta_periodo(2026)}
+    ultimo = panel["periodo"].max()
+    assert set(r["periodo"]) == {etiqueta_periodo(ultimo)}
     assert r["prob_riesgo"].between(0, 1).all() and (r["venta_actual"] > 0).all()
     assert np.allclose(r["venta_en_riesgo"], r["prob_riesgo"] * r["venta_actual"])
-    actual = panel[panel["periodo"] == 2026]
+    actual = panel[panel["periodo"] == ultimo]
     assert set(r["tienda"]) == set(actual["tienda"])
     assert np.isclose(r["venta_actual"].sum(), actual["venta_bacardi"].sum())

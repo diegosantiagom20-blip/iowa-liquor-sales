@@ -78,17 +78,32 @@ def nombre_coeficiente(variable):
 
 
 def tabla_metricas(tabla):
+    """Qué tan bien ordena y qué tan calibrado está cada modelo."""
     columnas = {"modelo": "Modelo", "prevalencia": "Prevalencia %", "auc": "AUC",
                 "pr_auc": "PR-AUC", "precision_top100": "Precisión top 100 %",
                 "precision_top300": "Precisión top 300 %", "brier": "Brier",
-                "prob_media": "Probabilidad media %",
-                "perdida_top100_pct": "Pérdida en top 100 (modelo) %",
-                "perdida_top100_tamano_pct": "Pérdida en top 100 (más grandes) %"}
+                "brier_referencia": "Brier de referencia",
+                "prob_media": "Probabilidad media %"}
     if "periodo_prueba" in tabla:
         columnas = {"periodo_prueba": "Periodo de prueba", **columnas}
     salida = tabla[list(columnas)].rename(columns=columnas)
     salida["Modelo"] = salida["Modelo"].map(MODELOS)
     return tabla_html(salida, decimales=3)
+
+
+def tabla_dolares(detalle, modelo):
+    """La venta en riesgo contra lo que pasó de verdad, por corte, para el modelo elegido."""
+    columnas = {"periodo_prueba": "Periodo de prueba",
+                "venta_en_riesgo_pct": "Venta en riesgo %",
+                "venta_tiendas_caen_pct": "Venta de las tiendas que cayeron %",
+                "perdida_pct": "Dólares perdidos %",
+                "razon_perdida": "Dólares perdidos / venta en riesgo",
+                "perdida_top100_pct": "Pérdida en el top 100 por venta en riesgo %",
+                "perdida_top100_tamano_pct": "Pérdida en las 100 más grandes %",
+                "precision_top100_venta_riesgo": "Precisión del top 100 por venta en riesgo %",
+                "precision_top100_tamano": "Precisión de las 100 más grandes %"}
+    salida = detalle.loc[detalle["modelo"] == modelo, list(columnas)].rename(columns=columnas)
+    return tabla_html(salida, decimales=2)
 
 
 if __name__ == "__main__":
@@ -100,12 +115,12 @@ if __name__ == "__main__":
     canal = pd.read_csv(REPORTES / "c_riesgo_por_canal.csv")
     top = pd.read_csv(REPORTES / "c_top_tiendas.csv", dtype={"tienda": str})
     perfil = pd.read_csv(REPORTES / "c_perfil_top100.csv")
-    riesgo = pd.read_parquet(RAIZ / "data" / "tiendas_riesgo.parquet")
+    lista = pd.read_csv(REPORTES / "c_resumen_lista.csv").set_index("concepto")["valor"]
 
-    elegido = resumen.sort_values("pr_auc", ascending=False).iloc[0]
+    resumen = resumen.sort_values("pr_auc", ascending=False).reset_index(drop=True)
+    elegido, segundo = resumen.iloc[0], resumen.iloc[1]
     base = resumen[resumen["modelo"] == "logistica"].iloc[0]
-    venta, en_riesgo = riesgo["venta_actual"].sum(), riesgo["venta_en_riesgo"].sum()
-    top100 = riesgo.sort_values("venta_en_riesgo", ascending=False).head(100)
+    nombre = MODELOS[elegido["modelo"]]
 
     sin_condado = coeficientes[~coeficientes["variable"].str.startswith("condado_")].copy()
     sin_condado["variable"] = sin_condado["variable"].map(nombre_coeficiente)
@@ -131,27 +146,39 @@ if __name__ == "__main__":
 .tabla th{{color:#666}}.nota{{color:#666;font-size:0.9rem}}</style></head><body>
 <h1>Bloque C: tiendas en riesgo del ron Bacardi</h1>
 <p><b>Pregunta:</b> de las tiendas que compraron Bacardi entre nov 2025 y oct 2026, ¿cuáles van a comprar más de 20% menos (o nada) en los 12 meses siguientes?</p>
-<p>Modelo elegido: <b>{MODELOS[elegido["modelo"]]}</b>. En la validación temporal (prueba en los periodos 2023, 2024 y 2025) tuvo un PR-AUC promedio de {elegido["pr_auc"]:.3f} y un AUC de {elegido["auc"]:.3f}, contra {base["pr_auc"]:.3f} y {base["auc"]:.3f} de la logística. Al azar, el PR-AUC sería la prevalencia: {elegido["prevalencia"] / 100:.3f}. De las 100 tiendas con mayor probabilidad, {elegido["precision_top100"]:.0f}% cayó de verdad.</p>
-<p>Lista final: <b>{len(riesgo):,} tiendas</b> con ${venta / 1e6:.2f}M de compra de Bacardi en el periodo. La venta en riesgo (probabilidad × venta) suma <b>${en_riesgo / 1e6:.2f}M ({en_riesgo / venta:.0%})</b>. Las 100 tiendas con más venta en riesgo concentran ${top100["venta_en_riesgo"].sum() / 1e3:,.0f}K ({top100["venta_en_riesgo"].sum() / en_riesgo:.0%} del total en riesgo).</p>
+<p><b>Modelo elegido: {nombre}.</b> En la validación temporal (prueba en los periodos 2023, 2024 y 2025) tuvo un PR-AUC promedio de {elegido["pr_auc"]:.3f} y un AUC de {elegido["auc"]:.3f}, contra {base["pr_auc"]:.3f} y {base["auc"]:.3f} de la logística, que es el baseline. Al azar, el PR-AUC sería la prevalencia: {elegido["prevalencia"] / 100:.3f}. Con {MODELOS[segundo["modelo"]]} es prácticamente un empate: la diferencia de PR-AUC es {elegido["pr_auc"] - segundo["pr_auc"]:.3f}, menor que la desviación entre cortes ({elegido["pr_auc_desv"]:.3f}).</p>
+<h2>Cómo leer la lista</h2>
+<ul>
+<li><b>La probabilidad ordena bien.</b> De las 100 tiendas con mayor probabilidad, {elegido["precision_top100"]:.0f}% cayó de verdad (prevalencia: {elegido["prevalencia"]:.0f}%). Pero esas tiendas son chicas y casi todas ya habían dejado de comprar (Tabla C9).</li>
+<li><b>La venta en riesgo (probabilidad × venta) no son dólares perdidos.</b> Es la venta de las tiendas que probablemente caen. En la validación sumó {elegido["venta_en_riesgo_pct"]:.0f}% de la venta del periodo y la venta de las tiendas que cayeron fue {elegido["venta_tiendas_caen_pct"]:.0f}%, pero los dólares que de verdad se perdieron en ellas fueron {elegido["perdida_pct"]:.1f}%: una tienda que cae rara vez pierde toda su venta (Tabla C3).</li>
+<li><b>Lista final:</b> {lista["tiendas"]:,.0f} tiendas con ${lista["venta_actual"] / 1e6:.2f}M de compra de Bacardi. Venta en riesgo: <b>${lista["venta_en_riesgo"] / 1e6:.2f}M ({lista["venta_en_riesgo_pct"]:.0f}%)</b>. Pérdida esperada: <b>${lista["perdida_esperada_min"] / 1e6:.2f}M a ${lista["perdida_esperada_max"] / 1e6:.2f}M</b>. Es una estimación: la venta en riesgo por la razón "dólares perdidos / venta en riesgo" de los 3 cortes ({lista["razon_perdida_min"]:.2f} a {lista["razon_perdida_max"]:.2f}), con el supuesto de que esa razón se mantiene.</li>
+<li><b>El orden por venta en riesgo es casi el orden por tamaño.</b> De las 100 tiendas con más venta en riesgo de la lista final, {lista["top100_coinciden_con_mas_grandes"]:.0f} están entre las 100 más grandes. En la validación, ese top 100 tuvo {elegido["perdida_top100_pct"]:.0f}% de los dólares perdidos, contra {elegido["perdida_top100_tamano_pct"]:.0f}% de las 100 más grandes sin modelo, y solo {elegido["precision_top100_venta_riesgo"]:.0f}% de esas tiendas cayó (menos que la prevalencia, porque las tiendas grandes caen menos). El modelo aporta la probabilidad; para encontrar dólares ayuda poco.</li>
+</ul>
 <h2>Tabla C1. Validación temporal, promedio de los 3 cortes</h2>
-<p class="nota">Entrena con los periodos anteriores al de prueba. "Pérdida en top 100": de los dólares perdidos en las tiendas que cayeron, la parte que estaba en las 100 tiendas con más venta en riesgo según el modelo, o en las 100 más grandes sin modelo.</p>
+<p class="nota">Entrena con los periodos anteriores al de prueba. Precisión top 100: de las 100 tiendas con mayor probabilidad, las que cayeron. Brier de referencia: el de predecir la prevalencia para todas.</p>
 {tabla_metricas(resumen)}
 <h2>Tabla C2. Validación por corte</h2>
 {tabla_metricas(detalle)}
-<p class="nota"><b>Advertencias.</b> (1) La probabilidad media ({elegido["prob_media"]:.0f}%) quedó debajo de la prevalencia observada ({elegido["prevalencia"]:.0f}%): el modelo aprende de años en que caían menos tiendas, así que subestima el riesgo y la venta en riesgo es conservadora. (2) Para ordenar por dólares, el modelo captura {elegido["perdida_top100_pct"]:.0f}% de la pérdida en su top 100, contra {elegido["perdida_top100_tamano_pct"]:.0f}% de elegir las 100 tiendas más grandes: la ventaja en dólares es chica, porque la pérdida se concentra en las tiendas grandes. (3) El modelo se eligió con estos mismos 3 cortes, así que sus métricas son algo optimistas.</p>
+<h2>Tabla C3. Venta en riesgo contra lo que pasó, por corte ({nombre})</h2>
+<p class="nota">Porcentajes de la venta de Bacardi del periodo de prueba, salvo las columnas de "pérdida en", que son porcentajes de los dólares perdidos, y las de precisión.</p>
+{tabla_dolares(detalle, elegido["modelo"])}
+<p class="nota"><b>Advertencias.</b> (1) La probabilidad media ({elegido["prob_media"]:.0f}%) quedó debajo de la prevalencia observada ({elegido["prevalencia"]:.0f}%): el modelo aprende de años en que caían menos tiendas, así que subestima cuántas tiendas caen (Figura C2). (2) El modelo se eligió con estos mismos 3 cortes, así que sus métricas son algo optimistas. (3) La importancia y los coeficientes describen al modelo; no son efectos causales.</p>
 {graficas}
-<h2>Tabla C3. Importancia por permutación ({MODELOS[elegido["modelo"]]})</h2>
-<p class="nota">Baja del PR-AUC en el periodo de prueba 2025 al revolver cada variable (20 repeticiones). Describe al modelo, no es un efecto causal, y se reparte entre variables correlacionadas.</p>
+<h2>Tabla C4. Importancia por permutación ({nombre})</h2>
+<p class="nota">Baja del PR-AUC en el periodo de prueba 2025 al revolver cada variable (20 repeticiones). Se reparte entre variables correlacionadas.</p>
 {tabla_html(importancia_tabla, decimales=3)}
-<h2>Tabla C4. Coeficientes de la logística (variables estandarizadas, sin los condados)</h2>
-<p class="nota">Positivo: más riesgo. Los montos entran en logaritmo. Los coeficientes de los condados están en reports/c_coeficientes.csv.</p>
+<h2>Tabla C5. Coeficientes de la logística (variables estandarizadas, sin los condados)</h2>
+<p class="nota">Los montos entran en logaritmo. <b>No leer el signo de cada variable por separado:</b> la venta y los litros de Bacardi son casi la misma variable, y la venta total de ron se relaciona con ambas a través del share, así que sus coeficientes se compensan entre sí. Para saber qué variables pesan, usar la Tabla C4. Los coeficientes de los condados (muchos, con pocas tiendas cada uno) están en reports/c_coeficientes.csv.</p>
 {tabla_html(sin_condado, decimales=3)}
-<h2>Tabla C5. Venta en riesgo por canal (periodo nov 2025 – oct 2026)</h2>
+<h2>Tabla C6. Venta en riesgo por canal (periodo nov 2025 – oct 2026)</h2>
 {tabla_html(canal)}
-<h2>Tabla C6. Las 20 tiendas con más venta en riesgo</h2>
+<h2>Tabla C7. Las 20 tiendas con más venta en riesgo</h2>
+<p class="nota">Son sobre todo tiendas grandes, varias con probabilidad baja: están arriba por su tamaño.</p>
 {tabla_html(top)}
-<h2>Tabla C7. Perfil de las 100 tiendas de mayor probabilidad (medianas)</h2>
-<p class="nota">Las tiendas de mayor probabilidad son chicas y ya dejaron de comprar en los últimos meses del periodo. Por eso la lista para el caso de negocio se ordena por venta en riesgo y no solo por probabilidad.</p>
+<h2>Tabla C8. Resumen de la lista final</h2>
+{tabla_html(lista.reset_index().rename(columns={"concepto": "Concepto", "valor": "Valor"}), decimales=2)}
+<h2>Tabla C9. Perfil de las 100 tiendas de mayor probabilidad (medianas)</h2>
+<p class="nota">Las tiendas de mayor probabilidad son chicas y ya dejaron de comprar en los últimos meses del periodo.</p>
 {tabla_html(perfil, decimales=2)}
 </body></html>"""
     SALIDA.write_text(html, encoding="utf-8")

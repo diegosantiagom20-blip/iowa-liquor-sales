@@ -146,7 +146,11 @@ def construir_panel(t: pd.DataFrame, primer_periodo: int = PRIMER_PERIODO) -> pd
 
     con_futuro = panel["periodo"] < ultimo
     panel["venta_siguiente"] = panel["venta_siguiente"].where(con_futuro)
-    panel["riesgo"] = (panel["venta_siguiente"] < (1 - CAIDA_RIESGO) * panel["venta_bacardi"]
+    # Las ventas se redondean a centavos para comparar: son sumas de montos en centavos y,
+    # sin redondear, una caída de exactamente 20% quedaría de un lado u otro por ruido de
+    # punto flotante. "Más de 20%" es estricto: caer justo 20% no cuenta como riesgo.
+    limite = (1 - CAIDA_RIESGO) * panel["venta_bacardi"].round(2)
+    panel["riesgo"] = (panel["venta_siguiente"].round(2) < limite - 1e-6
                        ).astype(float).where(con_futuro)
     panel["deja_de_comprar"] = (panel["venta_siguiente"] <= 0).astype(float).where(con_futuro)
 

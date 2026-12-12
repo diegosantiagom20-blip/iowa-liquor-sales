@@ -11,12 +11,25 @@ Métricas por corte:
 - pr_auc: área bajo la curva precisión-recall (average precision), la principal;
 - precision_top100, precision_top300: de las 100 (300) tiendas con mayor probabilidad,
   qué parte cayó de verdad. Compararla con `prevalencia`, que es lo que daría el azar;
-- brier: error cuadrático de la probabilidad (calibración; menor es mejor);
+- brier: error cuadrático de la probabilidad (menor es mejor). `brier_referencia` es el de
+  predecir para todas la prevalencia observada;
 - prob_media: probabilidad promedio, para compararla con `prevalencia`. Si queda abajo,
-  el modelo subestima el riesgo (pasa cuando la caída se acelera después del entrenamiento);
-- perdida_top100_pct: de los dólares que Bacardi perdió en las tiendas que cayeron, qué
-  parte estaba en las 100 tiendas con mayor venta en riesgo (probabilidad × venta);
-- perdida_top100_tamano_pct: lo mismo si se eligen las 100 tiendas más grandes, sin modelo.
+  el modelo subestima cuántas tiendas caen.
+
+Métricas en dólares (venta en riesgo = probabilidad × venta de la tienda), como % de la
+venta de Bacardi del periodo de prueba:
+- venta_en_riesgo_pct: suma de la venta en riesgo;
+- venta_tiendas_caen_pct: venta de las tiendas que de verdad cayeron (lo que la venta en
+  riesgo estima);
+- perdida_pct: dólares que de verdad se perdieron en esas tiendas (venta de t menos venta
+  de t+1). Es mucho menor: una tienda que cae rara vez pierde toda su venta;
+- razon_perdida: dólares perdidos / venta en riesgo. Sirve para pasar de venta en riesgo a
+  pérdida esperada.
+
+El orden por venta en riesgo (el del archivo final) contra elegir las más grandes:
+- perdida_top100_pct, perdida_top100_tamano_pct: de los dólares perdidos, qué parte estaba
+  en las 100 tiendas con más venta en riesgo, o en las 100 más grandes sin modelo;
+- precision_top100_venta_riesgo, precision_top100_tamano: qué parte de esas 100 cayó.
 
 Salidas en reports/: c_validacion_detalle.csv (una fila por corte y modelo),
 c_validacion_resumen.csv (promedio y desviación de los 3 cortes),
@@ -35,8 +48,10 @@ from panel import cargar_panel
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = RAIZ / "reports"
 PERIODOS_PRUEBA = [2023, 2024, 2025]
-METRICAS = ["auc", "pr_auc", "precision_top100", "precision_top300", "brier", "prob_media",
-            "perdida_top100_pct", "perdida_top100_tamano_pct"]
+METRICAS = ["auc", "pr_auc", "precision_top100", "precision_top300", "brier",
+            "brier_referencia", "prob_media", "venta_en_riesgo_pct", "venta_tiendas_caen_pct",
+            "perdida_pct", "razon_perdida", "perdida_top100_pct", "perdida_top100_tamano_pct",
+            "precision_top100_venta_riesgo", "precision_top100_tamano"]
 
 
 def partir(panel: pd.DataFrame, periodo_prueba: int):
@@ -57,17 +72,25 @@ def metricas(prueba: pd.DataFrame, prob: np.ndarray) -> dict:
     por_prob = np.argsort(-prob, kind="stable")
     por_venta_en_riesgo = np.argsort(-prob * venta, kind="stable")
     por_tamano = np.argsort(-venta, kind="stable")
+    prevalencia = y.mean()
     return {
         "tiendas": len(y),
-        "prevalencia": y.mean() * 100,
+        "prevalencia": prevalencia * 100,
         "auc": roc_auc_score(y, prob),
         "pr_auc": average_precision_score(y, prob),
         "precision_top100": _precision_top(y, por_prob, 100),
         "precision_top300": _precision_top(y, por_prob, 300),
         "brier": brier_score_loss(y, prob),
+        "brier_referencia": prevalencia * (1 - prevalencia),
         "prob_media": prob.mean() * 100,
+        "venta_en_riesgo_pct": (prob * venta).sum() / venta.sum() * 100,
+        "venta_tiendas_caen_pct": venta[y == 1].sum() / venta.sum() * 100,
+        "perdida_pct": perdida.sum() / venta.sum() * 100,
+        "razon_perdida": perdida.sum() / (prob * venta).sum(),
         "perdida_top100_pct": perdida[por_venta_en_riesgo[:100]].sum() / perdida.sum() * 100,
         "perdida_top100_tamano_pct": perdida[por_tamano[:100]].sum() / perdida.sum() * 100,
+        "precision_top100_venta_riesgo": _precision_top(y, por_venta_en_riesgo, 100),
+        "precision_top100_tamano": _precision_top(y, por_tamano, 100),
     }
 
 

@@ -9,11 +9,17 @@
 3. Escribe:
    - data/tiendas_riesgo.parquet: tienda, periodo, prob_riesgo, venta_actual,
      venta_en_riesgo (= prob_riesgo × venta_actual), canal, condado (contrato de HANDOFF C4);
+   - reports/c_resumen_lista.csv: totales de la lista y la pérdida esperada en dólares;
    - reports/c_importancia.csv: importancia por permutación del modelo elegido, medida en
      el último corte de validación (entrena antes de 2025, prueba en 2025);
    - reports/c_coeficientes.csv: coeficientes de la logística con variables estandarizadas;
    - reports/c_riesgo_por_canal.csv, reports/c_top_tiendas.csv y reports/c_perfil_top100.csv:
      dónde está el riesgo y cómo son las tiendas de mayor riesgo.
+
+Cómo leer `venta_en_riesgo`: es la venta de las tiendas que probablemente caen, no los
+dólares que se van a perder (una tienda que cae rara vez pierde toda su venta). Para pasar a
+dólares perdidos se usa `razon_perdida` de la validación (dólares perdidos / venta en
+riesgo, en los 3 cortes). Supuesto: esa razón se mantiene en el periodo que se puntúa.
 
 La importancia y los coeficientes describen al modelo: no son efectos causales.
 Uso: python src/c_riesgo/riesgo.py  (antes: python src/c_riesgo/validacion.py)
@@ -63,6 +69,34 @@ def puntuar(panel, nombre):
     return salida[CONTRATO], parametros
 
 
+def resumen_lista(salida, nombre):
+    """Totales de la lista y pérdida esperada con la razón observada en la validación."""
+    detalle = pd.read_csv(REPORTES / "c_validacion_detalle.csv")
+    razon = detalle.loc[detalle["modelo"] == nombre, "razon_perdida"]
+    venta, en_riesgo = salida["venta_actual"].sum(), salida["venta_en_riesgo"].sum()
+    por_riesgo = salida.sort_values("venta_en_riesgo", ascending=False)
+    top = por_riesgo.head(100)
+    grandes = salida.sort_values("venta_actual", ascending=False).head(100)
+    filas = {
+        "tiendas": len(salida),
+        "venta_actual": venta,
+        "prob_media_pct": salida["prob_riesgo"].mean() * 100,
+        "venta_en_riesgo": en_riesgo,
+        "venta_en_riesgo_pct": en_riesgo / venta * 100,
+        "razon_perdida_min": razon.min(),
+        "razon_perdida_media": razon.mean(),
+        "razon_perdida_max": razon.max(),
+        "perdida_esperada_min": en_riesgo * razon.min(),
+        "perdida_esperada_media": en_riesgo * razon.mean(),
+        "perdida_esperada_max": en_riesgo * razon.max(),
+        "top100_venta_en_riesgo": top["venta_en_riesgo"].sum(),
+        "top100_venta_actual": top["venta_actual"].sum(),
+        "top100_coinciden_con_mas_grandes": len(set(top["tienda"]) & set(grandes["tienda"])),
+        "top300_venta_en_riesgo": por_riesgo["venta_en_riesgo"].head(300).sum(),
+    }
+    return pd.DataFrame({"concepto": list(filas), "valor": list(filas.values())})
+
+
 def importancia(panel, nombre):
     """Cuánto baja el PR-AUC del último corte al revolver cada variable (20 repeticiones)."""
     entrenamiento, prueba = partir(panel, PERIODOS_PRUEBA[-1])
@@ -97,7 +131,7 @@ def riesgo_por_canal(salida):
 
 
 def top_tiendas(salida, tiendas, cuantas=20):
-    """Las tiendas con más dólares en riesgo, con su nombre (del último mes del periodo)."""
+    """Las tiendas con más venta en riesgo, con su nombre (del último mes del periodo)."""
     nombres = tiendas.sort_values("mes").groupby("tienda")["nombre_tienda"].last()
     tabla = salida.head(cuantas).copy()
     tabla.insert(1, "nombre_tienda", tabla["tienda"].map(nombres))
@@ -124,14 +158,19 @@ if __name__ == "__main__":
     salida.to_parquet(RUTA_SALIDA, index=False)
     print(f"\nEscrito {RUTA_SALIDA.relative_to(RAIZ)} ({len(salida)} tiendas). "
           f"Hiperparámetros: {parametros}")
-    venta, en_riesgo = salida["venta_actual"].sum(), salida["venta_en_riesgo"].sum()
-    print(f"Venta de Bacardi del periodo: ${venta:,.0f}. Venta en riesgo: ${en_riesgo:,.0f} "
-          f"({en_riesgo / venta:.1%}). Probabilidad media: {salida['prob_riesgo'].mean():.1%}")
-    for k in [100, 300]:
-        print(f"Top {k} por venta en riesgo: ${salida['venta_en_riesgo'].head(k).sum():,.0f} "
-              f"({salida['venta_en_riesgo'].head(k).sum() / en_riesgo:.1%} del total en riesgo)")
+    lista = resumen_lista(salida, nombre)
+    r = lista.set_index("concepto")["valor"]
+    print(f"Venta de Bacardi del periodo: ${r['venta_actual']:,.0f}. "
+          f"Venta en riesgo: ${r['venta_en_riesgo']:,.0f} ({r['venta_en_riesgo_pct']:.1f}%). "
+          f"Probabilidad media: {r['prob_media_pct']:.1f}%")
+    print(f"Pérdida esperada (venta en riesgo × razón de la validación, "
+          f"{r['razon_perdida_min']:.3f} a {r['razon_perdida_max']:.3f}): "
+          f"${r['perdida_esperada_min']:,.0f} a ${r['perdida_esperada_max']:,.0f}")
+    print(f"Top 100 por venta en riesgo: ${r['top100_venta_en_riesgo']:,.0f}; "
+          f"{r['top100_coinciden_con_mas_grandes']:.0f} de esas 100 están entre las 100 más grandes")
 
     tablas = {
+        "c_resumen_lista.csv": lista,
         "c_importancia.csv": importancia(panel, nombre),
         "c_coeficientes.csv": coeficientes(panel),
         "c_riesgo_por_canal.csv": riesgo_por_canal(salida),

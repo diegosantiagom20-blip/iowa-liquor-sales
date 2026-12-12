@@ -1,0 +1,16 @@
+concepto,valor
+tiendas,1946.0
+venta_actual,4827099.18
+prob_media_pct,43.4203
+venta_en_riesgo,1508169.2657
+venta_en_riesgo_pct,31.2438
+razon_perdida_min,0.4481
+razon_perdida_media,0.4656
+razon_perdida_max,0.4759
+perdida_esperada_min,675810.648
+perdida_esperada_media,702253.8824
+perdida_esperada_max,717737.7535
+top100_venta_en_riesgo,647912.417
+top100_venta_actual,2320360.78
+top100_coinciden_con_mas_grandes,78.0
+top300_venta_en_riesgo,1001064.8216
