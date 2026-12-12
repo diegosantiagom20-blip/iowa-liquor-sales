@@ -267,6 +267,47 @@ for x in LINEAS:
     bac = d.get("Bacardi", 0.0) / d.sum()
     partes_linea.append(f"{x.lower()} ({tot_linea[x] / tot_linea.sum():.0%} del ron): {d.idxmax()} {d.max() / d.sum():.0%}"
                         + ("" if d.idxmax() == "Bacardi" else f", Bacardi {bac:.1%}" if bac < 0.01 else f", Bacardi {bac:.0%}"))
+# ¿la caída de Bacardi es por estar en las líneas que caen, o por perder dentro de ellas?
+# Se parte el cambio en litros en tres: lo que cayó todo el ron, la mezcla de líneas y la participación dentro de cada línea.
+L_ = ron_ml.groupby(["segmento_ron", "anio"]).litros.sum().unstack("anio").reindex(LINEAS)
+B_ = ron_ml[ron_ml.marca == "Bacardi"].groupby(["segmento_ron", "anio"]).litros.sum().unstack("anio").reindex(LINEAS).fillna(0.0)
+
+
+def partes_caida(a0, a1=ANIO_FIN):
+    b0, b1 = B_[a0].sum(), B_[a1].sum()
+    parejo = b0 * L_[a1].sum() / L_[a0].sum()                 # si Bacardi hubiera seguido al ron en conjunto
+    por_linea = (B_[a0] * L_[a1] / L_[a0]).sum()              # si en cada línea hubiera seguido a su línea
+    return dict(inicio=b0, fin=b1, ron=parejo - b0, mezcla=por_linea - parejo, dentro=b1 - por_linea)
+
+
+def cascada(a0):
+    d = partes_caida(a0)
+    fig = go.Figure(go.Waterfall(x=[f"Bacardi {a0}", "Cayó todo<br>el ron", "Sus líneas<br>cayeron más", "Participación<br>dentro de<br>sus líneas", f"Bacardi {ANIO_FIN}"],
+        measure=["absolute", "relative", "relative", "relative", "total"], y=[d["inicio"], d["ron"], d["mezcla"], d["dentro"], d["fin"]],
+        text=[litros_txt(d["inicio"])] + [f"{v / 1e3:+,.0f} mil L" for v in (d["ron"], d["mezcla"], d["dentro"])] + [litros_txt(d["fin"])], textposition="outside",
+        connector=dict(line=dict(color=GRID)), decreasing=dict(marker=dict(color=C[7])), increasing=dict(marker=dict(color=C[2])), totals=dict(marker=dict(color=NEGRO)),
+        hovertemplate="%{x}: %{y:,.3s} L<extra></extra>"))
+    base(fig, 360, f"De dónde viene el cambio en litros de ron Bacardi, {a0} → {ANIO_FIN}", ",.2s")
+    fig.update_layout(showlegend=False); fig.update_yaxes(range=[0, d["inicio"] * 1.18]); fig.update_xaxes(tickangle=0)
+    return fig, d
+
+
+figs["cascada_ini"], cas_ini = cascada(ANIO_INI)
+figs["cascada_base"], cas_base = cascada(ANIO_BASE)
+sin_bac = L_ - B_
+filas_lineas = "".join(
+    f"<tr><td>{x}</td><td class='num'>{litros_txt(L_.loc[x, ANIO_INI])}</td><td class='num'>{litros_txt(L_.loc[x, ANIO_FIN])}</td>"
+    f"<td class='num'>{pct(L_.loc[x, ANIO_FIN] / L_.loc[x, ANIO_INI] - 1)}</td><td class='num'>{pct(sin_bac.loc[x, ANIO_FIN] / sin_bac.loc[x, ANIO_INI] - 1)}</td>"
+    f"<td class='num'>{pct(B_.loc[x, ANIO_FIN] / B_.loc[x, ANIO_INI] - 1) if B_.loc[x, ANIO_INI] > 0 else 's/d'}</td>"
+    f"<td class='num'>{B_.loc[x, ANIO_INI] / L_.loc[x, ANIO_INI]:.1%}</td><td class='num'>{B_.loc[x, ANIO_FIN] / L_.loc[x, ANIO_FIN]:.1%}</td></tr>" for x in LINEAS)
+cambio_tot = cas_ini["fin"] - cas_ini["inicio"]
+texto_cascada = (f"Los litros de ron Bacardi cambiaron {(cas_ini['fin'] / cas_ini['inicio'] - 1):+.0%} entre {ANIO_INI} y {ANIO_FIN} ({cambio_tot / 1e3:+,.0f} mil L). "
+    f"De eso, {cas_ini['ron'] / cambio_tot:.0%} es que cayó todo el ron, {cas_ini['mezcla'] / cambio_tot:.0%} es que sus líneas cayeron más que el resto "
+    f"y {cas_ini['dentro'] / cambio_tot:.0%} es participación perdida dentro de sus líneas. "
+    f"Desde {ANIO_BASE} la parte de participación es {cas_base['dentro'] / 1e3:+,.0f} mil L: "
+    f"{'dentro de sus líneas Bacardi ya no pierde terreno, le pega el mercado' if cas_base['dentro'] >= 0 else 'dentro de sus líneas sigue perdiendo terreno'}. "
+    f"Es una cuenta contable, no causal: dice dónde está la caída, no por qué.")
+
 texto_lineas = (f"En {ANIO_FIN}, medido en litros: {'; '.join(partes_marca)}. Cada marca grande vive casi entera en una sola línea, "
     f"así que competir por línea es competir contra una marca. Quién manda en cada una: {'; '.join(partes_linea)}.")
 
@@ -665,6 +706,13 @@ En los desgloses se muestran los más grandes de {ANIO_FIN} y el resto junto. La
 <div class="callout">{texto_lineas}</div>
 <div class="grid2"><div class="card">{fig_html("ron_lineas")}</div><div class="card">{fig_html("bac_lineas")}</div>
 {"".join(f'<div class="card">{fig_html(f"lineas_{x}")}</div>' for x in OTRAS_RON)}</div>
+<div class="callout">{texto_cascada}</div>
+<div class="grid2"><div class="card">{fig_html("cascada_ini")}</div><div class="card">{fig_html("cascada_base")}</div></div>
+<div class="card"><h3 class="ft">Cada línea de ron, {ANIO_INI} → {ANIO_FIN} (litros)</h3><div class="tw"><table>
+<thead><tr><th>Línea</th><th class="num">Litros {ANIO_INI}</th><th class="num">Litros {ANIO_FIN}</th><th class="num">Cambio de la línea</th><th class="num">Cambio sin Bacardi</th>
+<th class="num">Cambio de Bacardi</th><th class="num">Bacardi % de la línea, {ANIO_INI}</th><th class="num">Bacardi % de la línea, {ANIO_FIN}</th></tr></thead><tbody>{filas_lineas}</tbody></table></div></div>
+<p class="note">Cómo se parte: «cayó todo el ron» es lo que Bacardi habría perdido si se moviera igual que el ron en conjunto; «sus líneas cayeron más» es lo que añade
+estar cargado al blanco y al oro; lo que queda es ganar o perder participación dentro de cada línea.</p>
 <p class="note" style="margin:14px 0 6px">Al revés: dentro de cada línea, quién vende los litros (las 5 marcas más grandes de {ANIO_FIN} y el resto).</p>
 <div class="grid2">{"".join(f'<div class="card">{fig_html(f"linea_{x}")}</div>' for x in LINEAS)}</div>
 <p class="note">Marcas: las {N_RON} de ron más grandes de {ANIO_FIN}; el resto va junto. Líneas de ron según <code>segmento_ron</code> de la tabla (especiado, blanco, saborizado, oro / añejo).</p></section>
