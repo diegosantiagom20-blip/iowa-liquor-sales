@@ -276,6 +276,8 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 - Sección de ron Bacardi: se añadieron volumen en litros y precio por litro (con el precio de todo el ron de referencia). Son seis paneles.
 - Arreglos de formato: los títulos ya no se enciman con las leyendas y las gráficas en dos columnas ya no se salen de su tarjeta.
 
+**Reporte nuevo: `reports/eda_exploracion.html`** (`src/06_eda_exploracion.py`). Sale solo de `data/iowa_mensual_marca.parquet` y `data/iowa_mensual_tienda_ron.parquet`, así que se regenera en cualquier máquina. Trae un explorador interactivo (serie, comparación, desglose por canal / formato / marca, dólares, litros o precio por litro), el ron por marca y por línea, el ranking de marcas, una tabla de qué tan pronosticable es cada serie (contra repetir el año anterior, validado en 2023–2025), Bacardi dentro del ron por canal × formato, el cambio anual partido en tiendas que siguen, nuevas y perdidas, condados y estacionalidad. Todos los textos se calculan de los datos. Se hizo porque Diego quiere ver los datos antes de decidir si se cambia la pregunta del proyecto.
+
 **Trampa nueva para §4:** `vendor_name` cambia de nombre en 2016 igual que las categorías. No agrupar por el nombre crudo para comparar proveedores entre años. El filtro `ILIKE '%BACARDI%'` sí abarca los dos nombres de Bacardi.
 
 **Ojo con la definición:** la sección "Ron Bacardi" del EDA es todo el ron del proveedor Bacardi (marca Bacardi más Castillo y Havana Club); B y C usan solo la marca Bacardi, por eso sus totales son un poco menores.

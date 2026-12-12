@@ -7,6 +7,7 @@ Pronosticar la venta de 2027 del ron Bacardi en Iowa con datos públicos (Iowa L
 
 ## Dónde está cada cosa
 - `src/00`–`05`: descarga → Parquet por año (sin duplicados) → reportes → dataset exportado. Se corren en orden.
+- `src/06_eda_exploracion.py`: reporte de exploración que sale solo de `data/` (no necesita el dato completo).
 - `data/`: tablas mensuales chicas, listas para modelar. **No subir archivos de más de ~20 MB** (el `.gitignore` ya excluye zips y CSV grandes).
 - Dato completo (no está en el repo): `~/Datos/iowa_liquor_sales/parquet/iowa_<año>.parquet`.
 - `reports/`: HTML generados por los scripts; se regeneran, no se editan a mano.

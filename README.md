@@ -33,6 +33,7 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 
 - `reports/historia_bacardi.html`: la historia de Bacardi, capítulo por capítulo.
 - `reports/vias_litros.html`: las vías de negocio vistas en litros.
+- `reports/eda_exploracion.html`: explorador interactivo de series (por familia, marca, canal y formato), el ron por marca, ranking de marcas, qué series se dejan pronosticar, tiendas y condados. Sale solo de `data/`, sin el dato completo.
 - `reports/eda_iowa.html`: el EDA técnico (variables, calidad de datos, series).
 - `reports/b_pronostico.html`: el pronóstico de 2027 y su validación (bloque B).
 - `reports/c_riesgo.html`: las tiendas en riesgo, la validación de los modelos y qué explica el riesgo (bloque C).
@@ -62,6 +63,7 @@ src/
   03_historia_bacardi.py   -> reports/historia_bacardi.html
   04_vias_litros.py        -> reports/vias_litros.html
   05_exportar_dataset.py   -> dataset limpio consolidado + tablas mensuales en data/
+  06_eda_exploracion.py    -> reports/eda_exploracion.html (solo necesita data/)
   b_pronostico/            bloque B: serie.py -> validacion.py -> pronostico.py -> graficas.py
                            (-> data/pronostico_2027.parquet, reports/b_pronostico.html)
   c_riesgo/                bloque C: panel.py -> validacion.py -> riesgo.py -> graficas.py
