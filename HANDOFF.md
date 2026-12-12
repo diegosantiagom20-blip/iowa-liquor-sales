@@ -1,0 +1,247 @@
+# Handoff: lo que falta del proyecto y cómo hacerlo con agentes
+
+Para quien toma el proyecto. Léelo completo antes de escribir código. Complementa a `README.md` (datos y hallazgos), `PLAN.md` (los 4 bloques y el reparto) y `AGENTS.md` (reglas para cualquier IA).
+
+---
+
+## 1. Contexto en 2 minutos
+
+**Pregunta de negocio:** ¿cuánto va a vender el ron Bacardi en Iowa en 2027, por qué está cayendo, y qué acciones recuperarían venta y cuánto valdrían?
+
+**Datos:** Iowa Liquor Sales (público). Iowa es el único mayorista de destilados de su estado y publica cada venta a cada tienda. Cobertura: enero de 2012 a octubre de 2026, unos 35 millones de registros y unas 2,200 tiendas activas.
+
+Limitaciones que van en el reporte:
+- Es *sell-in* (ventas del estado a la tienda), no venta al consumidor.
+- Solo cubre Iowa.
+- No incluye bares ni restaurantes.
+
+**Lo que ya encontramos (2012 → 2025):**
+
+| | 2012 | 2025 |
+|---|---|---|
+| Mercado de destilados | $255.2M | $424.8M (+66%) |
+| Ron Bacardi, dólares | $7.38M | $4.98M (−32%) |
+| Ron Bacardi, litros | 515 mil | 329 mil (−36%) |
+| Tiendas que compran ron Bacardi | 1,196 | 1,885 (+58%) |
+| Venta por tienda | ~$6,170 | ~$2,640 (−57%) |
+| Share de Bacardi dentro del ron | 20% | 15% |
+
+**Diagnóstico:** no es precio, ni distribución, ni volumen de la categoría por sí sola.
+- **Precio:** los mismos productos de Bacardi subieron 6% contra 40% de inflación, así que en términos reales es 24% más barato.
+- **Distribución:** está en más tiendas que nunca.
+- **Es rotación:** cada tienda le vende mucho menos.
+- **Se quedó solo con el ron blanco:** el especiado es el 58% de los litros de ron y Bacardi tiene el 0.3% de ese segmento. Malibu (sabores) subió de 8% a 12.5% del ron.
+- **Formatos:** los minis son el 21% de las botellas del mercado y solo el 4.7% de las de Bacardi.
+- **Canal:** en tiendas de conveniencia (que crecieron 162% en litros), Bacardi bajó de 17% a 11% del ron.
+
+**Estado:** el bloque A (datos y EDA) está hecho. Faltan B (pronóstico), C (tiendas en riesgo) y D (caso de negocio), más la integración del reporte final.
+
+---
+
+## 2. Antes de empezar
+
+1. **Clonar** el repo o el bundle en una carpeta **fuera de iCloud/OneDrive**. Las carpetas sincronizadas mandan archivos a la nube y los scripts se cuelgan al escribir.
+2. **Instalar dependencias:** `pip install -r requirements.txt`. Para modelar añadir `statsmodels>=0.14` y `scikit-learn>=1.5` a `requirements.txt`.
+   - **No usar LightGBM ni XGBoost en Mac:** piden `libomp` y en las Macs del equipo da problemas. Usar `sklearn.ensemble.HistGradientBoostingClassifier`.
+3. **Dato completo**, solo si vas a tocar el bloque A o regenerar los reportes: correr `python3 src/00_descargar.py` (unos 30 min y 9 GB) y luego `python3 src/01_convertir_parquet.py`. **B, C y D no lo necesitan:** usan las tablas de `data/`.
+4. **Abrir Claude Code en la carpeta con Opus 5.5:** en la app, seleccionar el modelo Opus 5.5; en terminal, `claude --model claude-opus-5-5`. `CLAUDE.md` carga `AGENTS.md` solo.
+5. **Crear los agentes de la sección 5** (dos archivos en `.claude/agents/`).
+
+### Pruebas de cordura
+Si estos números no salen, algo está mal en tu copia. No sigas hasta arreglarlo.
+
+```python
+import pandas as pd
+m = pd.read_parquet("data/iowa_mensual_marca.parquet")
+m["mes"] = pd.to_datetime(m["mes"])
+b = m[(m.familia == "Ron") & (m.marca == "Bacardi")]
+assert round(b[b.mes.dt.year == 2025].venta_usd.sum() / 1e6, 2) == 4.98
+assert round(b[b.mes.dt.year == 2025].litros.sum() / 1e3) == 329
+assert round(m[m.mes.dt.year == 2025].venta_usd.sum() / 1e6, 1) == 424.8
+assert b.mes.nunique() == 178            # ene 2012 – oct 2026
+```
+
+---
+
+## 3. Lo que falta (outline)
+
+Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las rutas de salida son el **contrato entre bloques**: no las cambies sin avisar al equipo.
+
+### Bloque A: cierre de datos (opcional, mejora a C)
+- [ ] **A1. Datos por condado.** Población, ingreso mediano (Censo ACS 5 años) y desempleo anual (BLS LAUS) para los 99 condados de Iowa, unidos por código FIPS.
+  - Lee: `county_fips_code` del dato completo, o `condado` de `data/iowa_mensual_tienda_ron.parquet`.
+  - Produce: `data/condados_iowa.parquet` con columnas `condado, fips, anio, poblacion, ingreso_mediano, desempleo`.
+  - Terminado cuando: hay 99 condados por año y ningún nulo en `fips`.
+- [ ] **A2. Sección de datos del reporte:** fuente, limpieza y limitaciones. Ya están documentadas en `README.md` y `data/DICCIONARIO.md`.
+
+### Bloque B: pronóstico 2027 → `src/b_pronostico/`
+
+**B1. Serie objetivo** (`src/b_pronostico/serie.py`)
+- [ ] Serie mensual del ron Bacardi en `venta_usd` y `litros`, a partir de `data/iowa_mensual_marca.parquet` con el filtro `familia=="Ron" & marca=="Bacardi"`.
+- [ ] Revisar octubre de 2026: el dato llega al 30 de octubre, pero el 31 es sábado y las tiendas piden en días hábiles. Compararlo contra octubre de 2025 antes de tratarlo como mes completo.
+- [ ] Variables de calendario: mes, días hábiles del mes, festivos de EE.UU. (4 de julio, Thanksgiving, Navidad, Año Nuevo) y una indicadora de pandemia (mar 2020 – dic 2021).
+
+**B2. Modelos** (`src/b_pronostico/modelos.py`)
+- [ ] **Base ingenuo estacional:** el valor del mismo mes del año anterior.
+- [ ] **Holt-Winters:** `statsmodels.tsa.holtwinters.ExponentialSmoothing`, con tendencia aditiva amortiguada y estacionalidad multiplicativa de 12 meses.
+- [ ] **SARIMA:** `statsmodels.tsa.statespace.SARIMAX`. Elegir órdenes con AIC sobre el set de entrenamiento únicamente.
+- [ ] **Regresión:** tendencia + mes + calendario + pandemia (con `statsmodels` OLS, o SARIMAX con variables exógenas).
+- [ ] **Versión de negocio:** pronosticar por separado `tiendas_activas` y `venta por tienda`, y multiplicarlas. Las tiendas activas se calculan del dato de tiendas, contando tiendas distintas por mes; no se suman celdas de `tiendas_activas`.
+- [ ] Probar en logaritmos y en niveles. Reportar ambos y elegir uno con justificación.
+
+**B3. Validación** (`src/b_pronostico/validacion.py`)
+- [ ] Origen móvil: entrenar hasta dic 2022 → probar 2023; hasta dic 2023 → probar 2024; hasta dic 2024 → probar 2025.
+- [ ] Métricas por año y promedio: MAPE, RMSE y MASE (contra el base ingenuo).
+- [ ] Decidir con datos si conviene toda la serie con indicadora de pandemia, o cortar en 2022. Documentar la decisión.
+
+**B4. Pronóstico final** (`src/b_pronostico/pronostico.py`)
+- [ ] Reentrenar el modelo elegido con todo el dato y pronosticar del primer mes faltante hasta **dic 2027**.
+- [ ] Produce `data/pronostico_2027.parquet` con columnas `mes, variable (venta_usd|litros), modelo, esperado, li, ls`, donde `li`/`ls` son el intervalo al 80% y al 95% en columnas separadas.
+- [ ] La cifra del titular: el % de cambio de 2027 contra 2025, con su intervalo.
+- [ ] Terminado cuando: el modelo elegido le gana al base ingenuo en los 3 años de prueba (o se explica por qué no), y el script corre de cero en menos de 2 minutos.
+
+### Bloque C: tiendas en riesgo → `src/c_riesgo/`
+
+**C1. Panel tienda-periodo** (`src/c_riesgo/panel.py`)
+- [ ] Partir de `data/iowa_mensual_tienda_ron.parquet`.
+- [ ] Usar periodos de **12 meses que terminan en octubre** (nov–oct). Así se aprovecha 2026 hasta octubre sin mezclar meses incompletos.
+- [ ] Variables del periodo *t* (solo con información de *t* y anteriores):
+  - venta y litros de Bacardi;
+  - cambio contra *t−1* y *t−2*;
+  - meses activos;
+  - share de Bacardi en el ron de la tienda;
+  - venta de Captain Morgan y Malibu en la tienda;
+  - venta total de ron (tamaño);
+  - canal, condado (más A1 si existe) y mix de formatos.
+- [ ] **Objetivo:** en *t+1*, la compra de Bacardi cae más de 20% o la tienda deja de comprar. Solo cuenta para tiendas con compra de Bacardi en *t* mayor a $0.
+- [ ] Terminado cuando: hay una fila por tienda-periodo y se comprueba que ninguna variable usa datos de *t+1* (escribir un test que lo verifique).
+
+**C2. Modelos** (`src/c_riesgo/modelos.py`)
+- [ ] Regresión logística (base) con variables estandarizadas.
+- [ ] Logística con Lasso (`penalty="l1"`, `solver="saga"`) para seleccionar variables.
+- [ ] Árbol de decisión poco profundo (`max_depth` ≤ 4), para tener reglas explicables.
+- [ ] `RandomForestClassifier` y `HistGradientBoostingClassifier`.
+- [ ] Desbalance: usar `class_weight="balanced"` o ajustar el umbral. Nunca sobremuestrear antes de partir los datos.
+- [ ] Fijar `random_state=42` en todo.
+
+**C3. Validación** (`src/c_riesgo/validacion.py`)
+- [ ] Temporal: entrenar con periodos hasta *t*, probar en *t+1*. Hacerlo en al menos 2 cortes.
+- [ ] Métricas: AUC, PR-AUC, precisión en el top 100 y top 300, y curva de calibración.
+
+**C4. Lista final**
+- [ ] Puntuar el último periodo (nov 2025 – oct 2026).
+- [ ] Produce `data/tiendas_riesgo.parquet` con columnas `tienda, periodo, prob_riesgo, venta_actual, venta_en_riesgo (= prob × venta_actual), canal, condado`.
+- [ ] Explicación global (coeficientes e importancia por permutación) y perfiles de las tiendas de mayor riesgo.
+
+### Bloque D: caso de negocio → `src/d_negocio/`
+- [ ] **D1. Escenario base:** sale de `data/pronostico_2027.parquet`. Mientras B no entregue, usar un supuesto marcado (por ejemplo, −8% anual).
+- [ ] **D2. Palancas,** cada una dimensionada con un comparable del propio dataset:
+  - **Ejecución:** recuperar una fracción de la caída en las tiendas del top de `tiendas_riesgo`.
+  - **Minis y conveniencia:** llevar el % de botellas mini de Bacardi en conveniencia al de Captain Morgan (hoy 4.7% contra 7.8%).
+  - **Especiado y sabores:** que Bacardi Spiced alcance en N tiendas la venta por tienda de Malibu.
+- [ ] **D3. ROI:** tabla de supuestos explícita (costo por tienda, % de recuperación), venta recuperada y ROI por palanca.
+- [ ] **D4. Sensibilidad:** cómo cambia la recomendación si los supuestos varían ±50% (gráfica de tornado).
+- [ ] **D5. Recomendación** en una página, más la presentación (10–12 láminas).
+- [ ] Terminado cuando: cada número del caso apunta a un archivo de `data/` o a un supuesto listado.
+
+### Integración final
+- [ ] Reporte final: resumen ejecutivo → datos → diagnóstico → pronóstico → tiendas en riesgo → escenarios y ROI → recomendación → limitaciones. Se puede generar en HTML reutilizando el estilo de `src/03_historia_bacardi.py`.
+- [ ] El repo corre de cero siguiendo el README.
+
+---
+
+## 4. Trampas que el código debe respetar
+
+1. Usar `litros_calc` o `litros`, **nunca** `sales_liters` (viene redondeado).
+2. El precio es dólares ÷ litros. Las columnas de precio por botella están vacías casi todo el periodo.
+3. **Minis:** hasta 2019 se registraban como paquetes. Los litros son comparables entre años; las botellas mini, solo desde 2020.
+4. **Categorías:** cambiaron de esquema en 2016. No filtrar por `category_name` crudo: usar `familia` y `segmento_ron`.
+5. **Patrón** aparece con otro proveedor antes de 2020.
+6. **Nada de interpolar** huecos de la serie. Interpolar fabrica autocorrelación: en una prueba previa, un ARIMA "encontró" un AR(1) que la interpolación había creado. Si falta un mes, se deja como faltante y se maneja explícitamente.
+7. **Validación siempre temporal.** Cualquier estandarización, selección de variables o elección de hiperparámetros se ajusta **solo con entrenamiento**.
+8. `tiendas_activas` de la tabla por marca no se suma entre celdas: una tienda aparece en varias.
+9. Sin rutas absolutas: rutas relativas a la raíz del repo (`Path(__file__).resolve().parents[n]`).
+10. Nada de archivos de más de 20 MB al repo.
+
+---
+
+## 5. Cómo trabajar con agentes (Opus 5.5 orquesta y revisa)
+
+**Esquema:** la sesión principal de Claude Code corre en **Opus 5.5**. Planea, reparte las tareas a **agentes programadores** (Sonnet 5.5), y **revisa cada entrega antes de aceptarla**. Opus no escribe el grueso del código: decide, revisa, corre y verifica.
+
+### 5.1 Crear los dos agentes
+
+`.claude/agents/programador.md`:
+
+```markdown
+---
+name: programador
+description: Implementa una tarea acotada del HANDOFF.md (un script o módulo de src/b_pronostico, src/c_riesgo o src/d_negocio) y la corre sobre los datos reales.
+model: sonnet
+---
+Eres programador del proyecto de Iowa Liquor Sales. Antes de escribir, lee AGENTS.md, PLAN.md y la sección del HANDOFF.md de tu tarea.
+
+Reglas:
+- Implementa SOLO la tarea asignada, en la ruta indicada. No toques src/00–05 ni archivos de otro bloque.
+- Respeta todas las trampas de la sección 4 del HANDOFF.md.
+- Código en español (nombres y comentarios), con el estilo de src/03_historia_bacardi.py: funciones cortas, sin clases innecesarias, rutas relativas.
+- Corre tu script de principio a fin sobre los datos reales antes de terminar.
+- Escribe pruebas mínimas en tests/ (pytest) para lo verificable: formas, columnas del contrato, ausencia de fuga temporal.
+
+Al terminar, responde con: archivos creados o modificados, comando exacto para correrlo, números clave que obtuviste (copiados de la salida, no estimados), y cualquier decisión o duda que el revisor deba conocer.
+```
+
+`.claude/agents/revisor.md`:
+
+```markdown
+---
+name: revisor
+description: Revisión independiente, con contexto limpio, de una entrega de código del proyecto antes de juntarla.
+model: opus
+---
+Eres revisor estadístico y de código. Recibes una tarea del HANDOFF.md y los archivos que la implementan. No los corrijas: reporta.
+
+Revisa, en este orden:
+1. Fuga de información: ¿algo se ajusta con datos de prueba o del futuro? (escalado, selección de variables, hiperparámetros, variables construidas con t+1).
+2. Validación: ¿es temporal y con los cortes del HANDOFF? ¿Se compara contra el base ingenuo?
+3. Datos: ¿respeta las trampas de la sección 4 (litros, minis, categorías, interpolación, tiendas_activas)?
+4. Contrato: ¿el archivo de salida tiene exactamente las columnas pactadas?
+5. Correcto y reproducible: ¿corre de cero? ¿semillas fijas? ¿rutas relativas?
+6. Que los números reportados coincidan con lo que produce el código.
+
+Devuelve una lista priorizada: bloqueantes, importantes, menores. Cada punto con archivo:línea y por qué importa.
+```
+
+### 5.2 El ciclo por tarea
+
+1. **Opus planea:** toma una tarea del outline (por ejemplo, B1) y la convierte en un encargo con ruta, entradas, salidas y criterio de terminado.
+2. **Opus lanza al `programador`** en un *worktree* aislado. B y C son independientes, así que sus tareas pueden correr **en paralelo**, un agente por bloque.
+3. **Opus verifica por su cuenta:** corre el script él mismo, compara los números contra lo que dijo el agente y contra las pruebas de cordura de la sección 2. Nunca acepta un número que no haya visto salir del código.
+4. **Revisión independiente:** en tareas de modelado (B2–B4, C1–C4) Opus lanza además al `revisor` con contexto limpio, y cruza ese reporte con su propia revisión.
+5. **Correcciones:** los bloqueantes regresan al `programador` con instrucciones concretas. Se repite hasta que no queden bloqueantes.
+6. **Cierre:** commit en la rama del bloque con un mensaje que diga qué hace y qué números produce.
+
+### 5.3 Prompt para arrancar la sesión de Opus
+
+Pégalo tal cual en Claude Code (con Opus 5.5 seleccionado):
+
+> Lee AGENTS.md, PLAN.md y HANDOFF.md. Vas a orquestar el bloque [B / C / D] siguiendo la sección 5 del HANDOFF: tú planeas y revisas; el código lo escriben agentes `programador`, y en tareas de modelado pide además una revisión al agente `revisor`. Primero corre las pruebas de cordura de la sección 2 y dime si pasan. Luego muéstrame el plan de tareas del bloque, con el orden y lo que puede ir en paralelo, y espera mi visto bueno antes de lanzar agentes. No hagas push a GitHub sin que te lo pida.
+
+### 5.4 Plantilla de encargo para un programador
+
+> Tarea **B2** del HANDOFF.md. Implementa `src/b_pronostico/modelos.py` con los cinco modelos listados, usando la serie de `src/b_pronostico/serie.py`. Entradas: `data/iowa_mensual_marca.parquet`. No escribas archivos en `data/` (eso es B4). Terminado cuando: cada modelo ajusta sobre ene 2012 – dic 2022 y pronostica 2023 sin errores, y `pytest tests/test_b_modelos.py` pasa. Respeta la sección 4. Responde con el formato de cierre de tu definición.
+
+---
+
+## 6. Ramas y entrega
+
+- Una rama por bloque: `b-pronostico`, `c-riesgo`, `d-negocio`. Cada integrante hace commit con **su** cuenta.
+- Cada bloque entra a `main` por pull request revisado por otro integrante.
+- Los archivos de `data/` que producen B y C son el contrato. Si cambia una columna, se avisa antes del merge.
+
+## 7. Pendiente de decidir en equipo
+
+- Fecha de entrega y calendario.
+- Quién toma cada bloque.
+- Variable principal del titular: dólares o litros.
+- Requisitos del profesor: técnicas obligatorias, formato, declaración del uso de IA.

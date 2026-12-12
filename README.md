@@ -39,6 +39,16 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 
 Los 4 bloques (datos, pronóstico, tiendas en riesgo, caso de negocio), sus entregables y el reparto del equipo están en `PLAN.md`.
 
+### Para agentes de código: `HANDOFF.md`
+
+Si vas a escribir código con agentes de IA (Claude Code u otros), **empieza por [`HANDOFF.md`](HANDOFF.md)**. Es la guía operativa para los agentes y dice:
+
+- **Qué falta**, tarea por tarea (bloques B, C, D e integración), con los archivos que lee y produce cada una y cuándo está terminada.
+- **Contratos de salida** entre bloques: `data/pronostico_2027.parquet` y `data/tiendas_riesgo.parquet`, con columnas fijas.
+- **Pruebas de cordura** que hay que pasar antes de tocar código.
+- **Trampas de los datos** que el código debe respetar: nada de interpolar, validación siempre temporal, usar `litros`, entre otras.
+- **El esquema de trabajo:** Opus 5.5 orquesta y revisa, los agentes `programador` (Sonnet) escriben el código y un agente `revisor` (Opus) hace una revisión independiente. Trae las definiciones de los agentes y los prompts listos para pegar.
+
 ## Estructura
 
 ```
