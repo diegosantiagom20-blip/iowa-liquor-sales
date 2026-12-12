@@ -2,6 +2,8 @@
 
 Equipo de 4. Este documento dice **qué** vamos a hacer, **cómo**, y **cómo nos repartimos** el trabajo. Complementa al `README.md` (datos y hallazgos) y al `AGENTS.md` (reglas para agentes de IA).
 
+> **El reparto, las fechas, el alcance y las decisiones vigentes están en [`TAREAS.md`](TAREAS.md).** Si algo de este documento lo contradice, manda `TAREAS.md`.
+
 ## 1. La pregunta de negocio
 
 *¿Cuánto va a vender el ron Bacardi en Iowa en 2027, por qué está cayendo, y qué acciones concretas recuperarían venta y cuánto valdrían?*
@@ -41,21 +43,21 @@ Limitaciones que van en el reporte: es *sell-in* (estado → tienda), no venta a
   3. SARIMA.
   4. Regresión con tendencia, mes, días hábiles, festivos y variable de pandemia.
   5. Versión de negocio: pronosticar *tiendas activas* y *venta por tienda* por separado y multiplicarlas.
-- **Validación:** temporal, con origen móvil (entrenar hasta 2023 → probar 2024; hasta 2024 → probar 2025). Nunca partición aleatoria.
+- **Validación:** temporal, con origen móvil (entrenar hasta dic 2022 → probar 2023; hasta 2023 → probar 2024; hasta 2024 → probar 2025). Nunca partición aleatoria.
 - **Métricas:** MAPE, RMSE y mejora contra el modelo base.
 - **Decisiones:** frecuencia mensual o quincenal; serie completa con variable de COVID o corte post-pandemia.
-- **Entrega:** `data/pronostico_2027.parquet` con columnas `mes, modelo, esperado, li, ls` (dólares y litros), más la cifra del titular: "el ron Bacardi caería X% en 2027".
+- **Entrega:** `data/pronostico_2027.parquet` con las columnas de `HANDOFF.md` §3 (B4), más la cifra del titular: "el ron Bacardi caería X% en 2027".
 
 ### C. Tiendas en riesgo ("cuentas")
 
 - **Pregunta:** ¿qué tiendas van a reducir fuerte su compra de Bacardi el próximo año y qué las distingue?
-- **Unidad:** tienda-año.
+- **Unidad:** tienda-periodo de 12 meses que termina en octubre (nov–oct), como en `HANDOFF.md` C1.
 - **Variable objetivo (propuesta):** la compra de Bacardi baja más de 20% el año siguiente, o deja de comprar.
 - **Variables:** venta y tendencia de 2–3 años, rotación, share de Bacardi en el ron de la tienda, venta de Captain Morgan y Malibu, canal, condado (más datos del condado de A), tamaño de la tienda, mix de formatos.
 - **Modelos:** regresión logística (base), Lasso para seleccionar variables, árbol de decisión, Random Forest / Gradient Boosting; opcional clustering para perfiles de tienda.
-- **Validación:** temporal (entrenar con años anteriores, probar en el último año completo).
+- **Validación:** temporal, en al menos 2 cortes (entrenar con periodos hasta *t*, probar en *t+1*).
 - **Métricas:** AUC y precisión en el top de tiendas marcadas.
-- **Entrega:** `data/tiendas_riesgo.parquet` con columnas `tienda, anio, prob_riesgo, venta_en_riesgo, canal, condado`, más qué variables explican el riesgo.
+- **Entrega:** `data/tiendas_riesgo.parquet` con las columnas de `HANDOFF.md` §3 (C4), más qué variables explican el riesgo.
 
 ### D. Caso de negocio y recomendación
 
@@ -71,26 +73,19 @@ Limitaciones que van en el reporte: es *sell-in* (estado → tienda), no venta a
 
 ## 4. Reparto y forma de trabajo
 
-| Integrante | Bloque | Depende de |
-|---|---|---|
-| 1 | A. Datos y EDA + integración del reporte final | — |
-| 2 | B. Pronóstico 2027 | A |
-| 3 | C. Tiendas en riesgo | A |
-| 4 | D. Caso de negocio y presentación | B y C |
+El reparto vigente (quién toma cada bloque) está en `TAREAS.md`. Dependencias: B y C dependen de A; D depende de B y C.
 
-- Cada quien trabaja en **su rama**, con **su cuenta**, en **su carpeta**: `src/a_datos/`, `src/b_pronostico/`, `src/c_riesgo/`, `src/d_negocio/`.
+- Cada quien trabaja en **su rama** (`rama_<nombre>`), con **su cuenta**, en **su carpeta**: `src/a_datos/`, `src/b_pronostico/`, `src/c_riesgo/`, `src/d_negocio/`.
 - Cada parte entra a `main` con un **pull request** revisado por otro integrante.
 - Los formatos de entrega de B y C (sección 3) son el contrato entre bloques: si alguien los cambia, avisa.
 - Los datos pesados no se suben (ver `.gitignore`); cada quien los genera con `src/00` y `src/01` o los recibe por Drive.
 
 ## 5. Entregable final
 
-1. **Reporte:** resumen ejecutivo → contexto y datos → diagnóstico → pronóstico 2027 → tiendas en riesgo → escenarios y ROI → recomendación → limitaciones.
+1. **Reporte:** sigue las 15 secciones que pide el profesor (ver `TAREAS.md`, "Requisitos del profesor").
 2. **Presentación:** la misma historia en 10–12 láminas.
 3. **Repo reproducible:** cualquiera corre todo desde cero siguiendo el README.
 
 ## 6. Por definir en equipo
 
-- Fecha de entrega y calendario por semana.
-- Quién toma cada bloque.
-- Requisitos del profesor: técnicas obligatorias, formato del reporte, declaración del uso de IA.
+Movido a `TAREAS.md`, en las secciones "Decisiones tomadas" y "Pendiente de decidir".

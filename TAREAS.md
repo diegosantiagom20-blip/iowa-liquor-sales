@@ -1,12 +1,65 @@
 # Tareas del equipo
 
+> **Este archivo es la fuente de verdad** del reparto, las fechas, el alcance y las decisiones. Si `PLAN.md` o `HANDOFF.md` dicen otra cosa, manda este archivo.
 > **Entrega del reporte y del repo: domingo 13 de diciembre de 2026, 10:00 AM.**
-> La presentación es el día del examen final.
-> Regla del profesor: "entre más minimalista, mejor". Hacemos lo necesario y lo hacemos bien.
 
 Marca `[x]` cuando termines una tarea. Si algo no queda claro, **pregunta al equipo antes de actuar**.
 
-## Reparto
+## Requisitos del profesor
+Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
+
+**Entregables y fechas**
+- **Reporte escrito y repositorio:** domingo 13 de diciembre de 2026, 10:00 AM.
+- **Presentación ejecutiva:** el día del examen final. Son 15 minutos de exposición y 5 de preguntas, y participan los 4.
+- Cada entregable vale 33.3% de la calificación.
+
+**El repo debe tener**
+- código organizado y legible;
+- un README con descripción e instrucciones de ejecución;
+- las dependencias listadas;
+- el código de preparación de datos;
+- el código de **entrenamiento y evaluación**;
+- la documentación de las fuentes;
+- semillas fijas;
+- resultados del código que coincidan con los del reporte.
+
+**El reporte debe:**
+- seguir las 15 secciones sugeridas:
+  1. Portada e integrantes
+  2. Resumen ejecutivo
+  3. Introducción y contexto
+  4. Formulación del problema y objetivos
+  5. Fuentes de datos
+  6. Análisis exploratorio
+  7. Preparación e ingeniería de variables
+  8. Metodología y modelos
+  9. Estrategia de evaluación y validación
+  10. Resultados y comparación de modelos
+  11. Interpretación y discusión
+  12. Conclusiones y recomendaciones
+  13. Limitaciones y extensiones
+  14. Referencias
+  15. Anexos;
+- tener un *baseline*, una justificación de la partición de los datos y la prevención de fuga de información;
+- incluir referencias bibliográficas;
+- numerar las tablas y figuras;
+- ser **autocontenido**.
+
+**Lema del profesor:** "entre más minimalista, mejor". Hacemos lo necesario y lo hacemos bien.
+
+## Decisiones tomadas
+- **Alcance recortado por la fecha.** B usa el baseline, Holt-Winters y SARIMA. C usa la logística y Random Forest o Gradient Boosting. Los demás modelos del `HANDOFF.md` son opcionales.
+- **Validación de B:** origen móvil, probando en 2023, 2024 y 2025.
+- **Columnas de los archivos de salida:** las de `HANDOFF.md` §3 (B4 y C4).
+- **Ramas:** cada persona trabaja en `rama_<su-nombre>` y entra a `main` por pull request.
+- **Frecuencia del pronóstico:** mensual.
+
+## Pendiente de decidir
+- La variable del titular: dólares, litros o ambos.
+- Si se usa toda la serie con una variable de pandemia o se corta en 2022. Se decide con la validación de B.
+- Si hay que declarar el uso de IA. El PDF no lo pide; hay que preguntarle al profesor.
+
+## Reparto (propuesta, pendiente de que el equipo la confirme)
 
 | Persona | Bloque | Entrega |
 |---|---|---|
@@ -37,14 +90,14 @@ Marca `[x]` cuando termines una tarea. Si algo no queda claro, **pregunta al equ
 - [ ] B1. Serie mensual del ron Bacardi, en dólares y litros, con variables de calendario.
 - [ ] B2. Modelos: el **baseline ingenuo estacional**, Holt-Winters y SARIMA.
 - [ ] B3. Validación temporal con origen móvil (probar en 2023, 2024 y 2025): MAPE, RMSE y MASE.
-- [ ] B4. Pronóstico de 2027 con intervalos → `data/pronostico_2027.parquet` y la cifra del titular.
+- [ ] B4. Pronóstico de 2027 con intervalos → `data/pronostico_2027.parquet` (columnas de `HANDOFF.md` §3) y la cifra del titular.
 - [ ] Mandar al reporte una tabla de métricas y una gráfica del pronóstico.
 
 ## Persona 2: tiendas en riesgo (C)
 - [ ] C1. Panel tienda-periodo (periodos de nov a oct) y un test de que no hay fuga de datos del futuro.
 - [ ] C2. Modelos: la **logística como baseline** y Random Forest o Gradient Boosting, con `random_state=42`.
 - [ ] C3. Validación temporal: AUC, PR-AUC y precisión en el top 100.
-- [ ] C4. `data/tiendas_riesgo.parquet` y las variables que más explican el riesgo.
+- [ ] C4. `data/tiendas_riesgo.parquet` (columnas de `HANDOFF.md` §3) y las variables que más explican el riesgo.
 - [ ] Mandar al reporte una tabla de métricas y la importancia de las variables.
 
 ## Persona 3: caso de negocio (D) y presentación
@@ -63,7 +116,7 @@ Marca `[x]` cuando termines una tarea. Si algo no queda claro, **pregunta al equ
 - [ ] Revisar que cada número del reporte coincida con lo que produce el código.
 
 ## Para todas y todos
-- Trabaja en **tu rama**, nunca en `main`. Tus cambios entran a `main` con un pull request.
+- Trabaja en **tu rama** (`rama_<tu-nombre>`), nunca en `main`. Tus cambios entran a `main` con un pull request.
 - Haz commits pequeños con mensajes claros.
 - No subas archivos de más de 20 MB.
-- Lee `AGENTS.md` y la sección 4 de `HANDOFF.md` (las trampas de los datos) antes de programar.
+- Antes de programar, lee `AGENTS.md` y las trampas de los datos en `HANDOFF.md` §4.

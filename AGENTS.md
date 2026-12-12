@@ -1,6 +1,6 @@
 # Guía para agentes de IA (Claude, Codex, Gemini…)
 
-Proyecto escolar de Aprendizaje Estadístico. Lee también `README.md` (propuesta, hallazgos, pendientes), `PLAN.md` (los 4 bloques, entregables y reparto), `HANDOFF.md` (obligatorio si vas a escribir código: tareas pendientes, contratos, trampas y el flujo programador → revisor) y `data/DICCIONARIO.md` (columnas y limpieza).
+Proyecto escolar de Aprendizaje Estadístico. **Empieza por `TAREAS.md`** (la fuente de verdad: reparto, fechas, alcance y decisiones). Lee también `README.md` (propuesta, hallazgos, pendientes), `PLAN.md` (los 4 bloques y su enfoque), `HANDOFF.md` (obligatorio si vas a escribir código: tareas pendientes, contratos, trampas y el flujo programador → revisor) y `data/DICCIONARIO.md` (columnas y limpieza).
 
 ## Qué es
 Pronosticar la venta de 2027 del ron Bacardi en Iowa con datos públicos (Iowa Liquor Sales, 2012–2026) y convertir el pronóstico en un caso de negocio: venta = tiendas que la venden × venta por tienda × precio por litro; cada tienda es una "cuenta"; las palancas comerciales (portafolio, formatos, canal, ejecución) son las acciones a cuantificar.
@@ -14,8 +14,6 @@ Pronosticar la venta de 2027 del ron Bacardi en Iowa con datos públicos (Iowa L
 ## Reglas
 - Todo en español: comentarios, textos de reportes, nombres de variables nuevas.
 - Cada número que se afirme debe salir de los datos; si es supuesto, marcarlo como supuesto.
-- Usar `litros_calc`, no `sales_liters`. El precio es `sales_dollars / litros_calc` (las columnas de precio por botella vienen vacías casi todo el periodo).
-- Respetar las trampas de datos listadas en el README (duplicados 2021/2025, minis como paquetes antes de 2020, categorías que cambian en 2016, 2026 incompleto).
-- Validación de modelos siempre temporal (entrenar con el pasado, probar con meses posteriores), nunca partición aleatoria.
+- Respetar las trampas de datos de `HANDOFF.md` §4: usar `litros_calc` y no `sales_liters`, precio = dólares / litros, minis, categorías de 2016, no interpolar, validación siempre temporal, entre otras.
 - No tocar la limpieza de `01` o `05` sin avisar: cambia los números de todos los reportes.
-- Trabajar en una rama por tarea y juntar a `main` con pull request.
+- Trabajar en la rama de la persona (`rama_<nombre>`), nunca en `main`, y juntar a `main` con pull request.
