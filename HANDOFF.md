@@ -290,6 +290,8 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 
 **Entorno**
 - `requirements.txt` ahora pide `statsmodels>=0.14,<0.15`. Con statsmodels 0.15.0 (lo que instala hoy `pip install -r requirements.txt` en un entorno nuevo), `src/b_pronostico/modelos.py` falla en `simulate(random_state=...)` y 2 pruebas de B no pasan. Con 0.14.6 pasan las 15 pruebas (B y C).
+- **Los números de B cambian un poco según el entorno.** Al correr `validacion.py` y `pronostico.py` de B en un entorno nuevo (statsmodels 0.14.6, numpy 2.5.5, pandas 3.1.2), el modelo elegido es el mismo (SARIMA en log) y el MASE casi no se mueve (0.5716 contra 0.5719 en dólares), pero el titular sale **−7.25% en dólares y −8.15% en litros**, contra −7.39% y −8.16% de los archivos publicados. Antes de congelar hay que regenerar B en el entorno final y usar esos números en el reporte, o fijar las versiones exactas con las que se generaron (`pip freeze` de Miranda).
+- Los números de C salen idénticos en dos entornos con scikit-learn 1.10.0 (pandas 3.0.5 y 3.1.2). Con otra versión de scikit-learn pueden variar un poco.
 
 **Pendiente**
 - La rama `rama_miranda` tiene un commit que no está en `main` (`24a0081`: Ridge con rezagos y conformal). Falta su pull request.
