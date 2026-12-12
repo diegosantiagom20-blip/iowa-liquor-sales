@@ -298,6 +298,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 - Git: autor `Miranda`, rama `rama_miranda` subida a GitHub (commit `6b36905`). Un hook local `pre-push` bloquea los push a `main`.
 
 **Pendiente / siguiente paso**
+- **El reparto y el calendario están en `TAREAS.md`** (propuesta; el equipo debe confirmarla). Miranda es la persona 1: prepara el repo y hace el bloque B.
 - Abrir el PR de `rama_miranda` → `main` (no se ha abierto).
 - Decisiones de equipo de la sección 7, sin resolver: el bloque de Miranda, la variable del titular y los requisitos del profesor.
 - Aclarar qué documento manda cuando `PLAN.md` y `HANDOFF.md` no coinciden (cortes de validación de B, columnas de los contratos). Propuesta: manda el HANDOFF.
