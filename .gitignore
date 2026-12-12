@@ -17,3 +17,6 @@ data/mensual_tienda_categoria.parquet
 
 # Claude Code local
 .claude/
+
+# Notas locales de Claude (becarios, rutas de la Mac de Diego)
+CLAUDE.local.md
