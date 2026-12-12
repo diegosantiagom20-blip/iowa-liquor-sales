@@ -285,7 +285,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 
 **Pendiente**
 - Que el equipo confirme: toda la serie con indicadora de pandemia (ver `TAREAS.md`).
-- Abrir el PR de `rama_miranda` a `main`.
+- Abrir el PR de `rama_miranda` a `main` (la rama ya está en GitHub, al día con la copia local).
 
 ### 2026-12-11 (tarde): material del curso en `clase/`
 
@@ -313,7 +313,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 **Brecha:** el código de entrenamiento y evaluación (B y C) todavía no existe, y tampoco el reporte escrito.
 
 **Pendiente / siguiente paso**
-- Push forzado de `rama_miranda`, para quitar la coautoría del commit que ya se había subido. Espera la autorización de Miranda.
+- ~~Push forzado de `rama_miranda`, para quitar la coautoría del commit que ya se había subido.~~ Hecho el 2026-12-12 con autorización de Miranda (`--force-with-lease`; GitHub quedó en `d0cfff1`).
 - Abrir el PR de `rama_miranda` → `main`.
 - Que el equipo confirme el reparto de `TAREAS.md`.
 - Preguntado y sin respuesta: copiar a `AGENTS.md` las reglas de preguntar antes de actuar y de vigilar a los agentes.
