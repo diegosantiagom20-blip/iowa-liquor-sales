@@ -268,6 +268,16 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-12 (2): bloque B con técnicas del curso
+
+**Hecho**
+- `modelos.py`: nuevo modelo `ridge_rezagos`. Usa calendario + rezago de 1 mes + rezago de 12 + media móvil de 12, dentro de un `Pipeline` (`StandardScaler` + `Ridge`). `alpha` se elige con `GridSearchCV` y `TimeSeriesSplit` (notebooks 04, 05 y 09; notas 4.8.1). Pronostica de forma recursiva. **Quedó segundo** en las dos variables (MASE 0.64 en dólares y 0.55 en litros): le gana a Holt-Winters, a la regresión y al ingenuo, pero no a SARIMA. El titular no cambia.
+- La regresión ahora incluye `festivos`, como en la lista de modelos.
+- `validacion.py` agrega MAE y R² (notebooks 01 y 07) y guarda las predicciones mes a mes en `reports/b_validacion_predicciones.csv`.
+- `conformal.py` (nuevo): Split Conformal Prediction (notebook 18). Se calibra con los errores relativos fuera de muestra de 2023–2025. La cobertura, medida dejando un año fuera, sale cerca de la nominal: 80.6% en dólares y 83.3% en litros con el de 80%, y 97.2% en las dos con el de 95%. Salidas: `reports/b_conformal_cobertura.csv` y `reports/b_intervalos_conformales.csv` (no cambian el contrato de `pronostico_2027.parquet`).
+- `reports/b_pronostico.html` agrega el análisis de residuos (2 de cada 3 meses el modelo sobreestimó) y las tablas conformales.
+- Orden para correr: `serie.py` → `validacion.py` → `pronostico.py` → `conformal.py` → `graficas.py`. `pytest`: 8 pruebas, pasan.
+
 ### 2026-12-12: bloque B terminado (rama `rama_miranda`)
 
 **Hecho**

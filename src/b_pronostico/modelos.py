@@ -12,7 +12,10 @@ Modelos (alcance de TAREAS.md, más la regresión del curso):
   (multiplicativa en niveles, aditiva en log, que es lo mismo en escala original);
 - sarima: SARIMAX con órdenes elegidos por AIC solo con entrenamiento, y como variables
   exógenas los días hábiles y la indicadora de pandemia;
-- regresion: OLS con tendencia, mes del año, días hábiles y pandemia.
+- regresion: OLS con tendencia, mes del año, días hábiles, festivos y pandemia
+  (regresión lineal del notebook 02 con las variables temporales de las notas 4.8.1);
+- ridge_rezagos: Ridge con rezagos y media móvil dentro de un Pipeline con escalamiento,
+  alpha elegido con validación cruzada temporal (notebooks 04, 05 y 09 del curso).
 
 Todo se ajusta solo con los datos que recibe: no hay forma de ver el periodo de prueba.
 """
@@ -26,11 +29,17 @@ import statsmodels.api as sm
 from statsmodels.tools.sm_exceptions import ConvergenceWarning
 from statsmodels.tsa.exponential_smoothing.ets import ETSModel
 from statsmodels.tsa.statespace.sarimax import SARIMAX
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
 
 SEMILLA = 42
 N_SIM = 2000
-EXOG = ["dias_habiles", "pandemia"]
-MODELOS = ["ingenuo", "holt_winters", "sarima", "regresion"]
+EXOG = ["dias_habiles", "pandemia"]  # exógenas del SARIMA
+EXOG_REGRESION = ["dias_habiles", "festivos", "pandemia"]
+MODELOS = ["ingenuo", "holt_winters", "sarima", "regresion", "ridge_rezagos"]
+ALPHAS = np.logspace(-3, 3, 13)
 
 
 def _a_escala(y, escala):
@@ -120,13 +129,13 @@ def _matriz_regresion(cal, t):
         columns=[f"m_{i}" for i in range(2, 13)], fill_value=0
     )
     X = pd.concat(
-        [pd.Series(t, index=cal.index, name="tendencia"), meses, cal[EXOG]], axis=1
+        [pd.Series(t, index=cal.index, name="tendencia"), meses, cal[EXOG_REGRESION]], axis=1
     ).astype(float)
     return sm.add_constant(X, has_constant="add")
 
 
 def regresion(y, cal, cal_fut, escala, n_sim=N_SIM, semilla=SEMILLA):
-    """OLS: tendencia lineal + mes del año + días hábiles + pandemia.
+    """OLS: tendencia lineal + mes del año + días hábiles + festivos + pandemia.
 
     Simulación: parámetros de su distribución normal estimada más ruido del residuo.
     Supone errores independientes (los intervalos pueden quedar angostos: se revisa la
@@ -145,10 +154,71 @@ def regresion(y, cal, cal_fut, escala, n_sim=N_SIM, semilla=SEMILLA):
     return _de_escala(punto_z, escala), _de_escala(sims_z, escala)
 
 
+# --- Ridge con rezagos (lo visto en clase aplicado a la serie) ---------------------------
+# Notas 4.8.1: el tiempo se vuelve variables (tendencia, mes, festivos) y la historia
+# entra como rezagos y medias móviles. Notebook 04: Ridge contrae los coeficientes y
+# ayuda con la colinealidad (los rezagos se parecen entre sí); requiere escalar, y el
+# escalador va dentro del Pipeline para que se ajuste solo con entrenamiento (notebook 05).
+# Notebook 09: alpha se elige con validación cruzada, aquí TimeSeriesSplit porque barajar
+# meses metería el futuro en el entrenamiento (fuga de información, notas 2.10).
+
+def _variables_calendario(cal, t0):
+    """Tendencia, mes del año (one-hot, enero como referencia), días hábiles, festivos y pandemia."""
+    meses = pd.get_dummies(cal["mes_del_anio"]).reindex(columns=range(2, 13), fill_value=0)
+    tendencia = np.arange(t0, t0 + len(cal))[:, None]
+    return np.hstack([tendencia, meses.to_numpy(), cal[EXOG_REGRESION].to_numpy()]).astype(float)
+
+
+def _rezagos(Z, t):
+    """Para cada trayectoria (fila de Z): el mes anterior, el mismo mes de hace un año y la
+    media de los últimos 12 meses. Solo usa columnas < t: nunca información del mes t."""
+    return np.column_stack([Z[:, t - 1], Z[:, t - 12], Z[:, t - 12:t].mean(axis=1)])
+
+
+def ridge_rezagos(y, cal, cal_fut, escala, n_sim=N_SIM, semilla=SEMILLA):
+    """Ridge sobre calendario + rezagos. Pronóstico recursivo: cada mes pronosticado se usa
+    como rezago del siguiente. El ruido de la simulación sale de los errores fuera de
+    muestra de la validación temporal, no de los residuos de entrenamiento."""
+    z = np.asarray(_a_escala(y, escala), dtype=float)
+    n, h = len(z), len(cal_fut)
+    calendario_ent = _variables_calendario(cal, 0)
+    filas = range(12, n)  # los primeros 12 meses no tienen rezago de un año
+    X = np.vstack([np.hstack([calendario_ent[t], _rezagos(z[None, :], t)[0]]) for t in filas])
+    objetivo = z[12:]
+
+    tuberia = Pipeline([("escalador", StandardScaler()), ("ridge", Ridge())])
+    validacion = TimeSeriesSplit(n_splits=5)
+    busqueda = GridSearchCV(tuberia, {"ridge__alpha": ALPHAS}, cv=validacion,
+                            scoring="neg_mean_absolute_error").fit(X, objetivo)
+    modelo = busqueda.best_estimator_
+
+    # Errores fuera de muestra con el alpha elegido, para el tamaño del ruido.
+    errores = []
+    for ent, val in validacion.split(X):
+        ajuste = Pipeline([("escalador", StandardScaler()),
+                           ("ridge", Ridge(alpha=busqueda.best_params_["ridge__alpha"]))])
+        ajuste.fit(X[ent], objetivo[ent])
+        errores.append(objetivo[val] - ajuste.predict(X[val]))
+    sigma = np.concatenate(errores).std(ddof=1)
+
+    calendario_fut = _variables_calendario(cal_fut, n)
+    rng = np.random.default_rng(semilla)
+    punto = np.concatenate([z, np.zeros(h)])[None, :]
+    Z = np.tile(np.concatenate([z, np.zeros(h)]), (n_sim, 1))
+    for j in range(h):
+        t = n + j
+        fila = np.hstack([calendario_fut[j], _rezagos(punto, t)[0]])[None, :]
+        punto[0, t] = modelo.predict(fila)[0]
+        X_sim = np.hstack([np.repeat(calendario_fut[j][None, :], n_sim, axis=0), _rezagos(Z, t)])
+        Z[:, t] = modelo.predict(X_sim) + rng.normal(0, sigma, n_sim)
+    return _de_escala(punto[0, n:], escala), _de_escala(Z[:, n:], escala)
+
+
 def pronosticar(nombre, y, cal, cal_fut, escala, orden_sarima=None):
     """Interfaz común. Devuelve (punto, sims, detalle) con detalle = órdenes del SARIMA o None."""
     if nombre == "sarima":
         return sarima(y, cal, cal_fut, escala, orden=orden_sarima)
-    funcion = {"ingenuo": ingenuo, "holt_winters": holt_winters, "regresion": regresion}[nombre]
+    funcion = {"ingenuo": ingenuo, "holt_winters": holt_winters, "regresion": regresion,
+               "ridge_rezagos": ridge_rezagos}[nombre]
     punto, sims = funcion(y, cal, cal_fut, escala)
     return punto, sims, None

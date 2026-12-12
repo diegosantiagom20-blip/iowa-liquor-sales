@@ -33,7 +33,7 @@ def test_calendario():
     assert cal["pandemia"].sum() == 0
 
 
-@pytest.mark.parametrize("modelo", ["ingenuo", "holt_winters", "regresion", "sarima"])
+@pytest.mark.parametrize("modelo", ["ingenuo", "holt_winters", "regresion", "sarima", "ridge_rezagos"])
 def test_sin_fuga_temporal(serie, modelo):
     """El pronóstico de 2023 no cambia si se alteran los datos de 2023 en adelante."""
     entrenamiento = serie[serie.index.year < 2023]
