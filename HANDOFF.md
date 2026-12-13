@@ -2,7 +2,7 @@
 
 > **El reparto, las fechas, el alcance y las decisiones vigentes están en [`TAREAS.md`](TAREAS.md).** Si algo de este documento lo contradice, manda `TAREAS.md`.
 
-Para quien toma el proyecto. Léelo completo antes de escribir código. Complementa a `README.md` (datos y hallazgos), `PLAN.md` (los 4 bloques y el reparto) y `AGENTS.md` (reglas para cualquier IA).
+Para quien toma el proyecto. Léelo completo antes de escribir código. Complementa a `README.md` (datos y hallazgos), `PLAN.md` (el plan vigente, replanteado el 12 de diciembre) y `AGENTS.md` (reglas para cualquier IA).
 
 ---
 
@@ -66,6 +66,8 @@ assert b.mes.nunique() == 178            # ene 2012 – oct 2026
 ---
 
 ## 3. Lo que falta (outline)
+
+> **Ojo:** este outline es del plan original. Los bloques B y C ya están hechos. El bloque D y lo que sigue se replantearon el 12 de diciembre: ver `PLAN.md` §3 (partes 2 a 5) y sus tareas en `TAREAS.md`. Las trampas de §4 siguen valiendo igual.
 
 Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las rutas de salida son el **contrato entre bloques**: no las cambies sin avisar al equipo.
 
@@ -267,6 +269,15 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 ## 8. Bitácora de avance (se actualiza en cada sesión)
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)
+
+- **Qué cambió:** `PLAN.md` se reescribió y `TAREAS.md` tiene una sección nueva, "Plan nuevo: partes 2 a 5". Es propuesta de Diego; **falta que el equipo la confirme y la reparta**. No se escribió código nuevo.
+- **Por qué:** el plan original suponía que Bacardi caía por ejecución en tienda. El EDA muestra que 88% de los litros perdidos se explican por la caída del ron y de sus líneas (sobre todo el blanco) y 12% por participación dentro de la línea.
+- **El plan nuevo:** Parte 1, EDA (Diego, hecha). Parte 2, efecto de la pandemia. Parte 3, proyecciones anuales a 2030 de unas 12 series en litros, con un modelo del temario, baseline y validación a 1, 3 y 5 años. Parte 4, qué movió las tendencias (Malibu, tequila). Parte 5, oportunidad y acciones para Bacardi, que toma el lugar del bloque D.
+- **Lo ya hecho se conserva:** el pronóstico mensual de 2027 (B) es el detalle de 2027 y la base del código de las partes 2 y 3; las tiendas en riesgo (C) entran en la parte 5.
+- **Reparto:** en `TAREAS.md` Diego queda con la Parte 1 (EDA). El bloque C sigue marcado como hecho.
+- **Para el equipo:** hay un resumen del EDA en PDF de dos páginas que Diego manda por fuera del repo.
 
 ### 2026-12-12 (noche): ajustes al EDA (Diego)
 
