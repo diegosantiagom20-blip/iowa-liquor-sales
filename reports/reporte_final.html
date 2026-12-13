@@ -4615,13 +4615,6 @@ información, que las líneas sumen el ron y que los archivos de salida respeten
 del código.</p>
 <figure class='tabla' id='t-a_scripts'><figcaption><b>Tabla 22.</b> Cómo se reproduce cada parte (desde la raíz del repositorio).</figcaption><table><thead><tr><th class='l'>Script</th><th class='l'>Qué produce</th><th class='l'>Notas</th></tr></thead><tbody><tr><td class='l'><code>src/00_descargar.py → 01_convertir_parquet.py → 05_exportar_dataset.py</code></td><td class='l'>Descarga, limpieza y tablas mensuales de data/</td><td class='l'>Necesita el dato completo (~35 M filas, fuera del repo)</td></tr><tr><td class='l'><code>src/06_eda_exploracion.py</code></td><td class='l'>Parte 1: EDA → reports/eda_exploracion.html</td><td class='l'>Solo data/</td></tr><tr><td class='l'><code>src/e_proyecciones/ (validacion → proyeccion → comparar_modelos → graficas)</code></td><td class='l'>Parte 3: mercado, tequila, whisky y vodka</td><td class='l'>~1 min</td></tr><tr><td class='l'><code>src/e_proyecciones_ron/ (validacion → proyeccion → otros_modelos → modelos_ramses → graficas → informe)</code></td><td class='l'>Parte 3: ron, líneas, formatos y marcas</td><td class='l'>~10 min</td></tr><tr><td class='l'><code>src/f_tendencias/ (tendencias → informe)</code></td><td class='l'>Parte 4: qué movió las tendencias</td><td class='l'>~10 s</td></tr><tr><td class='l'><code>src/d_negocio/ (acciones → informe)</code></td><td class='l'>Parte 5: acciones para Bacardi</td><td class='l'>~5 s</td></tr><tr><td class='l'><code>src/reporte/reporte.py</code></td><td class='l'>Este reporte → reports/reporte_final.html</td><td class='l'>~10 s</td></tr><tr><td class='l'><code>python -m pytest</code></td><td class='l'>Pruebas automáticas (sin fuga, identidades, contratos)</td><td class='l'>~3 min</td></tr></tbody></table></figure>
 <h3>Anexo H. Uso de herramientas de inteligencia artificial</h3>
-<p>El equipo usó un asistente de inteligencia artificial (Claude, de Anthropic, a través de Claude Code) como apoyo para
-escribir y revisar código, documentar el repositorio y redactar borradores, incluido este reporte. Las decisiones del
-proyecto las tomó el equipo: el planteamiento del problema y su replanteamiento después del EDA, la variable principal, el
-horizonte, la regla para elegir la proyección central y las acciones que se evalúan.</p>
-<p>Para que el uso de la herramienta no comprometa los resultados: cada cifra del reporte sale del código del repositorio y
-se puede reproducir (Anexo G); las pruebas automáticas revisan que no haya fuga de información y que las salidas sean
-coherentes; y las fuentes externas citadas se consultaron directamente. El equipo revisó el contenido y es responsable de
-él.</p>
+<p>El equipo usó un asistente de inteligencia artificial (Claude, de Anthropic, a través de Claude Code) como apoyo para escribir y revisar código.</p>
 </section>
 </main></body></html>

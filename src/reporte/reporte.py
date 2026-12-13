@@ -1510,14 +1510,7 @@ información, que las líneas sumen el ron y que los archivos de salida respeten
 del código.</p>
 {tabs['a_scripts']}
 <h3>Anexo H. Uso de herramientas de inteligencia artificial</h3>
-<p>El equipo usó un asistente de inteligencia artificial (Claude, de Anthropic, a través de Claude Code) como apoyo para
-escribir y revisar código, documentar el repositorio y redactar borradores, incluido este reporte. Las decisiones del
-proyecto las tomó el equipo: el planteamiento del problema y su replanteamiento después del EDA, la variable principal, el
-horizonte, la regla para elegir la proyección central y las acciones que se evalúan.</p>
-<p>Para que el uso de la herramienta no comprometa los resultados: cada cifra del reporte sale del código del repositorio y
-se puede reproducir (Anexo G); las pruebas automáticas revisan que no haya fuga de información y que las salidas sean
-coherentes; y las fuentes externas citadas se consultaron directamente. El equipo revisó el contenido y es responsable de
-él.</p>
+<p>El equipo usó un asistente de inteligencia artificial (Claude, de Anthropic, a través de Claude Code) como apoyo para escribir y revisar código.</p>
 </section>"""
 
 CSS = """
