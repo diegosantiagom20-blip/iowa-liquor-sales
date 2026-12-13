@@ -284,7 +284,7 @@ Cambios tras revisar `rama_ramses` (mercado, tequila, whisky y vodka):
 - `proyeccion.py` tarda ≈3 min en esta máquina (no ≈20 s como decía antes); `otros_modelos.py`, varios minutos.
 
 **Pendiente**
-- PR de `rama_miranda` a `main`, y avisar a Ramsés que la tabla del ron ya usa sus columnas.
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `02500aa`). Falta el PR a `main` y avisar a Ramsés que la tabla del ron ya usa sus columnas.
 - Avisar a Diego de lo de los minis en el EDA.
 - `test_sin_fuga_temporal` del bloque B sigue sin poder fallar.
 
