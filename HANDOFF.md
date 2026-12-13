@@ -270,6 +270,30 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-12 (noche, Miranda, 2): informe de la Parte 3 del ron, con investigación
+
+**Hecho**
+- `src/e_proyecciones_ron/informe.py` → **`reports/e_ron_informe.html`**: informe explicativo para el equipo y el reporte final. Trae:
+  - resumen;
+  - qué se estima;
+  - modelos;
+  - resultados con gráficas de las 13 series;
+  - todas las pruebas (datos, validación por horizonte, años antiguos contra recientes, error por serie, cobertura conformal, coherencia);
+  - lo que se descartó (VAR, árboles solos, KFold);
+  - limitaciones y referencias.
+- Al generarse corre `pytest` y muestra el resultado de cada prueba: hoy pasan 26 de 26 (≈2 min).
+- **Investigación con fuentes externas** (sección 4.4). Las cifras de Iowa salen de `data/`; las externas se verificaron leyendo las páginas:
+  - según Impact Databank (vía Vinetur, sept. 2026), el ron en EE. UU. cayó **20.9%** de 2021 a 2025, y en Iowa cayó **21.0%**: misma caída, no es algo local;
+  - la industria atribuye la caída sobre todo al ron blanco en venta para llevar; en Iowa el blanco cayó 26.5% y Bacardi 24.7%;
+  - NielsenIQ (mar. 2026): en bares, el ron bajó a 8.8% de las ventas de destilados;
+  - DISCUS (feb. 2026): en 2025 los destilados cayeron 2.2% en ingresos y los RTD con destilado crecieron 16.4%.
+- **Conclusión de la investigación:** la evidencia externa favorece el escenario de **tendencia reciente** como central. La decisión sigue siendo de la Parte 2.
+- No se citan The Spirits Business ni BevNET: sus páginas negaron el acceso y no se pudieron verificar.
+
+**Pendiente**
+- Push de este commit a `rama_miranda` (pedir autorización) y el PR a `main`.
+- Avisar a Diego de lo de los minis en el EDA.
+
 ### 2026-12-12 (noche, Miranda): Parte 3 del ron, proyecciones a 2030
 
 **Qué se estima:** los litros por año de 2026 a 2030 (dólares como segunda vista), con intervalo, de 13 series: el ron, sus 4 líneas, sus 5 formatos y Bacardi, Captain Morgan y Malibu. El mercado, el tequila, el whisky y el vodka los hace el compañero.

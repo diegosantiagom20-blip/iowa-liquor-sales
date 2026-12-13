@@ -20,6 +20,7 @@ python src/e_proyecciones_ron/series.py       # revisa las series (opcional)
 python src/e_proyecciones_ron/validacion.py   # ≈1.5 min, usa todos los núcleos
 python src/e_proyecciones_ron/proyeccion.py   # ≈20 s
 python src/e_proyecciones_ron/graficas.py     # reports/e_ron_proyecciones.html
+python src/e_proyecciones_ron/informe.py      # reports/e_ron_informe.html (≈2 min: corre las pruebas)
 ```
 
 ---
@@ -208,6 +209,7 @@ La tabla completa, con intervalos, está en `reports/e_ron_proyecciones.html`.
 | `reports/e_ron_tendencias.csv` | Tendencia y efectos de calendario de cada Ridge. |
 | `reports/e_ron_coherencia.csv` | Las dos revisiones de coherencia. |
 | `reports/e_ron_proyecciones.html` | Gráficas y tablas para el reporte. |
+| `reports/e_ron_informe.html` | **Informe explicativo**: resultados, todas las pruebas (con el resultado de pytest), investigación con fuentes externas y referencias. |
 
 ## 9. Lo que se usó de las notas del curso
 
