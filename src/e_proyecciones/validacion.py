@@ -15,7 +15,9 @@ Por serie, modelo, horizonte y corte se guarda el error del total anual:
 Salidas:
 - reports/e_validacion_detalle.csv: una fila por serie × modelo × escenario × corte × horizonte.
 - reports/e_validacion_resumen.csv: por modelo, escenario, horizonte (y serie), el MAPE,
-  el sesgo, el número de cortes y la mejora contra el baseline (1 − MAPE / MAPE_ingenuo).
+  el sesgo, el número de errores y la mejora contra el baseline (1 − MAPE / MAPE_ingenuo).
+- reports/e_validacion_vs_baseline.csv: mejora contra el baseline con el corte como
+  unidad (las 4 series no son independientes), con todos los cortes y desde 2020.
 Uso: python src/e_proyecciones/validacion.py [litros|venta_usd]
 """
 import sys
@@ -80,26 +82,55 @@ def validar(variable: str = "litros") -> tuple[pd.DataFrame, pd.DataFrame]:
     return detalle, resumen
 
 
-def elegir_modelo(resumen: pd.DataFrame) -> str:
-    """El de menor MAPE promedio a 1, 3 y 5 años, escenario larga, juntando las 4 series."""
-    r = resumen[(resumen["escenario"] == "larga") & (resumen["serie"] == "(las 4)")
-                & resumen["horizonte"].isin([1, 3, 5])]
-    r = r[r["modelo"] != "ingenuo"]
-    return r.groupby("modelo")["mape"].mean().idxmin()
+def comparar_con_baseline(detalle: pd.DataFrame) -> pd.DataFrame:
+    """Mejora de cada modelo contra el baseline, por horizonte, con el CORTE como unidad.
+
+    Las 4 series no son datos independientes (el mercado contiene a las otras tres y sus
+    errores se mueven juntos), así que primero se promedia el error de las 4 series en cada
+    corte y luego se compara entre cortes. mejora_pts = APE del baseline − APE del modelo
+    (positivo: el modelo se equivoca menos). Se reporta con todos los cortes y solo con los
+    de 2020 en adelante (los que ya ven el cambio de tendencia).
+    """
+    d = detalle[detalle["escenario"] == "larga"].assign(ape=detalle["error_pct"].abs())
+    por_corte = d.groupby(["modelo", "horizonte", "anio_corte"])["ape"].mean().unstack("modelo")
+    filas = []
+    for periodo, desde in [("todos los cortes", 0), ("cortes de 2020 en adelante", 2020)]:
+        sub = por_corte[por_corte.index.get_level_values("anio_corte") >= desde]
+        for modelo in [m for m in sub.columns if m != "ingenuo"]:
+            mejora = (sub["ingenuo"] - sub[modelo]).groupby(level="horizonte")
+            filas += [{"periodo": periodo, "modelo": modelo, "horizonte": h,
+                       "n_cortes": len(g), "mejora_pts": g.mean(), "mejora_de": g.std(),
+                       "cortes_que_gana_pct": (g > 0).mean() * 100} for h, g in mejora]
+    return pd.DataFrame(filas)
+
+
+def elegir_central(comparacion: pd.DataFrame) -> str:
+    """Regla fijada de antemano: un modelo reemplaza al baseline solo si mejora en promedio
+    en TODOS los horizontes, tanto con todos los cortes como con los de 2020 en adelante.
+    Entre los que cumplan, el de mayor mejora promedio. Si ninguno cumple, el baseline."""
+    ok = comparacion.groupby("modelo")["mejora_pts"].min() > 0
+    candidatos = ok[ok].index
+    if len(candidatos) == 0:
+        return "ingenuo"
+    c = comparacion[comparacion["modelo"].isin(candidatos)]
+    return c.groupby("modelo")["mejora_pts"].mean().idxmax()
 
 
 if __name__ == "__main__":
     variable = sys.argv[1] if len(sys.argv) > 1 else "litros"
     sufijo = "" if variable == "litros" else f"_{variable}"
     detalle, resumen = validar(variable)
+    comparacion = comparar_con_baseline(detalle)
     detalle.to_csv(SALIDA / f"e_validacion_detalle{sufijo}.csv", index=False)
     resumen.to_csv(SALIDA / f"e_validacion_resumen{sufijo}.csv", index=False)
+    comparacion.to_csv(SALIDA / f"e_validacion_vs_baseline{sufijo}.csv", index=False)
     tabla = resumen[resumen["serie"] == "(las 4)"].pivot_table(
         index=["escenario", "horizonte"], columns="modelo", values="mape")
     print(f"MAPE del total anual (%), las 4 series juntas — {variable}")
     print(tabla.round(2).to_string())
-    print("\nMejora contra repetir el último año (%):")
-    print(resumen[resumen["serie"] == "(las 4)"].pivot_table(
-        index=["escenario", "horizonte"], columns="modelo",
-        values="mejora_vs_ingenuo_pct").round(1).to_string())
-    print(f"\nModelo elegido (menor MAPE promedio a 1, 3 y 5 años): {elegir_modelo(resumen)}")
+    print("\nMejora contra el baseline en puntos de MAPE (promedio entre cortes ± desv. est.):")
+    c = comparacion.assign(txt=comparacion["mejora_pts"].map("{:+.1f}".format) + " ± "
+                           + comparacion["mejora_de"].map("{:.1f}".format))
+    print(c.pivot_table(index=["periodo", "horizonte"], columns="modelo", values="txt",
+                        aggfunc="first").to_string())
+    print(f"\nProyección central: {elegir_central(comparacion)}")

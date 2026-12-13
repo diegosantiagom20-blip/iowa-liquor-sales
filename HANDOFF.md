@@ -272,15 +272,24 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 
 ### 2026-12-13: parte 3, proyecciones a 2030 del mercado, tequila, whisky y vodka (Ramsés)
 
-- **Alcance acordado:** solo esas 4 series. Se usan modelos de ML con variables temporales; no ARIMA, ETS ni GARCH. Código en `src/e_proyecciones/` (`series.py` → `modelos_proyeccion.py` → `validacion.py` → `proyeccion.py` → `graficas.py`). La metodología completa está en `src/e_proyecciones/README.md`. Corre en ~20 s.
-- **Cómo se modela:** la serie mensual, sumada por año, que aprovecha enero–octubre de 2026. Modelos: baseline (repetir el último año), Ridge con tendencia, Ridge tipo VAR (crecimiento interanual de cada serie explicado por el de hace 12 meses de las 4 series, proyección recursiva), gradient boosting con las mismas variables, y un ensamble (promedio del baseline y del Ridge VAR). Escenarios: tendencia larga y reciente (quiebre en enero de 2022).
-- **Validación:** origen móvil anual, cortes de 2017 a 2024 y horizontes de 1 a 5 años. **Gana el ensamble:** MAPE de 3.9%, 8.8% y 11.4% a 1, 3 y 5 años, contra 4.2%, 9.7% y 13.4% del baseline. Ningún modelo solo le ganó al baseline a 3–5 años; el ensamble se agregó después de verlo (optimista).
-- **Ojo para el reporte:** la ventaja viene de los cortes de 2017–2019. Desde 2020 todos los modelos sobreestiman, y con cortes de 2023–2024 el baseline gana siempre. En 2026, enero–octubre va −3.3% (mercado) y el modelo da −2.4%.
-- **2030 contra 2025 (larga / reciente):** mercado +1.6% / −4.2%; tequila +11.0% / +5.9%; whisky +1.6% / −6.0%; vodka +4.3% / −0.4%. Intervalo conformal al 80% de 2030: ±33%.
-- **Dólares** (segunda vista, CSV con sufijo `_venta_usd`): ahí los modelos sí le ganan al baseline en todos los horizontes; el elegido es `ridge_var`.
+- **Alcance acordado:** solo esas 4 series, con modelos de ML con variables temporales (no ARIMA, ETS ni GARCH). Código en `src/e_proyecciones/` (`series.py` → `modelos_proyeccion.py` → `validacion.py` → `proyeccion.py` → `graficas.py`). Metodología y números en `src/e_proyecciones/README.md`.
+- **Modelos probados** contra el baseline de repetir el último año, sobre la serie mensual sumada por año:
+  - Ridge con tendencia;
+  - Ridge sobre crecimientos interanuales con los rezagos de las 4 series (la idea del VAR);
+  - gradient boosting con las mismas variables;
+  - el promedio del baseline y del Ridge sobre crecimientos;
+  - en sensibilidad: Random Forest, Extra Trees y 4 variantes de la indicadora de pandemia.
+- **Resultado: ningún modelo le gana claramente al baseline.**
+  - Con todos los cortes (2017–2024), el mejor (el promedio) mejora +2.0 ± 5.1 puntos de MAPE a 5 años (4 cortes).
+  - Con cortes de 2020 en adelante, ninguno le gana en ningún horizonte.
+  - La validación se resume con el corte como unidad, porque las 4 series no son independientes (correlación de errores mercado–whisky: 0.99).
+- **Proyección central:** repetir los últimos 12 meses (noviembre de 2025 a octubre de 2026), con un intervalo conformal al 80% **por serie**. A 5 años: ±17% para el mercado y el whisky, ±12% para el vodka y ±60% para el tequila. La regla para que un modelo reemplace al baseline está en `validacion.elegir_central`.
+- **Escenarios sin intervalo** (Ridge sobre crecimientos, que en la práctica es "crecer al ritmo promedio"). Ritmo 2012–2026 / ritmo desde 2022, 2030 contra 2025: mercado +3.3% / −8.3%; tequila +22.0% / +11.7%; whisky +3.2% / −12.0%; vodka +8.6% / −0.8%.
+- **El VAR no encontró relaciones entre series:** Ridge dejó los rezagos casi en cero. No venderlo como tal en el reporte.
+- **Contrato** `data/proyecciones_2030.parquet`: `serie, anio, escenario (central|larga|reciente), modelo, litros, li_80, ls_80`. Los límites solo vienen en la central.
+- **Dólares** (CSV con sufijo `_venta_usd`): la misma regla da también el baseline como central.
 - **Pruebas:** `tests/test_e_proyecciones.py` (9 casos: la serie, la ausencia de fuga temporal en cada uno de los 5 modelos, el ensamble, el baseline y el contrato). Con B y C pasan las 24.
-- **Indicadora de pandemia:** se probaron 4 variantes (sin indicadora, años completos 2020–2021, 2020 y 2021 por separado, resaca en 2022) con `variantes_pandemia.py`. La actual (mar 2020 – dic 2021) es la mejor o empata; quitarla empeora a los modelos lineales.
-- **Pendiente:** la parte 2 debe decir cuál escenario es el central. Las demás series de la parte 3 (ron, líneas, formatos y marcas) se pueden agregar en `SERIES`, pero ojo: la idea del VAR junta las series de la tabla.
+- **Pendiente:** la parte 2 debe decir cómo leer los escenarios. Las demás series de la parte 3 se pueden agregar en `SERIES`.
 
 ### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)
 

@@ -4,276 +4,160 @@
 .tabla{border-collapse:collapse;font-size:0.82rem;margin:1rem 0}.tabla th,.tabla td{padding:4px 9px;border-bottom:1px solid #e6e6e6;text-align:right}
 .tabla th{color:#666;vertical-align:bottom}.nota{color:#666;font-size:0.9rem}h2{margin-top:2.2rem}</style></head><body>
 <h1>Parte 3: proyecciones a 2030 del mercado, tequila, whisky y vodka (litros)</h1>
-<p>Proyecciones anuales con modelos de aprendizaje de máquina que usan variables temporales (sin ARIMA ni suavizamiento
-exponencial). Se entrenan con los meses de enero de 2012 a octubre de 2026 y se suman por año. La metodología completa
-está en <code>src/e_proyecciones/README.md</code>.</p>
+<p>Se probaron modelos de aprendizaje de máquina con variables temporales (sin ARIMA ni suavizamiento exponencial)
+contra el baseline de repetir el último año, con validación temporal a 1–5 años. La metodología completa está en
+<code>src/e_proyecciones/README.md</code>.</p>
 
 <h2>1. Resumen</h2>
 <ul>
-<li><b>Modelo elegido: Ensamble (baseline + Ridge VAR).</b> Tuvo el menor error promedio a 1, 3 y 5 años:
-MAPE de 3.9%, 8.8% y 11.4%, contra
-4.2%, 9.7% y 13.4% de repetir el último año.</li>
-<li><b>Ningún modelo solo le ganó al baseline a 3 y 5 años.</b> El ensamble (promedio del baseline y del Ridge tipo VAR) se
-agregó después de ver eso, así que su ventaja es optimista.</li>
-<li><b>La ventaja viene de los años antes de la pandemia.</b> Con cortes de 2017 a 2019 el ensamble le gana al baseline en
-93% de los casos; con cortes de 2020 en adelante, en 27%, y en esos cortes sobreestima en
-promedio +3.8%. Desde 2022 el mercado dejó de crecer en litros, y cualquier tendencia aprendida antes
-proyecta de más.</li>
-<li><b>2030 contra 2025</b>, tendencia larga / reciente: mercado +1.6% / -4.2%;
-tequila +11.0% / +5.9%;
-whisky +1.6% / -6.0%;
-vodka +4.3% / -0.4%.
-El intervalo al 80% de 2030 es de ±33%: a 5 años la incertidumbre es más grande que la diferencia entre escenarios.</li>
-<li>Como en los cortes recientes todos los modelos sobreestimaron, la tendencia reciente es la más consistente con lo
-observado; no se pudo validar a 3–5 años (solo hay cortes de 2023 y 2024). Cuál escenario es el central lo decide la parte 2.</li>
+<li><b>Ningún modelo le gana claramente a repetir el último año.</b> El mejor, el promedio del baseline y del Ridge sobre
+crecimientos, mejora a 5 años +2.0 puntos de MAPE en promedio, con una desviación de 5.1
+entre 4 cortes. Esa ventaja sale solo de los cortes de 2017–2019: con cortes de 2020 en adelante
+ningún modelo le gana al baseline en ningún horizonte (la mejor mejora es de -0.6 puntos).</li>
+<li><b>Por qué:</b> el mercado crecía hasta 2019 y desde 2022 cae en litros. Cualquier tendencia aprendida del pasado proyecta
+de más; repetir el último año también se equivoca, pero menos.</li>
+<li><b>Proyección central: repetir los últimos 12 meses</b> (noviembre de 2025 a octubre de 2026), con un intervalo
+conformal al 80% calculado para cada serie con sus propios errores. A 5 años es de
+±17% para el mercado, ±17% para el whisky, ±12% para el vodka y
+±60% para el tequila, que es la serie más difícil (MAPE del baseline a 5 años: 32.0%).
+La regla para cambiar el baseline por un modelo se fijó antes de elegir; en dólares tampoco la cumple ninguno
+(central en dólares: baseline: repetir el último año).</li>
+<li><b>Dos escenarios, sin intervalo</b> (dicen "qué pasa si", no "qué es lo más probable"): crecer al ritmo promedio de
+2012–2026 o al ritmo desde 2022. En 2030: mercado +3.3% / -8.3%,
+tequila +22.0% / +11.7%,
+whisky +3.2% / -12.0%,
+vodka +8.6% / -0.8%, contra 2025.
+El de ritmo largo no es creíble como central: el mercado lleva cuatro años cayendo. El de ritmo reciente casi no se pudo
+validar (2 cortes, y ahí pierde contra el baseline).</li>
+<li><b>Las cuatro series no son cuatro datos independientes:</b> el mercado contiene a las otras tres y sus errores se mueven
+juntos (correlación mercado–whisky: 0.99). La validación se resume con el corte como unidad: 8 cortes a 1 año y
+4 a 5 años.</li>
 </ul>
 
 <h2>2. Proyecciones</h2>
-<p class="nota">Figura 1. Litros anuales reales (2012–2025) y proyectados (2026–2030) con el ensamble (baseline + ridge var),
-en los dos escenarios, con su intervalo conformal al 80%. 2026 suma enero–octubre reales y noviembre–diciembre proyectados.
+<p class="nota">Figura 1. Litros anuales reales (2012–2025), proyección central (repetir los últimos 12 meses) con su
+intervalo conformal al 80% y los dos escenarios. 2026 suma enero–octubre reales y noviembre–diciembre proyectados.
 Cada panel tiene su propia escala.</p>
 <div style="height:760px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="cabad55e-ca61-4553-89f9-fb2fe00ca3cd" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("cabad55e-ca61-4553-89f9-fb2fe00ca3cd")) {                    Plotly.newPlot(                        "cabad55e-ca61-4553-89f9-fb2fe00ca3cd",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21899.559685692282,24537.710428729162,25621.17250297806,27888.190288963466,29967.79200133979],"type":"scatter","xaxis":"x","yaxis":"y"},{"fill":"tonexty","fillcolor":"rgba(37,125,224,0.13)","hoverinfo":"skip","legendgroup":"largai","line":{"width":0},"mode":"lines","name":"Intervalo 80% (tendencia larga)","showlegend":true,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21404.95914091613,19886.990651307722,19340.95558770687,17997.203744528826,16969.89840229712],"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Tendencia larga: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"larga","line":{"color":"#257de0","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Tendencia larga","showlegend":true,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21644.49093929064,22090.296917439402,22260.681918689625,22403.335526136856,22551.061740058016],"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21857.580322445323,24125.12306678856,24864.206580532362,26673.94023636704,28259.44424474512],"type":"scatter","xaxis":"x","yaxis":"y"},{"fill":"tonexty","fillcolor":"rgba(244,114,48,0.13)","hoverinfo":"skip","legendgroup":"recientei","line":{"width":0},"mode":"lines","name":"Intervalo 80% (tendencia reciente)","showlegend":true,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21367.938178763186,19552.602443671458,18769.535825955994,17213.606624495158,16002.51021887981],"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Tendencia reciente: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"reciente","line":{"color":"#f47230","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Tendencia reciente","showlegend":true,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21605.06865602381,21718.861393488485,21603.0001665804,21427.8957052277,21265.51305062725],"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir 2025","showlegend":true,"x":[2025,2027,2028,2029,2030],"y":[22188.069199999998,22188.069199999998,22188.069199999998,22188.069199999998,22188.069199999998],"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#191919","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Real (a\u00f1os completos)","showlegend":true,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw=="},"y":{"dtype":"f8","bdata":"Bd7Jp9NQ0kBXQ+IeHyTSQBKDwMpptdJAwvuqXG8o00ByGMxfE9PTQE9Y4gE5mtRAAfp9\u002fwdi1UCGWWjnbMfVQE7yI377pNdAE16CU+Ys2EDNsbyrlAPXQDQpBd0wLNdAvVKWISnD1kA41sVtBKvVQA=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1340.9810329313664,1528.111302297626,1629.2618963456675,1810.8722913343472,1988.3807532440062],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"fill":"tonexty","fillcolor":"rgba(37,125,224,0.13)","hoverinfo":"skip","legendgroup":"largai","line":{"width":0},"mode":"lines","name":"Intervalo 80% (tendencia larga)","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1314.6060720882151,1238.4829167830583,1229.900074803443,1168.6178717506634,1125.9628125463914],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Tendencia larga: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"larga","line":{"color":"#257de0","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Tendencia larga","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1327.37929255783,1375.696093924353,1415.566786905491,1454.722558810233,1496.2763064807698],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1337.5680824053838,1511.1940559454897,1591.1809471441336,1748.4896925119708,1896.2937361841919],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"fill":"tonexty","fillcolor":"rgba(244,114,48,0.13)","hoverinfo":"skip","legendgroup":"recientei","line":{"width":0},"mode":"lines","name":"Intervalo 80% (tendencia reciente)","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1311.5962429131282,1224.7720564716212,1201.153461151824,1128.360245512226,1073.816584235484],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Tendencia reciente: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"reciente","line":{"color":"#f47230","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Tendencia reciente","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1324.1742343576987,1360.4661890793345,1382.4805611584611,1404.6089344434645,1426.9799096330867],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir 2025","showlegend":false,"x":[2025,2027,2028,2029,2030],"y":[1348.057925,1348.057925,1348.057925,1348.057925,1348.057925],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#191919","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Real (a\u00f1os completos)","showlegend":false,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw=="},"y":{"dtype":"f8","bdata":"AYi7erXChUAQWg9fRh+FQCKOdXH7GYZAGy\u002fdJGZkh0AukKD4cWCIQG8Sg8CKmYlArkfherQui0AXak3zLiaNQOOlm8QAqpBAtvP91KjMk0BwXwfO6SCUQKW9wRemuZVA3SQGgaXelUB88rBQOxCVQA=="},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6648.831111978117,7452.84781861076,7779.865108053974,8468.079304463332,9105.572676383932],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"fill":"tonexty","fillcolor":"rgba(37,125,224,0.13)","hoverinfo":"skip","legendgroup":"largai","line":{"width":0},"mode":"lines","name":"Intervalo 80% (tendencia larga)","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6494.394670988641,6040.282989108841,5872.878203202154,5464.74141879211,5156.223828771227],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"Tendencia larga: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"larga","line":{"color":"#257de0","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Tendencia larga","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6569.187225981704,6709.494012157065,6759.452656609346,6802.636526576814,6852.034063588638],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6625.6208878912585,7276.024736653924,7467.732908384205,7975.0455240652955,8423.145042283042],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"fill":"tonexty","fillcolor":"rgba(244,114,48,0.13)","hoverinfo":"skip","legendgroup":"recientei","line":{"width":0},"mode":"lines","name":"Intervalo 80% (tendencia reciente)","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6473.925927276974,5896.973816558909,5637.255301455383,5146.569844845618,4769.7846938127905],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"Tendencia reciente: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"reciente","line":{"color":"#f47230","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Tendencia reciente","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6547.390801313326,6550.307424898707,6488.259930647175,6406.569191495981,6338.50047696194],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir 2025","showlegend":false,"x":[2025,2027,2028,2029,2030],"y":[6744.095575,6744.095575,6744.095575,6744.095575,6744.095575],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#191919","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Real (a\u00f1os completos)","showlegend":false,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw=="},"y":{"dtype":"f8","bdata":"HGFREac8tUDjUwCMAxO2QEchyaxqubdANxWpMD6NuEDbM0sC2C25QCPb+X4+vblAIGPuWprJukDSkVz+i4O7QGpN845Lkb1AY+5aQu4AvkDPiNLeAJe8QBSuR+EywLxAS+oENJkEvEBRa5p3GFi6QA=="},"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7175.621746187401,8042.326812701729,8439.955105693136,9228.573971742117,9958.648914132484],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"fill":"tonexty","fillcolor":"rgba(37,125,224,0.13)","hoverinfo":"skip","legendgroup":"largai","line":{"width":0},"mode":"lines","name":"Intervalo 80% (tendencia larga)","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7023.141457265597,6518.035926925889,6371.168097107073,5955.514657637241,5639.296358217493],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"Tendencia larga: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"larga","line":{"color":"#257de0","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Tendencia larga","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7096.986660648127,7240.177836301346,7332.96479675227,7413.5624066840965,7493.982422866625],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7167.7203934364325,7943.141394316651,8248.506407295157,8916.565776347115,9510.434960465427],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"fill":"tonexty","fillcolor":"rgba(244,114,48,0.13)","hoverinfo":"skip","legendgroup":"recientei","line":{"width":0},"mode":"lines","name":"Intervalo 80% (tendencia reciente)","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7016.173374414274,6437.649474656869,6226.646968239565,5754.165089798527,5385.485691890064],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"Tendencia reciente: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"reciente","line":{"color":"#f47230","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Tendencia reciente","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7089.566601308319,7150.885261577605,7166.626641139401,7162.917807091526,7156.69696181399],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir 2025","showlegend":false,"x":[2025,2027,2028,2029,2030],"y":[7185.3773,7185.3773,7185.3773,7185.3773,7185.3773],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#191919","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Real (a\u00f1os completos)","showlegend":false,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw=="},"y":{"dtype":"f8","bdata":"UMdjBsYAtUD3kzE+bFC1QCv2l927W7ZAjLlrCU1Rt0COdXEbhbC4QPMf0m+bDbpAuriNBpwku0ADCYofe4+7QAwCK4dCKr1AfT81XpJFvUAPejarflC8QA4tsp1DJb1AH4XrUcTjvEDImLuWYBG8QA=="},"type":"scatter","xaxis":"x4","yaxis":"y4"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.46],"gridcolor":"#e6e6e6","dtick":2},"yaxis":{"anchor":"x","domain":[0.565,1.0],"title":{"text":"miles de litros"},"tickformat":",.0f","gridcolor":"#e6e6e6","rangemode":"tozero"},"xaxis2":{"anchor":"y2","domain":[0.54,1.0],"gridcolor":"#e6e6e6","dtick":2},"yaxis2":{"anchor":"x2","domain":[0.565,1.0],"tickformat":",.0f","gridcolor":"#e6e6e6","rangemode":"tozero"},"xaxis3":{"anchor":"y3","domain":[0.0,0.46],"gridcolor":"#e6e6e6","dtick":2},"yaxis3":{"anchor":"x3","domain":[0.0,0.435],"title":{"text":"miles de litros"},"tickformat":",.0f","gridcolor":"#e6e6e6","rangemode":"tozero"},"xaxis4":{"anchor":"y4","domain":[0.54,1.0],"gridcolor":"#e6e6e6","dtick":2},"yaxis4":{"anchor":"x4","domain":[0.0,0.435],"tickformat":",.0f","gridcolor":"#e6e6e6","rangemode":"tozero"},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Mercado total","x":0.23,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Tequila \u002f mezcal","x":0.77,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Whisky","x":0.23,"xanchor":"center","xref":"paper","y":0.435,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Vodka","x":0.77,"xanchor":"center","xref":"paper","y":0.435,"yanchor":"bottom","yref":"paper"}],"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"legend":{"orientation":"h","y":-0.08},"margin":{"l":60,"r":20,"t":50,"b":40},"height":760,"hovermode":"x unified"},                        {"responsive": true}                    )                };            </script>        </div>
-<p class="nota">Tabla 1. Proyección del modelo elegido en 2026, 2027 y 2030.</p>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="1b957bd3-9426-4ddf-9491-cd3c268be17d" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("1b957bd3-9426-4ddf-9491-cd3c268be17d")) {                    Plotly.newPlot(                        "1b957bd3-9426-4ddf-9491-cd3c268be17d",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21907.07503385557,23950.16802165402,24761.90638535307,25317.92516946003,25317.92516946003],"type":"scatter","xaxis":"x","yaxis":"y"},{"fill":"tonexty","fillcolor":"rgba(102,102,102,0.15)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Intervalo 80% de la central","showlegend":true,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21271.255064625875,19437.378585868846,18800.18750524893,18387.307803311083,18387.307803311083],"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Central: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Central: repetir los \u00faltimos 12 meses","showlegend":true,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21576.10908,21576.10908,21576.10908,21576.10908,21576.10908],"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Escenario: ritmo 2012\u20132026: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","dash":"dash","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Escenario: ritmo 2012\u20132026","showlegend":true,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21712.872798581287,21992.5246348788,22333.294637379247,22618.601852273718,22914.05428011604],"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Escenario: ritmo desde 2022: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"dash","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Escenario: ritmo desde 2022","showlegend":true,"x":[2025,2026,2027,2028,2029,2030],"y":[22188.069199999998,21634.028232047625,21249.653586976972,21017.931133160804,20667.7222104554,20342.9569012545],"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#191919","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Real (a\u00f1os completos)","showlegend":true,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw=="},"y":{"dtype":"f8","bdata":"Bd7Jp9NQ0kBXQ+IeHyTSQBKDwMpptdJAwvuqXG8o00ByGMxfE9PTQE9Y4gE5mtRAAfp9\u002fwdi1UCGWWjnbMfVQE7yI377pNdAE16CU+Ys2EDNsbyrlAPXQDQpBd0wLNdAvVKWISnD1kA41sVtBKvVQA=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1355.7718145014462,1790.5863024863806,1920.1393625223727,2038.8491265763234,2106.896464717213],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"fill":"tonexty","fillcolor":"rgba(102,102,102,0.15)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Intervalo 80% de la central","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1286.3362206651013,970.2437840131844,904.7808006208298,852.1009264887983,824.5802576538769],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Central: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Central: repetir los \u00faltimos 12 meses","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1318.06875,1318.06875,1318.06875,1318.06875,1318.06875],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Escenario: ritmo 2012\u20132026: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","dash":"dash","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Escenario: ritmo 2012\u20132026","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1336.6898351156594,1403.3342628487053,1483.0756488109823,1561.387192620466,1644.4946879615393],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Escenario: ritmo desde 2022: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"dash","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Escenario: ritmo desde 2022","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1348.057925,1330.2797187153972,1372.8744531586692,1416.903197316922,1461.1599438869287,1505.9018942661737],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#191919","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Real (a\u00f1os completos)","showlegend":false,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw=="},"y":{"dtype":"f8","bdata":"AYi7erXChUAQWg9fRh+FQCKOdXH7GYZAGy\u002fdJGZkh0AukKD4cWCIQG8Sg8CKmYlArkfherQui0AXak3zLiaNQOOlm8QAqpBAtvP91KjMk0BwXwfO6SCUQKW9wRemuZVA3SQGgaXelUB88rBQOxCVQA=="},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6639.036426189059,7228.554439843369,7522.950327918756,7633.9023625319,7633.9023625319],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"fill":"tonexty","fillcolor":"rgba(102,102,102,0.15)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Intervalo 80% de la central","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6465.024078998505,5933.148910634659,5700.966779091458,5618.108257543332,5618.108257543332],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"Central: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Central: repetir los \u00faltimos 12 meses","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6548.8999,6548.8999,6548.8999,6548.8999,6548.8999],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"Escenario: ritmo 2012\u20132026: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","dash":"dash","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Escenario: ritmo 2012\u20132026","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6589.474551963408,6674.89244931413,6774.809738218693,6861.177478153626,6959.972552177274],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"Escenario: ritmo desde 2022: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"dash","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Escenario: ritmo desde 2022","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[6744.095575,6545.881702626653,6356.5192747974115,6232.424286294349,6069.042807991962,5932.905378923879],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#191919","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Real (a\u00f1os completos)","showlegend":false,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw=="},"y":{"dtype":"f8","bdata":"HGFREac8tUDjUwCMAxO2QEchyaxqubdANxWpMD6NuEDbM0sC2C25QCPb+X4+vblAIGPuWprJukDSkVz+i4O7QGpN845Lkb1AY+5aQu4AvkDPiNLeAJe8QBSuR+EywLxAS+oENJkEvEBRa5p3GFi6QA=="},"type":"scatter","xaxis":"x3","yaxis":"y3"},{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7135.530116738486,7593.159176788702,7910.795406180301,7939.733409799439,7939.733409799439],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"fill":"tonexty","fillcolor":"rgba(102,102,102,0.15)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Intervalo 80% de la central","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7001.677397638207,6576.7617326932295,6312.689955947797,6289.682049338962,6289.682049338962],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"Central: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Central: repetir los \u00faltimos 12 meses","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7066.710599999999,7066.710599999999,7066.710599999999,7066.710599999999,7066.710599999999],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"Escenario: ritmo 2012\u20132026: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","dash":"dash","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Escenario: ritmo 2012\u20132026","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7127.262721296254,7294.978372602693,7480.552293504538,7641.747513368194,7802.5875457332495],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"Escenario: ritmo desde 2022: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"dash","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Escenario: ritmo desde 2022","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[7185.3773,7112.422602616637,7116.393223155211,7147.875982278803,7140.458314183052,7128.016623627981],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#191919","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Real (a\u00f1os completos)","showlegend":false,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw=="},"y":{"dtype":"f8","bdata":"UMdjBsYAtUD3kzE+bFC1QCv2l927W7ZAjLlrCU1Rt0COdXEbhbC4QPMf0m+bDbpAuriNBpwku0ADCYofe4+7QAwCK4dCKr1AfT81XpJFvUAPejarflC8QA4tsp1DJb1AH4XrUcTjvEDImLuWYBG8QA=="},"type":"scatter","xaxis":"x4","yaxis":"y4"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.46],"gridcolor":"#e6e6e6","dtick":2},"yaxis":{"anchor":"x","domain":[0.565,1.0],"title":{"text":"miles de litros"},"tickformat":",.0f","gridcolor":"#e6e6e6","rangemode":"tozero"},"xaxis2":{"anchor":"y2","domain":[0.54,1.0],"gridcolor":"#e6e6e6","dtick":2},"yaxis2":{"anchor":"x2","domain":[0.565,1.0],"tickformat":",.0f","gridcolor":"#e6e6e6","rangemode":"tozero"},"xaxis3":{"anchor":"y3","domain":[0.0,0.46],"gridcolor":"#e6e6e6","dtick":2},"yaxis3":{"anchor":"x3","domain":[0.0,0.435],"title":{"text":"miles de litros"},"tickformat":",.0f","gridcolor":"#e6e6e6","rangemode":"tozero"},"xaxis4":{"anchor":"y4","domain":[0.54,1.0],"gridcolor":"#e6e6e6","dtick":2},"yaxis4":{"anchor":"x4","domain":[0.0,0.435],"tickformat":",.0f","gridcolor":"#e6e6e6","rangemode":"tozero"},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Mercado total","x":0.23,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Tequila \u002f mezcal","x":0.77,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Whisky","x":0.23,"xanchor":"center","xref":"paper","y":0.435,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Vodka","x":0.77,"xanchor":"center","xref":"paper","y":0.435,"yanchor":"bottom","yref":"paper"}],"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"legend":{"orientation":"h","y":-0.08},"margin":{"l":60,"r":20,"t":50,"b":40},"height":760,"hovermode":"x unified"},                        {"responsive": true}                    )                };            </script>        </div>
+<p class="nota">Tabla 1. Proyección central y escenarios (miles de litros).</p>
 <table class="dataframe tabla">
   <thead>
     <tr style="text-align: right;">
       <th>Serie</th>
-      <th>Escenario</th>
-      <th>Año</th>
-      <th>Miles de litros</th>
-      <th>Límite inf. 80%</th>
-      <th>Límite sup. 80%</th>
-      <th>Cambio contra 2025 (%)</th>
+      <th>2025 real</th>
+      <th>Central 2026</th>
+      <th>Central 2027</th>
+      <th>Central 2030</th>
+      <th>2030: límite inf. 80%</th>
+      <th>2030: límite sup. 80%</th>
+      <th>Escenario ritmo 2012–2026, 2030</th>
+      <th>Escenario ritmo desde 2022, 2030</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>mercado</td>
-      <td>larga</td>
-      <td>2026</td>
-      <td>21,644.5</td>
-      <td>21,405.0</td>
-      <td>21,899.6</td>
-      <td>-2.4</td>
+      <td>Mercado total</td>
+      <td>22,188.1</td>
+      <td>21,576.1</td>
+      <td>21,576.1</td>
+      <td>21,576.1</td>
+      <td>18,387.3</td>
+      <td>25,317.9</td>
+      <td>22,914.1</td>
+      <td>20,343.0</td>
     </tr>
     <tr>
-      <td>mercado</td>
-      <td>larga</td>
-      <td>2027</td>
-      <td>22,090.3</td>
-      <td>19,887.0</td>
-      <td>24,537.7</td>
-      <td>-0.4</td>
+      <td>Tequila / mezcal</td>
+      <td>1,348.1</td>
+      <td>1,318.1</td>
+      <td>1,318.1</td>
+      <td>1,318.1</td>
+      <td>824.6</td>
+      <td>2,106.9</td>
+      <td>1,644.5</td>
+      <td>1,505.9</td>
     </tr>
     <tr>
-      <td>mercado</td>
-      <td>larga</td>
-      <td>2030</td>
-      <td>22,551.1</td>
-      <td>16,969.9</td>
-      <td>29,967.8</td>
-      <td>1.6</td>
+      <td>Whisky</td>
+      <td>6,744.1</td>
+      <td>6,548.9</td>
+      <td>6,548.9</td>
+      <td>6,548.9</td>
+      <td>5,618.1</td>
+      <td>7,633.9</td>
+      <td>6,960.0</td>
+      <td>5,932.9</td>
     </tr>
     <tr>
-      <td>mercado</td>
-      <td>reciente</td>
-      <td>2026</td>
-      <td>21,605.1</td>
-      <td>21,367.9</td>
-      <td>21,857.6</td>
-      <td>-2.6</td>
+      <td>Vodka</td>
+      <td>7,185.4</td>
+      <td>7,066.7</td>
+      <td>7,066.7</td>
+      <td>7,066.7</td>
+      <td>6,289.7</td>
+      <td>7,939.7</td>
+      <td>7,802.6</td>
+      <td>7,128.0</td>
+    </tr>
+  </tbody>
+</table>
+<p class="nota">Tabla 2. 2030 contra 2025 (%).</p>
+<table class="dataframe tabla">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Serie</th>
+      <th>Central</th>
+      <th>Límite inf. 80%</th>
+      <th>Límite sup. 80%</th>
+      <th>Ritmo 2012–2026</th>
+      <th>Ritmo desde 2022</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mercado total</td>
+      <td>-2.8</td>
+      <td>-17.1</td>
+      <td>14.1</td>
+      <td>3.3</td>
+      <td>-8.3</td>
     </tr>
     <tr>
-      <td>mercado</td>
-      <td>reciente</td>
-      <td>2027</td>
-      <td>21,718.9</td>
-      <td>19,552.6</td>
-      <td>24,125.1</td>
-      <td>-2.1</td>
+      <td>Tequila / mezcal</td>
+      <td>-2.2</td>
+      <td>-38.8</td>
+      <td>56.3</td>
+      <td>22.0</td>
+      <td>11.7</td>
     </tr>
     <tr>
-      <td>mercado</td>
-      <td>reciente</td>
-      <td>2030</td>
-      <td>21,265.5</td>
-      <td>16,002.5</td>
-      <td>28,259.4</td>
-      <td>-4.2</td>
-    </tr>
-    <tr>
-      <td>tequila</td>
-      <td>larga</td>
-      <td>2026</td>
-      <td>1,327.4</td>
-      <td>1,314.6</td>
-      <td>1,341.0</td>
-      <td>-1.5</td>
-    </tr>
-    <tr>
-      <td>tequila</td>
-      <td>larga</td>
-      <td>2027</td>
-      <td>1,375.7</td>
-      <td>1,238.5</td>
-      <td>1,528.1</td>
-      <td>2.1</td>
-    </tr>
-    <tr>
-      <td>tequila</td>
-      <td>larga</td>
-      <td>2030</td>
-      <td>1,496.3</td>
-      <td>1,126.0</td>
-      <td>1,988.4</td>
-      <td>11.0</td>
-    </tr>
-    <tr>
-      <td>tequila</td>
-      <td>reciente</td>
-      <td>2026</td>
-      <td>1,324.2</td>
-      <td>1,311.6</td>
-      <td>1,337.6</td>
-      <td>-1.8</td>
-    </tr>
-    <tr>
-      <td>tequila</td>
-      <td>reciente</td>
-      <td>2027</td>
-      <td>1,360.5</td>
-      <td>1,224.8</td>
-      <td>1,511.2</td>
-      <td>0.9</td>
-    </tr>
-    <tr>
-      <td>tequila</td>
-      <td>reciente</td>
-      <td>2030</td>
-      <td>1,427.0</td>
-      <td>1,073.8</td>
-      <td>1,896.3</td>
-      <td>5.9</td>
-    </tr>
-    <tr>
-      <td>vodka</td>
-      <td>larga</td>
-      <td>2026</td>
-      <td>7,097.0</td>
-      <td>7,023.1</td>
-      <td>7,175.6</td>
-      <td>-1.2</td>
-    </tr>
-    <tr>
-      <td>vodka</td>
-      <td>larga</td>
-      <td>2027</td>
-      <td>7,240.2</td>
-      <td>6,518.0</td>
-      <td>8,042.3</td>
-      <td>0.8</td>
-    </tr>
-    <tr>
-      <td>vodka</td>
-      <td>larga</td>
-      <td>2030</td>
-      <td>7,494.0</td>
-      <td>5,639.3</td>
-      <td>9,958.6</td>
-      <td>4.3</td>
-    </tr>
-    <tr>
-      <td>vodka</td>
-      <td>reciente</td>
-      <td>2026</td>
-      <td>7,089.6</td>
-      <td>7,016.2</td>
-      <td>7,167.7</td>
-      <td>-1.3</td>
-    </tr>
-    <tr>
-      <td>vodka</td>
-      <td>reciente</td>
-      <td>2027</td>
-      <td>7,150.9</td>
-      <td>6,437.6</td>
-      <td>7,943.1</td>
-      <td>-0.5</td>
-    </tr>
-    <tr>
-      <td>vodka</td>
-      <td>reciente</td>
-      <td>2030</td>
-      <td>7,156.7</td>
-      <td>5,385.5</td>
-      <td>9,510.4</td>
-      <td>-0.4</td>
-    </tr>
-    <tr>
-      <td>whisky</td>
-      <td>larga</td>
-      <td>2026</td>
-      <td>6,569.2</td>
-      <td>6,494.4</td>
-      <td>6,648.8</td>
-      <td>-2.6</td>
-    </tr>
-    <tr>
-      <td>whisky</td>
-      <td>larga</td>
-      <td>2027</td>
-      <td>6,709.5</td>
-      <td>6,040.3</td>
-      <td>7,452.8</td>
-      <td>-0.5</td>
-    </tr>
-    <tr>
-      <td>whisky</td>
-      <td>larga</td>
-      <td>2030</td>
-      <td>6,852.0</td>
-      <td>5,156.2</td>
-      <td>9,105.6</td>
-      <td>1.6</td>
-    </tr>
-    <tr>
-      <td>whisky</td>
-      <td>reciente</td>
-      <td>2026</td>
-      <td>6,547.4</td>
-      <td>6,473.9</td>
-      <td>6,625.6</td>
+      <td>Whisky</td>
       <td>-2.9</td>
+      <td>-16.7</td>
+      <td>13.2</td>
+      <td>3.2</td>
+      <td>-12.0</td>
     </tr>
     <tr>
-      <td>whisky</td>
-      <td>reciente</td>
-      <td>2027</td>
-      <td>6,550.3</td>
-      <td>5,897.0</td>
-      <td>7,276.0</td>
-      <td>-2.9</td>
-    </tr>
-    <tr>
-      <td>whisky</td>
-      <td>reciente</td>
-      <td>2030</td>
-      <td>6,338.5</td>
-      <td>4,769.8</td>
-      <td>8,423.1</td>
-      <td>-6.0</td>
+      <td>Vodka</td>
+      <td>-1.7</td>
+      <td>-12.5</td>
+      <td>10.5</td>
+      <td>8.6</td>
+      <td>-0.8</td>
     </tr>
   </tbody>
 </table>
 
 <h2>3. Validación</h2>
 <p>Origen móvil anual: para cada año de corte T se entrena con los meses hasta diciembre de T y se proyectan los años
-T+1 a T+5 ya conocidos (hasta 2025). Cortes de la tendencia larga: 2017 a 2024
-(n por horizonte, juntando las 4 series: 1 año(s): 32, 2 año(s): 28, 3 año(s): 24, 4 año(s): 20, 5 año(s): 16).
-Cortes de la tendencia reciente: 2023 y 2024. El error es el del total anual.</p>
-<div style="height:380px; width:100%;">                            <div id="3a4a67ac-ec2f-4fc0-a823-29a2459e8d3e" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("3a4a67ac-ec2f-4fc0-a823-29a2459e8d3e")) {                    Plotly.newPlot(                        "3a4a67ac-ec2f-4fc0-a823-29a2459e8d3e",                        [{"hovertemplate":"Baseline: repetir el \u00faltimo a\u00f1o: %{y:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#666666","dash":"dot","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Baseline: repetir el \u00faltimo a\u00f1o","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"hlWkaZWtEEBznc9k5UEdQGSHbARrXCNATs68MJ5kKECKi3heBb4qQA=="},"type":"scatter"},{"hovertemplate":"Ridge con tendencia: %{y:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#00b894","dash":"solid","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Ridge con tendencia","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"erewlc+vFEBnGEkjQZggQM\u002fjnRCyOyZAz1CQG01YLUD4iv84vSYxQA=="},"type":"scatter"},{"hovertemplate":"Ridge tipo VAR (crecimientos): %{y:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f2a600","dash":"solid","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Ridge tipo VAR (crecimientos)","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"eaUi+hhdEECC+059xqkdQEQSef0F6iNAnfa5bBqVKkAC6nzDWVEwQA=="},"type":"scatter"},{"hovertemplate":"Gradient boosting tipo VAR: %{y:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ee7fac","dash":"solid","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Gradient boosting tipo VAR","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"QQ1BmHLVEECWBeEVCNkgQC8Zy9YdPShAWny+b3YTLkCyV4un764wQA=="},"type":"scatter"},{"hovertemplate":"Ensamble (baseline + Ridge VAR): %{y:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","dash":"solid","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Ensamble (baseline + Ridge VAR)","x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"MoYQqGLpDkCaHGFTM6EaQLl4RANfiCFAY7ej+tLgJECkyUPD37cmQA=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Error del total anual por horizonte (MAPE, las 4 series juntas)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"xaxis":{"title":{"text":"a\u00f1os adelante"},"dtick":1,"gridcolor":"#e6e6e6"},"yaxis":{"title":{"text":"MAPE (%)"},"rangemode":"tozero","gridcolor":"#e6e6e6"},"legend":{"orientation":"h","y":-0.25},"margin":{"l":60,"r":20,"t":50,"b":40},"height":380,"hovermode":"x unified"},                        {"responsive": true}                    )                };            </script>        </div>
-<p class="nota">Tabla 2. MAPE (%) del total anual, las 4 series juntas.</p>
+T+1 a T+5 ya conocidos (hasta 2025). Cortes: 2017 a 2024 (escenario de ritmo reciente: 2023 y 2024). El error es el del
+total anual.</p>
+<p class="nota">Figura 2. Mejora contra el baseline (APE del baseline − APE del modelo, promedio de las 4 series en cada
+corte, promediado entre cortes). Arriba de cero, el modelo se equivoca menos que repetir el último año.</p>
+<div style="height:400px; width:100%;">                            <div id="9d58df2c-3a8c-4640-97b3-962176df64fd" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("9d58df2c-3a8c-4640-97b3-962176df64fd")) {                    Plotly.newPlot(                        "9d58df2c-3a8c-4640-97b3-962176df64fd",                        [{"hovertemplate":"Ridge con tendencia: %{y:+.1f} pts\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"ridge_tendencia","line":{"color":"#00b894","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Ridge con tendencia","showlegend":true,"x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"0ocxsOgI8L\u002fbmhQO53Tvv1jjimE4+va\u002fAwpOq7vOA8CaKRpO1D0OwA=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Ridge sobre crecimientos (idea de VAR): %{y:+.1f} pts\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"ridge_var","line":{"color":"#f2a600","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Ridge sobre crecimientos (idea de VAR)","showlegend":true,"x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"TwNs4BsftD9sg9cfRvi5v9RbkSFfs9G\u002fg0Lp3+GD8b\u002frIQWiuJIHwA=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Gradient boosting sobre crecimientos: %{y:+.1f} pts\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"gbm_var","line":{"color":"#ee7fac","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Gradient boosting sobre crecimientos","showlegend":true,"x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"mt1bTpfuo7\u002fftskbq8DxvzFHeknLggPAMrgG\u002fGC7BsBtj3jCZ38KwA=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Promedio baseline + Ridge crecimientos: %{y:+.1f} pts\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"ensamble","line":{"color":"#257de0","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Promedio baseline + Ridge crecimientos","showlegend":true,"x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"wSbBWUGO0z\u002fLBnSLkAXlP7XqgBLAQO0\u002fWLfIsFke\u002fD+aB9NslhgAQA=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hovertemplate":"Ridge con tendencia: %{y:+.1f} pts\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"ridge_tendencia","line":{"color":"#00b894","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Ridge con tendencia","showlegend":false,"x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"ZaXdGdQ1B8BuaSLGLxIVwJsKHTnStx3A77p13a9vI8BtxRCBPogkwA=="},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Ridge sobre crecimientos (idea de VAR): %{y:+.1f} pts\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"ridge_var","line":{"color":"#f2a600","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Ridge sobre crecimientos (idea de VAR)","showlegend":false,"x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"alNbwQ0G+L\u002fNMhZqjaUQwMtxkbn4MBnAwzX8nt90H8BR2ROPT0khwA=="},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Gradient boosting sobre crecimientos: %{y:+.1f} pts\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"gbm_var","line":{"color":"#ee7fac","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Gradient boosting sobre crecimientos","showlegend":false,"x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"YoK6w7R0AMBoMmE+VmAXwDRXhmKoSCTApBnYKUJuKMAJu16U+fwkwA=="},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"Promedio baseline + Ridge crecimientos: %{y:+.1f} pts\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"ensamble","line":{"color":"#257de0","width":2},"marker":{"size":8},"mode":"lines+markers","name":"Promedio baseline + Ridge crecimientos","showlegend":false,"x":{"dtype":"i1","bdata":"AQIDBAU="},"y":{"dtype":"f8","bdata":"UzBYT6Ya47+f+ypPasP5v3TDeAN0BQbAVKARE7F0CcBM2ROPT0kRwA=="},"type":"scatter","xaxis":"x2","yaxis":"y2"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.45],"title":{"text":"a\u00f1os adelante"},"dtick":1,"gridcolor":"#e6e6e6"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"puntos de MAPE (+ = mejor que el baseline)"},"gridcolor":"#e6e6e6"},"xaxis2":{"anchor":"y2","domain":[0.55,1.0],"title":{"text":"a\u00f1os adelante"},"dtick":1,"gridcolor":"#e6e6e6"},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"matches":"y","showticklabels":false},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Todos los cortes (2017\u20132024)","x":0.225,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Cortes de 2020 en adelante","x":0.775,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"shapes":[{"line":{"color":"#666666","width":1},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"},{"line":{"color":"#666666","width":1},"type":"line","x0":0,"x1":1,"xref":"x2 domain","y0":0,"y1":0,"yref":"y2"}],"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"legend":{"orientation":"h","y":-0.3},"margin":{"l":60,"r":20,"t":50,"b":40},"height":400,"hovermode":"x unified"},                        {"responsive": true}                    )                };            </script>        </div>
+<p class="nota">Tabla 3. MAPE (%) del total anual, las 4 series juntas.</p>
 <table class="dataframe tabla">
   <thead>
     <tr style="text-align: right;">
@@ -281,9 +165,9 @@ Cortes de la tendencia reciente: 2023 y 2024. El error es el del total anual.</p
       <th>Años adelante</th>
       <th>Baseline: repetir el último año</th>
       <th>Ridge con tendencia</th>
-      <th>Ridge tipo VAR (crecimientos)</th>
-      <th>Gradient boosting tipo VAR</th>
-      <th>Ensamble (baseline + Ridge VAR)</th>
+      <th>Ridge sobre crecimientos (idea de VAR)</th>
+      <th>Gradient boosting sobre crecimientos</th>
+      <th>Promedio baseline + Ridge crecimientos</th>
     </tr>
   </thead>
   <tbody>
@@ -352,131 +236,172 @@ Cortes de la tendencia reciente: 2023 y 2024. El error es el del total anual.</p
     </tr>
   </tbody>
 </table>
-<p class="nota">Tabla 3. ¿En qué cortes gana el modelo elegido? Sesgo = error medio con signo (positivo: proyectó de más).</p>
+<p class="nota">Tabla 4. Mejora contra el baseline en puntos de MAPE: promedio ± desviación estándar entre cortes (número de cortes).</p>
 <table class="dataframe tabla">
   <thead>
     <tr style="text-align: right;">
-      <th>Año de corte</th>
-      <th>Casos (serie × horizonte)</th>
-      <th>% de casos en que ensamble le gana al baseline</th>
-      <th>Sesgo medio de ensamble (%)</th>
-      <th>Sesgo medio del baseline (%)</th>
+      <th>Cortes</th>
+      <th>Años adelante</th>
+      <th>Ridge con tendencia</th>
+      <th>Ridge sobre crecimientos (idea de VAR)</th>
+      <th>Gradient boosting sobre crecimientos</th>
+      <th>Promedio baseline + Ridge crecimientos</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>2017</td>
-      <td>20</td>
-      <td>100.0</td>
-      <td>-6.5</td>
-      <td>-12.3</td>
+      <td>cortes de 2020 en adelante</td>
+      <td>1</td>
+      <td>-2.9 ± 2.2 (5)</td>
+      <td>-1.5 ± 2.6 (5)</td>
+      <td>-2.1 ± 2.8 (5)</td>
+      <td>-0.6 ± 1.4 (5)</td>
     </tr>
     <tr>
-      <td>2018</td>
-      <td>20</td>
-      <td>95.0</td>
-      <td>-5.7</td>
-      <td>-11.3</td>
+      <td>cortes de 2020 en adelante</td>
+      <td>2</td>
+      <td>-5.3 ± 1.6 (4)</td>
+      <td>-4.2 ± 3.5 (4)</td>
+      <td>-5.8 ± 4.4 (4)</td>
+      <td>-1.6 ± 1.9 (4)</td>
     </tr>
     <tr>
-      <td>2019</td>
-      <td>20</td>
-      <td>85.0</td>
-      <td>-5.5</td>
-      <td>-10.8</td>
+      <td>cortes de 2020 en adelante</td>
+      <td>3</td>
+      <td>-7.4 ± 2.2 (3)</td>
+      <td>-6.3 ± 5.0 (3)</td>
+      <td>-10.1 ± 5.7 (3)</td>
+      <td>-2.8 ± 1.9 (3)</td>
     </tr>
     <tr>
-      <td>2020</td>
-      <td>20</td>
-      <td>35.0</td>
-      <td>0.7</td>
-      <td>-2.8</td>
-    </tr>
-    <tr>
-      <td>2021</td>
-      <td>16</td>
-      <td>37.5</td>
-      <td>5.0</td>
-      <td>2.6</td>
-    </tr>
-    <tr>
-      <td>2022</td>
-      <td>12</td>
-      <td>25.0</td>
-      <td>4.1</td>
-      <td>-0.6</td>
-    </tr>
-    <tr>
-      <td>2023</td>
-      <td>8</td>
-      <td>0.0</td>
-      <td>6.9</td>
-      <td>3.5</td>
-    </tr>
-    <tr>
-      <td>2024</td>
+      <td>cortes de 2020 en adelante</td>
       <td>4</td>
-      <td>0.0</td>
-      <td>6.7</td>
-      <td>4.5</td>
+      <td>-9.7 ± 2.7 (2)</td>
+      <td>-7.9 ± 1.9 (2)</td>
+      <td>-12.2 ± 5.5 (2)</td>
+      <td>-3.2 ± 0.1 (2)</td>
+    </tr>
+    <tr>
+      <td>cortes de 2020 en adelante</td>
+      <td>5</td>
+      <td>-10.3 ± — (1)</td>
+      <td>-8.6 ± — (1)</td>
+      <td>-10.5 ± — (1)</td>
+      <td>-4.3 ± — (1)</td>
+    </tr>
+    <tr>
+      <td>todos los cortes</td>
+      <td>1</td>
+      <td>-1.0 ± 3.2 (8)</td>
+      <td>+0.1 ± 3.0 (8)</td>
+      <td>-0.0 ± 3.6 (8)</td>
+      <td>+0.3 ± 1.6 (8)</td>
+    </tr>
+    <tr>
+      <td>todos los cortes</td>
+      <td>2</td>
+      <td>-1.0 ± 5.5 (7)</td>
+      <td>-0.1 ± 5.7 (7)</td>
+      <td>-1.1 ± 6.7 (7)</td>
+      <td>+0.7 ± 3.2 (7)</td>
+    </tr>
+    <tr>
+      <td>todos los cortes</td>
+      <td>3</td>
+      <td>-1.4 ± 7.5 (6)</td>
+      <td>-0.3 ± 7.9 (6)</td>
+      <td>-2.4 ± 9.9 (6)</td>
+      <td>+0.9 ± 4.3 (6)</td>
+    </tr>
+    <tr>
+      <td>todos los cortes</td>
+      <td>4</td>
+      <td>-2.5 ± 7.7 (5)</td>
+      <td>-1.1 ± 7.4 (5)</td>
+      <td>-2.8 ± 10.0 (5)</td>
+      <td>+1.8 ± 4.7 (5)</td>
+    </tr>
+    <tr>
+      <td>todos los cortes</td>
+      <td>5</td>
+      <td>-3.8 ± 5.9 (4)</td>
+      <td>-2.9 ± 4.9 (4)</td>
+      <td>-3.3 ± 6.3 (4)</td>
+      <td>+2.0 ± 5.1 (4)</td>
     </tr>
   </tbody>
 </table>
 
-<h2>4. Intervalos conformales</h2>
-<p>Con los errores de validación del modelo elegido, e = |log(real / proyectado)|, se toma por horizonte el cuantil de orden
-⌈(n+1)·0.8⌉/n (notebook 18 del curso). El intervalo es proyectado × [e<sup>−q</sup>, e<sup>q</sup>], y q no baja con el
-horizonte. 2027 usa el horizonte 2 porque el último año completo es 2025. Es aproximado: con tendencia y quiebres los
-errores no son intercambiables.</p>
-<p class="nota">Tabla 4. Cuantiles conformales al 80%.</p>
+<h2>4. Intervalos conformales por serie</h2>
+<p>Para cada serie y horizonte se usan los errores del baseline en esa serie, e = |log(real / proyectado)|, uno por corte,
+y se toma el cuantil de orden ⌈(n+1)·0.8⌉/n (notebook 18 del curso). Con 5 cortes (4 años adelante) o 4 cortes (5 años)
+eso es el error máximo observado. El intervalo es proyectado × [e<sup>−q</sup>, e<sup>q</sup>] y q no baja con el horizonte. 2027 usa el
+horizonte 2 porque el último año completo es 2025. Es aproximado: con un cambio de tendencia los errores pasados no son
+intercambiables con los futuros, y con 4 cortes el intervalo es poco preciso.</p>
+<p class="nota">Tabla 5. Ancho del intervalo al 80% por serie.</p>
 <table class="dataframe tabla">
   <thead>
     <tr style="text-align: right;">
       <th>Años adelante</th>
-      <th>Errores usados (n)</th>
-      <th>q (log)</th>
-      <th>± % del intervalo</th>
+      <th>Cortes (n)</th>
+      <th>Mercado total (±%)</th>
+      <th>Tequila / mezcal (±%)</th>
+      <th>Whisky (±%)</th>
+      <th>Vodka (±%)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>1</td>
-      <td>32</td>
-      <td>0.063</td>
-      <td>6.486</td>
+      <td>8</td>
+      <td>8.6</td>
+      <td>18.8</td>
+      <td>7.5</td>
+      <td>5.8</td>
     </tr>
     <tr>
       <td>2</td>
-      <td>28</td>
-      <td>0.105</td>
-      <td>11.079</td>
+      <td>7</td>
+      <td>11.0</td>
+      <td>35.8</td>
+      <td>10.4</td>
+      <td>7.4</td>
     </tr>
     <tr>
       <td>3</td>
-      <td>24</td>
-      <td>0.141</td>
-      <td>15.096</td>
+      <td>6</td>
+      <td>14.8</td>
+      <td>45.7</td>
+      <td>14.9</td>
+      <td>11.9</td>
     </tr>
     <tr>
       <td>4</td>
-      <td>20</td>
-      <td>0.219</td>
-      <td>24.482</td>
+      <td>5</td>
+      <td>17.3</td>
+      <td>54.7</td>
+      <td>16.6</td>
+      <td>12.4</td>
     </tr>
     <tr>
       <td>5</td>
-      <td>16</td>
-      <td>0.284</td>
-      <td>32.889</td>
+      <td>4</td>
+      <td>17.3</td>
+      <td>59.8</td>
+      <td>16.6</td>
+      <td>12.4</td>
     </tr>
   </tbody>
 </table>
 
-<h2>5. La idea del VAR: qué serie empuja a cuál</h2>
-<p>En el Ridge tipo VAR, el crecimiento interanual de cada serie se explica con el crecimiento de hace 12 meses de las
-cuatro series, más el cambio por la pandemia y por días hábiles. Coeficientes con todos los datos (variables
-estandarizadas, así que se comparan entre sí dentro de una ecuación; no son efectos causales).</p>
-<p class="nota">Tabla 5. Coeficientes del Ridge tipo VAR, escenario de tendencia larga.</p>
+<h2>5. El modelo sobre crecimientos: la idea del VAR y lo que quedó</h2>
+<p>El crecimiento interanual de cada serie se explica con el crecimiento de hace 12 meses de las cuatro series (como un VAR
+en el rezago estacional), más el cambio por pandemia y por días hábiles, estimado con Ridge. La validación interna eligió alfas
+de 31.6228 a 100 y dejó los rezagos casi en cero (el más grande mide
+0.022 en unidades estandarizadas). <b>En la práctica el modelo es "crecer al ritmo promedio
+de la historia" más pandemia y calendario</b>, y el promedio con el baseline es "crecer a la mitad de ese ritmo". Con 14 años,
+el crecimiento de una categoría no anticipa el de otra. Por eso este modelo solo se usa para los escenarios.</p>
+<p class="nota">Tabla 6. Coeficientes del Ridge sobre crecimientos (variables estandarizadas; no son efectos causales).</p>
 <table class="dataframe tabla">
   <thead>
     <tr style="text-align: right;">
@@ -538,9 +463,4 @@ estandarizadas, así que se comparan entre sí dentro de una ecuación; no son e
     </tr>
   </tbody>
 </table>
-<p><b>Lectura:</b> la validación interna eligió alfas de 31.6228 a 100, una penalización
-fuerte. El rezago más grande mide 0.022 en valor absoluto, contra
-0.011–0.021 del cambio por pandemia. Con 14 años de
-datos, el crecimiento de un año casi no anticipa el del siguiente: el modelo queda en un crecimiento medio (el intercepto)
-más la pandemia y el calendario. Por eso el ensamble, que amortigua ese crecimiento medio a la mitad, valida mejor.</p>
 </body></html>

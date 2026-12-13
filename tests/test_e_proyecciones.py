@@ -47,11 +47,14 @@ def test_ensamble_es_promedio(tabla):
     pd.testing.assert_frame_equal(e, m)
 
 
-def test_ingenuo_repite_ultimo_anio(tabla):
+def test_ingenuo_repite_ultimos_12_meses(tabla):
     pred = proyectar("ingenuo", tabla, "2026-10-01", "2028-12-01")
     a = anual_proyectado(tabla, pred, "2026-10-01")
-    real_2025 = tabla[tabla.index.year == 2025].sum()
-    np.testing.assert_allclose(a.loc[2027].to_numpy(), real_2025.to_numpy())
+    ultimos_12 = tabla[(tabla.index >= "2025-11-01") & (tabla.index <= "2026-10-01")].sum()
+    np.testing.assert_allclose(a.loc[2027].to_numpy(), ultimos_12.to_numpy())
+    # con corte en diciembre es repetir el último año calendario
+    pred = proyectar("ingenuo", tabla, "2024-12-01", "2025-12-01")
+    np.testing.assert_allclose(pred.sum().to_numpy(), tabla[tabla.index.year == 2024].sum().to_numpy())
 
 
 def test_contrato_parquet():
@@ -61,7 +64,9 @@ def test_contrato_parquet():
     p = pd.read_parquet(ruta)
     assert list(p.columns) == ["serie", "anio", "escenario", "modelo", "litros", "li_80", "ls_80"]
     assert set(p["serie"]) == set(SERIES)
-    assert set(p["escenario"]) == {"larga", "reciente"}
+    assert set(p["escenario"]) == {"central", "larga", "reciente"}
     assert sorted(p["anio"].unique()) == [2026, 2027, 2028, 2029, 2030]
-    assert (p["li_80"] <= p["litros"]).all() and (p["litros"] <= p["ls_80"]).all()
-    assert len(p) == 4 * 2 * 5
+    c = p[p["escenario"] == "central"]
+    assert (c["li_80"] <= c["litros"]).all() and (c["litros"] <= c["ls_80"]).all()
+    assert p.loc[p["escenario"] != "central", ["li_80", "ls_80"]].isna().all().all()
+    assert len(p) == 4 * 3 * 5

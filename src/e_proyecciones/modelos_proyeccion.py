@@ -6,8 +6,9 @@ La proyección anual es la suma de los meses (más los meses reales del año del
 
 Modelos
 -------
-- ingenuo: el baseline. Repite el último año calendario completo (mes a mes, así que su
-  total anual es "repetir el último año").
+- ingenuo: el baseline. Repite los últimos 12 meses observados, mes a mes. Con corte en
+  diciembre (todos los cortes de validación) es "repetir el último año"; con el corte
+  final (octubre de 2026) repite noviembre de 2025 a octubre de 2026.
 - ridge_tendencia: una regresión Ridge por serie sobre log(litros) con tendencia lineal,
   indicadoras de mes, días hábiles e indicadora de pandemia. Es el modelo de PLAN.md §3.
 - ridge_var: idea de un VAR, estimado con Ridge. La variable objetivo es el crecimiento
@@ -15,15 +16,16 @@ Modelos
   crecimientos de hace 12 meses de LAS CUATRO series (g_{j,t−12}), más la pandemia en t y
   en t−12 y el cambio en días hábiles. Una ecuación por serie con los mismos regresores,
   como un VAR(1) en el rezago estacional. Se proyecta de forma recursiva: el crecimiento
-  de un año alimenta al del siguiente.
+  de un año alimenta al del siguiente. EN LA PRÁCTICA Ridge deja los rezagos casi en
+  cero, así que el modelo es "crecer al ritmo promedio del entrenamiento" (el
+  intercepto) más pandemia y calendario. Se usa para los escenarios.
 - gbm_var: las mismas variables que ridge_var, pero con HistGradientBoostingRegressor y
   un solo modelo para las 4 series (panel, con la serie como variable). Modela
   crecimientos, no niveles, porque los árboles no extrapolan una tendencia.
-- ensamble: combinación de pronósticos, el promedio mes a mes de ingenuo y ridge_var.
-  Equivale a amortiguar a la mitad el cambio que proyecta ridge_var. OJO: se agregó
-  DESPUÉS de ver que ningún modelo solo le ganaba al baseline a 3–5 años (se probaron
-  los 15 promedios posibles de los 4 modelos con los mismos cortes), así que sus
-  métricas de validación son optimistas.
+- ensamble: el promedio mes a mes de ingenuo y ridge_var, es decir, "crecer a la mitad
+  del ritmo promedio". Se agregó DESPUÉS de ver la validación (se probaron los 15
+  promedios posibles) y aun así solo le gana al baseline con cortes anteriores a 2020.
+  Queda en la tabla de validación; no se usa para proyectar.
 
 Escenarios
 ----------
@@ -92,9 +94,8 @@ def _gbm():
 # ---------------------------------------------------------------- ingenuo
 
 def _ingenuo(hist: pd.DataFrame, futuros: pd.DatetimeIndex) -> pd.DataFrame:
-    ultimo = hist.index.max()
-    anio_base = ultimo.year if ultimo.month == 12 else ultimo.year - 1
-    base = hist[hist.index.year == anio_base]
+    """Repite los últimos 12 meses observados (con corte en diciembre: el último año)."""
+    base = hist.iloc[-12:].copy()
     base.index = base.index.month
     pred = base.loc[futuros.month].to_numpy()
     return pd.DataFrame(pred, index=futuros, columns=hist.columns)

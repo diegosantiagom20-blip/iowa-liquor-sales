@@ -1,25 +1,43 @@
 # Parte 3: proyecciones a 2030 (mercado, tequila, whisky y vodka)
 
-Alcance acordado con el equipo (13 de diciembre): de la lista de la parte 3 de `PLAN.md` solo se hacen **el mercado, el tequila, el whisky y el vodka**. Tampoco se usan modelos de series de tiempo (ARIMA, ETS, GARCH): se usan **modelos de aprendizaje de máquina con variables temporales**. El ron, sus líneas, sus formatos y las marcas quedan fuera; el código acepta más series si se agregan a `SERIES` en `series.py`.
+**Alcance acordado con el equipo (13 de diciembre):**
+- De la lista de la parte 3 de `PLAN.md` solo se hacen **el mercado, el tequila, el whisky y el vodka**. El ron, sus líneas, sus formatos y las marcas quedan fuera; el código acepta más series si se agregan a `SERIES` en `series.py`.
+- No se usan modelos de series de tiempo (ARIMA, ETS, GARCH): se usan **modelos de aprendizaje de máquina con variables temporales**.
+
+## En una frase
+
+**Ningún modelo le gana claramente a repetir el último año**, así que la proyección central es el baseline (repetir los últimos 12 meses), con un intervalo conformal por serie. Los modelos de ML se usan para dos escenarios: "si crece al ritmo de 2012–2026" y "si crece al ritmo desde 2022".
 
 ## Cómo se corre
 
-Desde la raíz del repo, en este orden (unos 20 s en total):
+Desde la raíz del repo, en este orden (unos 40 s en total):
 
 ```bash
-python3 src/e_proyecciones/validacion.py      # validación a 1–5 años  -> reports/e_validacion_*.csv
-python3 src/e_proyecciones/proyeccion.py      # proyección 2026–2030   -> data/proyecciones_2030.parquet
-python3 src/e_proyecciones/graficas.py        # reporte                -> reports/e_proyecciones.html
-python3 src/e_proyecciones/variantes_pandemia.py  # opcional: variantes de la indicadora de pandemia (~45 s)
+python3 src/e_proyecciones/validacion.py                # validación en litros      -> reports/e_validacion_*.csv
+python3 src/e_proyecciones/validacion.py venta_usd      # validación en dólares     -> reports/e_validacion_*_venta_usd.csv
+python3 src/e_proyecciones/proyeccion.py                # proyección 2026–2030      -> data/proyecciones_2030.parquet
+python3 src/e_proyecciones/proyeccion.py venta_usd      # proyección en dólares (solo CSV)
+python3 src/e_proyecciones/graficas.py                  # reporte                   -> reports/e_proyecciones.html
 python3 -m pytest tests/test_e_proyecciones.py
 ```
 
-Segunda vista en dólares: `validacion.py venta_usd` y `proyeccion.py venta_usd` escriben los mismos CSV con el sufijo `_venta_usd`. No escriben el parquet ni entran al HTML.
+Opcionales (análisis de sensibilidad, no cambian las salidas oficiales):
+
+```bash
+python3 src/e_proyecciones/variantes_pandemia.py        # variantes de la indicadora de pandemia (~45 s)
+python3 src/e_proyecciones/otros_modelos.py             # Random Forest y Extra Trees (~20 s)
+```
 
 ## Datos
 
-- `series.py` suma `data/iowa_mensual_marca.parquet` por mes: mercado = todas las familias; tequila = `Tequila/Mezcal`; whisky = `Whisky`; vodka = `Vodka`. Son 178 meses (enero de 2012 a octubre de 2026), sin huecos y sin interpolar.
-- **Se modela la serie mensual y se suma por año.** Con datos anuales solo habría 14 puntos por serie; con meses hay 178, y además se aprovechan enero–octubre de 2026. El total de 2026 = enero–octubre reales + noviembre–diciembre proyectados.
+- `series.py` suma `data/iowa_mensual_marca.parquet` por mes:
+  - mercado = todas las familias;
+  - tequila = `Tequila/Mezcal`;
+  - whisky = `Whisky`;
+  - vodka = `Vodka`.
+- Son 178 meses (enero de 2012 a octubre de 2026), sin huecos y sin interpolar.
+- **Se modela la serie mensual y se suma por año.** Con datos anuales habría 14 puntos por serie; con meses hay 178, y se aprovechan enero–octubre de 2026. El total de 2026 = enero–octubre reales + noviembre–diciembre proyectados.
+- **Ojo:** más meses no son más información sobre la tendencia de 5 años. Esa información la dan los años (14) y los cortes de validación (8). Por eso no ayuda pasar a datos semanales (además, `data/` solo trae tablas mensuales).
 - Variable principal: litros (`PLAN.md`). Los dólares, como segunda vista.
 
 ## Variables temporales
@@ -39,51 +57,57 @@ Las variables de calendario y de pandemia se conocen a futuro. Los rezagos de 12
 
 ## Modelos
 
-1. **Baseline (`ingenuo`):** repetir el último año calendario completo (mes a mes, así que el total anual es el del último año). Es el baseline que pide `PLAN.md`.
+1. **Baseline (`ingenuo`):** repetir los últimos 12 meses observados, mes a mes. En la validación (cortes en diciembre) es "repetir el último año". En la proyección final repite noviembre de 2025 a octubre de 2026, que ya trae la caída de 2026.
 2. **`ridge_tendencia`:** una regresión Ridge por serie sobre log(litros) con tendencia, mes, días hábiles y pandemia. Es el modelo que proponía `PLAN.md`.
-3. **`ridge_var`: la idea del VAR, estimada con Ridge.** Un VAR explica cada serie con los rezagos de todas las series. Aquí:
-   - la variable objetivo es el **crecimiento interanual** g<sub>i,t</sub> = log y<sub>i,t</sub> − log y<sub>i,t−12</sub>, que es estacionario, quita la estacionalidad y permite proyectar sin extrapolar niveles;
-   - hay **una ecuación por serie y todas usan los mismos regresores**: el crecimiento de hace 12 meses de las cuatro series (g<sub>mercado,t−12</sub>, g<sub>tequila,t−12</sub>, g<sub>whisky,t−12</sub>, g<sub>vodka,t−12</sub>), más `cambio_pandemia` y `cambio_dias`. Es un VAR(1) en el rezago estacional (12 meses) con variables exógenas;
-   - en lugar de mínimos cuadrados equación por equación (lo que haría un VAR clásico) se estima con **Ridge**: con 4 rezagos cruzados y pocos años, la penalización controla la varianza. El alfa se elige con `GridSearchCV` y `TimeSeriesSplit` solo con los meses de entrenamiento;
-   - **se proyecta de forma recursiva, por bloques de 12 meses:** para proyectar el año T+1 se usan los crecimientos reales de T; para T+2, los proyectados de T+1, y así hasta 2030. El nivel sale de y<sub>t</sub> = y<sub>t−12</sub> · exp(ĝ<sub>t</sub>).
-   - **Qué salió:** la validación interna eligió alfas de 32 a 100, y los coeficientes de los rezagos quedaron casi en cero (el más grande mide 0.022 en unidades estandarizadas; ver `reports/e_coeficientes_var.csv`). Con estos datos, el crecimiento de un año casi no anticipa el del siguiente, ni el propio ni el de otra categoría. El modelo queda en un crecimiento medio (el intercepto) más la pandemia y el calendario. Lo que sí deja la idea del VAR es la estructura: modelar crecimientos y proyectar de forma recursiva.
-4. **`gbm_var`:** las mismas variables que `ridge_var` con `HistGradientBoostingRegressor` (`max_depth=3`, `learning_rate=0.05`, `max_iter=300`, `min_samples_leaf=20`, `random_state=42`). Es un solo modelo para las 4 series (panel, con la serie como variable) para tener más filas. Modela crecimientos y no niveles porque los árboles no extrapolan tendencias (notebook 08). Los hiperparámetros se fijaron de antemano, sin buscarlos con los datos.
-5. **`ensamble`:** el promedio, mes a mes, de `ingenuo` y `ridge_var`. Es una combinación de pronósticos y equivale a amortiguar a la mitad el cambio que proyecta `ridge_var`. **Se agregó después de ver la validación**, cuando ningún modelo solo le ganaba al baseline a 3–5 años. Se probaron los 15 promedios posibles de los 4 modelos con los mismos cortes y este fue el mejor. Sus métricas son, por eso, optimistas.
+3. **`ridge_var`: Ridge sobre crecimientos, con la idea de un VAR.**
+   - **Qué se predice:** el crecimiento interanual g<sub>i,t</sub> = log y<sub>i,t</sub> − log y<sub>i,t−12</sub> de cada serie.
+   - **Con qué:** el crecimiento de hace 12 meses de las cuatro series, más `cambio_pandemia` y `cambio_dias`. Es una ecuación por serie con los mismos regresores, como un VAR(1) en el rezago estacional.
+   - **Cómo se estima:** con Ridge en lugar de mínimos cuadrados. El alfa se elige con `GridSearchCV` y `TimeSeriesSplit` solo con los meses de entrenamiento.
+   - **Cómo se proyecta:** de forma recursiva, por bloques de 12 meses; el nivel sale de y<sub>t</sub> = y<sub>t−12</sub> · exp(ĝ<sub>t</sub>).
+   - **Lo que quedó en realidad:** Ridge eligió alfas de 32 a 100 y dejó los rezagos casi en cero (el más grande mide 0.022 en unidades estandarizadas; `reports/e_coeficientes_var.csv`). Con 14 años, el crecimiento de una categoría no anticipa el de otra ni el propio. **El modelo es "crecer al ritmo promedio del entrenamiento" (el intercepto) más pandemia y calendario.** No hay que venderlo como un VAR que encontró relaciones entre series: la idea del VAR solo dejó la estructura (modelar crecimientos y proyectar de forma recursiva).
+4. **`gbm_var`:** las mismas variables con `HistGradientBoostingRegressor` (`max_depth=3`, `learning_rate=0.05`, `max_iter=300`, `min_samples_leaf=20`, `random_state=42`). Es un solo modelo para las 4 series (panel). Modela crecimientos porque los árboles no extrapolan tendencias (notebook 08). Es el mismo algoritmo que LightGBM (boosting con histogramas); LightGBM no se usa porque da problemas en las Mac del equipo (HANDOFF §2).
+5. **`ensamble`:** el promedio de `ingenuo` y `ridge_var`, es decir, "crecer a la mitad del ritmo promedio". Se agregó después de ver la validación (se probaron los 15 promedios posibles), así que sus métricas son optimistas. Queda en las tablas de validación y no se usa para proyectar.
+
+**Otros ensambles de árboles** (`otros_modelos.py`, `reports/e_otros_modelos.csv`): Random Forest y Extra Trees con las mismas variables tienen un MAPE a 5 años de 17.9% y 17.2%, contra 13.4% del baseline. Tampoco mejoran.
 
 ### Escenarios
 
-- **Tendencia larga:** se entrena con todo, de 2012 a octubre de 2026, y la pandemia se aísla con su variable.
-- **Tendencia reciente:** se agrega el quiebre de enero de 2022 (`t_post` o `post`) y la proyección sigue la tendencia posterior al quiebre.
-
-Qué escenario es el central lo decide la parte 2 (efecto de la pandemia), que todavía no está hecha.
+Son de `ridge_var` y no llevan intervalo: dicen "qué pasa si", no "qué es lo más probable".
+- **Ritmo 2012–2026 (`larga`):** se entrena con todo y la pandemia se aísla con su variable.
+- **Ritmo desde 2022 (`reciente`):** se agrega la indicadora `post`, y la proyección sigue el crecimiento posterior a enero de 2022.
 
 ## Validación
 
-Es temporal y al mismo horizonte que se proyecta. Con un **origen móvil anual**, para cada año de corte T se entrena con los meses hasta diciembre de T y se proyectan los años T+1 a T+5 ya conocidos (hasta 2025). El error es el del **total anual**.
+Es temporal y al mismo horizonte que se proyecta. Con un **origen móvil anual**, para cada año de corte T se entrena con los meses hasta diciembre de T y se proyectan los años T+1 a T+5 ya conocidos (hasta 2025). El error es el del total anual.
 
-- **Tendencia larga:** cortes de 2017 a 2024. Juntando las 4 series hay 32 errores a 1 año, 24 a 3 años y 16 a 5 años.
-- **Tendencia reciente:** solo cortes de 2023 y 2024, porque antes no hay meses después del quiebre. Solo hay errores a 1 y 2 años.
-- **Prevención de fuga:** `proyectar()` descarta todo lo posterior al corte antes de ajustar. El escalador y el alfa se ajustan dentro del entrenamiento. `tests/test_e_proyecciones.py` multiplica por 3 los datos posteriores al corte y comprueba que la proyección no cambia, para los 5 modelos.
-- **Elección del modelo:** el de menor MAPE promedio a 1, 3 y 5 años (tendencia larga, las 4 series juntas). Se elige con los mismos cortes con los que se reporta, así que es algo optimista; no hay un año de prueba aparte porque solo hay 14 años.
+- **Cortes:** de 2017 a 2024. Hay 8 cortes a 1 año y 4 cortes a 5 años. Para el ritmo reciente solo hay cortes en 2023 y 2024: errores a 1 y 2 años.
+- **La unidad es el corte, no el error.** Las 4 series no son independientes: el mercado contiene a las otras tres y sus errores se mueven juntos (correlación de 0.99 entre mercado y whisky). En `reports/e_validacion_vs_baseline.csv` se promedia el error de las 4 series en cada corte y la dispersión se mide entre cortes.
+- **Prevención de fuga:**
+  - `proyectar()` descarta todo lo posterior al corte antes de ajustar;
+  - el escalador y el alfa se ajustan dentro del entrenamiento;
+  - `tests/test_e_proyecciones.py` multiplica por 3 los datos posteriores al corte y comprueba que la proyección no cambia, para los 5 modelos.
+- **Regla para la proyección central** (`validacion.elegir_central`): un modelo reemplaza al baseline solo si mejora en promedio en **todos** los horizontes, tanto con todos los cortes como con los de 2020 en adelante. Si ninguno cumple, la central es el baseline.
 
-**Resultados (litros, MAPE del total anual, las 4 series juntas; `reports/e_validacion_resumen.csv`):**
+**MAPE del total anual (litros, las 4 series juntas; `reports/e_validacion_resumen.csv`):**
 
-| Años adelante | Baseline | Ridge tendencia | Ridge VAR | GBM VAR | Ensamble |
+| Años adelante | Baseline | Ridge tendencia | Ridge crecimientos | GBM crecimientos | Promedio baseline + Ridge |
 |---|---|---|---|---|---|
-| 1 | 4.17 | 5.17 | 4.09 | 4.21 | **3.86** |
-| 3 | 9.68 | 11.12 | 9.96 | 12.12 | **8.77** |
-| 5 | 13.37 | 17.15 | 16.32 | 16.68 | **11.36** |
+| 1 | 4.17 | 5.17 | 4.09 | 4.21 | 3.86 |
+| 3 | 9.68 | 11.12 | 9.96 | 12.12 | 8.77 |
+| 5 | 13.37 | 17.15 | 16.32 | 16.68 | 11.36 |
 
-- Ningún modelo solo le gana al baseline a 3 y 5 años. El ensamble mejora al baseline 7% a 1 año, 9% a 3 años y 15% a 5 años.
-- **La ventaja viene de antes de la pandemia.** Con cortes de 2017 a 2019 el ensamble le gana al baseline en 85% a 100% de los casos; con cortes de 2020 a 2022, en 25% a 38%; con cortes de 2023 y 2024, en ninguno. Desde 2020 todos los modelos **sobreestiman**: el ensamble, entre +0.7% y +6.9% en promedio según el corte, y el baseline, entre −2.8% y +4.5%. El mercado dejó de crecer en litros desde 2022, y cualquier tendencia aprendida antes proyecta de más.
-- En la tendencia reciente (2 cortes) el baseline es el mejor a 1 y 2 años (MAPE de 3.0% y 5.8%, contra 4.1% y 8.4% del ensamble). Hasta 2023 la caída no se veía todavía, y se aceleró en 2024–2025.
-- **En dólares la historia cambia:** todos los modelos de ML le ganan al baseline en todos los horizontes de la tendencia larga (a 5 años, MAPE de 15.5% del `ridge_var` contra 25.6% del baseline), porque el precio por litro sigue subiendo. Ahí el elegido es `ridge_var`.
+**Mejora contra el baseline en puntos de MAPE, promedio ± desviación entre cortes (`reports/e_validacion_vs_baseline.csv`):**
+- **Con todos los cortes:** el mejor es el promedio baseline + Ridge, con +0.3 ± 1.6 a 1 año (8 cortes) y +2.0 ± 5.1 a 5 años (4 cortes). La dispersión es mayor que la mejora. Los demás modelos quedan en cero o en negativo.
+- **Con cortes de 2020 en adelante:** ningún modelo le gana al baseline en ningún horizonte. La mejor mejora es −0.6 puntos.
+- **Por qué:** el mercado crecía hasta 2019 y desde 2022 cae en litros. Una tendencia aprendida del pasado proyecta de más. Repetir el último año también se equivoca (desde 2020, su MAPE va de 3.5% a 1 año a 11.5% a 5 años), pero menos.
+- **Ritmo reciente (2 cortes):** el baseline también gana (MAPE de 3.0% y 5.8% a 1 y 2 años, contra 5.2% y 11.1% del Ridge sobre crecimientos).
+- **En dólares** pasa lo mismo con la regla: con todos los cortes los modelos le ganan al baseline con holgura (a 5 años, +10.1 ± 11.1 puntos del Ridge sobre crecimientos), porque el precio por litro sigue subiendo. Con cortes de 2020 en adelante ninguno le gana en todos los horizontes, así que la central en dólares también es el baseline.
 
 ### Variantes de la indicadora de pandemia
 
-`variantes_pandemia.py` repite la validación de la tendencia larga cambiando solo cómo entra la pandemia (`reports/e_variantes_pandemia.csv`, ~45 s). MAPE promedio a 1, 3 y 5 años:
+`variantes_pandemia.py` repite la validación cambiando solo cómo entra la pandemia (`reports/e_variantes_pandemia.csv`). MAPE promedio a 1, 3 y 5 años:
 
-| Variante | Ensamble | Ridge VAR | Ridge tendencia | GBM VAR |
+| Variante | Promedio baseline + Ridge | Ridge crecimientos | Ridge tendencia | GBM crecimientos |
 |---|---|---|---|---|
 | **Actual: una indicadora de marzo de 2020 a diciembre de 2021** | **8.00** | **10.12** | **11.15** | 11.00 |
 | Sin indicadora | 8.29 | 11.13 | 11.62 | 10.89 |
@@ -91,52 +115,52 @@ Es temporal y al mismo horizonte que se proyecta. Con un **origen móvil anual**
 | 2020 y 2021 por separado | 8.17 | 10.76 | 11.32 | 10.78 |
 | Actual + "resaca" en 2022 | 8.11 | 10.39 | 11.49 | 11.00 |
 
-- La indicadora ayuda: quitarla empeora a los tres modelos lineales.
-- La versión actual es la mejor en los tres modelos lineales y en el ensamble; en el GBM las diferencias son chicas y no cambian el orden de los modelos.
-- Partir la pandemia en dos o agregar 2022 suma variables que se estiman con muy pocos meses y no mejora.
-- Con cortes de 2017 a 2019 el entrenamiento no ve la pandemia y la indicadora no cambia nada. Por eso varias columnas a 5 años son idénticas (esos errores salen de cortes en 2017–2020).
-- Se queda la versión actual.
+- La indicadora ayuda: quitarla empeora a los modelos lineales.
+- Partirla en dos o agregar 2022 no mejora.
+- No resuelve el problema de fondo: la caída desde 2022 es un cambio de tendencia, no un efecto de la pandemia.
 
-## Intervalos conformales (80%)
+## Intervalos conformales (80%), por serie
 
-Con los errores de validación del modelo elegido, e = |log(real / proyectado)|, se juntan las 4 series y se toma, por horizonte h, el cuantil de orden ⌈(n+1)·0.8⌉/n (Split Conformal, notebook 18). El intervalo es proyectado × [e<sup>−q<sub>h</sub></sup>, e<sup>q<sub>h</sub></sup>], y q<sub>h</sub> no puede bajar con h.
+- **Cómo se calculan:**
+  - para cada serie y horizonte h se usan los errores del baseline **en esa serie**, e = |log(real / proyectado)|, uno por corte (n = 8 a 1 año … 4 a 5 años);
+  - se toma el cuantil de orden ⌈(n+1)·0.8⌉/n (Split Conformal, notebook 18); con n = 4 o 5 es el error máximo observado;
+  - el intervalo es proyectado × [e<sup>−q</sup>, e<sup>q</sup>], y q no baja con h.
+- **Horizonte:** h = año − 2025 (2027 es h = 2). En 2026 el intervalo solo se aplica a noviembre y diciembre.
+- **Por qué por serie:** el tequila se equivoca mucho más que las otras. Con un ancho común (versión anterior), el intervalo cubría al tequila en 33% a 62% de los cortes, según el horizonte, y a las demás series casi siempre.
+- **Ancho a 5 años** (`reports/e_cuantiles_conformales.csv`): ±17% para el mercado, ±17% para el whisky, ±12% para el vodka y ±60% para el tequila.
+- **Supuesto:** los errores pasados se parecen a los futuros. Con un cambio de tendencia no es cierto del todo, y con 4 cortes el intervalo es poco preciso, así que es aproximado.
 
-- **Horizonte:** h = año − 2025, porque el último año completo es 2025 (2027 es h = 2). En 2026 el intervalo solo se aplica a noviembre y diciembre.
-- **Ancho:** ±6% a 1 año, ±15% a 3 años y ±33% a 5 años (`reports/e_cuantiles_conformales.csv`).
-- Solo se da el 80%: con 16 errores a 5 años, un 95% no se puede calcular.
-- **Supuesto:** los errores de 2017–2025 son intercambiables con los de 2026–2030. Con tendencia y quiebres no lo son del todo (notas 4.7), así que el intervalo es aproximado.
-- El escenario reciente usa los mismos q<sub>h</sub>, porque no tiene errores a 3–5 años.
+## Resultados (litros)
 
-## Resultados (litros, modelo `ensamble`)
+| Serie | 2025 real (miles de L) | Central 2026–2030 | Intervalo 80% de 2030 | Ritmo 2012–2026, 2030 | Ritmo desde 2022, 2030 |
+|---|---|---|---|---|---|
+| Mercado | 22,188 | 21,576 (−2.8%) | 18,387 – 25,318 | 22,914 (+3.3%) | 20,343 (−8.3%) |
+| Tequila | 1,348 | 1,318 (−2.2%) | 825 – 2,107 | 1,645 (+22.0%) | 1,506 (+11.7%) |
+| Whisky | 6,744 | 6,549 (−2.9%) | 5,618 – 7,634 | 6,960 (+3.2%) | 5,933 (−12.0%) |
+| Vodka | 7,185 | 7,067 (−1.7%) | 6,290 – 7,940 | 7,803 (+8.6%) | 7,128 (−0.8%) |
 
-| Serie | 2025 real (miles de L) | 2030 tendencia larga | 2030 tendencia reciente |
-|---|---|---|---|
-| Mercado | 22,188 | 22,551 (+1.6%) | 21,266 (−4.2%) |
-| Tequila | 1,348 | 1,496 (+11.0%) | 1,427 (+5.9%) |
-| Whisky | 6,744 | 6,852 (+1.6%) | 6,339 (−6.0%) |
-| Vodka | 7,185 | 7,494 (+4.3%) | 7,157 (−0.4%) |
-
-- Intervalo al 80% de 2030: ±33%. A 5 años, la incertidumbre es mayor que la diferencia entre escenarios.
-- **2026:** el ensamble da −2.4% para el mercado (tendencia larga), mientras que enero–octubre de 2026 va −3.3% contra el mismo periodo de 2025. Es otra señal de que las proyecciones pecan de optimistas.
-- **Lectura sugerida para el reporte (falta que la parte 2 la confirme):** la tendencia reciente es la más consistente con lo que pasó desde 2022; la larga funciona como escenario optimista.
+- La central es plana a propósito: es el último dato observado, no un pronóstico de que el mercado se detiene. El intervalo dice cuánto se ha movido históricamente.
+- **El ritmo 2012–2026 no es creíble como central.** Da +3.3% al mercado cuando lleva −10% desde 2021 y 2026 va −3.3% (enero–octubre contra el mismo periodo de 2025).
+- **El ritmo desde 2022** es el más parecido a lo que pasó, pero solo tiene 2 cortes de validación y ahí pierde contra el baseline.
+- La parte 2 (efecto de la pandemia) decide cómo leer los escenarios.
 
 ## Archivos
 
 | Archivo | Qué trae |
 |---|---|
-| `data/proyecciones_2030.parquet` | contrato: `serie, anio, escenario, modelo, litros, li_80, ls_80` (solo el modelo elegido, 2026–2030, los 2 escenarios) |
+| `data/proyecciones_2030.parquet` | contrato: `serie, anio, escenario (central, larga, reciente), modelo, litros, li_80, ls_80`. Los límites solo vienen en la central |
 | `reports/e_proyecciones.html` | reporte con gráficas, tablas numeradas y textos calculados de los datos |
-| `reports/e_proyecciones_anual.csv` | historia 2012–2025 y proyecciones de todos los modelos y escenarios |
-| `reports/e_validacion_detalle.csv` / `_resumen.csv` | errores por serie, modelo, escenario, corte y horizonte, y su resumen |
-| `reports/e_cuantiles_conformales.csv` | q<sub>h</sub> por horizonte |
+| `reports/e_proyecciones_anual.csv` | historia 2012–2025, la central, los escenarios y, como `modelo_larga` y `modelo_reciente`, todos los modelos |
+| `reports/e_validacion_detalle.csv` / `_resumen.csv` / `_vs_baseline.csv` | errores por serie, modelo, corte y horizonte; su resumen, y la mejora contra el baseline por corte |
+| `reports/e_cuantiles_conformales.csv` | q por serie y horizonte |
 | `reports/e_coeficientes_var.csv` | coeficientes estandarizados del `ridge_var` |
+| `reports/e_variantes_pandemia.csv`, `reports/e_otros_modelos.csv` | análisis de sensibilidad |
 | `*_venta_usd.csv` | lo mismo, en dólares |
 
 ## Limitaciones
 
-- Son pocos orígenes y la pandemia cae en medio de la validación.
+- Son 8 cortes como máximo (4 a 5 años) y el cambio de tendencia cae en medio de la validación.
 - El quiebre de 2022 se fija a mano; no se estima.
-- El ensamble se eligió después de ver la validación.
-- Los intervalos son aproximados.
-- No hay variables externas (población, ingreso, precios de la competencia).
+- Los intervalos salen de 4 a 8 errores por serie.
+- No hay variables externas (población, ingreso, precios).
 - Es *sell-in*, solo de Iowa.
