@@ -57,6 +57,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 - **Columnas de los archivos de salida:** las de `HANDOFF.md` §3 (B4 y C4).
 - **Ramas:** cada persona trabaja en `rama_<su-nombre>` y entra a `main` por pull request.
 - **Frecuencia del pronóstico:** mensual.
+- **Variable del titular: dólares** (Miranda, 13 de diciembre). El reporte y la presentación dan las cifras principales en dólares; los litros van como comparación y en el anexo. Es la misma variable principal de la parte 3 (Ramsés y Miranda) y de la parte 5 (Carlos).
 
 ## Propuestas del replanteamiento (Diego, 12 de diciembre; falta que el equipo las confirme)
 - **La pregunta:** hacia dónde va cada parte del mercado de aquí a 2030, qué movió las tendencias y en qué líneas le conviene estar a Bacardi.
@@ -68,7 +69,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 ## Pendiente de decidir
 - Confirmar el replanteamiento. Las partes 4 y 5 las hizo Carlos; faltan el reporte escrito y la presentación. (La parte 3 ya está repartida: Ramsés y Miranda.)
-- La variable del titular: dólares, litros o ambos. Propuesta del replanteamiento: litros. Lo que hizo Ramsés de la parte 3 usa dólares.
+- ~~La variable del titular: dólares, litros o ambos.~~ Decidido: dólares (ver "Decisiones tomadas").
 - ~~Si se usa toda la serie con una variable de pandemia o se corta en 2022.~~ Propuesta de B: toda la serie con la indicadora de pandemia. Cortar en 2022 no es viable: el primer corte de validación tendría solo 12 meses de entrenamiento y los modelos estacionales necesitan varios años. **Falta que el equipo lo confirme.** Lo que hizo Ramsés de la parte 3 ya lo hace así: toda la serie con la indicadora de marzo de 2020 a diciembre de 2021, y probó 4 variantes de la indicadora (`src/e_proyecciones/variantes_pandemia.py`).
 - Si hay que declarar el uso de IA. El PDF no lo pide; hay que preguntarle al profesor.
 

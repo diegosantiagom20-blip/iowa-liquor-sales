@@ -213,6 +213,10 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13 (Miranda): el titular va en dólares
+
+**Decisión de Miranda:** la variable del titular del reporte y de la presentación es **dólares**. Los litros van como comparación y en el anexo. Coincide con la variable principal de las partes 3 y 5, así que no cambia ningún código ni número. Anotado en `TAREAS.md` ("Decisiones tomadas"; se tacha en "Pendiente de decidir").
+
 ### 2026-12-13 (Miranda): revisión de `main` y `rama_miranda` al día
 
 **Hecho**
