@@ -484,7 +484,7 @@ No sigue la caída acelerada de 2021–2025 (ver §4.4 y §5.4).</li>
 <li><b>Modelo:</b> en dólares la central es el ensamble, que crece a la mitad del ritmo del ridge_var.</li>
 </ul></li>
 <li><b>Criterio de la central: el modelo que mejor predice cada serie, no el mismo modelo en todas las partes</b>
-(decisión de Miranda, 13 de diciembre). Por eso se probaron como candidatos los 5 modelos de la parte de Ramsés,
+(decisión de Miranda, 12 de diciembre). Por eso se probaron como candidatos los 5 modelos de la parte de Ramsés,
 con su código (<code>modelos_ramses.py</code>); se definieron con otras series, así que para el ron son una prueba
 fuera de muestra. La regla eligió su <code>ridge_var</code> en litros y su <code>ensamble</code> en dólares; su
 <code>ridge_tendencia</code> y su <code>gbm_var</code> no la cumplen. En la parte de Ramsés la central en litros es
