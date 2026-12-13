@@ -129,12 +129,12 @@ El detalle de cada parte está en [`PLAN.md`](PLAN.md) §3.
 - [ ] Entrenar hasta 2019, proyectar 2020–2025 y comparar con lo real: mercado, ron y sus líneas, tequila.
 - [ ] Decir, por serie, si 2025 está arriba, abajo o dentro de la tendencia previa. De ahí sale el escenario central de la parte 3.
 
-**Parte 3. Proyecciones a 2030**
-- [ ] Series anuales en litros: mercado; tequila, whisky y vodka; ron y sus cuatro líneas; formatos del ron; Bacardi, Captain Morgan y Malibu.
-- [ ] Modelo del temario (regresión lineal o Ridge) contra el baseline de repetir el último año, con dos escenarios: tendencia larga y tendencia reciente.
-- [ ] Validación temporal a 1, 3 y 5 años adelante, con el error por horizonte y la mejora contra el baseline.
-- [ ] Intervalos conformales con los errores de validación.
-- [ ] `data/proyecciones_2030.parquet` (serie, año, escenario, litros, límite inferior, límite superior) y la tabla de errores para el reporte.
+**Parte 3. Proyecciones a 2030** — hecha para **mercado, tequila, whisky y vodka** (Ramsés, 13 de diciembre; `src/e_proyecciones/`, metodología en su `README.md`). Se acordó usar modelos de ML con variables temporales, no ARIMA/ETS. El ron, sus líneas, formatos y marcas no entran en este alcance.
+- [x] Series anuales en litros: mercado; tequila, whisky y vodka. (Ron y sus líneas, formatos y marcas: fuera del alcance acordado.)
+- [x] Modelos de ML con variables temporales (Ridge con tendencia, Ridge tipo VAR sobre crecimientos, gradient boosting y un ensamble) contra el baseline de repetir el último año, con dos escenarios: tendencia larga y tendencia reciente.
+- [x] Validación temporal a 1, 3 y 5 años adelante, con el error por horizonte y la mejora contra el baseline.
+- [x] Intervalos conformales con los errores de validación (80%).
+- [x] `data/proyecciones_2030.parquet` (`serie, anio, escenario, modelo, litros, li_80, ls_80`) y la tabla de errores para el reporte (`reports/e_validacion_resumen.csv`, `reports/e_proyecciones.html`).
 
 **Parte 4. Qué movió las tendencias**
 - [ ] Malibu y tequila: en qué año cambia la tendencia y por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio).

@@ -1,0 +1,230 @@
+"""Parte 3. Modelos de aprendizaje de máquina con variables temporales (sin ARIMA ni ETS).
+
+Todos los modelos reciben la tabla mensual (mes × serie) y un mes de corte, usan SOLO los
+datos hasta el corte y devuelven la proyección mensual de las 4 series hasta el mes pedido.
+La proyección anual es la suma de los meses (más los meses reales del año del corte).
+
+Modelos
+-------
+- ingenuo: el baseline. Repite el último año calendario completo (mes a mes, así que su
+  total anual es "repetir el último año").
+- ridge_tendencia: una regresión Ridge por serie sobre log(litros) con tendencia lineal,
+  indicadoras de mes, días hábiles e indicadora de pandemia. Es el modelo de PLAN.md §3.
+- ridge_var: idea de un VAR, estimado con Ridge. La variable objetivo es el crecimiento
+  interanual g_t = log y_t − log y_{t−12} de cada serie, y las variables son los
+  crecimientos de hace 12 meses de LAS CUATRO series (g_{j,t−12}), más la pandemia en t y
+  en t−12 y el cambio en días hábiles. Una ecuación por serie con los mismos regresores,
+  como un VAR(1) en el rezago estacional. Se proyecta de forma recursiva: el crecimiento
+  de un año alimenta al del siguiente.
+- gbm_var: las mismas variables que ridge_var, pero con HistGradientBoostingRegressor y
+  un solo modelo para las 4 series (panel, con la serie como variable). Modela
+  crecimientos, no niveles, porque los árboles no extrapolan una tendencia.
+- ensamble: combinación de pronósticos, el promedio mes a mes de ingenuo y ridge_var.
+  Equivale a amortiguar a la mitad el cambio que proyecta ridge_var. OJO: se agregó
+  DESPUÉS de ver que ningún modelo solo le ganaba al baseline a 3–5 años (se probaron
+  los 15 promedios posibles de los 4 modelos con los mismos cortes), así que sus
+  métricas de validación son optimistas.
+
+Escenarios
+----------
+- larga: la tendencia de todo el periodo (2012 en adelante), con la pandemia aislada por
+  su indicadora.
+- reciente: se agrega un quiebre en enero de 2022 (después de la pandemia). En
+  ridge_tendencia es un segundo tramo de pendiente; en los modelos de crecimiento es una
+  indicadora de régimen post-pandemia. Al proyectar, sigue la tendencia del quiebre.
+
+Hiperparámetros: el alfa de Ridge se elige con GridSearchCV y TimeSeriesSplit SOLO con
+los meses de entrenamiento. El GBM usa hiperparámetros fijos y conservadores (no se
+buscaron con los datos de prueba). random_state=42.
+"""
+import numpy as np
+import pandas as pd
+from pandas.tseries.holiday import USFederalHolidayCalendar
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from series import pandemia
+
+MODELOS = ["ingenuo", "ridge_tendencia", "ridge_var", "gbm_var", "ensamble"]
+ESCENARIOS = ["larga", "reciente"]
+INICIO_QUIEBRE = pd.Timestamp("2022-01-01")
+ALFAS = np.logspace(-3, 3, 13)
+SEMILLA = 42
+
+
+# ---------------------------------------------------------------- calendario
+
+def dias_habiles(meses: pd.DatetimeIndex) -> np.ndarray:
+    """Lunes a viernes menos festivos federales entre semana (igual que el bloque B)."""
+    meses = pd.DatetimeIndex(meses)
+    inicio, fin = meses.min(), meses.max() + pd.offsets.MonthEnd(0)
+    festivos = USFederalHolidayCalendar().holidays(start=inicio, end=fin)
+    dias = pd.date_range(inicio, fin, freq="D")
+    habiles = pd.Series((dias.dayofweek < 5) & ~dias.isin(festivos), index=dias)
+    por_mes = habiles.groupby(dias.to_period("M")).sum()
+    return por_mes.reindex(meses.to_period("M")).to_numpy(dtype=float)
+
+
+def meses_futuros(corte: pd.Timestamp, hasta: pd.Timestamp) -> pd.DatetimeIndex:
+    return pd.date_range(corte + pd.offsets.MonthBegin(1), hasta, freq="MS")
+
+
+# ---------------------------------------------------------------- utilidades
+
+def _ridge(n_filas: int):
+    """Pipeline escalador + Ridge con alfa por validación temporal dentro del train."""
+    pipe = make_pipeline(StandardScaler(), Ridge())
+    cv = TimeSeriesSplit(n_splits=3, test_size=min(12, n_filas // 4))
+    return GridSearchCV(pipe, {"ridge__alpha": ALFAS}, cv=cv,
+                        scoring="neg_mean_squared_error")
+
+
+def _gbm():
+    return HistGradientBoostingRegressor(
+        max_depth=3, learning_rate=0.05, max_iter=300, min_samples_leaf=20,
+        random_state=SEMILLA,
+    )
+
+
+# ---------------------------------------------------------------- ingenuo
+
+def _ingenuo(hist: pd.DataFrame, futuros: pd.DatetimeIndex) -> pd.DataFrame:
+    ultimo = hist.index.max()
+    anio_base = ultimo.year if ultimo.month == 12 else ultimo.year - 1
+    base = hist[hist.index.year == anio_base]
+    base.index = base.index.month
+    pred = base.loc[futuros.month].to_numpy()
+    return pd.DataFrame(pred, index=futuros, columns=hist.columns)
+
+
+# ---------------------------------------------------------------- ridge_tendencia
+
+def _x_tendencia(meses: pd.DatetimeIndex, escenario: str) -> pd.DataFrame:
+    meses = pd.DatetimeIndex(meses)
+    t = (meses.year - 2012) * 12 + meses.month - 1
+    x = pd.DataFrame({"t": t, "pandemia": pandemia(meses),
+                      "dias_habiles": dias_habiles(meses)}, index=meses)
+    for m in range(2, 13):  # enero es la referencia
+        x[f"mes_{m}"] = (meses.month == m).astype(int)
+    if escenario == "reciente":
+        t0 = (INICIO_QUIEBRE.year - 2012) * 12
+        x["t_post"] = np.maximum(0, t - t0)
+    return x
+
+
+def _ridge_tendencia(hist, futuros, escenario):
+    x_ent, x_fut = _x_tendencia(hist.index, escenario), _x_tendencia(futuros, escenario)
+    pred = {}
+    for serie in hist.columns:
+        modelo = _ridge(len(hist)).fit(x_ent, np.log(hist[serie]))
+        pred[serie] = np.exp(modelo.predict(x_fut))
+    return pd.DataFrame(pred, index=futuros)
+
+
+# ---------------------------------------------------------------- modelos de crecimiento (VAR)
+
+def _x_crecimiento(log_y: pd.DataFrame, meses: pd.DatetimeIndex, escenario: str) -> pd.DataFrame:
+    """Variables para el crecimiento interanual de los meses dados.
+
+    log_y debe cubrir meses − 24 para poder calcular g_{t−12}. Solo usa valores de hasta
+    t−12, así que con un corte en T sirve para proyectar hasta T+12 sin valores futuros.
+    """
+    meses = pd.DatetimeIndex(meses)
+    x = pd.DataFrame(index=meses)
+    for serie in log_y.columns:
+        g = log_y[serie] - log_y[serie].shift(12)
+        x[f"g12_{serie}"] = g.shift(12).reindex(meses).to_numpy()
+    previos = meses - pd.DateOffset(years=1)
+    # La pandemia es un cambio de nivel temporal: sube el crecimiento al entrar (+1) y
+    # lo baja en la misma medida al salir (−1). Así el modelo sabe que el brinco se revierte.
+    x["cambio_pandemia"] = pandemia(meses) - pandemia(previos)
+    x["cambio_dias"] = np.log(dias_habiles(meses) / dias_habiles(previos))
+    if escenario == "reciente":
+        x["post"] = (meses >= INICIO_QUIEBRE).astype(int)
+    return x
+
+
+def _crecimiento(hist, futuros, escenario, tipo):
+    """Ajusta con los meses de entrenamiento y proyecta año por año, de forma recursiva."""
+    log_y = np.log(hist)
+    meses_ent = hist.index[24:]  # se pierden 2 años: g_t y su rezago g_{t−12}
+    x_ent = _x_crecimiento(log_y, meses_ent, escenario)
+    g_ent = (log_y - log_y.shift(12)).loc[meses_ent]
+
+    if tipo == "ridge":
+        modelos = {s: _ridge(len(meses_ent)).fit(x_ent, g_ent[s]) for s in hist.columns}
+    else:  # panel: un solo GBM para las 4 series
+        partes = [x_ent.assign(**{f"es_{o}": int(o == s) for o in hist.columns})
+                  for s in hist.columns]
+        y_panel = np.concatenate([g_ent[s].to_numpy() for s in hist.columns])
+        gbm = _gbm().fit(pd.concat(partes), y_panel)
+
+    # Recursión en bloques de 12 meses: cada bloque solo necesita g de 12 meses antes,
+    # que es real (si es anterior al corte) o ya proyectado.
+    log_ext = log_y.copy()
+    for inicio in range(0, len(futuros), 12):
+        bloque = futuros[inicio:inicio + 12]
+        x_fut = _x_crecimiento(log_ext.reindex(log_ext.index.union(bloque)), bloque, escenario)
+        for s in hist.columns:
+            if tipo == "ridge":
+                g = modelos[s].predict(x_fut)
+            else:
+                x_s = x_fut.assign(**{f"es_{o}": int(o == s) for o in hist.columns})
+                g = gbm.predict(x_s)
+            previo = log_ext[s].reindex(bloque - pd.DateOffset(years=1)).to_numpy()
+            nuevo = pd.Series(previo + g, index=bloque)
+            log_ext = log_ext.reindex(log_ext.index.union(bloque))
+            log_ext.loc[bloque, s] = nuevo
+    return np.exp(log_ext.loc[futuros])
+
+
+# ---------------------------------------------------------------- interfaz
+
+def proyectar(modelo: str, tabla: pd.DataFrame, corte, hasta, escenario: str = "larga") -> pd.DataFrame:
+    """Proyección mensual de las series de `tabla` de corte+1 a `hasta`.
+
+    Solo se usan las filas de `tabla` con mes <= corte: lo posterior se descarta aquí
+    mismo para que no haya fuga de información.
+    """
+    corte, hasta = pd.Timestamp(corte), pd.Timestamp(hasta)
+    hist = tabla[tabla.index <= corte]
+    futuros = meses_futuros(corte, hasta)
+    if modelo == "ingenuo":
+        return _ingenuo(hist, futuros)
+    if modelo == "ridge_tendencia":
+        return _ridge_tendencia(hist, futuros, escenario)
+    if modelo == "ridge_var":
+        return _crecimiento(hist, futuros, escenario, "ridge")
+    if modelo == "gbm_var":
+        return _crecimiento(hist, futuros, escenario, "gbm")
+    if modelo == "ensamble":
+        return (_ingenuo(hist, futuros) + _crecimiento(hist, futuros, escenario, "ridge")) / 2
+    raise ValueError(f"Modelo desconocido: {modelo}")
+
+
+def anual_proyectado(tabla: pd.DataFrame, pred: pd.DataFrame, corte) -> pd.DataFrame:
+    """Totales anuales: meses reales hasta el corte + meses proyectados después."""
+    corte = pd.Timestamp(corte)
+    real = tabla[(tabla.index <= corte) & (tabla.index.year >= pred.index.min().year)]
+    junto = pd.concat([real, pred])
+    return junto.groupby(junto.index.year).sum()
+
+
+def coeficientes_ridge_var(tabla: pd.DataFrame, corte, escenario="larga") -> pd.DataFrame:
+    """Coeficientes del ridge_var (en unidades estandarizadas) para leer la idea del VAR."""
+    hist = tabla[tabla.index <= pd.Timestamp(corte)]
+    log_y = np.log(hist)
+    meses_ent = hist.index[24:]
+    x_ent = _x_crecimiento(log_y, meses_ent, escenario)
+    g_ent = (log_y - log_y.shift(12)).loc[meses_ent]
+    filas = {}
+    for s in hist.columns:
+        gs = _ridge(len(meses_ent)).fit(x_ent, g_ent[s])
+        ridge = gs.best_estimator_.named_steps["ridge"]
+        filas[s] = pd.Series(ridge.coef_, index=x_ent.columns)
+        filas[s]["alfa"] = gs.best_params_["ridge__alpha"]
+        filas[s]["intercepto"] = ridge.intercept_
+    return pd.DataFrame(filas).T

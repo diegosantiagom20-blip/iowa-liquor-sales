@@ -270,6 +270,17 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13: parte 3, proyecciones a 2030 del mercado, tequila, whisky y vodka (Ramsés)
+
+- **Alcance acordado:** solo esas 4 series. Se usan modelos de ML con variables temporales; no ARIMA, ETS ni GARCH. Código en `src/e_proyecciones/` (`series.py` → `modelos_proyeccion.py` → `validacion.py` → `proyeccion.py` → `graficas.py`). La metodología completa está en `src/e_proyecciones/README.md`. Corre en ~20 s.
+- **Cómo se modela:** la serie mensual, sumada por año, que aprovecha enero–octubre de 2026. Modelos: baseline (repetir el último año), Ridge con tendencia, Ridge tipo VAR (crecimiento interanual de cada serie explicado por el de hace 12 meses de las 4 series, proyección recursiva), gradient boosting con las mismas variables, y un ensamble (promedio del baseline y del Ridge VAR). Escenarios: tendencia larga y reciente (quiebre en enero de 2022).
+- **Validación:** origen móvil anual, cortes de 2017 a 2024 y horizontes de 1 a 5 años. **Gana el ensamble:** MAPE de 3.9%, 8.8% y 11.4% a 1, 3 y 5 años, contra 4.2%, 9.7% y 13.4% del baseline. Ningún modelo solo le ganó al baseline a 3–5 años; el ensamble se agregó después de verlo (optimista).
+- **Ojo para el reporte:** la ventaja viene de los cortes de 2017–2019. Desde 2020 todos los modelos sobreestiman, y con cortes de 2023–2024 el baseline gana siempre. En 2026, enero–octubre va −3.3% (mercado) y el modelo da −2.4%.
+- **2030 contra 2025 (larga / reciente):** mercado +1.6% / −4.2%; tequila +11.0% / +5.9%; whisky +1.6% / −6.0%; vodka +4.3% / −0.4%. Intervalo conformal al 80% de 2030: ±33%.
+- **Dólares** (segunda vista, CSV con sufijo `_venta_usd`): ahí los modelos sí le ganan al baseline en todos los horizontes; el elegido es `ridge_var`.
+- **Pruebas:** `tests/test_e_proyecciones.py` (6 pruebas, entre ellas la de que no hay fuga temporal en los 5 modelos). Con B y C pasan las 24.
+- **Pendiente:** la parte 2 debe decir cuál escenario es el central. Las demás series de la parte 3 (ron, líneas, formatos y marcas) se pueden agregar en `SERIES`, pero ojo: la idea del VAR junta las series de la tabla.
+
 ### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)
 
 - **Qué cambió:** `PLAN.md` se reescribió y `TAREAS.md` tiene una sección nueva, "Plan nuevo: partes 2 a 5". Es propuesta de Diego; **falta que el equipo la confirme y la reparta**. No se escribió código nuevo.

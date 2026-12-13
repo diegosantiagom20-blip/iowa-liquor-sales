@@ -37,6 +37,7 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 - `reports/eda_exploracion.html`: explorador interactivo de series (por familia, marca, canal y formato), el ron por marca, ranking de marcas, qué series se dejan pronosticar, tiendas y condados. Sale solo de `data/`, sin el dato completo.
 - `reports/b_pronostico.html`: el pronóstico de 2027 y su validación (bloque B).
 - `reports/c_riesgo.html`: las tiendas en riesgo, la validación de los modelos y qué explica el riesgo (bloque C).
+- `reports/e_proyecciones.html`: proyecciones a 2030 del mercado, tequila, whisky y vodka, con su validación a 1–5 años (parte 3).
 
 ## Plan de trabajo
 
@@ -68,6 +69,8 @@ src/
                            (-> data/pronostico_2027.parquet, reports/b_pronostico.html)
   c_riesgo/                bloque C: panel.py -> validacion.py -> riesgo.py -> graficas.py
                            (-> data/tiendas_riesgo.parquet, reports/c_riesgo.html)
+  e_proyecciones/          parte 3: series.py -> validacion.py -> proyeccion.py -> graficas.py
+                           (-> data/proyecciones_2030.parquet, reports/e_proyecciones.html; ver su README.md)
 data/
   DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
   iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal
