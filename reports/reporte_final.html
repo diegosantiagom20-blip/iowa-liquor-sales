@@ -34,7 +34,9 @@ thead th{border-top:1.5px solid var(--txt);border-bottom:1px solid var(--txt);pa
 tbody td{padding:5px 6px;border-bottom:1px solid #eee;vertical-align:top}
 tbody tr:last-child td{border-bottom:1.5px solid var(--txt)}
 tr.destacada td{background:var(--destacada);font-weight:bold}
-td.r{white-space:nowrap}
+td.r,td.c{white-space:nowrap}
+tr.grupo td{padding-top:9px;background:#fafafa}
+.nw{white-space:nowrap}
 .l{text-align:left}.r{text-align:right}.c{text-align:center}
 ol.refs li{margin-bottom:.4em;text-align:left}
 @media print{
@@ -2017,6 +2019,11 @@ series y la dispersión se mide entre cortes.</li>
 que funcionaba antes del cambio de tendencia y ya no. Si varios cumplen, gana el de mayor mejora promedio. La regla se
 programó (<code>elegir_central</code>) antes de comparar los modelos, y se aplica igual a cada grupo de series: cada parte usa
 el modelo que mejor predice sus propias series.</p>
+<p>La Tabla 7 resume todas las medidas que se usaron para evaluar los modelos y cuál de ellas
+descarta a un modelo. Las cinco primeras forman la regla y se aplican en orden: primero se exige evidencia suficiente,
+luego ganarle al baseline con todos los cortes, luego seguir ganándole desde 2020, luego que el modelo sea un candidato
+definido de antemano y, al final, el desempate. El MAPE y el sesgo no descartan por sí solos: describen el error.</p>
+<figure class='tabla' id='t-criterios'><figcaption><b>Tabla 7.</b> Medidas para evaluar y descartar modelos, y el umbral de cada una.</figcaption><table><thead><tr><th class='l'>Medida</th><th class='l'>Cómo se calcula</th><th class='l'>Cuándo descarta</th><th class='l'>Contra qué protege</th></tr></thead><tbody><tr><td class='l'>1. Cortes disponibles</td><td class='l'>Número de cortes de validación en cada horizonte y periodo.</td><td class='l'>Le falta algún horizonte de 1 a 3 años en alguno de los dos periodos.</td><td class='l'>Elegir con evidencia de uno o dos años.</td></tr><tr><td class='l'>2. Mejora contra el baseline, todos los cortes</td><td class='l'>En cada corte: APE medio del baseline − APE medio del modelo (en puntos de MAPE); se promedia entre cortes, por horizonte (h1, h2, h3).</td><td class='l'>Mejora ≤ 0 en cualquiera de los tres horizontes.</td><td class='l'>Un modelo que no le gana a repetir el último año no aporta nada.</td></tr><tr><td class='l'>3. Mejora contra el baseline, cortes de 2020 en adelante</td><td class='l'>Igual que la anterior, solo con los cortes de 2020 a 2024.</td><td class='l'>Mejora ≤ 0 en cualquiera de los tres horizontes.</td><td class='l'>Cambio de régimen: modelos que funcionaban antes de la caída y ya no.</td></tr><tr><td class='l'>4. Origen del modelo</td><td class='l'>Si el modelo se definió antes de ver los resultados (candidato) o se agregó para comparar.</td><td class='l'>Los de comparación no pueden ser la central aunque cumplan 2 y 3.</td><td class='l'>Comparaciones múltiples: entre 15 modelos más, alguno gana por suerte.</td></tr><tr><td class='l'>5. Mejora promedio en los 6 casos</td><td class='l'>Promedio de las seis mejoras (h1–h3 en los dos periodos).</td><td class='l'>Desempate: entre los candidatos que cumplen, gana el mayor.</td><td class='l'>Elegir un solo modelo por predicción.</td></tr><tr><td class='l'>MAPE por horizonte</td><td class='l'>Promedio de |proyectado / real − 1| sobre series y cortes.</td><td class='l'>No descarta: ordena y mide el tamaño del error.</td><td class='l'>Comparar modelos en una escala común.</td></tr><tr><td class='l'>Sesgo</td><td class='l'>Promedio del error con signo a 3 años (positivo = sobreestimó).</td><td class='l'>No descarta: se reporta.</td><td class='l'>Distinguir un modelo impreciso de uno sistemáticamente optimista.</td></tr><tr><td class='l'>Cobertura del intervalo</td><td class='l'>% de totales reales dentro del intervalo, recalculándolo sin el corte que se evalúa.</td><td class='l'>Se descarta el método de intervalo que más se aleja del nivel nominal (80% y 95%), en promedio o por serie.</td><td class='l'>Intervalos que digan la verdad sobre la incertidumbre.</td></tr><tr><td class='l'>BIC (parte 4)</td><td class='l'>n·ln(RSS/n) + k·ln(n), con 3 parámetros por quiebre (penalización calibrada por simulación).</td><td class='l'>Se descarta un quiebre si no baja el BIC.</td><td class='l'>Quiebres falsos: ver una tendencia nueva donde solo hay ruido.</td></tr></tbody></table><p class='nota'>Las medidas 1 a 5 son la regla de selección (<code>elegir_central</code>) y se aplican en ese orden. Las demás describen el error o eligen el método de intervalo y el número de quiebres.</p></figure>
 <h3>9.4 Prevención de fuga de información</h3>
 <ul>
 <li>Cada modelo descarta todo lo posterior al corte antes de ajustar.</li>
@@ -2036,429 +2043,37 @@ gana por suerte; por eso la central solo se elige entre los modelos definidos de
 cambio de régimen, la cobertura es aproximada y se mide explícitamente.</p>
 </section>
 <section id="s10"><h2>10. Resultados y comparación de modelos</h2>
-<h3>10.1 Validación: mercado, tequila, whisky y vodka</h3>
-<p>Con todos los cortes, todos los modelos le ganan al baseline en dólares (Tabla 7): la venta en
-dólares creció casi todos los años y repetir el último año se queda corto (sesgo de −17%
-a 3 años). Con los cortes desde 2020 la ventaja desaparece para casi todos (Tabla 9); solo el
-<b>ensamble</b> cumple la regla, y por poco.</p>
-<figure class='tabla' id='t-mape_mercado'><figcaption><b>Tabla 7.</b> MAPE del total anual por horizonte: mercado, tequila, whisky y vodka, en dólares (todos los cortes).</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>h0</th><th class='r'>h1</th><th class='r'>h2</th><th class='r'>h3</th><th class='r'>Sesgo h3</th></tr></thead><tbody><tr><td class='l'>Baseline (repetir el último año)</td><td class='r'>1.14</td><td class='r'>7.00</td><td class='r'>12.43</td><td class='r'>17.51</td><td class='r'>−17.4%</td></tr><tr><td class='l'>Ridge con tendencia</td><td class='r'>1.02</td><td class='r'>6.83</td><td class='r'>10.41</td><td class='r'>12.91</td><td class='r'>−4.1%</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>0.96</td><td class='r'>5.60</td><td class='r'>10.12</td><td class='r'>12.58</td><td class='r'>−0.4%</td></tr><tr><td class='l'>Boosting sobre crecimientos (gbm_var)</td><td class='r'>0.81</td><td class='r'>5.32</td><td class='r'>9.42</td><td class='r'>12.52</td><td class='r'>+0.9%</td></tr><tr class='destacada'><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>0.87</td><td class='r'>5.73</td><td class='r'>9.53</td><td class='r'>12.55</td><td class='r'>−8.9%</td></tr></tbody></table><p class='nota'>Sesgo positivo = el modelo sobreestimó. Fuente: reports/e_validacion_resumen_venta_usd.csv.</p></figure>
-<h3>10.2 Validación: el ron, sus líneas, formatos y marcas</h3>
-<p>En las 12 series del ron (Tabla 8 y Figura 5), los modelos con tendencia desde 2012 tienen el menor
-error a 3 años, pero pierden contra el baseline a 1 año desde 2020. El único modelo que cumple la regla en dólares es otra vez el
-<b>ensamble</b>: mejora 0.5, 1.4 y
-1.8 puntos con todos los cortes y 0.1,
-1.2 y 1.0 desde 2020. A
-1 año desde 2020 la mejora (0.1 ± 1.0)
-es mucho menor que su dispersión: la central es la proyección con menos riesgo de perder contra el baseline, no una certeza.</p>
-<figure class='tabla' id='t-mape_ron'><figcaption><b>Tabla 8.</b> MAPE del total anual por horizonte: 12 series del ron, en dólares (todos los cortes).</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>h0</th><th class='r'>h1</th><th class='r'>h2</th><th class='r'>h3</th><th class='r'>Sesgo h3</th></tr></thead><tbody><tr><td class='l'>Baseline (repetir el último año)</td><td class='r'>1.55</td><td class='r'>6.60</td><td class='r'>10.17</td><td class='r'>11.87</td><td class='r'>+0.4%</td></tr><tr><td class='l'>Regresión lineal</td><td class='r'>1.69</td><td class='r'>7.24</td><td class='r'>9.17</td><td class='r'>9.57</td><td class='r'>+0.8%</td></tr><tr><td class='l'>Ridge con tendencia desde 2012</td><td class='r'>1.63</td><td class='r'>7.08</td><td class='r'>9.17</td><td class='r'>9.32</td><td class='r'>+0.5%</td></tr><tr><td class='l'>Ridge + boosting en residuos</td><td class='r'>1.67</td><td class='r'>7.17</td><td class='r'>9.25</td><td class='r'>9.38</td><td class='r'>+0.7%</td></tr><tr><td class='l'>Ridge, últimos 5 años</td><td class='r'>1.59</td><td class='r'>6.86</td><td class='r'>10.04</td><td class='r'>11.28</td><td class='r'>+1.0%</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>1.23</td><td class='r'>6.46</td><td class='r'>8.90</td><td class='r'>10.02</td><td class='r'>+3.9%</td></tr><tr class='destacada'><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>1.31</td><td class='r'>6.12</td><td class='r'>8.78</td><td class='r'>10.06</td><td class='r'>+2.2%</td></tr></tbody></table><p class='nota'>Fuente: reports/e_ron_validacion_horizonte.csv. La Ridge con quiebre en 2022 solo tiene 2 cortes y no se compara aquí.</p></figure>
-<figure class='figura' id='f-mape_ron'><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 463.676007 290.219451" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 290.219451 
-L 463.676007 290.219451 
-L 463.676007 0 
-L 0 0 
-z
-" style="fill: #ffffff"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 36.655625 258.032388 
-L 438.415625 258.032388 
-L 438.415625 25.184388 
-L 36.655625 25.184388 
-z
-" style="fill: #ffffff"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <path d="M 52.410919 258.032388 
-L 52.410919 25.184388 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_2">
-      <defs>
-       <path id="m26c2ac0612" d="M 0 0 
-L 0 3.5 
-" style="stroke: #666666; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#m26c2ac0612" x="52.410919" y="258.032388" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(47.406075 271.47442)">h0</text>
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(22.150528 281.125232)">(cierre del año)</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_3">
-      <path d="M 131.18739 258.032388 
-L 131.18739 25.184388 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_4">
-      <g>
-       <use xlink:href="#m26c2ac0612" x="131.18739" y="258.032388" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(126.182546 271.47442)">h1</text>
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(116.930827 281.125232)">(1 año)</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_5">
-      <path d="M 209.96386 258.032388 
-L 209.96386 25.184388 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_6">
-      <g>
-       <use xlink:href="#m26c2ac0612" x="209.96386" y="258.032388" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(204.959017 271.47442)">h2</text>
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(193.457298 281.125232)">(2 años)</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_7">
-      <path d="M 288.740331 258.032388 
-L 288.740331 25.184388 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_8">
-      <g>
-       <use xlink:href="#m26c2ac0612" x="288.740331" y="258.032388" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(283.735487 271.47442)">h3</text>
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(257.095487 281.125232)">(3 años = 2029)</text>
-     </g>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_9">
-      <path d="M 36.655625 232.058541 
-L 438.415625 232.058541 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_10">
-      <defs>
-       <path id="m37655d7e7f" d="M 0 0 
-L -3.5 0 
-" style="stroke: #666666; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#m37655d7e7f" x="36.655625" y="232.058541" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="235.279556" transform="rotate(-0 29.655625 235.279556)">2</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_11">
-      <path d="M 36.655625 192.291492 
-L 438.415625 192.291492 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_12">
-      <g>
-       <use xlink:href="#m37655d7e7f" x="36.655625" y="192.291492" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_6">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="195.512507" transform="rotate(-0 29.655625 195.512507)">4</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_13">
-      <path d="M 36.655625 152.524443 
-L 438.415625 152.524443 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_14">
-      <g>
-       <use xlink:href="#m37655d7e7f" x="36.655625" y="152.524443" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="155.745459" transform="rotate(-0 29.655625 155.745459)">6</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_15">
-      <path d="M 36.655625 112.757395 
-L 438.415625 112.757395 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_16">
-      <g>
-       <use xlink:href="#m37655d7e7f" x="36.655625" y="112.757395" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="115.97841" transform="rotate(-0 29.655625 115.97841)">8</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_17">
-      <path d="M 36.655625 72.990346 
-L 438.415625 72.990346 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_18">
-      <g>
-       <use xlink:href="#m37655d7e7f" x="36.655625" y="72.990346" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_9">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="76.211362" transform="rotate(-0 29.655625 76.211362)">10</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_19">
-      <path d="M 36.655625 33.223297 
-L 438.415625 33.223297 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_20">
-      <g>
-       <use xlink:href="#m37655d7e7f" x="36.655625" y="33.223297" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_10">
-      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="36.444313" transform="rotate(-0 29.655625 36.444313)">12</text>
-     </g>
-    </g>
-    <g id="text_11">
-     <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="13.751719" y="141.608388" transform="rotate(-90 13.751719 141.608388)">MAPE del total anual (%)</text>
-    </g>
-   </g>
-   <g id="line2d_21">
-    <path d="M 52.410919 240.906709 
-L 131.18739 140.653979 
-L 209.96386 69.590263 
-L 288.740331 35.768388 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #9c9c9c; stroke-width: 1.8"/>
-    <defs>
-     <path id="m8f14c069d4" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #ffffff; stroke-width: 1.2"/>
-    </defs>
-    <g clip-path="url(#pd1fc745064)">
-     <use xlink:href="#m8f14c069d4" x="52.410919" y="240.906709" style="fill: #9c9c9c; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#m8f14c069d4" x="131.18739" y="140.653979" style="fill: #9c9c9c; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#m8f14c069d4" x="209.96386" y="69.590263" style="fill: #9c9c9c; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#m8f14c069d4" x="288.740331" y="35.768388" style="fill: #9c9c9c; stroke: #ffffff; stroke-width: 1.2"/>
-    </g>
-   </g>
-   <g id="line2d_22">
-    <path d="M 52.410919 239.415445 
-L 131.18739 130.970703 
-L 209.96386 89.414137 
-L 288.740331 86.511142 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #f47230; stroke-width: 1.8; stroke-linecap: round"/>
-    <defs>
-     <path id="m8185fbfa95" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #ffffff; stroke-width: 1.2"/>
-    </defs>
-    <g clip-path="url(#pd1fc745064)">
-     <use xlink:href="#m8185fbfa95" x="52.410919" y="239.415445" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#m8185fbfa95" x="131.18739" y="130.970703" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#m8185fbfa95" x="209.96386" y="89.414137" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#m8185fbfa95" x="288.740331" y="86.511142" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2"/>
-    </g>
-   </g>
-   <g id="line2d_23">
-    <path d="M 52.410919 240.171018 
-L 131.18739 135.52403 
-L 209.96386 72.195005 
-L 288.740331 47.459901 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #f2a600; stroke-width: 1.8; stroke-linecap: round"/>
-    <defs>
-     <path id="mc12090e037" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #ffffff; stroke-width: 1.2"/>
-    </defs>
-    <g clip-path="url(#pd1fc745064)">
-     <use xlink:href="#mc12090e037" x="52.410919" y="240.171018" style="fill: #f2a600; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#mc12090e037" x="131.18739" y="135.52403" style="fill: #f2a600; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#mc12090e037" x="209.96386" y="72.195005" style="fill: #f2a600; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#mc12090e037" x="288.740331" y="47.459901" style="fill: #f2a600; stroke: #ffffff; stroke-width: 1.2"/>
-    </g>
-   </g>
-   <g id="line2d_24">
-    <path d="M 52.410919 247.448388 
-L 131.18739 143.318371 
-L 209.96386 94.921873 
-L 288.740331 72.572792 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #00b894; stroke-width: 1.8; stroke-linecap: round"/>
-    <defs>
-     <path id="mbf75cbd0b6" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #ffffff; stroke-width: 1.2"/>
-    </defs>
-    <g clip-path="url(#pd1fc745064)">
-     <use xlink:href="#mbf75cbd0b6" x="52.410919" y="247.448388" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#mbf75cbd0b6" x="131.18739" y="143.318371" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#mbf75cbd0b6" x="209.96386" y="94.921873" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#mbf75cbd0b6" x="288.740331" y="72.572792" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.2"/>
-    </g>
-   </g>
-   <g id="line2d_25">
-    <path d="M 52.410919 245.817939 
-L 131.18739 150.058886 
-L 209.96386 97.307896 
-L 288.740331 71.856985 
-" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #257de0; stroke-width: 2.6; stroke-linecap: round"/>
-    <defs>
-     <path id="m512a21381c" d="M 0 3 
-C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
-C 2.683901 1.55874 3 0.795609 3 0 
-C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
-C 1.55874 -2.683901 0.795609 -3 0 -3 
-C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
-C -2.683901 -1.55874 -3 -0.795609 -3 0 
-C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
-C -1.55874 2.683901 -0.795609 3 0 3 
-z
-" style="stroke: #ffffff; stroke-width: 1.2"/>
-    </defs>
-    <g clip-path="url(#pd1fc745064)">
-     <use xlink:href="#m512a21381c" x="52.410919" y="245.817939" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#m512a21381c" x="131.18739" y="150.058886" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#m512a21381c" x="209.96386" y="97.307896" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
-     <use xlink:href="#m512a21381c" x="288.740331" y="71.856985" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
-    </g>
-   </g>
-   <g id="patch_3">
-    <path d="M 36.655625 258.032388 
-L 36.655625 25.184388 
-" style="fill: none; stroke: #9c9c9c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 36.655625 258.032388 
-L 438.415625 258.032388 
-" style="fill: none; stroke: #9c9c9c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 345.958635 17.320685 
-Q 318.301143 26.237713 290.64365 35.154741 
-" style="fill: none; stroke: #9c9c9c; stroke-width: 0.8; stroke-linecap: round"/>
-   </g>
-   <g id="text_12">
-    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="13.02375" transform="rotate(-0 298.193507 13.02375)">Baseline (repetir el último año)  11.9%</text>
-   </g>
-   <g id="patch_6">
-    <path d="M 294.19801 86.511142 
-Q 292.469834 86.511142 290.741658 86.511142 
-" style="fill: none; stroke: #f47230; stroke-width: 0.8; stroke-linecap: round"/>
-   </g>
-   <g id="text_13">
-    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="88.581142" transform="rotate(-0 298.193507 88.581142)">Ridge con tendencia desde 2012  9.3%</text>
-   </g>
-   <g id="patch_7">
-    <path d="M 328.018195 36.150644 
-Q 309.340592 41.528477 290.66299 46.90631 
-" style="fill: none; stroke: #f2a600; stroke-width: 0.8; stroke-linecap: round"/>
-   </g>
-   <g id="text_14">
-    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="31.913098" transform="rotate(-0 298.193507 31.913098)">Ridge, últimos 5 años  11.3%</text>
-   </g>
-   <g id="patch_8">
-    <path d="M 294.196212 72.267896 
-Q 292.465941 72.36459 290.73567 72.461285 
-" style="fill: none; stroke: #00b894; stroke-width: 0.8; stroke-linecap: round"/>
-   </g>
-   <g id="text_15">
-    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="69.691794" transform="rotate(-0 298.193507 69.691794)">Ridge sobre crecimientos (ridge_var)  10.0%</text>
-   </g>
-   <g id="patch_9">
-    <path d="M 346.283264 55.046924 
-Q 318.472368 63.171342 290.661473 71.29576 
-" style="fill: none; stroke: #257de0; stroke-width: 0.8; stroke-linecap: round"/>
-   </g>
-   <g id="text_16">
-    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="50.802446" transform="rotate(-0 298.193507 50.802446)">Ensamble: baseline + ridge_var  10.1%</text>
-   </g>
-  </g>
- </g>
- <defs>
-  <clipPath id="pd1fc745064">
-   <rect x="36.655625" y="25.184388" width="401.76" height="232.848"/>
-  </clipPath>
- </defs>
-</svg>
-<figcaption><b>Figura 5.</b> Error de validación por horizonte en las 12 series del ron, en dólares.</figcaption><p class='nota'>MAPE promedio sobre series y cortes (8 cortes a h0–h1, 7 a h2 y 6 a h3). Minis fuera por su cambio de registro.</p></figure>
-<figure class='tabla' id='t-regla'><figcaption><b>Tabla 9.</b> Mejora contra el baseline en puntos de MAPE (promedio ± desviación entre cortes), en dólares.</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>Todos h1</th><th class='r'>Todos h2</th><th class='r'>Todos h3</th><th class='r'>Desde 2020 h1</th><th class='r'>Desde 2020 h2</th><th class='r'>Desde 2020 h3</th><th class='r'>¿Cumple la regla?</th></tr></thead><tbody><tr><td class='l'><b>Mercado, tequila, whisky y vodka</b></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr><tr><td class='l'>Ridge con tendencia</td><td class='r'>0.2 ± 5.9</td><td class='r'>2.0 ± 6.8</td><td class='r'>4.6 ± 8.9</td><td class='r'>−2.5 ± 6.1</td><td class='r'>−2.7 ± 4.7</td><td class='r'>−2.3 ± 7.3</td><td class='r'>No</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>1.4 ± 6.0</td><td class='r'>2.3 ± 9.2</td><td class='r'>4.9 ± 11.5</td><td class='r'>−1.0 ± 6.6</td><td class='r'>−2.7 ± 9.5</td><td class='r'>−2.6 ± 12.5</td><td class='r'>No</td></tr><tr><td class='l'>Boosting sobre crecimientos (gbm_var)</td><td class='r'>1.7 ± 6.0</td><td class='r'>3.0 ± 9.0</td><td class='r'>5.0 ± 11.2</td><td class='r'>−0.6 ± 6.8</td><td class='r'>−1.6 ± 9.7</td><td class='r'>−2.4 ± 11.9</td><td class='r'>No</td></tr><tr class='destacada'><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>1.3 ± 3.0</td><td class='r'>2.9 ± 5.0</td><td class='r'>5.0 ± 5.0</td><td class='r'>0.1 ± 3.3</td><td class='r'>0.7 ± 5.8</td><td class='r'>1.9 ± 5.8</td><td class='r'>Sí</td></tr><tr><td class='l'><b>Ron, líneas, formatos y marcas</b></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr><tr><td class='l'>Regresión lineal</td><td class='r'>−0.6 ± 2.2</td><td class='r'>1.0 ± 1.8</td><td class='r'>2.3 ± 2.2</td><td class='r'>−1.0 ± 2.5</td><td class='r'>1.3 ± 2.1</td><td class='r'>3.0 ± 3.2</td><td class='r'>No</td></tr><tr><td class='l'>Ridge con tendencia desde 2012</td><td class='r'>−0.5 ± 1.9</td><td class='r'>1.0 ± 1.6</td><td class='r'>2.6 ± 2.6</td><td class='r'>−0.8 ± 2.2</td><td class='r'>1.4 ± 2.0</td><td class='r'>3.6 ± 3.6</td><td class='r'>No</td></tr><tr><td class='l'>Ridge + boosting en residuos</td><td class='r'>−0.6 ± 2.0</td><td class='r'>0.9 ± 1.7</td><td class='r'>2.5 ± 2.6</td><td class='r'>−0.9 ± 2.3</td><td class='r'>1.3 ± 2.1</td><td class='r'>3.5 ± 3.7</td><td class='r'>No</td></tr><tr><td class='l'>Ridge, últimos 5 años</td><td class='r'>−0.3 ± 1.9</td><td class='r'>0.1 ± 2.6</td><td class='r'>0.6 ± 2.4</td><td class='r'>−0.9 ± 2.1</td><td class='r'>−0.6 ± 3.2</td><td class='r'>−0.9 ± 2.6</td><td class='r'>No</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>0.1 ± 1.5</td><td class='r'>1.3 ± 2.9</td><td class='r'>1.9 ± 2.9</td><td class='r'>−0.4 ± 1.2</td><td class='r'>0.8 ± 3.8</td><td class='r'>0.5 ± 3.9</td><td class='r'>No</td></tr><tr class='destacada'><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>0.5 ± 0.9</td><td class='r'>1.4 ± 1.8</td><td class='r'>1.8 ± 1.7</td><td class='r'>0.1 ± 1.0</td><td class='r'>1.2 ± 2.5</td><td class='r'>1.0 ± 2.2</td><td class='r'>Sí</td></tr></tbody></table><p class='nota'>La unidad es el corte: en cada corte se promedia el error de las series del grupo. Regla fijada antes de ver los resultados: un modelo reemplaza al baseline solo si mejora en los seis casos.</p></figure>
-<p><b>Resultado de la regla.</b> En dólares, la central es el <b>ensamble</b> en el mercado, tequila, whisky y vodka y el
-<b>ensamble</b> en el ron: el mismo modelo gana la regla en las dos partes. En litros (Anexo A) la central del mercado es el
-baseline, porque ningún modelo cumple, y la del ron es el <code>ridge_var</code>.</p>
-<h3>10.3 Comparación con los 14 modelos de regresión del temario</h3>
-<p>Para no depender de la familia de modelos elegida, se probaron todos los modelos de regresión del curso en las series del
-mercado, con la misma validación (Tabla 10 y Figura 6). Con todos los cortes casi todos le ganan al
-baseline; con los cortes desde 2020, <b>ninguno cumple la regla</b>. Los
-lineales (PCA + regresión, Elastic Net, Lasso, Ridge) son los mejores; los no lineales (árboles, boosting, SVR, KNN y la red
-neuronal) aprenden ruido con 192 a 528 filas de entrenamiento. El mejor, PCA + regresión, tiene 11.16% a 3 años
-con todos los cortes, pero pierde contra el baseline a 1 año desde 2020. En el ron, la misma comparación en litros da el mismo
-patrón (Anexo C).</p>
-<figure class='tabla' id='t-temario'><figcaption><b>Tabla 10.</b> Los modelos de regresión del temario en las series del mercado, en dólares (MAPE %).</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='c'>Notebook</th><th class='r'>h1</th><th class='r'>h2</th><th class='r'>h3</th><th class='r'>Desde 2020 h1</th><th class='r'>Desde 2020 h3</th><th class='r'>¿Cumple?</th></tr></thead><tbody><tr><td class='l'>PCA + regresión</td><td class='c'>13</td><td class='r'>5.05</td><td class='r'>8.58</td><td class='r'>11.16</td><td class='r'>6.20</td><td class='r'>11.11</td><td class='r'>No</td></tr><tr><td class='l'>Elastic Net</td><td class='c'>04</td><td class='r'>5.68</td><td class='r'>9.72</td><td class='r'>11.35</td><td class='r'>6.85</td><td class='r'>11.75</td><td class='r'>No</td></tr><tr><td class='l'>Lasso</td><td class='c'>04</td><td class='r'>5.78</td><td class='r'>10.01</td><td class='r'>11.49</td><td class='r'>7.04</td><td class='r'>12.04</td><td class='r'>No</td></tr><tr><td class='l'>Ridge</td><td class='c'>04</td><td class='r'>5.34</td><td class='r'>9.51</td><td class='r'>11.64</td><td class='r'>6.59</td><td class='r'>12.25</td><td class='r'>No</td></tr><tr><td class='l'>Regresión lineal</td><td class='c'>02</td><td class='r'>5.78</td><td class='r'>9.90</td><td class='r'>11.71</td><td class='r'>7.25</td><td class='r'>11.98</td><td class='r'>No</td></tr><tr><td class='l'>SVR, kernel RBF</td><td class='c'>11</td><td class='r'>5.46</td><td class='r'>9.53</td><td class='r'>12.55</td><td class='r'>6.71</td><td class='r'>13.46</td><td class='r'>No</td></tr><tr><td class='l'>Extra Trees</td><td class='c'>16</td><td class='r'>5.63</td><td class='r'>9.92</td><td class='r'>12.59</td><td class='r'>6.93</td><td class='r'>14.14</td><td class='r'>No</td></tr><tr><td class='l'>KNN en crecimientos</td><td class='c'>06</td><td class='r'>5.05</td><td class='r'>9.41</td><td class='r'>12.69</td><td class='r'>6.10</td><td class='r'>13.81</td><td class='r'>No</td></tr><tr><td class='l'>HistGradientBoosting</td><td class='c'>16</td><td class='r'>5.76</td><td class='r'>9.87</td><td class='r'>12.87</td><td class='r'>7.11</td><td class='r'>14.18</td><td class='r'>No</td></tr><tr><td class='l'>LightGBM</td><td class='c'>16</td><td class='r'>5.48</td><td class='r'>9.78</td><td class='r'>13.05</td><td class='r'>6.84</td><td class='r'>14.44</td><td class='r'>No</td></tr><tr><td class='l'>Random Forest</td><td class='c'>16</td><td class='r'>6.00</td><td class='r'>10.12</td><td class='r'>13.19</td><td class='r'>7.49</td><td class='r'>14.62</td><td class='r'>No</td></tr><tr><td class='l'>Árbol de regresión</td><td class='c'>08</td><td class='r'>6.31</td><td class='r'>11.24</td><td class='r'>14.53</td><td class='r'>7.93</td><td class='r'>17.79</td><td class='r'>No</td></tr><tr class='destacada'><td class='l'>Baseline: repetir el último año</td><td class='c'>01</td><td class='r'>7.00</td><td class='r'>12.43</td><td class='r'>17.51</td><td class='r'>5.90</td><td class='r'>11.34</td><td class='r'>No</td></tr><tr><td class='l'>KNN en niveles</td><td class='c'>06</td><td class='r'>7.02</td><td class='r'>12.43</td><td class='r'>17.51</td><td class='r'>5.93</td><td class='r'>11.34</td><td class='r'>No</td></tr><tr><td class='l'>Red neuronal MLP</td><td class='c'>17</td><td class='r'>9.11</td><td class='r'>18.06</td><td class='r'>19.95</td><td class='r'>10.81</td><td class='r'>22.23</td><td class='r'>No</td></tr></tbody></table><p class='nota'>Fuente: reports/e_comparacion_modelos_venta_usd.csv.</p></figure>
+<h3>10.1 Modelos probados y cómo se descartaron</h3>
+<p>Cada predicción tuvo su propia competencia de modelos, con la misma validación y la misma regla (Tabla
+8). En total se evaluaron 69 combinaciones de modelo y predicción contra el baseline, y solo
+6 pasaron los dos filtros de error. El patrón se repite en las cuatro predicciones:</p>
+<ol>
+<li><b>Con todos los cortes casi cualquier modelo le gana al baseline</b>, sobre todo en dólares, donde la serie crece por
+precio y repetir el último año se queda corto.</li>
+<li><b>El filtro que más descarta es el de 2020 en adelante.</b> Los cortes que ya ven el cambio de tendencia castigan a los
+modelos que extrapolan el crecimiento de 2012–2019.</li>
+<li><b>Los modelos flexibles (árboles, boosting, KNN, SVR y redes) no sobreviven en ninguna predicción.</b> Los que llegan al
+final son lineales y regularizados, o promedios de un modelo con el baseline.</li>
+</ol>
+<figure class='tabla' id='t-embudo'><figcaption><b>Tabla 8.</b> Cuántos modelos se probaron en cada predicción y cuántos pasaron cada filtro de la regla.</figcaption><table><thead><tr><th class='l'>Predicción</th><th class='c'>Series</th><th class='c'>Modelos probados</th><th class='c'>Le ganan al baseline (todos los cortes)</th><th class='c'>Además desde 2020 (cumplen)</th><th class='l'>Central elegida</th><th class='r'>Mejora promedio (pts)</th></tr></thead><tbody><tr><td class='l'>Mercado, tequila, whisky y vodka (dólares)</td><td class='c'>4</td><td class='c'>4 + 14</td><td class='c'>4 + 12</td><td class='c'>1 + 0</td><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>1.96</td></tr><tr><td class='l'>Ron, líneas, formatos y marcas (dólares)</td><td class='c'>12</td><td class='c'>9 + 0</td><td class='c'>2 + 0</td><td class='c'>1 + 0</td><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>1.00</td></tr><tr><td class='l'>Mercado, tequila, whisky y vodka (litros)</td><td class='c'>4</td><td class='c'>4 + 14</td><td class='c'>1 + 4</td><td class='c'>0 + 0</td><td class='l'>Baseline (ningún candidato cumple)</td><td class='r'>—</td></tr><tr><td class='l'>Ron, líneas, formatos y marcas (litros)</td><td class='c'>12</td><td class='c'>9 + 15</td><td class='c'>6 + 5</td><td class='c'>3 + 1</td><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>2.51</td></tr></tbody></table><p class='nota'>Cada celda «a + b» separa candidatos (definidos antes de ver los resultados) y modelos de comparación. «Le ganan» = mejora positiva en h1, h2 y h3. Además, en todas las predicciones se probó el baseline, que es la referencia.</p></figure>
+<p>Las Tablas 9 a 13 dan, para cada predicción, todos los
+modelos probados con sus medidas: el MAPE a 1 y 3 años, el sesgo, la mejora promedio y la peor mejora contra el baseline en
+los 6 casos de la regla, en cuántos de esos casos gana, dónde pierde y la decisión. Un modelo se descarta en cuanto su
+mejora es cero o negativa en algún caso; la columna «Pierde contra el baseline en» dice cuál.</p>
+
+<h3>10.2 Mercado, tequila, whisky y vodka, en dólares</h3>
+<p>Se probaron 18 modelos: 4 candidatos y los
+14 modelos de regresión del temario, todos sobre crecimientos interanuales para que los
+no lineales no tengan que extrapolar una tendencia (Tabla 9 y Figura 5). Con todos los
+cortes, 16 de 18 le ganan al baseline en los tres horizontes: la venta en dólares creció casi
+todos los años y el baseline tiene un sesgo de −17% a 3 años. Desde
+2020, 15 de esos 16 pierden en algún horizonte. El de menor error a 3 años,
+PCA + regresión (11.16%), se descarta porque pierde en
+h1, h2 (desde 2020). Solo cumple la regla el ensamble, y por poco: su peor mejora es
+0.06 puntos. Los no lineales aprenden ruido con 192 a 528 filas de entrenamiento; la red neuronal
+es el peor modelo (19.95% a 3 años) y el KNN en niveles reproduce al baseline (con k = 1 es
+el mismo modelo).</p>
+<figure class='tabla' id='t-desc_mer_usd'><figcaption><b>Tabla 9.</b> Modelos probados para proyectar el mercado, el tequila, el whisky y el vodka, en dólares, y por qué se descartaron.</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>MAPE h1</th><th class='r'>MAPE h3</th><th class='r'>Sesgo h3</th><th class='r'>Mejora promedio</th><th class='r'>Peor mejora</th><th class='c'>Gana</th><th class='l'>Pierde contra el baseline en</th><th class='l'>Decisión</th></tr></thead><tbody><tr><td class='l'>Baseline (repetir el último año)</td><td class='r'>7.00</td><td class='r'>17.51</td><td class='r'>−17.4%</td><td class='r'>—</td><td class='r'>—</td><td class='c'>—</td><td class='l'>—</td><td class='l'>Referencia</td></tr><tr class='grupo'><td class='l' colspan='9'><b>Candidatos a la central (4, definidos antes de ver los resultados)</b></td></tr><tr class='destacada'><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>5.73</td><td class='r'>12.55</td><td class='r'>−8.9%</td><td class='r'>1.96</td><td class='r'>0.06</td><td class='c'>6/6</td><td class='l'>—</td><td class='l'><b>Central</b></td></tr><tr><td class='l'>Boosting sobre crecimientos (gbm_var)</td><td class='r'>5.32</td><td class='r'>12.52</td><td class='r'>+0.9%</td><td class='r'>0.85</td><td class='r'>−2.44</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>5.60</td><td class='r'>12.58</td><td class='r'>−0.4%</td><td class='r'>0.39</td><td class='r'>−2.68</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge con tendencia</td><td class='r'>6.83</td><td class='r'>12.91</td><td class='r'>−4.1%</td><td class='r'>−0.12</td><td class='r'>−2.72</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr class='grupo'><td class='l' colspan='9'><b>Comparación: modelos del temario (14)</b></td></tr><tr><td class='l'>PCA + regresión [13]</td><td class='r'>5.05</td><td class='r'>11.16</td><td class='r'>−0.8%</td><td class='r'>1.96</td><td class='r'>−0.34</td><td class='c'>4/6</td><td class='l'><span class='nw'>Desde 2020: h1, h2</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge [04]</td><td class='r'>5.34</td><td class='r'>11.64</td><td class='r'>−1.3%</td><td class='r'>1.18</td><td class='r'>−1.78</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Elastic Net [04]</td><td class='r'>5.68</td><td class='r'>11.35</td><td class='r'>−1.0%</td><td class='r'>1.17</td><td class='r'>−1.80</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>KNN en crecimientos [06]</td><td class='r'>5.05</td><td class='r'>12.69</td><td class='r'>+0.3%</td><td class='r'>0.94</td><td class='r'>−2.47</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Lasso [04]</td><td class='r'>5.78</td><td class='r'>11.49</td><td class='r'>−1.3%</td><td class='r'>0.91</td><td class='r'>−2.35</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Regresión lineal [02]</td><td class='r'>5.78</td><td class='r'>11.71</td><td class='r'>−2.7%</td><td class='r'>0.84</td><td class='r'>−2.54</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>SVR, kernel RBF [11]</td><td class='r'>5.46</td><td class='r'>12.55</td><td class='r'>−0.6%</td><td class='r'>0.81</td><td class='r'>−2.12</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Extra Trees [16]</td><td class='r'>5.63</td><td class='r'>12.59</td><td class='r'>+1.5%</td><td class='r'>0.44</td><td class='r'>−2.80</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>LightGBM [16]</td><td class='r'>5.48</td><td class='r'>13.05</td><td class='r'>+0.7%</td><td class='r'>0.40</td><td class='r'>−3.10</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>HistGradientBoosting [16]</td><td class='r'>5.76</td><td class='r'>12.87</td><td class='r'>+0.8%</td><td class='r'>0.36</td><td class='r'>−2.84</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Random Forest [16]</td><td class='r'>6.00</td><td class='r'>13.19</td><td class='r'>+0.6%</td><td class='r'>0.05</td><td class='r'>−3.28</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>KNN en niveles [06]</td><td class='r'>7.02</td><td class='r'>17.51</td><td class='r'>−17.4%</td><td class='r'>−0.01</td><td class='r'>−0.03</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Árbol de regresión [08]</td><td class='r'>6.31</td><td class='r'>14.53</td><td class='r'>+2.3%</td><td class='r'>−1.37</td><td class='r'>−6.45</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Red neuronal MLP [17]</td><td class='r'>9.11</td><td class='r'>19.95</td><td class='r'>+5.6%</td><td class='r'>−6.04</td><td class='r'>−10.89</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr></tbody></table><p class='nota'>MAPE y sesgo en %, con todos los cortes; mejoras en puntos de MAPE contra el baseline, con el corte como unidad. «Gana» cuenta en cuántos de los 6 casos de la regla (h1–h3, todos los cortes y desde 2020) la mejora es positiva. Los modelos de comparación predicen el crecimiento interanual en un panel con las 4 series; entre corchetes, el notebook del curso. Fuente: reports/e_validacion_detalle_venta_usd.csv y e_comparacion_modelos_detalle_venta_usd.csv.</p></figure>
 <figure class='figura' id='f-temario'><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 583.680625 303.920219" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -2936,12 +2551,446 @@ z
   </clipPath>
  </defs>
 </svg>
-<figcaption><b>Figura 6.</b> Modelos de regresión del temario en las series del mercado, a 3 años, en dólares.</figcaption><p class='nota'>Panel de mercado, tequila, whisky y vodka; crecimiento interanual como objetivo; hiperparámetros con GridSearchCV y validación temporal dentro de cada corte. Las líneas punteadas marcan el baseline en cada periodo. «nb» es el notebook del curso.</p></figure>
-<h3>10.4 Proyecciones a 2029</h3>
-<p>La Tabla 11 y la Figura 8 dan la proyección de las 17 series en dólares. 2026 cierra abajo de
+<figcaption><b>Figura 5.</b> Modelos de regresión del temario en las series del mercado, a 3 años, en dólares.</figcaption><p class='nota'>Panel de mercado, tequila, whisky y vodka; crecimiento interanual como objetivo; hiperparámetros con GridSearchCV y validación temporal dentro de cada corte. Las líneas punteadas marcan el baseline en cada periodo. «nb» es el notebook del curso.</p></figure>
+
+<h3>10.3 El ron, sus líneas, formatos y marcas, en dólares</h3>
+<p>En las 12 series del ron se probaron 9 candidatos, todos definidos antes de ver los resultados del ron: cuatro modelos
+con tendencia y calendario, la Ridge con quiebre en 2022 y los cuatro modelos del mercado corridos con su propio código (Tabla 10 y
+Figura 6). La regresión lineal, la Ridge + boosting en residuos, la Ridge con tendencia del mercado y la Ridge desde 2012 tienen el menor error a 3 años (9.32% a
+9.57%), pero se descartan porque pierden contra el baseline a 1 año en los dos periodos:
+aciertan la dirección de largo plazo, no el año siguiente. El <code>ridge_var</code> se descarta por un solo caso, h1 desde 2020
+(−0.40 puntos). La Ridge con quiebre en 2022 no se puede evaluar a 3 años y queda como
+escenario. El único que cumple es el <b>ensamble</b>: mejora 0.5,
+1.4 y 1.8 puntos con todos los cortes y
+0.1, 1.2 y
+1.0 desde 2020 (Tabla 11). A 1 año desde 2020 la
+mejora (0.1 ± 1.0) es
+mucho menor que su dispersión: la central es la proyección con menos riesgo de perder contra el baseline, no una certeza.</p>
+<figure class='tabla' id='t-desc_ron_usd'><figcaption><b>Tabla 10.</b> Modelos probados para proyectar las 12 series del ron, en dólares, y por qué se descartaron.</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>MAPE h1</th><th class='r'>MAPE h3</th><th class='r'>Sesgo h3</th><th class='r'>Mejora promedio</th><th class='r'>Peor mejora</th><th class='c'>Gana</th><th class='l'>Pierde contra el baseline en</th><th class='l'>Decisión</th></tr></thead><tbody><tr><td class='l'>Baseline (repetir el último año)</td><td class='r'>6.60</td><td class='r'>11.87</td><td class='r'>+0.4%</td><td class='r'>—</td><td class='r'>—</td><td class='c'>—</td><td class='l'>—</td><td class='l'>Referencia</td></tr><tr class='grupo'><td class='l' colspan='9'><b>Candidatos a la central (9, definidos antes de ver los resultados)</b></td></tr><tr><td class='l'>Ridge con tendencia desde 2012</td><td class='r'>7.08</td><td class='r'>9.32</td><td class='r'>+0.5%</td><td class='r'>1.20</td><td class='r'>−0.83</td><td class='c'>4/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge con tendencia (código del mercado)</td><td class='r'>6.94</td><td class='r'>9.34</td><td class='r'>+0.9%</td><td class='r'>1.16</td><td class='r'>−0.65</td><td class='c'>4/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge + boosting en residuos</td><td class='r'>7.17</td><td class='r'>9.38</td><td class='r'>+0.7%</td><td class='r'>1.11</td><td class='r'>−0.93</td><td class='c'>4/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr class='destacada'><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>6.12</td><td class='r'>10.06</td><td class='r'>+2.2%</td><td class='r'>1.00</td><td class='r'>0.15</td><td class='c'>6/6</td><td class='l'>—</td><td class='l'><b>Central</b></td></tr><tr><td class='l'>Regresión lineal</td><td class='r'>7.24</td><td class='r'>9.57</td><td class='r'>+0.8%</td><td class='r'>0.99</td><td class='r'>−1.04</td><td class='c'>4/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>6.46</td><td class='r'>10.02</td><td class='r'>+3.9%</td><td class='r'>0.70</td><td class='r'>−0.40</td><td class='c'>5/6</td><td class='l'><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge, últimos 5 años</td><td class='r'>6.85</td><td class='r'>11.28</td><td class='r'>+1.0%</td><td class='r'>−0.33</td><td class='r'>−0.94</td><td class='c'>2/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Boosting sobre crecimientos (gbm_var)</td><td class='r'>7.02</td><td class='r'>10.90</td><td class='r'>+6.2%</td><td class='r'>−0.36</td><td class='r'>−1.70</td><td class='c'>2/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge con quiebre en 2022</td><td class='r'>10.90</td><td class='r'>—</td><td class='r'>—</td><td class='r'>—</td><td class='r'>—</td><td class='c'>—</td><td class='l'>Sin cortes a 3 años</td><td class='l'>Solo escenario</td></tr></tbody></table><p class='nota'>MAPE y sesgo en %, con todos los cortes; mejoras en puntos de MAPE contra el baseline, con el corte como unidad. «Gana» cuenta en cuántos de los 6 casos de la regla (h1–h3, todos los cortes y desde 2020) la mejora es positiva. La Ridge con quiebre en 2022 solo tiene los cortes de 2023 y 2024 (h1 y h2): se usa como escenario «ritmo desde 2022», no puede ser central. Los modelos del temario se corrieron en el ron solo en litros (Tabla siguiente). Fuente: reports/e_ron_validacion_detalle.csv y e_ron_modelos_ramses_detalle.csv.</p></figure>
+<figure class='figura' id='f-mape_ron'><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 463.676007 290.219451" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 290.219451 
+L 463.676007 290.219451 
+L 463.676007 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 36.655625 258.032388 
+L 438.415625 258.032388 
+L 438.415625 25.184388 
+L 36.655625 25.184388 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 52.410919 258.032388 
+L 52.410919 25.184388 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m26c2ac0612" d="M 0 0 
+L 0 3.5 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m26c2ac0612" x="52.410919" y="258.032388" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(47.406075 271.47442)">h0</text>
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(22.150528 281.125232)">(cierre del año)</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 131.18739 258.032388 
+L 131.18739 25.184388 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m26c2ac0612" x="131.18739" y="258.032388" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(126.182546 271.47442)">h1</text>
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(116.930827 281.125232)">(1 año)</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 209.96386 258.032388 
+L 209.96386 25.184388 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m26c2ac0612" x="209.96386" y="258.032388" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(204.959017 271.47442)">h2</text>
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(193.457298 281.125232)">(2 años)</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 288.740331 258.032388 
+L 288.740331 25.184388 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m26c2ac0612" x="288.740331" y="258.032388" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(283.735487 271.47442)">h3</text>
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; fill: #666666" transform="translate(257.095487 281.125232)">(3 años = 2029)</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <path d="M 36.655625 232.058541 
+L 438.415625 232.058541 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_10">
+      <defs>
+       <path id="m37655d7e7f" d="M 0 0 
+L -3.5 0 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m37655d7e7f" x="36.655625" y="232.058541" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="235.279556" transform="rotate(-0 29.655625 235.279556)">2</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <path d="M 36.655625 192.291492 
+L 438.415625 192.291492 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m37655d7e7f" x="36.655625" y="192.291492" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="195.512507" transform="rotate(-0 29.655625 195.512507)">4</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <path d="M 36.655625 152.524443 
+L 438.415625 152.524443 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m37655d7e7f" x="36.655625" y="152.524443" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="155.745459" transform="rotate(-0 29.655625 155.745459)">6</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_15">
+      <path d="M 36.655625 112.757395 
+L 438.415625 112.757395 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m37655d7e7f" x="36.655625" y="112.757395" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="115.97841" transform="rotate(-0 29.655625 115.97841)">8</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <path d="M 36.655625 72.990346 
+L 438.415625 72.990346 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m37655d7e7f" x="36.655625" y="72.990346" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="76.211362" transform="rotate(-0 29.655625 76.211362)">10</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_19">
+      <path d="M 36.655625 33.223297 
+L 438.415625 33.223297 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m37655d7e7f" x="36.655625" y="33.223297" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="29.655625" y="36.444313" transform="rotate(-0 29.655625 36.444313)">12</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="13.751719" y="141.608388" transform="rotate(-90 13.751719 141.608388)">MAPE del total anual (%)</text>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <path d="M 52.410919 240.906709 
+L 131.18739 140.653979 
+L 209.96386 69.590263 
+L 288.740331 35.768388 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #9c9c9c; stroke-width: 1.8"/>
+    <defs>
+     <path id="m8f14c069d4" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ffffff; stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#pd1fc745064)">
+     <use xlink:href="#m8f14c069d4" x="52.410919" y="240.906709" style="fill: #9c9c9c; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#m8f14c069d4" x="131.18739" y="140.653979" style="fill: #9c9c9c; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#m8f14c069d4" x="209.96386" y="69.590263" style="fill: #9c9c9c; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#m8f14c069d4" x="288.740331" y="35.768388" style="fill: #9c9c9c; stroke: #ffffff; stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <path d="M 52.410919 239.415445 
+L 131.18739 130.970703 
+L 209.96386 89.414137 
+L 288.740331 86.511142 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #f47230; stroke-width: 1.8; stroke-linecap: round"/>
+    <defs>
+     <path id="m8185fbfa95" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ffffff; stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#pd1fc745064)">
+     <use xlink:href="#m8185fbfa95" x="52.410919" y="239.415445" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#m8185fbfa95" x="131.18739" y="130.970703" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#m8185fbfa95" x="209.96386" y="89.414137" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#m8185fbfa95" x="288.740331" y="86.511142" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <path d="M 52.410919 240.171018 
+L 131.18739 135.52403 
+L 209.96386 72.195005 
+L 288.740331 47.459901 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #f2a600; stroke-width: 1.8; stroke-linecap: round"/>
+    <defs>
+     <path id="mc12090e037" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ffffff; stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#pd1fc745064)">
+     <use xlink:href="#mc12090e037" x="52.410919" y="240.171018" style="fill: #f2a600; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mc12090e037" x="131.18739" y="135.52403" style="fill: #f2a600; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mc12090e037" x="209.96386" y="72.195005" style="fill: #f2a600; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mc12090e037" x="288.740331" y="47.459901" style="fill: #f2a600; stroke: #ffffff; stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g id="line2d_24">
+    <path d="M 52.410919 247.448388 
+L 131.18739 143.318371 
+L 209.96386 94.921873 
+L 288.740331 72.572792 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #00b894; stroke-width: 1.8; stroke-linecap: round"/>
+    <defs>
+     <path id="mbf75cbd0b6" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ffffff; stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#pd1fc745064)">
+     <use xlink:href="#mbf75cbd0b6" x="52.410919" y="247.448388" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mbf75cbd0b6" x="131.18739" y="143.318371" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mbf75cbd0b6" x="209.96386" y="94.921873" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#mbf75cbd0b6" x="288.740331" y="72.572792" style="fill: #00b894; stroke: #ffffff; stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <path d="M 52.410919 245.817939 
+L 131.18739 150.058886 
+L 209.96386 97.307896 
+L 288.740331 71.856985 
+" clip-path="url(#pd1fc745064)" style="fill: none; stroke: #257de0; stroke-width: 2.6; stroke-linecap: round"/>
+    <defs>
+     <path id="m512a21381c" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #ffffff; stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#pd1fc745064)">
+     <use xlink:href="#m512a21381c" x="52.410919" y="245.817939" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#m512a21381c" x="131.18739" y="150.058886" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#m512a21381c" x="209.96386" y="97.307896" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+     <use xlink:href="#m512a21381c" x="288.740331" y="71.856985" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 36.655625 258.032388 
+L 36.655625 25.184388 
+" style="fill: none; stroke: #9c9c9c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 36.655625 258.032388 
+L 438.415625 258.032388 
+" style="fill: none; stroke: #9c9c9c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 345.958635 17.320685 
+Q 318.301143 26.237713 290.64365 35.154741 
+" style="fill: none; stroke: #9c9c9c; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="13.02375" transform="rotate(-0 298.193507 13.02375)">Baseline (repetir el último año)  11.9%</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 294.19801 86.511142 
+Q 292.469834 86.511142 290.741658 86.511142 
+" style="fill: none; stroke: #f47230; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="88.581142" transform="rotate(-0 298.193507 88.581142)">Ridge con tendencia desde 2012  9.3%</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 328.018195 36.150644 
+Q 309.340592 41.528477 290.66299 46.90631 
+" style="fill: none; stroke: #f2a600; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="31.913098" transform="rotate(-0 298.193507 31.913098)">Ridge, últimos 5 años  11.3%</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 294.196212 72.267896 
+Q 292.465941 72.36459 290.73567 72.461285 
+" style="fill: none; stroke: #00b894; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="69.691794" transform="rotate(-0 298.193507 69.691794)">Ridge sobre crecimientos (ridge_var)  10.0%</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 346.283264 55.046924 
+Q 318.472368 63.171342 290.661473 71.29576 
+" style="fill: none; stroke: #257de0; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="298.193507" y="50.802446" transform="rotate(-0 298.193507 50.802446)">Ensamble: baseline + ridge_var  10.1%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd1fc745064">
+   <rect x="36.655625" y="25.184388" width="401.76" height="232.848"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption><b>Figura 6.</b> Error de validación por horizonte en las 12 series del ron, en dólares.</figcaption><p class='nota'>MAPE promedio sobre series y cortes (8 cortes a h0–h1, 7 a h2 y 6 a h3). Minis fuera por su cambio de registro.</p></figure>
+<figure class='tabla' id='t-regla'><figcaption><b>Tabla 11.</b> Mejora contra el baseline en puntos de MAPE (promedio ± desviación entre cortes), en dólares.</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>Todos h1</th><th class='r'>Todos h2</th><th class='r'>Todos h3</th><th class='r'>Desde 2020 h1</th><th class='r'>Desde 2020 h2</th><th class='r'>Desde 2020 h3</th><th class='r'>¿Cumple la regla?</th></tr></thead><tbody><tr class='grupo'><td class='l' colspan='8'><b>Mercado, tequila, whisky y vodka</b></td></tr><tr><td class='l'>Ridge con tendencia</td><td class='r'>0.2 ± 5.9</td><td class='r'>2.0 ± 6.8</td><td class='r'>4.6 ± 8.9</td><td class='r'>−2.5 ± 6.1</td><td class='r'>−2.7 ± 4.7</td><td class='r'>−2.3 ± 7.3</td><td class='r'>No</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>1.4 ± 6.0</td><td class='r'>2.3 ± 9.2</td><td class='r'>4.9 ± 11.5</td><td class='r'>−1.0 ± 6.6</td><td class='r'>−2.7 ± 9.5</td><td class='r'>−2.6 ± 12.5</td><td class='r'>No</td></tr><tr><td class='l'>Boosting sobre crecimientos (gbm_var)</td><td class='r'>1.7 ± 6.0</td><td class='r'>3.0 ± 9.0</td><td class='r'>5.0 ± 11.2</td><td class='r'>−0.6 ± 6.8</td><td class='r'>−1.6 ± 9.7</td><td class='r'>−2.4 ± 11.9</td><td class='r'>No</td></tr><tr class='destacada'><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>1.3 ± 3.0</td><td class='r'>2.9 ± 5.0</td><td class='r'>5.0 ± 5.0</td><td class='r'>0.1 ± 3.3</td><td class='r'>0.7 ± 5.8</td><td class='r'>1.9 ± 5.8</td><td class='r'>Sí</td></tr><tr class='grupo'><td class='l' colspan='8'><b>Ron, líneas, formatos y marcas</b></td></tr><tr><td class='l'>Regresión lineal</td><td class='r'>−0.6 ± 2.2</td><td class='r'>1.0 ± 1.8</td><td class='r'>2.3 ± 2.2</td><td class='r'>−1.0 ± 2.5</td><td class='r'>1.3 ± 2.1</td><td class='r'>3.0 ± 3.2</td><td class='r'>No</td></tr><tr><td class='l'>Ridge con tendencia desde 2012</td><td class='r'>−0.5 ± 1.9</td><td class='r'>1.0 ± 1.6</td><td class='r'>2.6 ± 2.6</td><td class='r'>−0.8 ± 2.2</td><td class='r'>1.4 ± 2.0</td><td class='r'>3.6 ± 3.6</td><td class='r'>No</td></tr><tr><td class='l'>Ridge + boosting en residuos</td><td class='r'>−0.6 ± 2.0</td><td class='r'>0.9 ± 1.7</td><td class='r'>2.5 ± 2.6</td><td class='r'>−0.9 ± 2.3</td><td class='r'>1.3 ± 2.1</td><td class='r'>3.5 ± 3.7</td><td class='r'>No</td></tr><tr><td class='l'>Ridge, últimos 5 años</td><td class='r'>−0.3 ± 1.9</td><td class='r'>0.1 ± 2.6</td><td class='r'>0.6 ± 2.4</td><td class='r'>−0.9 ± 2.1</td><td class='r'>−0.6 ± 3.2</td><td class='r'>−0.9 ± 2.6</td><td class='r'>No</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>0.1 ± 1.5</td><td class='r'>1.3 ± 2.9</td><td class='r'>1.9 ± 2.9</td><td class='r'>−0.4 ± 1.2</td><td class='r'>0.8 ± 3.8</td><td class='r'>0.5 ± 3.9</td><td class='r'>No</td></tr><tr class='destacada'><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>0.5 ± 0.9</td><td class='r'>1.4 ± 1.8</td><td class='r'>1.8 ± 1.7</td><td class='r'>0.1 ± 1.0</td><td class='r'>1.2 ± 2.5</td><td class='r'>1.0 ± 2.2</td><td class='r'>Sí</td></tr></tbody></table><p class='nota'>La unidad es el corte: en cada corte se promedia el error de las series del grupo. Regla fijada antes de ver los resultados: un modelo reemplaza al baseline solo si mejora en los seis casos.</p></figure>
+
+<h3>10.4 Las mismas predicciones en litros</h3>
+<p>En litros el mercado crecía hasta 2019 y desde 2022 cae, así que el baseline es más difícil de vencer (Tabla
+12). <b>Ningún modelo cumple la regla</b>: todos pierden contra el baseline desde 2020 en al menos un
+horizonte. El candidato que mejor resiste, el ensamble, pierde hasta 3.06 puntos, y el
+KNN en niveles, que casi reproduce al baseline, tampoco le gana. La central del mercado, el tequila, el whisky y el vodka en litros es el
+baseline.</p>
+<figure class='tabla' id='t-desc_mer_l'><figcaption><b>Tabla 12.</b> Modelos probados para proyectar el mercado, el tequila, el whisky y el vodka, en litros.</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>MAPE h1</th><th class='r'>MAPE h3</th><th class='r'>Sesgo h3</th><th class='r'>Mejora promedio</th><th class='r'>Peor mejora</th><th class='c'>Gana</th><th class='l'>Pierde contra el baseline en</th><th class='l'>Decisión</th></tr></thead><tbody><tr class='destacada'><td class='l'>Baseline (repetir el último año)</td><td class='r'>4.52</td><td class='r'>9.84</td><td class='r'>−7.1%</td><td class='r'>—</td><td class='r'>—</td><td class='c'>—</td><td class='l'>—</td><td class='l'><b>Central</b> (nadie cumple)</td></tr><tr class='grupo'><td class='l' colspan='9'><b>Candidatos a la central (4, definidos antes de ver los resultados)</b></td></tr><tr><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>3.98</td><td class='r'>9.13</td><td class='r'>−1.8%</td><td class='r'>−0.60</td><td class='r'>−3.06</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>4.28</td><td class='r'>10.46</td><td class='r'>+3.6%</td><td class='r'>−2.33</td><td class='r'>−6.74</td><td class='c'>1/6</td><td class='l'><span class='nw'>Todos: h2, h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Boosting sobre crecimientos (gbm_var)</td><td class='r'>4.60</td><td class='r'>11.02</td><td class='r'>+5.3%</td><td class='r'>−3.01</td><td class='r'>−7.56</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge con tendencia</td><td class='r'>5.33</td><td class='r'>11.05</td><td class='r'>+1.5%</td><td class='r'>−3.03</td><td class='r'>−7.16</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr class='grupo'><td class='l' colspan='9'><b>Comparación: modelos del temario (14)</b></td></tr><tr><td class='l'>KNN en niveles [06]</td><td class='r'>4.62</td><td class='r'>9.85</td><td class='r'>−7.1%</td><td class='r'>−0.01</td><td class='r'>−0.15</td><td class='c'>2/6</td><td class='l'><span class='nw'>Todos: h1, h3</span><br><span class='nw'>Desde 2020: h1, h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Regresión lineal [02]</td><td class='r'>3.84</td><td class='r'>9.00</td><td class='r'>+2.3%</td><td class='r'>−0.93</td><td class='r'>−3.76</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge [04]</td><td class='r'>3.85</td><td class='r'>8.97</td><td class='r'>+2.9%</td><td class='r'>−1.02</td><td class='r'>−4.15</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Lasso [04]</td><td class='r'>3.91</td><td class='r'>8.93</td><td class='r'>+3.1%</td><td class='r'>−1.06</td><td class='r'>−4.28</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Elastic Net [04]</td><td class='r'>3.94</td><td class='r'>9.25</td><td class='r'>+3.4%</td><td class='r'>−1.25</td><td class='r'>−4.73</td><td class='c'>3/6</td><td class='l'><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>PCA + regresión [13]</td><td class='r'>3.84</td><td class='r'>9.85</td><td class='r'>+3.7%</td><td class='r'>−1.53</td><td class='r'>−5.48</td><td class='c'>2/6</td><td class='l'><span class='nw'>Todos: h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>KNN en crecimientos [06]</td><td class='r'>4.05</td><td class='r'>10.81</td><td class='r'>+5.0%</td><td class='r'>−2.43</td><td class='r'>−7.17</td><td class='c'>1/6</td><td class='l'><span class='nw'>Todos: h2, h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>SVR, kernel RBF [11]</td><td class='r'>4.44</td><td class='r'>10.94</td><td class='r'>+4.8%</td><td class='r'>−2.70</td><td class='r'>−7.52</td><td class='c'>1/6</td><td class='l'><span class='nw'>Todos: h2, h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Extra Trees [16]</td><td class='r'>4.38</td><td class='r'>11.11</td><td class='r'>+5.6%</td><td class='r'>−2.92</td><td class='r'>−8.27</td><td class='c'>1/6</td><td class='l'><span class='nw'>Todos: h2, h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>LightGBM [16]</td><td class='r'>4.54</td><td class='r'>11.14</td><td class='r'>+5.2%</td><td class='r'>−3.00</td><td class='r'>−7.92</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>HistGradientBoosting [16]</td><td class='r'>4.68</td><td class='r'>11.29</td><td class='r'>+5.4%</td><td class='r'>−3.30</td><td class='r'>−8.72</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Random Forest [16]</td><td class='r'>4.98</td><td class='r'>11.39</td><td class='r'>+5.7%</td><td class='r'>−3.41</td><td class='r'>−8.53</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Árbol de regresión [08]</td><td class='r'>5.14</td><td class='r'>12.63</td><td class='r'>+6.9%</td><td class='r'>−4.48</td><td class='r'>−11.05</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Red neuronal MLP [17]</td><td class='r'>8.16</td><td class='r'>17.34</td><td class='r'>−0.1%</td><td class='r'>−9.12</td><td class='r'>−15.71</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr></tbody></table><p class='nota'>MAPE y sesgo en %, con todos los cortes; mejoras en puntos de MAPE contra el baseline, con el corte como unidad. «Gana» cuenta en cuántos de los 6 casos de la regla (h1–h3, todos los cortes y desde 2020) la mejora es positiva. Ningún modelo le gana al baseline en los 6 casos: la central en litros es el baseline. Fuente: reports/e_validacion_detalle_litros.csv y e_comparacion_modelos_detalle_litros.csv.</p></figure>
+<p>En el ron se probaron también los modelos del temario, directos sobre log(litros) o sobre los residuos de la Ridge (Tabla
+13). Cumplen la regla tres candidatos, el <code>ridge_var</code>, el ensamble y la Ridge de los últimos 5 años,
+y uno de comparación, PCA + regresión. Gana el <code>ridge_var</code>, con la mayor
+mejora promedio entre los candidatos (2.51 puntos).
+PCA + regresión tiene una mejora promedio de 2.98 puntos, pero no puede ser la central: salió de comparar 15 modelos más, y entre tantos alguno gana por suerte. 
+Los modelos directos de árboles, boosting, KNN y SVR pierden en
+5.2 de 6 casos en promedio, porque lejos de los datos vistos repiten el final del
+entrenamiento o regresan a la media; la red neuronal directa es inestable con 100 a 170 meses
+(40.2% de error a 1 año), y los modelos sobre residuos dan casi lo mismo que la Ridge sola
+(MAPE a 3 años de 9.29% a 9.39%).</p>
+<figure class='tabla' id='t-desc_ron_l'><figcaption><b>Tabla 13.</b> Modelos probados para proyectar las 12 series del ron, en litros.</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>MAPE h1</th><th class='r'>MAPE h3</th><th class='r'>Sesgo h3</th><th class='r'>Mejora promedio</th><th class='r'>Peor mejora</th><th class='c'>Gana</th><th class='l'>Pierde contra el baseline en</th><th class='l'>Decisión</th></tr></thead><tbody><tr><td class='l'>Baseline (repetir el último año)</td><td class='r'>6.81</td><td class='r'>13.13</td><td class='r'>+5.6%</td><td class='r'>—</td><td class='r'>—</td><td class='c'>—</td><td class='l'>—</td><td class='l'>Referencia</td></tr><tr class='grupo'><td class='l' colspan='9'><b>Candidatos a la central (9, definidos antes de ver los resultados)</b></td></tr><tr><td class='l'>Ridge con tendencia desde 2012</td><td class='r'>6.70</td><td class='r'>9.32</td><td class='r'>+2.0%</td><td class='r'>2.76</td><td class='r'>−0.09</td><td class='c'>5/6</td><td class='l'><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge + boosting en residuos</td><td class='r'>6.73</td><td class='r'>9.36</td><td class='r'>+2.1%</td><td class='r'>2.68</td><td class='r'>−0.18</td><td class='c'>5/6</td><td class='l'><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Regresión lineal</td><td class='r'>6.82</td><td class='r'>9.46</td><td class='r'>+1.8%</td><td class='r'>2.66</td><td class='r'>−0.19</td><td class='c'>4/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr class='destacada'><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>5.71</td><td class='r'>9.97</td><td class='r'>+5.6%</td><td class='r'>2.51</td><td class='r'>0.91</td><td class='c'>6/6</td><td class='l'>—</td><td class='l'><b>Central</b></td></tr><tr><td class='l'>Ridge con tendencia (código del mercado)</td><td class='r'>6.90</td><td class='r'>9.98</td><td class='r'>+3.1%</td><td class='r'>2.09</td><td class='r'>−0.37</td><td class='c'>4/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>5.93</td><td class='r'>11.03</td><td class='r'>+5.6%</td><td class='r'>1.75</td><td class='r'>0.74</td><td class='c'>6/6</td><td class='l'>—</td><td class='l'>Cumple; menor mejora</td></tr><tr><td class='l'>Ridge, últimos 5 años</td><td class='r'>6.30</td><td class='r'>10.82</td><td class='r'>+4.0%</td><td class='r'>1.51</td><td class='r'>0.17</td><td class='c'>6/6</td><td class='l'>—</td><td class='l'>Cumple; menor mejora</td></tr><tr><td class='l'>Boosting sobre crecimientos (gbm_var)</td><td class='r'>6.31</td><td class='r'>11.65</td><td class='r'>+6.7%</td><td class='r'>0.68</td><td class='r'>−0.28</td><td class='c'>4/6</td><td class='l'><span class='nw'>Desde 2020: h1, h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge con quiebre en 2022</td><td class='r'>7.38</td><td class='r'>—</td><td class='r'>—</td><td class='r'>—</td><td class='r'>—</td><td class='c'>—</td><td class='l'>Sin cortes a 3 años</td><td class='l'>Solo escenario</td></tr><tr class='grupo'><td class='l' colspan='9'><b>Comparación: modelos del temario (15)</b></td></tr><tr><td class='l'>PCA + regresión</td><td class='r'>6.46</td><td class='r'>9.34</td><td class='r'>+2.4%</td><td class='r'>2.98</td><td class='r'>0.36</td><td class='c'>6/6</td><td class='l'>—</td><td class='l'>Cumple; no elegible</td></tr><tr><td class='l'>Ridge + MLP en residuos</td><td class='r'>6.77</td><td class='r'>9.31</td><td class='r'>+1.7%</td><td class='r'>2.77</td><td class='r'>−0.10</td><td class='c'>5/6</td><td class='l'><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge + árbol en residuos</td><td class='r'>6.75</td><td class='r'>9.32</td><td class='r'>+2.1%</td><td class='r'>2.69</td><td class='r'>−0.20</td><td class='c'>5/6</td><td class='l'><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge + Random Forest en residuos</td><td class='r'>6.77</td><td class='r'>9.29</td><td class='r'>+2.1%</td><td class='r'>2.68</td><td class='r'>−0.24</td><td class='c'>5/6</td><td class='l'><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge + KNN en residuos</td><td class='r'>6.79</td><td class='r'>9.39</td><td class='r'>+2.2%</td><td class='r'>2.60</td><td class='r'>−0.34</td><td class='c'>5/6</td><td class='l'><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Lasso</td><td class='r'>6.89</td><td class='r'>9.62</td><td class='r'>+2.2%</td><td class='r'>2.46</td><td class='r'>−0.34</td><td class='c'>4/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Elastic Net</td><td class='r'>6.88</td><td class='r'>9.64</td><td class='r'>+2.3%</td><td class='r'>2.46</td><td class='r'>−0.31</td><td class='c'>4/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Ridge con tendencia²</td><td class='r'>6.88</td><td class='r'>11.60</td><td class='r'>+5.4%</td><td class='r'>0.66</td><td class='r'>−0.57</td><td class='c'>4/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>SVR, kernel RBF</td><td class='r'>7.12</td><td class='r'>12.71</td><td class='r'>+6.2%</td><td class='r'>−0.03</td><td class='r'>−0.80</td><td class='c'>3/6</td><td class='l'><span class='nw'>Todos: h1</span><br><span class='nw'>Desde 2020: h1, h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Random Forest directo</td><td class='r'>7.60</td><td class='r'>13.88</td><td class='r'>+5.1%</td><td class='r'>−0.72</td><td class='r'>−0.95</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Gradient Boosting directo</td><td class='r'>6.80</td><td class='r'>14.64</td><td class='r'>+5.3%</td><td class='r'>−0.79</td><td class='r'>−2.00</td><td class='c'>2/6</td><td class='l'><span class='nw'>Todos: h2, h3</span><br><span class='nw'>Desde 2020: h2, h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Extra Trees directo</td><td class='r'>8.74</td><td class='r'>14.24</td><td class='r'>+3.5%</td><td class='r'>−1.21</td><td class='r'>−1.93</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Árbol directo</td><td class='r'>8.33</td><td class='r'>14.26</td><td class='r'>+5.6%</td><td class='r'>−1.31</td><td class='r'>−1.72</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>KNN directo</td><td class='r'>10.15</td><td class='r'>14.43</td><td class='r'>+3.1%</td><td class='r'>−2.03</td><td class='r'>−4.21</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr><tr><td class='l'>Red neuronal MLP directa</td><td class='r'>40.19</td><td class='r'>42.14</td><td class='r'>+41.9%</td><td class='r'>−35.07</td><td class='r'>−52.89</td><td class='c'>0/6</td><td class='l'><span class='nw'>Todos: h1–h3</span><br><span class='nw'>Desde 2020: h1–h3</span></td><td class='l'>Descartado</td></tr></tbody></table><p class='nota'>MAPE y sesgo en %, con todos los cortes; mejoras en puntos de MAPE contra el baseline, con el corte como unidad. «Gana» cuenta en cuántos de los 6 casos de la regla (h1–h3, todos los cortes y desde 2020) la mejora es positiva. Los del temario son directos (sobre log(litros) con variables de calendario) o aprenden el residuo de la Ridge («en residuos»). Fuente: reports/e_ron_validacion_detalle.csv, e_ron_modelos_ramses_detalle.csv y e_ron_otros_modelos_detalle.csv.</p></figure>
+<p><b>Resultado de la regla.</b> En dólares, la central es el <b>ensamble</b> en el mercado, tequila, whisky y vodka y el
+<b>ensamble</b> en el ron: el mismo modelo gana la regla en las dos partes. En litros la central del mercado es el baseline,
+porque ningún modelo cumple, y la del ron es el <code>ridge_var</code>. Recalcular la regla desde el detalle de la validación da
+las mismas centrales que la proyección oficial.</p>
+<h3>10.5 Proyecciones a 2029</h3>
+<p>La Tabla 14 y la Figura 8 dan la proyección de las 17 series en dólares. 2026 cierra abajo de
 2025 en casi todas (enero–octubre de 2026 ya va abajo) y de 2027 en adelante la central sigue la mitad del ritmo histórico de
 cada serie.</p>
-<figure class='tabla' id='t-proyecciones'><figcaption><b>Tabla 11.</b> Proyección a 2029 en dólares corrientes: central, intervalo al 80% y escenarios.</figcaption><table><thead><tr><th class='l'>Serie</th><th class='r'>Real 2025</th><th class='r'>Central 2029</th><th class='r'>Cambio</th><th class='r'>Intervalo 80%</th><th class='r'>Ritmo 2012–2026</th><th class='r'>Ritmo desde 2022</th></tr></thead><tbody><tr><td class='l'>Mercado de destilados</td><td class='r'>$424.81 M</td><td class='r'>$445.05 M</td><td class='r'>+4.8%</td><td class='r'>$370.44 M – $534.68 M</td><td class='r'>+11.4%</td><td class='r'>+1.7%</td></tr><tr><td class='l'>Tequila / mezcal</td><td class='r'>$44.27 M</td><td class='r'>$49.35 M</td><td class='r'>+11.5%</td><td class='r'>$31.16 M – $78.14 M</td><td class='r'>+26.6%</td><td class='r'>+16.8%</td></tr><tr><td class='l'>Whisky</td><td class='r'>$162.83 M</td><td class='r'>$175.65 M</td><td class='r'>+7.9%</td><td class='r'>$146.10 M – $211.17 M</td><td class='r'>+16.8%</td><td class='r'>+4.8%</td></tr><tr><td class='l'>Vodka</td><td class='r'>$91.19 M</td><td class='r'>$94.96 M</td><td class='r'>+4.1%</td><td class='r'>$86.05 M – $104.80 M</td><td class='r'>+10.1%</td><td class='r'>+0.7%</td></tr><tr><td class='l'>Ron</td><td class='r'>$33.85 M</td><td class='r'>$32.96 M</td><td class='r'>−2.6%</td><td class='r'>$29.15 M – $37.27 M</td><td class='r'>+4.5%</td><td class='r'>−15.4%</td></tr><tr><td class='l'>Ron blanco</td><td class='r'>$5.15 M</td><td class='r'>$4.73 M</td><td class='r'>−8.2%</td><td class='r'>$4.22 M – $5.30 M</td><td class='r'>−6.4%</td><td class='r'>−16.2%</td></tr><tr><td class='l'>Ron especiado</td><td class='r'>$20.68 M</td><td class='r'>$20.28 M</td><td class='r'>−2.0%</td><td class='r'>$17.89 M – $22.97 M</td><td class='r'>0.0%</td><td class='r'>−13.5%</td></tr><tr><td class='l'>Ron saborizado</td><td class='r'>$6.24 M</td><td class='r'>$6.06 M</td><td class='r'>−2.9%</td><td class='r'>$4.61 M – $7.96 M</td><td class='r'>+21.0%</td><td class='r'>−19.9%</td></tr><tr><td class='l'>Ron oro / añejo</td><td class='r'>$1.78 M</td><td class='r'>$1.86 M</td><td class='r'>+4.3%</td><td class='r'>$1.55 M – $2.23 M</td><td class='r'>+20.0%</td><td class='r'>−7.2%</td></tr><tr><td class='l'>Ron mini (≤100 ml)</td><td class='r'>$0.79 M</td><td class='r'>$0.91 M</td><td class='r'>+15.4%</td><td class='r'>$0.71 M – $1.15 M</td><td class='r'>+43.4%</td><td class='r'>+19.1%</td></tr><tr><td class='l'>Ron 200–375 ml</td><td class='r'>$2.31 M</td><td class='r'>$2.33 M</td><td class='r'>+1.2%</td><td class='r'>$2.11 M – $2.58 M</td><td class='r'>+25.0%</td><td class='r'>−2.7%</td></tr><tr><td class='l'>Ron 750 ml</td><td class='r'>$8.94 M</td><td class='r'>$8.43 M</td><td class='r'>−5.7%</td><td class='r'>$6.66 M – $10.68 M</td><td class='r'>+2.8%</td><td class='r'>−23.2%</td></tr><tr><td class='l'>Ron 1 L</td><td class='r'>$7.80 M</td><td class='r'>$6.89 M</td><td class='r'>−11.7%</td><td class='r'>$5.51 M – $8.63 M</td><td class='r'>−2.0%</td><td class='r'>−17.2%</td></tr><tr><td class='l'>Ron 1.75 L o más</td><td class='r'>$14.02 M</td><td class='r'>$14.45 M</td><td class='r'>+3.1%</td><td class='r'>$12.16 M – $17.18 M</td><td class='r'>+3.9%</td><td class='r'>−18.7%</td></tr><tr class='destacada'><td class='l'>Bacardi</td><td class='r'>$4.98 M</td><td class='r'>$4.65 M</td><td class='r'>−6.7%</td><td class='r'>$4.05 M – $5.34 M</td><td class='r'>−0.4%</td><td class='r'>−13.2%</td></tr><tr><td class='l'>Captain Morgan</td><td class='r'>$16.39 M</td><td class='r'>$16.32 M</td><td class='r'>−0.5%</td><td class='r'>$13.82 M – $19.26 M</td><td class='r'>−1.4%</td><td class='r'>−17.2%</td></tr><tr><td class='l'>Malibu</td><td class='r'>$4.22 M</td><td class='r'>$4.46 M</td><td class='r'>+5.7%</td><td class='r'>$3.33 M – $5.97 M</td><td class='r'>+37.4%</td><td class='r'>−8.1%</td></tr></tbody></table><p class='nota'>Central: ensamble en las dos partes. Los escenarios son de modelos Ridge y no llevan intervalo. Fuentes: data/proyecciones_2029.parquet y data/proyecciones_2029_ron.parquet.</p></figure>
+<figure class='tabla' id='t-proyecciones'><figcaption><b>Tabla 14.</b> Proyección a 2029 en dólares corrientes: central, intervalo al 80% y escenarios.</figcaption><table><thead><tr><th class='l'>Serie</th><th class='r'>Real 2025</th><th class='r'>Central 2029</th><th class='r'>Cambio</th><th class='r'>Intervalo 80%</th><th class='r'>Ritmo 2012–2026</th><th class='r'>Ritmo desde 2022</th></tr></thead><tbody><tr><td class='l'>Mercado de destilados</td><td class='r'>$424.81 M</td><td class='r'>$445.05 M</td><td class='r'>+4.8%</td><td class='r'>$370.44 M – $534.68 M</td><td class='r'>+11.4%</td><td class='r'>+1.7%</td></tr><tr><td class='l'>Tequila / mezcal</td><td class='r'>$44.27 M</td><td class='r'>$49.35 M</td><td class='r'>+11.5%</td><td class='r'>$31.16 M – $78.14 M</td><td class='r'>+26.6%</td><td class='r'>+16.8%</td></tr><tr><td class='l'>Whisky</td><td class='r'>$162.83 M</td><td class='r'>$175.65 M</td><td class='r'>+7.9%</td><td class='r'>$146.10 M – $211.17 M</td><td class='r'>+16.8%</td><td class='r'>+4.8%</td></tr><tr><td class='l'>Vodka</td><td class='r'>$91.19 M</td><td class='r'>$94.96 M</td><td class='r'>+4.1%</td><td class='r'>$86.05 M – $104.80 M</td><td class='r'>+10.1%</td><td class='r'>+0.7%</td></tr><tr><td class='l'>Ron</td><td class='r'>$33.85 M</td><td class='r'>$32.96 M</td><td class='r'>−2.6%</td><td class='r'>$29.15 M – $37.27 M</td><td class='r'>+4.5%</td><td class='r'>−15.4%</td></tr><tr><td class='l'>Ron blanco</td><td class='r'>$5.15 M</td><td class='r'>$4.73 M</td><td class='r'>−8.2%</td><td class='r'>$4.22 M – $5.30 M</td><td class='r'>−6.4%</td><td class='r'>−16.2%</td></tr><tr><td class='l'>Ron especiado</td><td class='r'>$20.68 M</td><td class='r'>$20.28 M</td><td class='r'>−2.0%</td><td class='r'>$17.89 M – $22.97 M</td><td class='r'>0.0%</td><td class='r'>−13.5%</td></tr><tr><td class='l'>Ron saborizado</td><td class='r'>$6.24 M</td><td class='r'>$6.06 M</td><td class='r'>−2.9%</td><td class='r'>$4.61 M – $7.96 M</td><td class='r'>+21.0%</td><td class='r'>−19.9%</td></tr><tr><td class='l'>Ron oro / añejo</td><td class='r'>$1.78 M</td><td class='r'>$1.86 M</td><td class='r'>+4.3%</td><td class='r'>$1.55 M – $2.23 M</td><td class='r'>+20.0%</td><td class='r'>−7.2%</td></tr><tr><td class='l'>Ron mini (≤100 ml)</td><td class='r'>$0.79 M</td><td class='r'>$0.91 M</td><td class='r'>+15.4%</td><td class='r'>$0.71 M – $1.15 M</td><td class='r'>+43.4%</td><td class='r'>+19.1%</td></tr><tr><td class='l'>Ron 200–375 ml</td><td class='r'>$2.31 M</td><td class='r'>$2.33 M</td><td class='r'>+1.2%</td><td class='r'>$2.11 M – $2.58 M</td><td class='r'>+25.0%</td><td class='r'>−2.7%</td></tr><tr><td class='l'>Ron 750 ml</td><td class='r'>$8.94 M</td><td class='r'>$8.43 M</td><td class='r'>−5.7%</td><td class='r'>$6.66 M – $10.68 M</td><td class='r'>+2.8%</td><td class='r'>−23.2%</td></tr><tr><td class='l'>Ron 1 L</td><td class='r'>$7.80 M</td><td class='r'>$6.89 M</td><td class='r'>−11.7%</td><td class='r'>$5.51 M – $8.63 M</td><td class='r'>−2.0%</td><td class='r'>−17.2%</td></tr><tr><td class='l'>Ron 1.75 L o más</td><td class='r'>$14.02 M</td><td class='r'>$14.45 M</td><td class='r'>+3.1%</td><td class='r'>$12.16 M – $17.18 M</td><td class='r'>+3.9%</td><td class='r'>−18.7%</td></tr><tr class='destacada'><td class='l'>Bacardi</td><td class='r'>$4.98 M</td><td class='r'>$4.65 M</td><td class='r'>−6.7%</td><td class='r'>$4.05 M – $5.34 M</td><td class='r'>−0.4%</td><td class='r'>−13.2%</td></tr><tr><td class='l'>Captain Morgan</td><td class='r'>$16.39 M</td><td class='r'>$16.32 M</td><td class='r'>−0.5%</td><td class='r'>$13.82 M – $19.26 M</td><td class='r'>−1.4%</td><td class='r'>−17.2%</td></tr><tr><td class='l'>Malibu</td><td class='r'>$4.22 M</td><td class='r'>$4.46 M</td><td class='r'>+5.7%</td><td class='r'>$3.33 M – $5.97 M</td><td class='r'>+37.4%</td><td class='r'>−8.1%</td></tr></tbody></table><p class='nota'>Central: ensamble en las dos partes. Los escenarios son de modelos Ridge y no llevan intervalo. Fuentes: data/proyecciones_2029.parquet y data/proyecciones_2029_ron.parquet.</p></figure>
 <figure class='figura' id='f-bacardi'><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 501.971398 223.010334" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -3952,30 +4001,41 @@ z
  </defs>
 </svg>
 <figcaption><b>Figura 8.</b> Cambio proyectado de 2025 a 2029 en dólares, por serie.</figcaption><p class='nota'>Mercado, tequila, whisky y vodka: modelos de la parte 3 (Ramsés); ron, líneas, formatos y marcas: parte 3 del ron. En las dos partes la central en dólares es el ensamble.</p></figure>
-<h3>10.5 Calibración de los intervalos</h3>
-<p>La Tabla 12 mide la cobertura del intervalo del ron dejando un corte fuera: al 80% queda entre
+<h3>10.6 Calibración de los intervalos</h3>
+<p>La Tabla 15 mide la cobertura del intervalo del ron dejando un corte fuera: al 80% queda entre
 77% y 82% según el horizonte, y al 95% entre
 93% y 96%: cerca de lo nominal. El método alternativo, un
 cuantil con los 6 a 8 errores de cada serie, cubre de más (el cuantil al 80% es el error máximo) y no da el 95%. Por serie, la
 cobertura al 80% del método normalizado va de 69% a 90%
-(Anexo E).</p>
-<figure class='tabla' id='t-cobertura'><figcaption><b>Tabla 12.</b> Intervalo conformal del ron (central en dólares): ancho y cobertura dejando un corte fuera.</figcaption><table><thead><tr><th class='l'>Horizonte</th><th class='r'>Scores</th><th class='r'>Ancho 80% (f = 1)</th><th class='r'>Cobertura 80%</th><th class='r'>Cobertura 80%, cuantil por serie</th><th class='r'>Ancho 95%</th><th class='r'>Cobertura 95%</th></tr></thead><tbody><tr><td class='l'>h0</td><td class='r'>96</td><td class='r'>±2.0%</td><td class='r'>79%</td><td class='r'>88%</td><td class='r'>±9.4%</td><td class='r'>96%</td></tr><tr><td class='l'>h1</td><td class='r'>96</td><td class='r'>±10.4%</td><td class='r'>77%</td><td class='r'>88%</td><td class='r'>±14.9%</td><td class='r'>96%</td></tr><tr><td class='l'>h2</td><td class='r'>84</td><td class='r'>±15.3%</td><td class='r'>82%</td><td class='r'>88%</td><td class='r'>±23.6%</td><td class='r'>93%</td></tr><tr><td class='l'>h3 (2029)</td><td class='r'>72</td><td class='r'>±19.6%</td><td class='r'>82%</td><td class='r'>90%</td><td class='r'>±25.8%</td><td class='r'>96%</td></tr></tbody></table><p class='nota'>El ancho de cada serie es el de la tabla por su factor f (Anexo). La cobertura se mide recalculando q y f sin el corte que se evalúa.</p></figure>
-<h3>10.6 Qué movió las tendencias (parte 4)</h3>
-<p>La Tabla 13 fecha los quiebres. <b>Malibu</b> cambia de tendencia en 2014: de
+(Anexo D).</p>
+<figure class='tabla' id='t-cobertura'><figcaption><b>Tabla 15.</b> Intervalo conformal del ron (central en dólares): ancho y cobertura dejando un corte fuera.</figcaption><table><thead><tr><th class='l'>Horizonte</th><th class='r'>Scores</th><th class='r'>Ancho 80% (f = 1)</th><th class='r'>Cobertura 80%</th><th class='r'>Cobertura 80%, cuantil por serie</th><th class='r'>Ancho 95%</th><th class='r'>Cobertura 95%</th></tr></thead><tbody><tr><td class='l'>h0</td><td class='r'>96</td><td class='r'>±2.0%</td><td class='r'>79%</td><td class='r'>88%</td><td class='r'>±9.4%</td><td class='r'>96%</td></tr><tr><td class='l'>h1</td><td class='r'>96</td><td class='r'>±10.4%</td><td class='r'>77%</td><td class='r'>88%</td><td class='r'>±14.9%</td><td class='r'>96%</td></tr><tr><td class='l'>h2</td><td class='r'>84</td><td class='r'>±15.3%</td><td class='r'>82%</td><td class='r'>88%</td><td class='r'>±23.6%</td><td class='r'>93%</td></tr><tr><td class='l'>h3 (2029)</td><td class='r'>72</td><td class='r'>±19.6%</td><td class='r'>82%</td><td class='r'>90%</td><td class='r'>±25.8%</td><td class='r'>96%</td></tr></tbody></table><p class='nota'>El ancho de cada serie es el de la tabla por su factor f (Anexo). La cobertura se mide recalculando q y f sin el corte que se evalúa.</p></figure>
+<p>Se probaron tres maneras de construir el intervalo (Tabla 16). La medida para elegir es la
+cobertura dejando un corte fuera, por horizonte y por serie. El <b>ancho común</b> cubre bien en promedio, pero no por serie: se
+queda corto en las series volátiles, como Malibu y el saborizado, y sobra en las estables. El <b>cuantil con los errores de cada
+serie</b> cubre de más al 80% y no da un intervalo finito al 95%. Se eligió el normalizado por serie.</p>
+<figure class='tabla' id='t-metodos_intervalo'><figcaption><b>Tabla 16.</b> Métodos de intervalo probados para la central del ron (dólares): cobertura dejando un corte fuera.</figcaption><table><thead><tr><th class='l'>Método</th><th class='c'>Cobertura 80%, por horizonte</th><th class='c'>Cobertura 80%, por serie</th><th class='c'>Cobertura 95%, por horizonte</th><th class='l'>Decisión</th></tr></thead><tbody><tr class='destacada'><td class='l'>Normalizado por serie (cuantil común × factor f de la serie)</td><td class='c'>77–82%</td><td class='c'>69–90%</td><td class='c'>93–96%</td><td class='l'><b>Elegido</b></td></tr><tr><td class='l'>Ancho común para todas las series</td><td class='c'>77–82%</td><td class='c'>55–100%</td><td class='c'>96–99%</td><td class='l'>Descartado: falla por serie</td></tr><tr><td class='l'>Cuantil con los errores de cada serie</td><td class='c'>88–90%</td><td class='c'>86–93%</td><td class='c'>100% (intervalo infinito)</td><td class='l'>Descartado: cubre de más</td></tr></tbody></table><p class='nota'>Nominal: 80% y 95%. Con 6 a 8 errores por serie, el cuantil al 80% es el error máximo y el del 95% no existe. Fuente: reports/e_ron_conformal.csv y e_ron_conformal_series.csv.</p></figure>
+<h3>10.7 Qué movió las tendencias (parte 4)</h3>
+<p>La Tabla 17 fecha los quiebres. <b>Malibu</b> cambia de tendencia en 2014: de
 2014 a 2021 crece +8.2% al año en litros
 y después cae 5.4% al año. El <b>tequila</b> acelera a +18.9%
 al año en 2019–2021 y baja a +2.2% después;
 de 2012 a 2025 su precio por litro subió +69%, sobre todo por la mezcla hacia marcas
 caras (+41%).</p>
-<figure class='tabla' id='t-quiebres'><figcaption><b>Tabla 13.</b> Años de quiebre y ritmo anual de cada tramo, en litros (regresión por tramos con BIC).</figcaption><table><thead><tr><th class='l'>Serie</th><th class='c'>Quiebres</th><th class='r'>Mejora de BIC vs. sin quiebre</th><th class='l'>Crecimiento anual por tramo</th></tr></thead><tbody><tr><td class='l'>Malibu</td><td class='c'>2014, 2021</td><td class='r'>21.5</td><td class='l'>2012–2014: −3.7%; 2014–2021: +8.2%; 2021–2025: −5.4%</td></tr><tr><td class='l'>Tequila</td><td class='c'>2019, 2021</td><td class='r'>10.0</td><td class='l'>2012–2019: +4.6%; 2019–2021: +18.9%; 2021–2025: +2.2%</td></tr><tr><td class='l'>Bacardi</td><td class='c'>2018, 2021</td><td class='r'>17.1</td><td class='l'>2012–2018: −3.3%; 2018–2021: +1.5%; 2021–2025: −6.6%</td></tr><tr><td class='l'>Captain Morgan</td><td class='c'>2023</td><td class='r'>5.7</td><td class='l'>2012–2023: +0.1%; 2023–2025: −7.5%</td></tr><tr><td class='l'>Ron (todo)</td><td class='c'>2021</td><td class='r'>13.5</td><td class='l'>2012–2021: +0.4%; 2021–2025: −4.5%</td></tr></tbody></table><p class='nota'>Cada quiebre cuenta como 3 parámetros: con ruido de 2%, la simulación da quiebres falsos en 10% de las rectas (contra 28% con 2 parámetros). Fuente: reports/f_quiebres.csv y f_tramos.csv.</p></figure>
-<p>La Tabla 14 y la Figura 9 aíslan lo que pasó dentro de las mismas tiendas. En las
+<figure class='tabla' id='t-quiebres'><figcaption><b>Tabla 17.</b> Años de quiebre y ritmo anual de cada tramo, en litros (regresión por tramos con BIC).</figcaption><table><thead><tr><th class='l'>Serie</th><th class='c'>Quiebres elegidos</th><th class='r'>BIC sin quiebre</th><th class='r'>BIC elegido</th><th class='r'>Mejora de BIC</th><th class='c'>Alternativas a menos de 2 de BIC</th><th class='l'>Crecimiento anual por tramo</th></tr></thead><tbody><tr><td class='l'>Malibu</td><td class='c'>2014, 2021</td><td class='r'>−58.4</td><td class='r'>−79.9</td><td class='r'>21.5</td><td class='c'>—</td><td class='l'><span class='nw'>2012–2014: −3.7%</span><br><span class='nw'>2014–2021: +8.2%</span><br><span class='nw'>2021–2025: −5.4%</span></td></tr><tr><td class='l'>Tequila</td><td class='c'>2019, 2021</td><td class='r'>−72.1</td><td class='r'>−82.1</td><td class='r'>10.0</td><td class='c'>—</td><td class='l'><span class='nw'>2012–2019: +4.6%</span><br><span class='nw'>2019–2021: +18.9%</span><br><span class='nw'>2021–2025: +2.2%</span></td></tr><tr><td class='l'>Bacardi</td><td class='c'>2018, 2021</td><td class='r'>−83.1</td><td class='r'>−100.2</td><td class='r'>17.1</td><td class='c'>2019, 2021</td><td class='l'><span class='nw'>2012–2018: −3.3%</span><br><span class='nw'>2018–2021: +1.5%</span><br><span class='nw'>2021–2025: −6.6%</span></td></tr><tr><td class='l'>Captain Morgan</td><td class='c'>2023</td><td class='r'>−81.3</td><td class='r'>−87.0</td><td class='r'>5.7</td><td class='c'>—</td><td class='l'><span class='nw'>2012–2023: +0.1%</span><br><span class='nw'>2023–2025: −7.5%</span></td></tr><tr><td class='l'>Ron (todo)</td><td class='c'>2021</td><td class='r'>−80.7</td><td class='r'>−94.2</td><td class='r'>13.5</td><td class='c'>2019, 2021; 2016, 2021</td><td class='l'><span class='nw'>2012–2021: +0.4%</span><br><span class='nw'>2021–2025: −4.5%</span></td></tr></tbody></table><p class='nota'>Cada quiebre cuenta como 3 parámetros: con ruido de 2%, la simulación da quiebres falsos en 10% de las rectas (contra 28% con 2 parámetros). Fuente: reports/f_quiebres.csv y f_tramos.csv. Se probaron 0, 1 y 2 quiebres en todos los años posibles (al menos 3 años por tramo); menor BIC es mejor.</p></figure>
+<p><b>Cómo se eligió el número de quiebres.</b> Para cada serie se ajustaron todos los modelos con 0, 1 o 2 quiebres y se
+eligió el de menor BIC; la columna de alternativas lista los que quedan a menos de 2 puntos de BIC, que el dato no distingue
+del elegido. La penalización se eligió antes por simulación (Tabla 18): con la usual de 2
+parámetros por quiebre, 28% de las rectas sin quiebre muestran uno falso; con 3,
+10%, y los quiebres verdaderos se siguen encontrando igual de bien.</p>
+<figure class='tabla' id='t-calibracion_bic'><figcaption><b>Tabla 18.</b> Penalizaciones del BIC probadas por simulación: quiebres falsos y detección de quiebres verdaderos.</figcaption><table><thead><tr><th class='c'>Ruido anual</th><th class='c'>Parámetros por quiebre</th><th class='r'>Rectas con quiebre falso</th><th class='r'>Quiebres verdaderos exactos</th><th class='r'>A un año o menos</th><th class='l'>Decisión</th></tr></thead><tbody><tr><td class='c'>2%</td><td class='c'>1</td><td class='r'>58%</td><td class='r'>94%</td><td class='r'>100%</td><td class='l'>Descartada: muchos falsos</td></tr><tr><td class='c'>2%</td><td class='c'>2</td><td class='r'>28%</td><td class='r'>94%</td><td class='r'>100%</td><td class='l'>Descartada: muchos falsos</td></tr><tr class='destacada'><td class='c'>2%</td><td class='c'>3</td><td class='r'>10%</td><td class='r'>94%</td><td class='r'>100%</td><td class='l'><b>Elegida</b></td></tr><tr><td class='c'>3%</td><td class='c'>1</td><td class='r'>58%</td><td class='r'>82%</td><td class='r'>97%</td><td class='l'>Descartada: muchos falsos</td></tr><tr><td class='c'>3%</td><td class='c'>2</td><td class='r'>28%</td><td class='r'>82%</td><td class='r'>97%</td><td class='l'>Descartada: muchos falsos</td></tr><tr class='destacada'><td class='c'>3%</td><td class='c'>3</td><td class='r'>10%</td><td class='r'>82%</td><td class='r'>96%</td><td class='l'><b>Elegida</b></td></tr></tbody></table><p class='nota'>Rectas de 14 años sin quiebre (2% anual) y series con quiebres verdaderos en 2014 y 2020, como Malibu, con ruido normal en logaritmos. 3 parámetros baja los falsos sin perder detección. Fuente: reports/f_calibracion.csv.</p></figure>
+<p>La Tabla 19 y la Figura 9 aíslan lo que pasó dentro de las mismas tiendas. En las
 912 tiendas que compraban ron en 2014 y en 2021, Malibu creció
 +70% mientras el ron se quedó igual
 (−0.4%) y Bacardi cayó 13%: Malibu le
 ganó litros a otras marcas en la misma tienda. De 2012 a 2025, en las tiendas que siguen, Bacardi pierde
 42% de sus litros. Además, su cobertura (tiendas que lo compran entre las que
 compran ron) bajó de 95% en 2021 a 85% en 2025.</p>
-<figure class='tabla' id='t-continuas'><figcaption><b>Tabla 14.</b> De dónde vino el cambio en litros de 2014 a 2021: tiendas continuas, nuevas y que salen.</figcaption><table><thead><tr><th class='l'>Serie</th><th class='r'>Litros 2014</th><th class='r'>Litros 2021</th><th class='r'>Cambio en tiendas continuas</th><th class='r'>Litros de tiendas nuevas</th><th class='r'>Litros de tiendas que salen</th></tr></thead><tbody><tr><td class='l'>Malibu</td><td class='r'>188 mil</td><td class='r'>338 mil</td><td class='r'>+69.9%</td><td class='r'>64 mil</td><td class='r'>−27 mil</td></tr><tr><td class='l'>Captain Morgan</td><td class='r'>1,029 mil</td><td class='r'>1,104 mil</td><td class='r'>−2.4%</td><td class='r'>259 mil</td><td class='r'>−164 mil</td></tr><tr><td class='l'>Ron (todo)</td><td class='r'>2,634 mil</td><td class='r'>2,820 mil</td><td class='r'>−0.4%</td><td class='r'>610 mil</td><td class='r'>−415 mil</td></tr><tr><td class='l'>Bacardi</td><td class='r'>482 mil</td><td class='r'>437 mil</td><td class='r'>−13.4%</td><td class='r'>82 mil</td><td class='r'>−72 mil</td></tr></tbody></table><p class='nota'>Una tienda nueva compra en promedio 598 L de ron al año, contra 2,423 L de una continua.</p></figure>
+<figure class='tabla' id='t-continuas'><figcaption><b>Tabla 19.</b> De dónde vino el cambio en litros de 2014 a 2021: tiendas continuas, nuevas y que salen.</figcaption><table><thead><tr><th class='l'>Serie</th><th class='r'>Litros 2014</th><th class='r'>Litros 2021</th><th class='r'>Cambio en tiendas continuas</th><th class='r'>Litros de tiendas nuevas</th><th class='r'>Litros de tiendas que salen</th></tr></thead><tbody><tr><td class='l'>Malibu</td><td class='r'>188 mil</td><td class='r'>338 mil</td><td class='r'>+69.9%</td><td class='r'>64 mil</td><td class='r'>−27 mil</td></tr><tr><td class='l'>Captain Morgan</td><td class='r'>1,029 mil</td><td class='r'>1,104 mil</td><td class='r'>−2.4%</td><td class='r'>259 mil</td><td class='r'>−164 mil</td></tr><tr><td class='l'>Ron (todo)</td><td class='r'>2,634 mil</td><td class='r'>2,820 mil</td><td class='r'>−0.4%</td><td class='r'>610 mil</td><td class='r'>−415 mil</td></tr><tr><td class='l'>Bacardi</td><td class='r'>482 mil</td><td class='r'>437 mil</td><td class='r'>−13.4%</td><td class='r'>82 mil</td><td class='r'>−72 mil</td></tr></tbody></table><p class='nota'>Una tienda nueva compra en promedio 598 L de ron al año, contra 2,423 L de una continua.</p></figure>
 <figure class='figura' id='f-continuas'><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 487.192187 175.132719" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -4226,12 +4286,12 @@ L 479.992188 140.256
  </defs>
 </svg>
 <figcaption><b>Figura 9.</b> Cambio en litros entre 2014 y 2021 en las 912 tiendas que compraban ron en los dos años.</figcaption><p class='nota'>Fuente: parte 4 (src/f_tendencias). Quitar las tiendas que entran y salen aísla lo que pasó dentro de la misma tienda.</p></figure>
-<h3>10.7 Acciones para Bacardi (parte 5)</h3>
-<p>La Tabla 15 y la Figura 10 dimensionan cuatro acciones. Con la efectividad supuesta, cada una
+<h3>10.8 Acciones para Bacardi (parte 5)</h3>
+<p>La Tabla 20 y la Figura 10 dimensionan cuatro acciones. Con la efectividad supuesta, cada una
 vale entre $91 mil y $150 mil de venta en 2029, frente a una caída
 proyectada de $0.33 M. El orden en dólares no cambia en ningún caso
-de la sensibilidad (Anexo F).</p>
-<figure class='tabla' id='t-acciones'><figcaption><b>Tabla 15.</b> Acciones para Bacardi: meta, tamaño del segmento en 2029 y valor esperado (dólares).</figcaption><table><thead><tr><th class='l'>Acción</th><th class='l'>Comparable del dato (meta)</th><th class='r'>Participación actual</th><th class='r'>Meta</th><th class='r'>Segmento 2029</th><th class='r'>Valor esperado 2029</th><th class='r'>% de Bacardi 2029</th><th class='r'>Gasto máximo anual</th></tr></thead><tbody><tr><td class='l'>Recuperar el ron saborizado</td><td class='l'>la participación de Bacardi en la línea en 2019</td><td class='r'>16.1%</td><td class='r'>21.0%</td><td class='r'>$6.06 M</td><td class='r'>$150 mil</td><td class='r'>3.2%</td><td class='r'>$50 mil</td></tr><tr><td class='l'>Crecer en la botella de 1.75 L</td><td class='l'>la participación de Bacardi en el resto del ron en 2025</td><td class='r'>13.8%</td><td class='r'>15.4%</td><td class='r'>$14.45 M</td><td class='r'>$112 mil</td><td class='r'>2.4%</td><td class='r'>$37 mil</td></tr><tr><td class='l'>Crecer en conveniencia / gasolinera</td><td class='l'>la participación de Bacardi en el resto del ron en 2025</td><td class='r'>11.3%</td><td class='r'>15.3%</td><td class='r'>$4.97 M</td><td class='r'>$100 mil</td><td class='r'>2.1%</td><td class='r'>$33 mil</td></tr><tr><td class='l'>Entrar al ron especiado</td><td class='l'>Calypso: entró a la línea después de 2019 y es la entrante más grande en 2025</td><td class='r'>0.2%</td><td class='r'>1.1%</td><td class='r'>$20.28 M</td><td class='r'>$91 mil</td><td class='r'>1.9%</td><td class='r'>$30 mil</td></tr></tbody></table><p class='nota'>Valor esperado = (meta − participación actual) × segmento 2029 × efectividad (supuesto, 50%). Gasto máximo = valor esperado / (1 + recargo del estado, Iowa Code § 123.24) × margen (supuesto, 50%).</p></figure>
+de la sensibilidad (Anexo E).</p>
+<figure class='tabla' id='t-acciones'><figcaption><b>Tabla 20.</b> Acciones para Bacardi: meta, tamaño del segmento en 2029 y valor esperado (dólares).</figcaption><table><thead><tr><th class='l'>Acción</th><th class='l'>Comparable del dato (meta)</th><th class='r'>Participación actual</th><th class='r'>Meta</th><th class='r'>Segmento 2029</th><th class='r'>Valor esperado 2029</th><th class='r'>% de Bacardi 2029</th><th class='r'>Gasto máximo anual</th></tr></thead><tbody><tr><td class='l'>Recuperar el ron saborizado</td><td class='l'>la participación de Bacardi en la línea en 2019</td><td class='r'>16.1%</td><td class='r'>21.0%</td><td class='r'>$6.06 M</td><td class='r'>$150 mil</td><td class='r'>3.2%</td><td class='r'>$50 mil</td></tr><tr><td class='l'>Crecer en la botella de 1.75 L</td><td class='l'>la participación de Bacardi en el resto del ron en 2025</td><td class='r'>13.8%</td><td class='r'>15.4%</td><td class='r'>$14.45 M</td><td class='r'>$112 mil</td><td class='r'>2.4%</td><td class='r'>$37 mil</td></tr><tr><td class='l'>Crecer en conveniencia / gasolinera</td><td class='l'>la participación de Bacardi en el resto del ron en 2025</td><td class='r'>11.3%</td><td class='r'>15.3%</td><td class='r'>$4.97 M</td><td class='r'>$100 mil</td><td class='r'>2.1%</td><td class='r'>$33 mil</td></tr><tr><td class='l'>Entrar al ron especiado</td><td class='l'>Calypso: entró a la línea después de 2019 y es la entrante más grande en 2025</td><td class='r'>0.2%</td><td class='r'>1.1%</td><td class='r'>$20.28 M</td><td class='r'>$91 mil</td><td class='r'>1.9%</td><td class='r'>$30 mil</td></tr></tbody></table><p class='nota'>Valor esperado = (meta − participación actual) × segmento 2029 × efectividad (supuesto, 50%). Gasto máximo = valor esperado / (1 + recargo del estado, Iowa Code § 123.24) × margen (supuesto, 50%).</p></figure>
 <figure class='figura' id='f-acciones'><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 584.620003 186.220719" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -4505,7 +4565,7 @@ al año en el ron desde 2012 y −5.0%
 desde 2022, y en Bacardi −2.6%
 y −4.9%.</li>
 <li><b>Pandemia</b>: un salto temporal en 2020–2021 (+13%
-en el ron, controlando la tendencia). Si no se aísla, el modelo lo confunde con tendencia. Cambiar su definición mueve poco el error (Anexo D).</li>
+en el ron, controlando la tendencia). Si no se aísla, el modelo lo confunde con tendencia. Cambiar su definición mueve poco el error (Anexo C).</li>
 <li><b>Días hábiles</b>: un día hábil más en el mes sube la venta del ron
 +6.1%: el estado surte en días hábiles.</li>
 <li><b>Rezagos a 12 meses</b>: sin poder predictivo, como se discutió arriba.</li>
@@ -4591,30 +4651,28 @@ acción cuando la marca la ejecute.</li>
 </section><section id='s14'><h2>14. Referencias bibliográficas</h2><ol class='refs'><li>James, G., Witten, D., Hastie, T. y Tibshirani, R. (2021). <i>An Introduction to Statistical Learning</i> (2.ª ed.). Springer.</li><li>Hastie, T., Tibshirani, R. y Friedman, J. (2009). <i>The Elements of Statistical Learning</i> (2.ª ed.). Springer.</li><li>Hyndman, R. J. y Athanasopoulos, G. (2021). <i>Forecasting: Principles and Practice</i> (3.ª ed.). OTexts. https://otexts.com/fpp3/</li><li>Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. <i>Journal of Machine Learning Research</i>, 12, 2825–2830.</li><li>Tashman, L. J. (2000). Out-of-sample tests of forecasting accuracy: an analysis and review. <i>International Journal of Forecasting</i>, 16(4), 437–450.</li><li>Hoerl, A. E. y Kennard, R. W. (1970). Ridge regression: biased estimation for nonorthogonal problems. <i>Technometrics</i>, 12(1), 55–67.</li><li>Schwarz, G. (1978). Estimating the dimension of a model. <i>The Annals of Statistics</i>, 6(2), 461–464.</li><li>Wolpert, D. H. (1996). The lack of a priori distinctions between learning algorithms. <i>Neural Computation</i>, 8(7), 1341–1390.</li><li>Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J. y Wasserman, L. (2018). Distribution-free predictive inference for regression. <i>Journal of the American Statistical Association</i>, 113(523), 1094–1111.</li><li>Angelopoulos, A. N. y Bates, S. (2023). Conformal prediction: a gentle introduction. <i>Foundations and Trends in Machine Learning</i>, 16(4), 494–591.</li><li>Iowa Alcoholic Beverages Division. <i>Iowa Liquor Sales</i>. Iowa Data Hub (idh-be.iowa.gov). Consultado en diciembre de 2026.</li><li>U.S. Bureau of Labor Statistics. <i>Consumer Price Index for All Urban Consumers: All Items (CPIAUCSL)</i>. FRED, Federal Reserve Bank of St. Louis.</li><li>Iowa Code § 123.24. https://www.legis.iowa.gov/docs/code/123.24.pdf</li><li>Diageo (21 de junio de 2017). <i>Diageo to acquire super premium tequila Casamigos</i>. Comunicado de prensa.</li><li>Bacardi Limited (2018). <i>Bacardi completes acquisition of Patrón</i>. Comunicado.</li><li>BevNET (2020). <i>Dwayne Johnson's Teremana tequila launch ships 400k cases in first year</i>.</li><li>IWSR. <i>What's next for tequila</i> y <i>Behind the celebrity-owned tequila craze in the US</i>. theiwsr.com.</li><li>Drinks International (8 de septiembre de 2020). <i>Bacardí Spiced relaunched in US market</i>.</li><li>PR Newswire (6 de abril de 2021). <i>Malibu Watermelon</i>. Comunicado de Pernod Ricard.</li><li>Pernod Ricard (2021). <i>Management Report FY21</i>.</li><li>Vinetur (2026). <i>U.S. rum sales fell 20.9% since 2021, shedding 4.8 million cases</i> y <i>Rum brands chase premium buyers as US sales keep falling</i>. Datos de Impact Databank.</li><li>NielsenIQ (11 de marzo de 2026). <i>Rum in the US: where growth still lives and how to capture it</i>.</li><li>Distilled Spirits Council of the United States (2025, 2026). <i>Annual Economic Briefing</i>; BevNET, <i>DISCUS 2024: spirit sales flat</i>.</li><li>Iowa State University. Análisis de licencias Clase E con datos de la ABD (2005–2020).</li><li>Piña Amaros, B. (2026). <i>Aprendizaje de máquina – estadístico</i>: notas y notebooks del curso (01–19), ITAM.</li></ol><p class='nota'>Las citas «notebook NN» y «notas X.Y» se refieren al material del curso [25].</p></section>
 <section id="s15"><h2>15. Anexos</h2>
 <h3>Anexo A. Resultados en litros</h3>
-<figure class='tabla' id='t-a_litros_proy'><figcaption><b>Tabla 16.</b> Proyección a 2029 en litros (vista alternativa).</figcaption><table><thead><tr><th class='l'>Serie</th><th class='r'>Real 2025 (L)</th><th class='r'>Central 2029 (L)</th><th class='r'>Cambio</th><th class='r'>Intervalo 80% (L)</th><th class='r'>Ritmo 2012–2026</th><th class='r'>Ritmo desde 2022</th></tr></thead><tbody><tr><td class='l'>Mercado de destilados</td><td class='r'>22,188 mil</td><td class='r'>21,576 mil</td><td class='r'>−2.8%</td><td class='r'>18,864 mil – 24,678 mil</td><td class='r'>+1.9%</td><td class='r'>−6.9%</td></tr><tr><td class='l'>Tequila / mezcal</td><td class='r'>1,348 mil</td><td class='r'>1,318 mil</td><td class='r'>−2.2%</td><td class='r'>897 mil – 1,937 mil</td><td class='r'>+15.8%</td><td class='r'>+8.4%</td></tr><tr><td class='l'>Whisky</td><td class='r'>6,744 mil</td><td class='r'>6,549 mil</td><td class='r'>−2.9%</td><td class='r'>5,718 mil – 7,500 mil</td><td class='r'>+1.7%</td><td class='r'>−10.0%</td></tr><tr><td class='l'>Vodka</td><td class='r'>7,185 mil</td><td class='r'>7,067 mil</td><td class='r'>−1.7%</td><td class='r'>6,328 mil – 7,891 mil</td><td class='r'>+6.4%</td><td class='r'>−0.6%</td></tr><tr><td class='l'>Ron</td><td class='r'>2,228 mil</td><td class='r'>2,071 mil</td><td class='r'>−7.1%</td><td class='r'>1,834 mil – 2,338 mil</td><td class='r'>−0.8%</td><td class='r'>−19.0%</td></tr><tr><td class='l'>Ron blanco</td><td class='r'>446 mil</td><td class='r'>378 mil</td><td class='r'>−15.3%</td><td class='r'>340 mil – 421 mil</td><td class='r'>−11.9%</td><td class='r'>−22.3%</td></tr><tr><td class='l'>Ron especiado</td><td class='r'>1,289 mil</td><td class='r'>1,236 mil</td><td class='r'>−4.1%</td><td class='r'>1,070 mil – 1,427 mil</td><td class='r'>−1.5%</td><td class='r'>−16.3%</td></tr><tr><td class='l'>Ron saborizado</td><td class='r'>391 mil</td><td class='r'>368 mil</td><td class='r'>−5.7%</td><td class='r'>293 mil – 462 mil</td><td class='r'>+13.6%</td><td class='r'>−23.5%</td></tr><tr><td class='l'>Ron oro / añejo</td><td class='r'>102 mil</td><td class='r'>92 mil</td><td class='r'>−9.5%</td><td class='r'>79 mil – 108 mil</td><td class='r'>−1.8%</td><td class='r'>−19.2%</td></tr><tr><td class='l'>Ron mini (≤100 ml)</td><td class='r'>5 mil</td><td class='r'>6 mil</td><td class='r'>+13.1%</td><td class='r'>4 mil – 7 mil</td><td class='r'>+51.8%</td><td class='r'>+3.8%</td></tr><tr><td class='l'>Ron 200–375 ml</td><td class='r'>125 mil</td><td class='r'>133 mil</td><td class='r'>+6.7%</td><td class='r'>119 mil – 148 mil</td><td class='r'>+23.8%</td><td class='r'>−3.4%</td></tr><tr><td class='l'>Ron 750 ml</td><td class='r'>489 mil</td><td class='r'>424 mil</td><td class='r'>−13.3%</td><td class='r'>336 mil – 535 mil</td><td class='r'>−2.6%</td><td class='r'>−29.8%</td></tr><tr><td class='l'>Ron 1 L</td><td class='r'>499 mil</td><td class='r'>412 mil</td><td class='r'>−17.5%</td><td class='r'>330 mil – 513 mil</td><td class='r'>−6.7%</td><td class='r'>−21.6%</td></tr><tr><td class='l'>Ron 1.75 L o más</td><td class='r'>1,110 mil</td><td class='r'>1,126 mil</td><td class='r'>+1.4%</td><td class='r'>957 mil – 1,324 mil</td><td class='r'>+2.0%</td><td class='r'>−15.0%</td></tr><tr class='destacada'><td class='l'>Bacardi</td><td class='r'>329 mil</td><td class='r'>291 mil</td><td class='r'>−11.7%</td><td class='r'>253 mil – 333 mil</td><td class='r'>−4.9%</td><td class='r'>−15.7%</td></tr><tr><td class='l'>Captain Morgan</td><td class='r'>901 mil</td><td class='r'>869 mil</td><td class='r'>−3.6%</td><td class='r'>702 mil – 1,074 mil</td><td class='r'>−6.1%</td><td class='r'>−26.8%</td></tr><tr><td class='l'>Malibu</td><td class='r'>250 mil</td><td class='r'>265 mil</td><td class='r'>+5.8%</td><td class='r'>203 mil – 346 mil</td><td class='r'>+25.5%</td><td class='r'>−13.6%</td></tr></tbody></table><p class='nota'>Central en litros: ingenuo (baseline) en el mercado, tequila, whisky y vodka, donde ningún modelo cumple la regla; ridge_var en el ron.</p></figure>
-<figure class='tabla' id='t-a_litros_val'><figcaption><b>Tabla 17.</b> Validación en litros: MAPE del total anual por horizonte (todos los cortes).</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>h0</th><th class='r'>h1</th><th class='r'>h2</th><th class='r'>h3</th><th class='r'>¿Cumple la regla?</th></tr></thead><tbody><tr><td class='l'><b>Mercado, tequila, whisky y vodka</b></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr><tr><td class='l'>Baseline (repetir el último año)</td><td class='r'>1.04</td><td class='r'>4.52</td><td class='r'>7.38</td><td class='r'>9.84</td><td class='r'>—</td></tr><tr><td class='l'>Ridge con tendencia</td><td class='r'>0.70</td><td class='r'>5.33</td><td class='r'>8.33</td><td class='r'>11.05</td><td class='r'>No</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>0.87</td><td class='r'>4.28</td><td class='r'>7.90</td><td class='r'>10.46</td><td class='r'>No</td></tr><tr><td class='l'>Boosting sobre crecimientos (gbm_var)</td><td class='r'>1.05</td><td class='r'>4.60</td><td class='r'>8.89</td><td class='r'>11.02</td><td class='r'>No</td></tr><tr><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>0.88</td><td class='r'>3.98</td><td class='r'>6.75</td><td class='r'>9.13</td><td class='r'>No</td></tr><tr><td class='l'><b>Ron, líneas, formatos y marcas</b></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr><tr><td class='l'>Baseline (repetir el último año)</td><td class='r'>1.55</td><td class='r'>6.81</td><td class='r'>10.90</td><td class='r'>13.12</td><td class='r'>—</td></tr><tr><td class='l'>Regresión lineal</td><td class='r'>1.67</td><td class='r'>6.82</td><td class='r'>8.44</td><td class='r'>9.46</td><td class='r'>No</td></tr><tr><td class='l'>Ridge con tendencia desde 2012</td><td class='r'>1.64</td><td class='r'>6.70</td><td class='r'>8.42</td><td class='r'>9.32</td><td class='r'>No</td></tr><tr><td class='l'>Ridge + boosting en residuos</td><td class='r'>1.67</td><td class='r'>6.73</td><td class='r'>8.49</td><td class='r'>9.36</td><td class='r'>No</td></tr><tr><td class='l'>Ridge, últimos 5 años</td><td class='r'>1.58</td><td class='r'>6.30</td><td class='r'>9.14</td><td class='r'>10.82</td><td class='r'>Sí</td></tr><tr><td class='l'>Ridge sobre crecimientos (ridge_var)</td><td class='r'>1.14</td><td class='r'>5.71</td><td class='r'>8.16</td><td class='r'>9.97</td><td class='r'>Sí</td></tr><tr><td class='l'>Ensamble: baseline + ridge_var</td><td class='r'>1.25</td><td class='r'>5.92</td><td class='r'>8.99</td><td class='r'>11.03</td><td class='r'>Sí</td></tr></tbody></table></figure>
+<figure class='tabla' id='t-a_litros_proy'><figcaption><b>Tabla 21.</b> Proyección a 2029 en litros (vista alternativa).</figcaption><table><thead><tr><th class='l'>Serie</th><th class='r'>Real 2025 (L)</th><th class='r'>Central 2029 (L)</th><th class='r'>Cambio</th><th class='r'>Intervalo 80% (L)</th><th class='r'>Ritmo 2012–2026</th><th class='r'>Ritmo desde 2022</th></tr></thead><tbody><tr><td class='l'>Mercado de destilados</td><td class='r'>22,188 mil</td><td class='r'>21,576 mil</td><td class='r'>−2.8%</td><td class='r'>18,864 mil – 24,678 mil</td><td class='r'>+1.9%</td><td class='r'>−6.9%</td></tr><tr><td class='l'>Tequila / mezcal</td><td class='r'>1,348 mil</td><td class='r'>1,318 mil</td><td class='r'>−2.2%</td><td class='r'>897 mil – 1,937 mil</td><td class='r'>+15.8%</td><td class='r'>+8.4%</td></tr><tr><td class='l'>Whisky</td><td class='r'>6,744 mil</td><td class='r'>6,549 mil</td><td class='r'>−2.9%</td><td class='r'>5,718 mil – 7,500 mil</td><td class='r'>+1.7%</td><td class='r'>−10.0%</td></tr><tr><td class='l'>Vodka</td><td class='r'>7,185 mil</td><td class='r'>7,067 mil</td><td class='r'>−1.7%</td><td class='r'>6,328 mil – 7,891 mil</td><td class='r'>+6.4%</td><td class='r'>−0.6%</td></tr><tr><td class='l'>Ron</td><td class='r'>2,228 mil</td><td class='r'>2,071 mil</td><td class='r'>−7.1%</td><td class='r'>1,834 mil – 2,338 mil</td><td class='r'>−0.8%</td><td class='r'>−19.0%</td></tr><tr><td class='l'>Ron blanco</td><td class='r'>446 mil</td><td class='r'>378 mil</td><td class='r'>−15.3%</td><td class='r'>340 mil – 421 mil</td><td class='r'>−11.9%</td><td class='r'>−22.3%</td></tr><tr><td class='l'>Ron especiado</td><td class='r'>1,289 mil</td><td class='r'>1,236 mil</td><td class='r'>−4.1%</td><td class='r'>1,070 mil – 1,427 mil</td><td class='r'>−1.5%</td><td class='r'>−16.3%</td></tr><tr><td class='l'>Ron saborizado</td><td class='r'>391 mil</td><td class='r'>368 mil</td><td class='r'>−5.7%</td><td class='r'>293 mil – 462 mil</td><td class='r'>+13.6%</td><td class='r'>−23.5%</td></tr><tr><td class='l'>Ron oro / añejo</td><td class='r'>102 mil</td><td class='r'>92 mil</td><td class='r'>−9.5%</td><td class='r'>79 mil – 108 mil</td><td class='r'>−1.8%</td><td class='r'>−19.2%</td></tr><tr><td class='l'>Ron mini (≤100 ml)</td><td class='r'>5 mil</td><td class='r'>6 mil</td><td class='r'>+13.1%</td><td class='r'>4 mil – 7 mil</td><td class='r'>+51.8%</td><td class='r'>+3.8%</td></tr><tr><td class='l'>Ron 200–375 ml</td><td class='r'>125 mil</td><td class='r'>133 mil</td><td class='r'>+6.7%</td><td class='r'>119 mil – 148 mil</td><td class='r'>+23.8%</td><td class='r'>−3.4%</td></tr><tr><td class='l'>Ron 750 ml</td><td class='r'>489 mil</td><td class='r'>424 mil</td><td class='r'>−13.3%</td><td class='r'>336 mil – 535 mil</td><td class='r'>−2.6%</td><td class='r'>−29.8%</td></tr><tr><td class='l'>Ron 1 L</td><td class='r'>499 mil</td><td class='r'>412 mil</td><td class='r'>−17.5%</td><td class='r'>330 mil – 513 mil</td><td class='r'>−6.7%</td><td class='r'>−21.6%</td></tr><tr><td class='l'>Ron 1.75 L o más</td><td class='r'>1,110 mil</td><td class='r'>1,126 mil</td><td class='r'>+1.4%</td><td class='r'>957 mil – 1,324 mil</td><td class='r'>+2.0%</td><td class='r'>−15.0%</td></tr><tr class='destacada'><td class='l'>Bacardi</td><td class='r'>329 mil</td><td class='r'>291 mil</td><td class='r'>−11.7%</td><td class='r'>253 mil – 333 mil</td><td class='r'>−4.9%</td><td class='r'>−15.7%</td></tr><tr><td class='l'>Captain Morgan</td><td class='r'>901 mil</td><td class='r'>869 mil</td><td class='r'>−3.6%</td><td class='r'>702 mil – 1,074 mil</td><td class='r'>−6.1%</td><td class='r'>−26.8%</td></tr><tr><td class='l'>Malibu</td><td class='r'>250 mil</td><td class='r'>265 mil</td><td class='r'>+5.8%</td><td class='r'>203 mil – 346 mil</td><td class='r'>+25.5%</td><td class='r'>−13.6%</td></tr></tbody></table><p class='nota'>Central en litros: ingenuo (baseline) en el mercado, tequila, whisky y vodka, donde ningún modelo cumple la regla; ridge_var en el ron.</p></figure>
+<p>La validación en litros está en la sección 10.4.</p>
 <h3>Anexo B. Validación por periodo: la advertencia de 2023–2025</h3>
 <p>Separando la validación del ron por año objetivo, a 3 años y en dólares, los modelos subestimaron en 2017–2022 y
 sobreestimaron en 2023–2025: el baseline +7.7%, el ensamble
 +9.0%, el <code>ridge_var</code> +10.3% y la
 Ridge desde 2012 +5.7%. La caída del ron se aceleró después de 2021 y ningún
 modelo entrenado antes la anticipa.</p>
-<h3>Anexo C. Modelos del temario en el ron</h3>
-<figure class='tabla' id='t-a_ron_temario'><figcaption><b>Tabla 18.</b> Modelos del temario en las series del ron, en litros (MAPE %).</figcaption><table><thead><tr><th class='l'>Modelo</th><th class='r'>h1</th><th class='r'>h3</th><th class='r'>¿Cumple la regla?</th></tr></thead><tbody><tr><td class='l'>Ridge + Random Forest en residuos</td><td class='r'>6.8</td><td class='r'>9.3</td><td class='r'>No</td></tr><tr><td class='l'>Ridge + MLP en residuos</td><td class='r'>6.8</td><td class='r'>9.3</td><td class='r'>No</td></tr><tr><td class='l'>Ridge + árbol en residuos</td><td class='r'>6.8</td><td class='r'>9.3</td><td class='r'>No</td></tr><tr><td class='l'>Ridge desde 2012</td><td class='r'>6.7</td><td class='r'>9.3</td><td class='r'>No</td></tr><tr><td class='l'>PCA + regresión</td><td class='r'>6.5</td><td class='r'>9.3</td><td class='r'>Sí</td></tr><tr><td class='l'>Ridge + boosting en residuos</td><td class='r'>6.7</td><td class='r'>9.4</td><td class='r'>No</td></tr><tr><td class='l'>Ridge + KNN en residuos</td><td class='r'>6.8</td><td class='r'>9.4</td><td class='r'>No</td></tr><tr><td class='l'>Regresión lineal</td><td class='r'>6.8</td><td class='r'>9.5</td><td class='r'>No</td></tr><tr><td class='l'>Lasso</td><td class='r'>6.9</td><td class='r'>9.6</td><td class='r'>No</td></tr><tr><td class='l'>Elastic Net</td><td class='r'>6.9</td><td class='r'>9.6</td><td class='r'>No</td></tr><tr><td class='l'>Ridge últimos 5 años</td><td class='r'>6.3</td><td class='r'>10.8</td><td class='r'>Sí</td></tr><tr><td class='l'>Ridge con tendencia²</td><td class='r'>6.9</td><td class='r'>11.6</td><td class='r'>No</td></tr><tr><td class='l'>SVR, kernel RBF</td><td class='r'>7.1</td><td class='r'>12.7</td><td class='r'>No</td></tr><tr><td class='l'>Baseline</td><td class='r'>6.8</td><td class='r'>13.1</td><td class='r'>—</td></tr><tr><td class='l'>Random Forest directo</td><td class='r'>7.6</td><td class='r'>13.9</td><td class='r'>No</td></tr><tr><td class='l'>Extra Trees directo</td><td class='r'>8.7</td><td class='r'>14.2</td><td class='r'>No</td></tr><tr><td class='l'>Árbol directo</td><td class='r'>8.3</td><td class='r'>14.3</td><td class='r'>No</td></tr><tr><td class='l'>KNN directo</td><td class='r'>10.1</td><td class='r'>14.4</td><td class='r'>No</td></tr><tr><td class='l'>Gradient Boosting directo</td><td class='r'>6.8</td><td class='r'>14.6</td><td class='r'>No</td></tr><tr><td class='l'>Red neuronal MLP directa</td><td class='r'>40.2</td><td class='r'>42.1</td><td class='r'>No</td></tr></tbody></table><p class='nota'>Directos: sobre log(litros) con variables de calendario; «en residuos»: el modelo aprende el residuo de la Ridge. Fuente: reports/e_ron_otros_modelos.csv.</p></figure>
-<h3>Anexo D. Variantes de la indicadora de pandemia</h3>
-<figure class='tabla' id='t-a_pandemia'><figcaption><b>Tabla 19.</b> Sensibilidad a cómo entra la pandemia: MAPE promedio a 1–3 años, mercado, tequila, whisky y vodka.</figcaption><table><thead><tr><th class='l'>Variante</th><th class='r'>Ensamble</th><th class='r'>ridge_var</th><th class='r'>Ridge tendencia</th><th class='r'>gbm_var</th></tr></thead><tbody><tr><td class='l'><b>Dólares</b></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr><tr><td class='l'>Actual: marzo de 2020 a diciembre de 2021</td><td class='r'>9.27</td><td class='r'>9.44</td><td class='r'>10.05</td><td class='r'>9.08</td></tr><tr><td class='l'>Sin indicadora</td><td class='r'>8.97</td><td class='r'>9.60</td><td class='r'>10.41</td><td class='r'>9.39</td></tr><tr><td class='l'>Años completos 2020–2021</td><td class='r'>9.17</td><td class='r'>9.45</td><td class='r'>10.01</td><td class='r'>9.13</td></tr><tr><td class='l'>2020 y 2021 por separado</td><td class='r'>9.32</td><td class='r'>9.82</td><td class='r'>10.59</td><td class='r'>9.00</td></tr><tr><td class='l'>Actual + resaca en 2022</td><td class='r'>9.33</td><td class='r'>9.68</td><td class='r'>10.43</td><td class='r'>9.05</td></tr><tr><td class='l'><b>Litros</b></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr><tr><td class='l'>Actual: marzo de 2020 a diciembre de 2021</td><td class='r'>6.62</td><td class='r'>7.55</td><td class='r'>8.24</td><td class='r'>8.17</td></tr><tr><td class='l'>Sin indicadora</td><td class='r'>6.89</td><td class='r'>8.34</td><td class='r'>9.06</td><td class='r'>8.64</td></tr><tr><td class='l'>Años completos 2020–2021</td><td class='r'>6.73</td><td class='r'>7.84</td><td class='r'>8.41</td><td class='r'>8.70</td></tr><tr><td class='l'>2020 y 2021 por separado</td><td class='r'>6.73</td><td class='r'>8.00</td><td class='r'>8.57</td><td class='r'>8.32</td></tr><tr><td class='l'>Actual + resaca en 2022</td><td class='r'>6.82</td><td class='r'>7.97</td><td class='r'>8.65</td><td class='r'>8.17</td></tr></tbody></table><p class='nota'>No se cambió la variante oficial: elegirla después de ver estos cortes sería ajustar a la validación.</p></figure>
-<h3>Anexo E. Intervalo conformal por serie</h3>
-<figure class='tabla' id='t-a_cobertura_series'><figcaption><b>Tabla 20.</b> Intervalo conformal normalizado por serie (ron, dólares): factor y cobertura.</figcaption><table><thead><tr><th class='l'>Serie</th><th class='r'>Factor f</th><th class='r'>Cobertura 80%</th><th class='r'>Cobertura 95%</th><th class='r'>80%, ancho común</th><th class='r'>80%, cuantil por serie</th></tr></thead><tbody><tr><td class='l'>Malibu</td><td class='r'>1.64</td><td class='r'>79%</td><td class='r'>97%</td><td class='r'>66%</td><td class='r'>90%</td></tr><tr><td class='l'>Ron saborizado</td><td class='r'>1.53</td><td class='r'>79%</td><td class='r'>97%</td><td class='r'>62%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron 750 ml</td><td class='r'>1.32</td><td class='r'>79%</td><td class='r'>97%</td><td class='r'>55%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron 1 L</td><td class='r'>1.25</td><td class='r'>79%</td><td class='r'>93%</td><td class='r'>72%</td><td class='r'>90%</td></tr><tr><td class='l'>Ron oro / añejo</td><td class='r'>1.00</td><td class='r'>83%</td><td class='r'>100%</td><td class='r'>83%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron 1.75 L o más</td><td class='r'>0.97</td><td class='r'>90%</td><td class='r'>93%</td><td class='r'>90%</td><td class='r'>93%</td></tr><tr><td class='l'>Captain Morgan</td><td class='r'>0.93</td><td class='r'>79%</td><td class='r'>97%</td><td class='r'>79%</td><td class='r'>90%</td></tr><tr><td class='l'>Bacardi</td><td class='r'>0.77</td><td class='r'>83%</td><td class='r'>93%</td><td class='r'>86%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron especiado</td><td class='r'>0.70</td><td class='r'>83%</td><td class='r'>97%</td><td class='r'>86%</td><td class='r'>90%</td></tr><tr><td class='l'>Ron</td><td class='r'>0.69</td><td class='r'>79%</td><td class='r'>90%</td><td class='r'>90%</td><td class='r'>90%</td></tr><tr><td class='l'>Ron blanco</td><td class='r'>0.64</td><td class='r'>69%</td><td class='r'>93%</td><td class='r'>93%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron 200–375 ml</td><td class='r'>0.56</td><td class='r'>76%</td><td class='r'>97%</td><td class='r'>100%</td><td class='r'>86%</td></tr></tbody></table></figure>
-<h3>Anexo F. Sensibilidad de las acciones</h3>
-<figure class='tabla' id='t-a_sensibilidad'><figcaption><b>Tabla 21.</b> Sensibilidad del valor esperado de cada acción en 2029 (dólares).</figcaption><table><thead><tr><th class='l'>Caso</th><th class='r'>Recuperar el ron saborizado</th><th class='r'>Crecer en la botella de 1.75 L</th><th class='r'>Crecer en conveniencia / gasolinera</th><th class='r'>Entrar al ron especiado</th></tr></thead><tbody><tr><td class='l'>Central</td><td class='r'>$150 mil</td><td class='r'>$112 mil</td><td class='r'>$100 mil</td><td class='r'>$91 mil</td></tr><tr><td class='l'>Efectividad −50%</td><td class='r'>$75 mil</td><td class='r'>$56 mil</td><td class='r'>$50 mil</td><td class='r'>$45 mil</td></tr><tr><td class='l'>Efectividad +50%</td><td class='r'>$226 mil</td><td class='r'>$168 mil</td><td class='r'>$150 mil</td><td class='r'>$136 mil</td></tr><tr><td class='l'>Margen −50%</td><td class='r'>$150 mil</td><td class='r'>$112 mil</td><td class='r'>$100 mil</td><td class='r'>$91 mil</td></tr><tr><td class='l'>Margen +50%</td><td class='r'>$150 mil</td><td class='r'>$112 mil</td><td class='r'>$100 mil</td><td class='r'>$91 mil</td></tr><tr><td class='l'>Brecha −50%</td><td class='r'>$75 mil</td><td class='r'>$56 mil</td><td class='r'>$50 mil</td><td class='r'>$45 mil</td></tr><tr><td class='l'>Brecha +50%</td><td class='r'>$226 mil</td><td class='r'>$168 mil</td><td class='r'>$150 mil</td><td class='r'>$136 mil</td></tr><tr><td class='l'>Segmento en el límite inferior (80%)</td><td class='r'>$114 mil</td><td class='r'>$94 mil</td><td class='r'>$88 mil</td><td class='r'>$80 mil</td></tr><tr><td class='l'>Segmento en el límite superior (80%)</td><td class='r'>$198 mil</td><td class='r'>$133 mil</td><td class='r'>$113 mil</td><td class='r'>$103 mil</td></tr><tr><td class='l'>Segmento con el ritmo desde 2022</td><td class='r'>$124 mil</td><td class='r'>$88 mil</td><td class='r'>$87 mil</td><td class='r'>$80 mil</td></tr></tbody></table><p class='nota'>El margen cambia el gasto máximo, no el valor esperado.</p></figure>
-<h3>Anexo G. Reproducibilidad</h3>
+<h3>Anexo C. Variantes de la indicadora de pandemia</h3>
+<figure class='tabla' id='t-a_pandemia'><figcaption><b>Tabla 22.</b> Sensibilidad a cómo entra la pandemia: MAPE promedio a 1–3 años, mercado, tequila, whisky y vodka.</figcaption><table><thead><tr><th class='l'>Variante</th><th class='r'>Ensamble</th><th class='r'>ridge_var</th><th class='r'>Ridge tendencia</th><th class='r'>gbm_var</th></tr></thead><tbody><tr><td class='l'><b>Dólares</b></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr><tr><td class='l'>Actual: marzo de 2020 a diciembre de 2021</td><td class='r'>9.27</td><td class='r'>9.44</td><td class='r'>10.05</td><td class='r'>9.08</td></tr><tr><td class='l'>Sin indicadora</td><td class='r'>8.97</td><td class='r'>9.60</td><td class='r'>10.41</td><td class='r'>9.39</td></tr><tr><td class='l'>Años completos 2020–2021</td><td class='r'>9.17</td><td class='r'>9.45</td><td class='r'>10.01</td><td class='r'>9.13</td></tr><tr><td class='l'>2020 y 2021 por separado</td><td class='r'>9.32</td><td class='r'>9.82</td><td class='r'>10.59</td><td class='r'>9.00</td></tr><tr><td class='l'>Actual + resaca en 2022</td><td class='r'>9.33</td><td class='r'>9.68</td><td class='r'>10.43</td><td class='r'>9.05</td></tr><tr><td class='l'><b>Litros</b></td><td class='r'></td><td class='r'></td><td class='r'></td><td class='r'></td></tr><tr><td class='l'>Actual: marzo de 2020 a diciembre de 2021</td><td class='r'>6.62</td><td class='r'>7.55</td><td class='r'>8.24</td><td class='r'>8.17</td></tr><tr><td class='l'>Sin indicadora</td><td class='r'>6.89</td><td class='r'>8.34</td><td class='r'>9.06</td><td class='r'>8.64</td></tr><tr><td class='l'>Años completos 2020–2021</td><td class='r'>6.73</td><td class='r'>7.84</td><td class='r'>8.41</td><td class='r'>8.70</td></tr><tr><td class='l'>2020 y 2021 por separado</td><td class='r'>6.73</td><td class='r'>8.00</td><td class='r'>8.57</td><td class='r'>8.32</td></tr><tr><td class='l'>Actual + resaca en 2022</td><td class='r'>6.82</td><td class='r'>7.97</td><td class='r'>8.65</td><td class='r'>8.17</td></tr></tbody></table><p class='nota'>No se cambió la variante oficial: elegirla después de ver estos cortes sería ajustar a la validación.</p></figure>
+<h3>Anexo D. Intervalo conformal por serie</h3>
+<figure class='tabla' id='t-a_cobertura_series'><figcaption><b>Tabla 23.</b> Intervalo conformal normalizado por serie (ron, dólares): factor y cobertura.</figcaption><table><thead><tr><th class='l'>Serie</th><th class='r'>Factor f</th><th class='r'>Cobertura 80%</th><th class='r'>Cobertura 95%</th><th class='r'>80%, ancho común</th><th class='r'>80%, cuantil por serie</th></tr></thead><tbody><tr><td class='l'>Malibu</td><td class='r'>1.64</td><td class='r'>79%</td><td class='r'>97%</td><td class='r'>66%</td><td class='r'>90%</td></tr><tr><td class='l'>Ron saborizado</td><td class='r'>1.53</td><td class='r'>79%</td><td class='r'>97%</td><td class='r'>62%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron 750 ml</td><td class='r'>1.32</td><td class='r'>79%</td><td class='r'>97%</td><td class='r'>55%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron 1 L</td><td class='r'>1.25</td><td class='r'>79%</td><td class='r'>93%</td><td class='r'>72%</td><td class='r'>90%</td></tr><tr><td class='l'>Ron oro / añejo</td><td class='r'>1.00</td><td class='r'>83%</td><td class='r'>100%</td><td class='r'>83%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron 1.75 L o más</td><td class='r'>0.97</td><td class='r'>90%</td><td class='r'>93%</td><td class='r'>90%</td><td class='r'>93%</td></tr><tr><td class='l'>Captain Morgan</td><td class='r'>0.93</td><td class='r'>79%</td><td class='r'>97%</td><td class='r'>79%</td><td class='r'>90%</td></tr><tr><td class='l'>Bacardi</td><td class='r'>0.77</td><td class='r'>83%</td><td class='r'>93%</td><td class='r'>86%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron especiado</td><td class='r'>0.70</td><td class='r'>83%</td><td class='r'>97%</td><td class='r'>86%</td><td class='r'>90%</td></tr><tr><td class='l'>Ron</td><td class='r'>0.69</td><td class='r'>79%</td><td class='r'>90%</td><td class='r'>90%</td><td class='r'>90%</td></tr><tr><td class='l'>Ron blanco</td><td class='r'>0.64</td><td class='r'>69%</td><td class='r'>93%</td><td class='r'>93%</td><td class='r'>86%</td></tr><tr><td class='l'>Ron 200–375 ml</td><td class='r'>0.56</td><td class='r'>76%</td><td class='r'>97%</td><td class='r'>100%</td><td class='r'>86%</td></tr></tbody></table></figure>
+<h3>Anexo E. Sensibilidad de las acciones</h3>
+<figure class='tabla' id='t-a_sensibilidad'><figcaption><b>Tabla 24.</b> Sensibilidad del valor esperado de cada acción en 2029 (dólares).</figcaption><table><thead><tr><th class='l'>Caso</th><th class='r'>Recuperar el ron saborizado</th><th class='r'>Crecer en la botella de 1.75 L</th><th class='r'>Crecer en conveniencia / gasolinera</th><th class='r'>Entrar al ron especiado</th></tr></thead><tbody><tr><td class='l'>Central</td><td class='r'>$150 mil</td><td class='r'>$112 mil</td><td class='r'>$100 mil</td><td class='r'>$91 mil</td></tr><tr><td class='l'>Efectividad −50%</td><td class='r'>$75 mil</td><td class='r'>$56 mil</td><td class='r'>$50 mil</td><td class='r'>$45 mil</td></tr><tr><td class='l'>Efectividad +50%</td><td class='r'>$226 mil</td><td class='r'>$168 mil</td><td class='r'>$150 mil</td><td class='r'>$136 mil</td></tr><tr><td class='l'>Margen −50%</td><td class='r'>$150 mil</td><td class='r'>$112 mil</td><td class='r'>$100 mil</td><td class='r'>$91 mil</td></tr><tr><td class='l'>Margen +50%</td><td class='r'>$150 mil</td><td class='r'>$112 mil</td><td class='r'>$100 mil</td><td class='r'>$91 mil</td></tr><tr><td class='l'>Brecha −50%</td><td class='r'>$75 mil</td><td class='r'>$56 mil</td><td class='r'>$50 mil</td><td class='r'>$45 mil</td></tr><tr><td class='l'>Brecha +50%</td><td class='r'>$226 mil</td><td class='r'>$168 mil</td><td class='r'>$150 mil</td><td class='r'>$136 mil</td></tr><tr><td class='l'>Segmento en el límite inferior (80%)</td><td class='r'>$114 mil</td><td class='r'>$94 mil</td><td class='r'>$88 mil</td><td class='r'>$80 mil</td></tr><tr><td class='l'>Segmento en el límite superior (80%)</td><td class='r'>$198 mil</td><td class='r'>$133 mil</td><td class='r'>$113 mil</td><td class='r'>$103 mil</td></tr><tr><td class='l'>Segmento con el ritmo desde 2022</td><td class='r'>$124 mil</td><td class='r'>$88 mil</td><td class='r'>$87 mil</td><td class='r'>$80 mil</td></tr></tbody></table><p class='nota'>El margen cambia el gasto máximo, no el valor esperado.</p></figure>
+<h3>Anexo F. Reproducibilidad</h3>
 <p>Todo el código está en el repositorio (<a href="https://github.com/diegosantiagom20-blip/iowa-liquor-sales">https://github.com/diegosantiagom20-blip/iowa-liquor-sales</a>), con dependencias en <code>requirements.txt</code>,
 semillas fijas (42) y pruebas automáticas (<code>python -m pytest</code>), que revisan, entre otras cosas, que no haya fuga de
 información, que las líneas sumen el ron y que los archivos de salida respeten su contrato. Este reporte lo genera
 <code>src/reporte/reporte.py</code> a partir de los datos y de las tablas de resultados, así que sus cifras coinciden con las
 del código.</p>
-<figure class='tabla' id='t-a_scripts'><figcaption><b>Tabla 22.</b> Cómo se reproduce cada parte (desde la raíz del repositorio).</figcaption><table><thead><tr><th class='l'>Script</th><th class='l'>Qué produce</th><th class='l'>Notas</th></tr></thead><tbody><tr><td class='l'><code>src/00_descargar.py → 01_convertir_parquet.py → 05_exportar_dataset.py</code></td><td class='l'>Descarga, limpieza y tablas mensuales de data/</td><td class='l'>Necesita el dato completo (~35 M filas, fuera del repo)</td></tr><tr><td class='l'><code>src/06_eda_exploracion.py</code></td><td class='l'>Parte 1: EDA → reports/eda_exploracion.html</td><td class='l'>Solo data/</td></tr><tr><td class='l'><code>src/e_proyecciones/ (validacion → proyeccion → comparar_modelos → graficas)</code></td><td class='l'>Parte 3: mercado, tequila, whisky y vodka</td><td class='l'>~1 min</td></tr><tr><td class='l'><code>src/e_proyecciones_ron/ (validacion → proyeccion → otros_modelos → modelos_ramses → graficas → informe)</code></td><td class='l'>Parte 3: ron, líneas, formatos y marcas</td><td class='l'>~10 min</td></tr><tr><td class='l'><code>src/f_tendencias/ (tendencias → informe)</code></td><td class='l'>Parte 4: qué movió las tendencias</td><td class='l'>~10 s</td></tr><tr><td class='l'><code>src/d_negocio/ (acciones → informe)</code></td><td class='l'>Parte 5: acciones para Bacardi</td><td class='l'>~5 s</td></tr><tr><td class='l'><code>src/reporte/reporte.py</code></td><td class='l'>Este reporte → reports/reporte_final.html</td><td class='l'>~10 s</td></tr><tr><td class='l'><code>python -m pytest</code></td><td class='l'>Pruebas automáticas (sin fuga, identidades, contratos)</td><td class='l'>~3 min</td></tr></tbody></table></figure>
-<h3>Anexo H. Uso de herramientas de inteligencia artificial</h3>
+<figure class='tabla' id='t-a_scripts'><figcaption><b>Tabla 25.</b> Cómo se reproduce cada parte (desde la raíz del repositorio).</figcaption><table><thead><tr><th class='l'>Script</th><th class='l'>Qué produce</th><th class='l'>Notas</th></tr></thead><tbody><tr><td class='l'><code>src/00_descargar.py → 01_convertir_parquet.py → 05_exportar_dataset.py</code></td><td class='l'>Descarga, limpieza y tablas mensuales de data/</td><td class='l'>Necesita el dato completo (~35 M filas, fuera del repo)</td></tr><tr><td class='l'><code>src/06_eda_exploracion.py</code></td><td class='l'>Parte 1: EDA → reports/eda_exploracion.html</td><td class='l'>Solo data/</td></tr><tr><td class='l'><code>src/e_proyecciones/ (validacion → proyeccion → comparar_modelos → graficas)</code></td><td class='l'>Parte 3: mercado, tequila, whisky y vodka</td><td class='l'>~1 min</td></tr><tr><td class='l'><code>src/e_proyecciones_ron/ (validacion → proyeccion → otros_modelos → modelos_ramses → graficas → informe)</code></td><td class='l'>Parte 3: ron, líneas, formatos y marcas</td><td class='l'>~10 min</td></tr><tr><td class='l'><code>src/f_tendencias/ (tendencias → informe)</code></td><td class='l'>Parte 4: qué movió las tendencias</td><td class='l'>~10 s</td></tr><tr><td class='l'><code>src/d_negocio/ (acciones → informe)</code></td><td class='l'>Parte 5: acciones para Bacardi</td><td class='l'>~5 s</td></tr><tr><td class='l'><code>src/reporte/reporte.py</code></td><td class='l'>Este reporte → reports/reporte_final.html</td><td class='l'>~10 s</td></tr><tr><td class='l'><code>python -m pytest</code></td><td class='l'>Pruebas automáticas (sin fuga, identidades, contratos)</td><td class='l'>~3 min</td></tr></tbody></table></figure>
+<h3>Anexo G. Uso de herramientas de inteligencia artificial</h3>
 <p>El equipo usó un asistente de inteligencia artificial (Claude, de Anthropic, a través de Claude Code) como apoyo para escribir y revisar código.</p>
 </section>
 </main></body></html>

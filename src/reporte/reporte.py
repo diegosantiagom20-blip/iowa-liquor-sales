@@ -91,12 +91,13 @@ def esc(s):
 
 
 # ------------------------------------------------------------------ numeración de tablas y figuras
-FIGURAS = ["indice", "tiendas", "cascada", "esquema", "mape_ron", "temario", "bacardi", "cambio_2029",
+FIGURAS = ["indice", "tiendas", "cascada", "esquema", "temario", "mape_ron", "bacardi", "cambio_2029",
            "continuas", "acciones"]
-TABLAS = ["eda", "lineas", "variables_dato", "limpieza", "variables_modelo", "modelos", "mape_mercado",
-          "mape_ron", "regla", "temario", "proyecciones", "cobertura", "quiebres", "continuas", "acciones",
+TABLAS = ["eda", "lineas", "variables_dato", "limpieza", "variables_modelo", "modelos", "criterios", "embudo",
+          "desc_mer_usd", "desc_ron_usd", "regla", "desc_mer_l", "desc_ron_l", "proyecciones", "cobertura",
+          "metodos_intervalo", "quiebres", "calibracion_bic", "continuas", "acciones",
           # anexos
-          "a_litros_proy", "a_litros_val", "a_ron_temario", "a_pandemia", "a_cobertura_series",
+          "a_litros_proy", "a_pandemia", "a_cobertura_series",
           "a_sensibilidad", "a_scripts"]
 F = {k: f"Figura {i + 1}" for i, k in enumerate(FIGURAS)}
 T = {k: f"Tabla {i + 1}" for i, k in enumerate(TABLAS)}
@@ -110,6 +111,9 @@ def tabla(clave, titulo, encabezado, filas, nota="", alinear=None, destacar=None
     cuerpo = ""
     for i, fila in enumerate(filas):
         cls = " class='destacada'" if i in destacar else ""
+        if len(fila) == 1:  # encabezado de grupo: ocupa toda la fila
+            cuerpo += f"<tr class='grupo'><td class='l' colspan='{len(encabezado)}'>{fila[0]}</td></tr>"
+            continue
         cuerpo += f"<tr{cls}>" + "".join(f"<td class='{a}'>{c}</td>" for c, a in zip(fila, alinear)) + "</tr>"
     nota_html = f"<p class='nota'>{nota}</p>" if nota else ""
     return (f"<figure class='tabla' id='t-{clave}'><figcaption><b>{T[clave]}.</b> {titulo}</figcaption>"
@@ -704,25 +708,233 @@ filas = [
 tabs["modelos"] = tabla("modelos", "Modelos y métodos utilizados, con el notebook del curso de donde salen.",
                         ["Modelo", "Notebook", "Qué hace", "Papel"], filas, alinear=["l", "c", "l", "l"])
 
-# T: MAPE mercado
-filas = []
-for mod in ["ingenuo", "ridge_tendencia", "ridge_var", "gbm_var", "ensamble"]:
-    filas.append([NOMBRE_MOD[mod]] + [num(mape_tab(val_mer, mod, h), 2) for h in range(4)]
-                 + [pct(mape_tab(val_mer, mod, 3, "sesgo_pct"))])
-tabs["mape_mercado"] = tabla("mape_mercado", "MAPE del total anual por horizonte: mercado, tequila, whisky y vodka, en dólares (todos los cortes).",
-                             ["Modelo", "h0", "h1", "h2", "h3", "Sesgo h3"], filas,
-                             "Sesgo positivo = el modelo sobreestimó. Fuente: reports/e_validacion_resumen_venta_usd.csv.",
-                             destacar={4})
+NOMBRE_OTROS = {"baseline": "Baseline", "lineal": "Regresión lineal", "tendencia_larga": "Ridge desde 2012",
+                "ventana_reciente": "Ridge últimos 5 años", "lasso": "Lasso", "elastic_net": "Elastic Net",
+                "pcr": "PCA + regresión", "polinomial": "Ridge con tendencia²", "svr": "SVR, kernel RBF",
+                "knn": "KNN directo", "arbol": "Árbol directo", "random_forest": "Random Forest directo",
+                "extra_trees": "Extra Trees directo", "gbm": "Gradient Boosting directo", "mlp": "Red neuronal MLP directa",
+                "ridge_knn": "Ridge + KNN en residuos", "ridge_arbol": "Ridge + árbol en residuos",
+                "ridge_rf": "Ridge + Random Forest en residuos", "ridge_boosting": "Ridge + boosting en residuos",
+                "ridge_mlp": "Ridge + MLP en residuos"}
 
-# T: MAPE ron
+# T: medidas para descartar modelos (sección 9)
+filas = [
+    ["1. Cortes disponibles", "Número de cortes de validación en cada horizonte y periodo.",
+     "Le falta algún horizonte de 1 a 3 años en alguno de los dos periodos.",
+     "Elegir con evidencia de uno o dos años."],
+    ["2. Mejora contra el baseline, todos los cortes",
+     "En cada corte: APE medio del baseline − APE medio del modelo (en puntos de MAPE); se promedia entre cortes, "
+     "por horizonte (h1, h2, h3).", "Mejora ≤ 0 en cualquiera de los tres horizontes.",
+     "Un modelo que no le gana a repetir el último año no aporta nada."],
+    ["3. Mejora contra el baseline, cortes de 2020 en adelante", "Igual que la anterior, solo con los cortes de 2020 a 2024.",
+     "Mejora ≤ 0 en cualquiera de los tres horizontes.",
+     "Cambio de régimen: modelos que funcionaban antes de la caída y ya no."],
+    ["4. Origen del modelo", "Si el modelo se definió antes de ver los resultados (candidato) o se agregó para comparar.",
+     "Los de comparación no pueden ser la central aunque cumplan 2 y 3.",
+     "Comparaciones múltiples: entre 15 modelos más, alguno gana por suerte."],
+    ["5. Mejora promedio en los 6 casos", "Promedio de las seis mejoras (h1–h3 en los dos periodos).",
+     "Desempate: entre los candidatos que cumplen, gana el mayor.", "Elegir un solo modelo por predicción."],
+    ["MAPE por horizonte", "Promedio de |proyectado / real − 1| sobre series y cortes.",
+     "No descarta: ordena y mide el tamaño del error.", "Comparar modelos en una escala común."],
+    ["Sesgo", "Promedio del error con signo a 3 años (positivo = sobreestimó).", "No descarta: se reporta.",
+     "Distinguir un modelo impreciso de uno sistemáticamente optimista."],
+    ["Cobertura del intervalo", "% de totales reales dentro del intervalo, recalculándolo sin el corte que se evalúa.",
+     "Se descarta el método de intervalo que más se aleja del nivel nominal (80% y 95%), en promedio o por serie.",
+     "Intervalos que digan la verdad sobre la incertidumbre."],
+    ["BIC (parte 4)", "n·ln(RSS/n) + k·ln(n), con 3 parámetros por quiebre (penalización calibrada por simulación).",
+     "Se descarta un quiebre si no baja el BIC.", "Quiebres falsos: ver una tendencia nueva donde solo hay ruido."],
+]
+tabs["criterios"] = tabla("criterios", "Medidas para evaluar y descartar modelos, y el umbral de cada una.",
+                          ["Medida", "Cómo se calcula", "Cuándo descarta", "Contra qué protege"], filas,
+                          "Las medidas 1 a 5 son la regla de selección (<code>elegir_central</code>) y se aplican en ese orden. "
+                          "Las demás describen el error o eligen el método de intervalo y el número de quiebres.",
+                          alinear=["l", "l", "l", "l"])
+
+# T: modelos probados en cada predicción y por qué se descartaron
+MINIS = "Ron mini (≤100 ml)"
+CASOS = [(p, h) for p in ("todos", "2020") for h in (1, 2, 3)]
+
+
+def evaluar_modelos(det, corte, base):
+    """MAPE, sesgo y mejora contra el baseline de cada modelo, igual que validacion.comparar_con_baseline:
+    el corte es la unidad (en cada corte se promedia el error absoluto de las series) y
+    mejora = APE del baseline − APE del modelo, por horizonte, con todos los cortes y desde 2020."""
+    d = det[det["horizonte"].between(1, 3)].assign(ape=lambda x: x["error_pct"].abs())
+    r = d.groupby(["modelo", "horizonte"])["ape"].mean().unstack().add_prefix("mape_h")
+    r["sesgo_h3"] = d[d["horizonte"] == 3].groupby("modelo")["error_pct"].mean()
+    pc = d.groupby(["modelo", "horizonte", corte])["ape"].mean().unstack("modelo")
+    for p, desde in (("todos", 0), ("2020", 2020)):
+        sub = pc[pc.index.get_level_values(corte) >= desde]
+        g = sub.rsub(sub[base], axis=0).groupby(level="horizonte")
+        media, n = g.mean(), g.count()
+        for h in (1, 2, 3):
+            r[f"m_{p}_h{h}"], r[f"n_{p}_h{h}"] = media.loc[h], n.loc[h]
+    m = r[[f"m_{p}_h{h}" for p, h in CASOS]]
+    r["evaluable"] = (r[[f"n_{p}_h{h}" for p, h in CASOS]] > 0).all(axis=1)
+    r["gana"] = (m > 0).sum(axis=1)
+    r["peor"], r["promedio"] = m.min(axis=1), m.mean(axis=1)
+    r["cumple"] = r["evaluable"] & (r["gana"] == 6)
+    return r
+
+
+def central_por_regla(r, base, candidatos):
+    ok = r[r.index.isin(candidatos) & r["cumple"]]
+    return ok["promedio"].idxmax() if len(ok) else base
+
+
+def pierde_en(x, corto=False):
+    """Casos de la regla en que el modelo no le gana al baseline."""
+    if not x["evaluable"]:
+        return "Sin cortes a 3 años"
+    partes = []
+    for p, etq in (("todos", "Todos"), ("2020", "Desde 2020")):
+        hs = [h for h in (1, 2, 3) if x[f"m_{p}_h{h}"] <= 0]
+        if hs:
+            hs_txt = "h1–h3" if hs == [1, 2, 3] else ", ".join(f"h{h}" for h in hs)
+            partes.append(f"{hs_txt} ({etq.lower()})" if corto else f"<span class='nw'>{etq}: {hs_txt}</span>")
+    return ("; " if corto else "<br>").join(partes) or "—"
+
+
+def tabla_descarte(clave, titulo, r, base, candidatos, nombres, nota):
+    central = central_por_regla(r, base, candidatos)
+    r = r.assign(orden=r["promedio"].where(r["evaluable"], -1e9))
+
+    def decision(mod, x):
+        if mod == base:
+            return "Referencia"
+        if not x["evaluable"]:
+            return "Solo escenario"
+        if mod == central:
+            return "<b>Central</b>"
+        if x["cumple"]:
+            return "Cumple; menor mejora" if mod in candidatos else "Cumple; no elegible"
+        return "Descartado"
+
+    def fila(mod):
+        x = r.loc[mod]
+        if mod == base:
+            return [nombres[mod], num(x["mape_h1"], 2), num(x["mape_h3"], 2), pct(x["sesgo_h3"]), "—", "—", "—", "—",
+                    "Referencia"]
+        f = lambda v: "—" if pd.isna(v) else num(v, 2)  # noqa: E731
+        return [nombres[mod], f(x["mape_h1"]), f(x["mape_h3"]), "—" if pd.isna(x["sesgo_h3"]) else pct(x["sesgo_h3"]),
+                f(x["promedio"]) if x["evaluable"] else "—", f(x["peor"]) if x["evaluable"] else "—",
+                f"{int(x['gana'])}/6" if x["evaluable"] else "—", pierde_en(x), decision(mod, x)]
+
+    cand = r[r.index.isin(candidatos)].sort_values("orden", ascending=False).index
+    comp_ = r[~r.index.isin(list(candidatos) + [base])].sort_values("orden", ascending=False).index
+    filas = [fila(base), [f"<b>Candidatos a la central ({len(cand)}, definidos antes de ver los resultados)</b>"]]
+    filas += [fila(m) for m in cand]
+    if len(comp_):
+        filas += [[f"<b>Comparación: modelos del temario ({len(comp_)})</b>"]]
+        filas += [fila(m) for m in comp_]
+    dest = {i for i, f in enumerate(filas) if f[-1] == "<b>Central</b>"}
+    if central == base:
+        dest = {0}
+        filas[0][-1] = "<b>Central</b> (nadie cumple)"
+    return central, tabla(clave, titulo, ["Modelo", "MAPE h1", "MAPE h3", "Sesgo h3", "Mejora promedio",
+                                          "Peor mejora", "Gana", "Pierde contra el baseline en", "Decisión"], filas,
+                          "MAPE y sesgo en %, con todos los cortes; mejoras en puntos de MAPE contra el baseline, con el corte "
+                          "como unidad. «Gana» cuenta en cuántos de los 6 casos de la regla (h1–h3, todos los cortes y desde 2020) la "
+                          "mejora es positiva. " + nota,
+                          alinear=["l", "r", "r", "r", "r", "r", "c", "l", "l"], destacar=dest)
+
+
+# Detalle de la validación: los modelos que aparecen en dos archivos dan exactamente los mismos errores.
+det_mer = {}
+for v in ["venta_usd", "litros"]:
+    propios = pd.read_csv(REP / f"e_validacion_detalle_{v}.csv")
+    otros = pd.read_csv(REP / f"e_comparacion_modelos_detalle_{v}.csv")
+    det_mer[v] = pd.concat([propios[propios["escenario"] == "larga"], otros[otros["modelo"] != "ingenuo"]])
+det_ron = pd.concat([pd.read_csv(REP / "e_ron_validacion_detalle.csv"),
+                     pd.read_csv(REP / "e_ron_modelos_ramses_detalle.csv")
+                     .query("modelo in ['ridge_tendencia_ramses', 'gbm_var_ramses']"),
+                     pd.read_csv(REP / "e_ron_otros_modelos_detalle.csv")])
+det_ron = det_ron[det_ron["serie"] != MINIS]
+
+CAND_MER = ["ridge_tendencia", "ridge_var", "gbm_var", "ensamble"]
+CAND_RON = ["lineal", "tendencia_larga", "tendencia_reciente", "ridge_boosting", "ventana_reciente", "ridge_var",
+            "ensamble", "ridge_tendencia_ramses", "gbm_var_ramses"]
+NOMBRE_DESC = dict(NOMBRE_MOD)
+NOMBRE_DESC.update({k: n for k, n in NOMBRE_OTROS.items() if k not in NOMBRE_MOD})
+NOMBRE_DESC.update({"ridge_tendencia_ramses": "Ridge con tendencia (código del mercado)",
+                    "gbm_var_ramses": "Boosting sobre crecimientos (gbm_var)"})
+# en el mercado, los modelos del temario predicen crecimientos en un panel (otro marco que en el ron)
+NOMBRE_DESC_MER = dict(NOMBRE_MOD)
+NOMBRE_DESC_MER.update({k: f"{n} [{nb}]" for k, (n, nb) in NOMBRE_TEMARIO.items() if k != "ingenuo"})
+# nombres cortos para el texto corrido
+NOMBRE_CORTO = {"ensamble": "el ensamble", "ridge_var": "el <code>ridge_var</code>",
+                "ventana_reciente": "la Ridge de los últimos 5 años", "pcr": "PCA + regresión",
+                "lineal": "la regresión lineal", "tendencia_larga": "la Ridge desde 2012",
+                "ridge_boosting": "la Ridge + boosting en residuos", "ridge_tendencia_ramses": "la Ridge con tendencia del mercado",
+                "gbm_var_ramses": "el <code>gbm_var</code>", "gbm_var": "el <code>gbm_var</code>",
+                "ridge_tendencia": "la Ridge con tendencia"}
+
+ev = {("mercado", v): evaluar_modelos(det_mer[v], "anio_corte", "ingenuo") for v in ["venta_usd", "litros"]}
+ev.update({("ron", v): evaluar_modelos(det_ron[det_ron["variable"] == v], "origen", "baseline")
+           for v in ["venta_usd", "litros"]})
+
+# Las mejoras recalculadas coinciden con las de los CSV oficiales.
+for (grupo, v), oficial in [(("mercado", "venta_usd"), vs_mer), (("mercado", "litros"), vs_mer_l),
+                            (("ron", "venta_usd"), vs_ron[vs_ron["variable"] == "venta_usd"]),
+                            (("ron", "litros"), vs_ron[vs_ron["variable"] == "litros"])]:
+    for _, o in oficial[oficial["horizonte"] > 0].iterrows():
+        p = "todos" if o["periodo"] == "todos los cortes" else "2020"
+        assert abs(ev[(grupo, v)].loc[o["modelo"], f"m_{p}_h{int(o['horizonte'])}"] - o["mejora_pts"]) < 1e-2, (grupo, v, o["modelo"])
+
+central_regla = {}
+for (grupo, v), clave, titulo, nota in [
+    (("mercado", "venta_usd"), "desc_mer_usd",
+     "Modelos probados para proyectar el mercado, el tequila, el whisky y el vodka, en dólares, y por qué se descartaron.",
+     "Los modelos de comparación predicen el crecimiento interanual en un panel con las 4 series; entre corchetes, el "
+     "notebook del curso. Fuente: reports/e_validacion_detalle_venta_usd.csv y e_comparacion_modelos_detalle_venta_usd.csv."),
+    (("ron", "venta_usd"), "desc_ron_usd",
+     "Modelos probados para proyectar las 12 series del ron, en dólares, y por qué se descartaron.",
+     "La Ridge con quiebre en 2022 solo tiene los cortes de 2023 y 2024 (h1 y h2): se usa como escenario «ritmo desde "
+     "2022», no puede ser central. Los modelos del temario se corrieron en el ron solo en litros (Tabla siguiente). "
+     "Fuente: reports/e_ron_validacion_detalle.csv y e_ron_modelos_ramses_detalle.csv."),
+    (("mercado", "litros"), "desc_mer_l",
+     "Modelos probados para proyectar el mercado, el tequila, el whisky y el vodka, en litros.",
+     "Ningún modelo le gana al baseline en los 6 casos: la central en litros es el baseline. Fuente: "
+     "reports/e_validacion_detalle_litros.csv y e_comparacion_modelos_detalle_litros.csv."),
+    (("ron", "litros"), "desc_ron_l",
+     "Modelos probados para proyectar las 12 series del ron, en litros.",
+     "Los del temario son directos (sobre log(litros) con variables de calendario) o aprenden el residuo de la Ridge "
+     "(«en residuos»). Fuente: reports/e_ron_validacion_detalle.csv, e_ron_modelos_ramses_detalle.csv y "
+     "e_ron_otros_modelos_detalle.csv.")]:
+    base = "ingenuo" if grupo == "mercado" else "baseline"
+    cand = CAND_MER if grupo == "mercado" else CAND_RON
+    central, tabs[clave] = tabla_descarte(clave, titulo, ev[(grupo, v)], base, cand,
+                                          NOMBRE_DESC_MER if grupo == "mercado" else NOMBRE_DESC, nota)
+    # la regla aplicada aquí elige el mismo modelo que la proyección oficial
+    oficial = modelo_central[v][grupo]
+    assert central == oficial or (central == base and oficial in ("ingenuo", "baseline")), (grupo, v, central, oficial)
+    central_regla[(grupo, v)] = central
+
+# T: embudo de la selección
 filas = []
-for mod in ["baseline"] + modelos_ron:
-    filas.append([NOMBRE_MOD[mod]] + [num(mape_tab(vr_usd, mod, h), 2) for h in range(4)]
-                 + [pct(mape_tab(vr_usd, mod, 3, "sesgo_pct"))])
-tabs["mape_ron"] = tabla("mape_ron", "MAPE del total anual por horizonte: 12 series del ron, en dólares (todos los cortes).",
-                         ["Modelo", "h0", "h1", "h2", "h3", "Sesgo h3"], filas,
-                         "Fuente: reports/e_ron_validacion_horizonte.csv. La Ridge con quiebre en 2022 solo tiene 2 cortes y "
-                         "no se compara aquí.", destacar={len(modelos_ron)})
+for (grupo, v), etq, n_series in [(("mercado", "venta_usd"), "Mercado, tequila, whisky y vodka (dólares)", 4),
+                                  (("ron", "venta_usd"), "Ron, líneas, formatos y marcas (dólares)", 12),
+                                  (("mercado", "litros"), "Mercado, tequila, whisky y vodka (litros)", 4),
+                                  (("ron", "litros"), "Ron, líneas, formatos y marcas (litros)", 12)]:
+    r = ev[(grupo, v)]
+    base = "ingenuo" if grupo == "mercado" else "baseline"
+    cand = CAND_MER if grupo == "mercado" else CAND_RON
+    r = r.drop(index=base)
+    es_cand = r.index.isin(cand)
+    gana_todos = r[r["evaluable"] & (r[[f"m_todos_h{h}" for h in (1, 2, 3)]] > 0).all(axis=1)]
+    cumplen = r[r["cumple"]]
+    central = central_regla[(grupo, v)]
+    filas.append([etq, str(n_series), f"{es_cand.sum()} + {(~es_cand).sum()}",
+                  f"{gana_todos.index.isin(cand).sum()} + {(~gana_todos.index.isin(cand)).sum()}",
+                  f"{cumplen.index.isin(cand).sum()} + {(~cumplen.index.isin(cand)).sum()}",
+                  NOMBRE_MOD[central] if central != base else "Baseline (ningún candidato cumple)",
+                  "—" if central == base else num(r.loc[central, "promedio"], 2)])
+tabs["embudo"] = tabla("embudo", "Cuántos modelos se probaron en cada predicción y cuántos pasaron cada filtro de la regla.",
+                       ["Predicción", "Series", "Modelos probados", "Le ganan al baseline (todos los cortes)",
+                        "Además desde 2020 (cumplen)", "Central elegida", "Mejora promedio (pts)"], filas,
+                       "Cada celda «a + b» separa candidatos (definidos antes de ver los resultados) y modelos de comparación. "
+                       "«Le ganan» = mejora positiva en h1, h2 y h3. Además, en todas las predicciones se probó el baseline, "
+                       "que es la referencia.", alinear=["l", "c", "c", "c", "c", "l", "r"])
 
 
 def fila_regla(vs, mod, variable=None):
@@ -735,9 +947,9 @@ def fila_regla(vs, mod, variable=None):
     return [NOMBRE_MOD[mod]] + celdas + ["Sí" if cumple(vs, mod, variable) else "No"]
 
 
-filas = [[f"<b>Mercado, tequila, whisky y vodka</b>"] + [""] * 7]
+filas = [["<b>Mercado, tequila, whisky y vodka</b>"]]
 filas += [fila_regla(vs_mer, x) for x in modelos_mer]
-filas += [[f"<b>Ron, líneas, formatos y marcas</b>"] + [""] * 7]
+filas += [["<b>Ron, líneas, formatos y marcas</b>"]]
 filas += [fila_regla(vs_ron, x, "venta_usd") for x in modelos_ron]
 dest = {i for i, f in enumerate(filas) if f[0] == NOMBRE_MOD["ensamble"]}
 tabs["regla"] = tabla("regla", "Mejora contra el baseline en puntos de MAPE (promedio ± desviación entre cortes), en dólares.",
@@ -746,17 +958,6 @@ tabs["regla"] = tabla("regla", "Mejora contra el baseline en puntos de MAPE (pro
                       "La unidad es el corte: en cada corte se promedia el error de las series del grupo. Regla fijada "
                       "antes de ver los resultados: un modelo reemplaza al baseline solo si mejora en los seis casos.",
                       destacar=dest)
-
-# T: modelos del temario
-filas = []
-for _, r in comp.sort_values("mape_h3").iterrows():
-    nom, nb = NOMBRE_TEMARIO[r["modelo"]]
-    filas.append([nom, nb, num(r["mape_h1"], 2), num(r["mape_h2"], 2), num(r["mape_h3"], 2),
-                  num(r["mape_desde2020_h1"], 2), num(r["mape_desde2020_h3"], 2), "Sí" if r["cumple_regla"] else "No"])
-dest = {i for i, f in enumerate(filas) if f[0].startswith("Baseline")}
-tabs["temario"] = tabla("temario", "Los modelos de regresión del temario en las series del mercado, en dólares (MAPE %).",
-                        ["Modelo", "Notebook", "h1", "h2", "h3", "Desde 2020 h1", "Desde 2020 h3", "¿Cumple?"], filas,
-                        "Fuente: reports/e_comparacion_modelos_venta_usd.csv.", alinear=["l", "c"] + ["r"] * 6, destacar=dest)
 
 # T: proyecciones 2029 en dólares
 filas = []
@@ -793,14 +994,49 @@ filas = []
 for s in ["Malibu", "Tequila", "Bacardi", "Captain Morgan", "Ron"]:
     r = q.loc[(s, "litros")]
     tr_s = tr.loc[(s, "litros")]
-    ritmos = "; ".join(f"{int(x['desde'])}–{int(x['hasta'])}: {pct(x['crecimiento_anual_pct'])}" for _, x in tr_s.iterrows())
-    filas.append([s if s != "Ron" else "Ron (todo)", str(r["quiebres"]), num(r["mejora_bic"]), ritmos])
+    ritmos = "<br>".join(f"<span class='nw'>{int(x['desde'])}–{int(x['hasta'])}: {pct(x['crecimiento_anual_pct'])}</span>"
+                         for _, x in tr_s.iterrows())
+    alt = r["alternativas"] if isinstance(r["alternativas"], str) else "—"
+    filas.append([s if s != "Ron" else "Ron (todo)", str(r["quiebres"]), num(r["bic_sin_quiebre"]), num(r["bic"]),
+                  num(r["mejora_bic"]), alt, ritmos])
 tabs["quiebres"] = tabla("quiebres", "Años de quiebre y ritmo anual de cada tramo, en litros (regresión por tramos con BIC).",
-                         ["Serie", "Quiebres", "Mejora de BIC vs. sin quiebre", "Crecimiento anual por tramo"], filas,
+                         ["Serie", "Quiebres elegidos", "BIC sin quiebre", "BIC elegido", "Mejora de BIC",
+                          "Alternativas a menos de 2 de BIC", "Crecimiento anual por tramo"], filas,
                          f"Cada quiebre cuenta como 3 parámetros: con ruido de 2%, la simulación da quiebres falsos en "
                          f"{num(falsos.loc[(0.02, 3), 'falsos_pct'], 0)}% de las rectas (contra "
                          f"{num(falsos.loc[(0.02, 2), 'falsos_pct'], 0)}% con 2 parámetros). Fuente: reports/f_quiebres.csv "
-                         "y f_tramos.csv.", alinear=["l", "c", "r", "l"])
+                         "y f_tramos.csv. Se probaron 0, 1 y 2 quiebres en todos los años posibles (al menos 3 años por tramo); "
+                         "menor BIC es mejor.", alinear=["l", "c", "r", "r", "r", "c", "l"])
+
+# T: calibración de la penalización del BIC
+filas = []
+for (ruido, k), x in falsos.sort_index().iterrows():
+    filas.append([pct(ruido * 100, 0, False), str(k), pct(x["falsos_pct"], 0, False), pct(x["exacto_pct"], 0, False),
+                  pct(x["cerca_pct"], 0, False),
+                  "<b>Elegida</b>" if k == 3 else ("Descartada: muchos falsos" if x["falsos_pct"] > 20 else "Descartada")])
+tabs["calibracion_bic"] = tabla("calibracion_bic", "Penalizaciones del BIC probadas por simulación: quiebres falsos y detección de quiebres verdaderos.",
+                                ["Ruido anual", "Parámetros por quiebre", "Rectas con quiebre falso",
+                                 "Quiebres verdaderos exactos", "A un año o menos", "Decisión"], filas,
+                                "Rectas de 14 años sin quiebre (2% anual) y series con quiebres verdaderos en 2014 y 2020, como "
+                                "Malibu, con ruido normal en logaritmos. 3 parámetros baja los falsos sin perder detección. "
+                                "Fuente: reports/f_calibracion.csv.", alinear=["c", "c", "r", "r", "r", "l"],
+                                destacar={i for i, k in enumerate(falsos.sort_index().index) if k[1] == 3})
+
+# T: métodos de intervalo probados (ron, dólares, central)
+filas = []
+for col, col_s, nombre_m, dec in [
+        ("cobertura_pct", "cobertura_80_pct", "Normalizado por serie (cuantil común × factor f de la serie)", "<b>Elegido</b>"),
+        ("cobertura_comun_pct", "cobertura_comun_80_pct", "Ancho común para todas las series", "Descartado: falla por serie"),
+        ("cobertura_ramses_pct", "cobertura_ramses_80_pct", "Cuantil con los errores de cada serie", "Descartado: cubre de más")]:
+    c80, c95 = cob80[col], cob95[col]
+    filas.append([nombre_m, f"{num(c80.min(), 0)}–{num(c80.max(), 0)}%", f"{num(cs_ens[col_s].min(), 0)}–{num(cs_ens[col_s].max(), 0)}%",
+                  "100% (intervalo infinito)" if c95.min() >= 100 else f"{num(c95.min(), 0)}–{num(c95.max(), 0)}%", dec])
+tabs["metodos_intervalo"] = tabla("metodos_intervalo", "Métodos de intervalo probados para la central del ron (dólares): cobertura dejando un corte fuera.",
+                                  ["Método", "Cobertura 80%, por horizonte", "Cobertura 80%, por serie", "Cobertura 95%, por horizonte",
+                                   "Decisión"], filas,
+                                  "Nominal: 80% y 95%. Con 6 a 8 errores por serie, el cuantil al 80% es el error máximo y el del "
+                                  "95% no existe. Fuente: reports/e_ron_conformal.csv y e_ron_conformal_series.csv.",
+                                  alinear=["l", "c", "c", "c", "l"], destacar={0})
 
 # T: tiendas continuas
 filas = []
@@ -844,36 +1080,6 @@ tabs["a_litros_proy"] = tabla("a_litros_proy", "Proyección a 2029 en litros (vi
                               f"Central en litros: {modelo_central['litros']['mercado']} (baseline) en el mercado, tequila, "
                               f"whisky y vodka, donde ningún modelo cumple la regla; {modelo_central['litros']['ron']} en el ron.",
                               destacar={ORDEN_SERIES.index("Bacardi")})
-
-vr_l = val_ron[val_ron["variable"] == "litros"]
-filas = [[f"<b>Mercado, tequila, whisky y vodka</b>"] + [""] * 5]
-for mod in ["ingenuo", "ridge_tendencia", "ridge_var", "gbm_var", "ensamble"]:
-    filas.append([NOMBRE_MOD[mod]] + [num(mape_tab(val_mer_l, mod, h), 2) for h in range(4)]
-                 + ["Sí" if mod != "ingenuo" and cumple(vs_mer_l, mod) else ("—" if mod == "ingenuo" else "No")])
-filas.append([f"<b>Ron, líneas, formatos y marcas</b>"] + [""] * 5)
-for mod in ["baseline"] + modelos_ron:
-    filas.append([NOMBRE_MOD[mod]] + [num(mape_tab(vr_l, mod, h), 2) for h in range(4)]
-                 + ["—" if mod == "baseline" else ("Sí" if cumple(vs_ron, mod, "litros") else "No")])
-tabs["a_litros_val"] = tabla("a_litros_val", "Validación en litros: MAPE del total anual por horizonte (todos los cortes).",
-                             ["Modelo", "h0", "h1", "h2", "h3", "¿Cumple la regla?"], filas)
-
-NOMBRE_OTROS = {"baseline": "Baseline", "lineal": "Regresión lineal", "tendencia_larga": "Ridge desde 2012",
-                "ventana_reciente": "Ridge últimos 5 años", "lasso": "Lasso", "elastic_net": "Elastic Net",
-                "pcr": "PCA + regresión", "polinomial": "Ridge con tendencia²", "svr": "SVR, kernel RBF",
-                "knn": "KNN directo", "arbol": "Árbol directo", "random_forest": "Random Forest directo",
-                "extra_trees": "Extra Trees directo", "gbm": "Gradient Boosting directo", "mlp": "Red neuronal MLP directa",
-                "ridge_knn": "Ridge + KNN en residuos", "ridge_arbol": "Ridge + árbol en residuos",
-                "ridge_rf": "Ridge + Random Forest en residuos", "ridge_boosting": "Ridge + boosting en residuos",
-                "ridge_mlp": "Ridge + MLP en residuos"}
-o = otros_ron.pivot(index="modelo", columns="horizonte", values="mape")
-o["cumple"] = otros_ron.groupby("modelo")["cumple_regla"].first()
-filas = [[NOMBRE_OTROS[x], num(o.loc[x, 1]), num(o.loc[x, 3]),
-          "—" if x == "baseline" else ("Sí" if pd.notna(o.loc[x, "cumple"]) and bool(o.loc[x, "cumple"]) else "No")]
-         for x in o.sort_values(3).index]
-tabs["a_ron_temario"] = tabla("a_ron_temario", "Modelos del temario en las series del ron, en litros (MAPE %).",
-                              ["Modelo", "h1", "h3", "¿Cumple la regla?"], filas,
-                              "Directos: sobre log(litros) con variables de calendario; «en residuos»: el modelo aprende el "
-                              "residuo de la Ridge. Fuente: reports/e_ron_otros_modelos.csv.")
 
 filas = []
 NOMBRE_VAR = {"actual": "Actual: marzo de 2020 a diciembre de 2021", "sin_pandemia": "Sin indicadora",
@@ -1246,6 +1452,11 @@ series y la dispersión se mide entre cortes.</li>
 que funcionaba antes del cambio de tendencia y ya no. Si varios cumplen, gana el de mayor mejora promedio. La regla se
 programó (<code>elegir_central</code>) antes de comparar los modelos, y se aplica igual a cada grupo de series: cada parte usa
 el modelo que mejor predice sus propias series.</p>
+<p>La Tabla {TABLAS.index('criterios') + 1} resume todas las medidas que se usaron para evaluar los modelos y cuál de ellas
+descarta a un modelo. Las cinco primeras forman la regla y se aplican en orden: primero se exige evidencia suficiente,
+luego ganarle al baseline con todos los cortes, luego seguir ganándole desde 2020, luego que el modelo sea un candidato
+definido de antemano y, al final, el desempate. El MAPE y el sesgo no descartan por sí solos: describen el error.</p>
+{tabs['criterios']}
 <h3>9.4 Prevención de fuga de información</h3>
 <ul>
 <li>Cada modelo descarta todo lo posterior al corte antes de ajustar.</li>
@@ -1265,56 +1476,135 @@ gana por suerte; por eso la central solo se elige entre los modelos definidos de
 cambio de régimen, la cobertura es aproximada y se mide explícitamente.</p>
 </section>"""
 
-ganan_2020_mer = [x for x in comp["modelo"] if x not in ("ingenuo",) and comp.set_index("modelo").loc[x, "cumple_regla"]]
-pcr = comp.set_index("modelo").loc["pcr"]
+def lista(xs):
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
+
+
+def sin_base(grupo, v):
+    return ev[(grupo, v)].drop(index="ingenuo" if grupo == "mercado" else "baseline")
+
+
+def gana_todos(r):
+    return r[r["evaluable"] & (r[[f"m_todos_h{h}" for h in (1, 2, 3)]] > 0).all(axis=1)]
+
+
+em_mu, em_ru = sin_base("mercado", "venta_usd"), sin_base("ron", "venta_usd")
+em_ml, em_rl = sin_base("mercado", "litros"), sin_base("ron", "litros")
+n_probados = sum(len(x) for x in (em_mu, em_ru, em_ml, em_rl))
+n_cumplen = sum(int(x["cumple"].sum()) for x in (em_mu, em_ru, em_ml, em_rl))
+nd = lambda m: NOMBRE_CORTO.get(m, NOMBRE_DESC_MER.get(m, NOMBRE_DESC.get(m)))  # noqa: E731
+mayus = lambda s: s[0].upper() + s[1:]  # noqa: E731
+mejor_h3_mu = em_mu["mape_h3"].idxmin()
+peor_mu = em_mu["mape_h3"].idxmax()
+cumplen_mu = em_mu[em_mu["cumple"]].index
+pierden_2020_mu = gana_todos(em_mu).index.difference(cumplen_mu)
+# ron en dólares: modelos con tendencia que solo fallan a 1 año
+falla_h1 = [m for m in em_ru.index if em_ru.loc[m, "evaluable"] and pierde_en(em_ru.loc[m], corto=True) == "h1 (todos); h1 (desde 2020)"]
+assert falla_h1
+mejor_ml = em_ml.loc[CAND_MER, "peor"].idxmax()
+cumplen_rl = em_rl[em_rl["cumple"]]
+cand_rl = [m for m in cumplen_rl.sort_values("promedio", ascending=False).index if m in CAND_RON]
+assert len(cand_rl) == 3
+comp_rl = [m for m in cumplen_rl.index if m not in CAND_RON]
+directos = ["arbol", "random_forest", "extra_trees", "gbm", "knn", "svr"]
+residuos = ["ridge_knn", "ridge_arbol", "ridge_rf", "ridge_mlp"]
+c_ru, c_rl = central_regla[("ron", "venta_usd")], central_regla[("ron", "litros")]
 s10 = f"""
 <section id="s10"><h2>10. Resultados y comparación de modelos</h2>
-<h3>10.1 Validación: mercado, tequila, whisky y vodka</h3>
-<p>Con todos los cortes, todos los modelos le ganan al baseline en dólares (Tabla {TABLAS.index('mape_mercado') + 1}): la venta en
-dólares creció casi todos los años y repetir el último año se queda corto (sesgo de {pct(mape_tab(val_mer, 'ingenuo', 3, 'sesgo_pct'), 0)}
-a 3 años). Con los cortes desde 2020 la ventaja desaparece para casi todos (Tabla {TABLAS.index('regla') + 1}); solo el
-<b>ensamble</b> cumple la regla, y por poco.</p>
-{tabs['mape_mercado']}
-<h3>10.2 Validación: el ron, sus líneas, formatos y marcas</h3>
-<p>En las 12 series del ron (Tabla {TABLAS.index('mape_ron') + 1} y Figura 5), los modelos con tendencia desde {A0} tienen el menor
-error a 3 años, pero pierden contra el baseline a 1 año desde 2020. El único modelo que cumple la regla en dólares es otra vez el
-<b>{c_ron}</b>: mejora {num(r_e('todos los cortes', 1)['mejora_pts'])}, {num(r_e('todos los cortes', 2)['mejora_pts'])} y
-{num(r_e('todos los cortes', 3)['mejora_pts'])} puntos con todos los cortes y {num(r_e('cortes de 2020 en adelante', 1)['mejora_pts'])},
-{num(r_e('cortes de 2020 en adelante', 2)['mejora_pts'])} y {num(r_e('cortes de 2020 en adelante', 3)['mejora_pts'])} desde 2020. A
-1 año desde 2020 la mejora ({num(r_e('cortes de 2020 en adelante', 1)['mejora_pts'])} ± {num(r_e('cortes de 2020 en adelante', 1)['mejora_de'])})
-es mucho menor que su dispersión: la central es la proyección con menos riesgo de perder contra el baseline, no una certeza.</p>
-{tabs['mape_ron']}
+<h3>10.1 Modelos probados y cómo se descartaron</h3>
+<p>Cada predicción tuvo su propia competencia de modelos, con la misma validación y la misma regla (Tabla
+{TABLAS.index('embudo') + 1}). En total se evaluaron {n_probados} combinaciones de modelo y predicción contra el baseline, y solo
+{n_cumplen} pasaron los dos filtros de error. El patrón se repite en las cuatro predicciones:</p>
+<ol>
+<li><b>Con todos los cortes casi cualquier modelo le gana al baseline</b>, sobre todo en dólares, donde la serie crece por
+precio y repetir el último año se queda corto.</li>
+<li><b>El filtro que más descarta es el de 2020 en adelante.</b> Los cortes que ya ven el cambio de tendencia castigan a los
+modelos que extrapolan el crecimiento de 2012–2019.</li>
+<li><b>Los modelos flexibles (árboles, boosting, KNN, SVR y redes) no sobreviven en ninguna predicción.</b> Los que llegan al
+final son lineales y regularizados, o promedios de un modelo con el baseline.</li>
+</ol>
+{tabs['embudo']}
+<p>Las Tablas {TABLAS.index('desc_mer_usd') + 1} a {TABLAS.index('desc_ron_l') + 1} dan, para cada predicción, todos los
+modelos probados con sus medidas: el MAPE a 1 y 3 años, el sesgo, la mejora promedio y la peor mejora contra el baseline en
+los 6 casos de la regla, en cuántos de esos casos gana, dónde pierde y la decisión. Un modelo se descarta en cuanto su
+mejora es cero o negativa en algún caso; la columna «Pierde contra el baseline en» dice cuál.</p>
+
+<h3>10.2 Mercado, tequila, whisky y vodka, en dólares</h3>
+<p>Se probaron {len(em_mu)} modelos: {int(em_mu.index.isin(CAND_MER).sum())} candidatos y los
+{int((~em_mu.index.isin(CAND_MER)).sum())} modelos de regresión del temario, todos sobre crecimientos interanuales para que los
+no lineales no tengan que extrapolar una tendencia (Tabla {TABLAS.index('desc_mer_usd') + 1} y {F['temario']}). Con todos los
+cortes, {len(gana_todos(em_mu))} de {len(em_mu)} le ganan al baseline en los tres horizontes: la venta en dólares creció casi
+todos los años y el baseline tiene un sesgo de {pct(ev[('mercado', 'venta_usd')].loc['ingenuo', 'sesgo_h3'], 0)} a 3 años. Desde
+2020, {len(pierden_2020_mu)} de esos {len(gana_todos(em_mu))} pierden en algún horizonte. El de menor error a 3 años,
+{nd(mejor_h3_mu)} ({num(em_mu.loc[mejor_h3_mu, 'mape_h3'], 2)}%), se descarta porque pierde en
+{pierde_en(em_mu.loc[mejor_h3_mu], corto=True)}. Solo cumple la regla {lista(nd(m) for m in cumplen_mu)}, y por poco: su peor mejora es
+{num(em_mu.loc[c_mer, 'peor'], 2)} puntos. Los no lineales aprenden ruido con 192 a 528 filas de entrenamiento; la red neuronal
+es el peor modelo ({num(em_mu.loc[peor_mu, 'mape_h3'], 2)}% a 3 años) y el KNN en niveles reproduce al baseline (con k = 1 es
+el mismo modelo).</p>
+{tabs['desc_mer_usd']}
+{figs['temario']}
+
+<h3>10.3 El ron, sus líneas, formatos y marcas, en dólares</h3>
+<p>En las 12 series del ron se probaron {len(em_ru)} candidatos, todos definidos antes de ver los resultados del ron: cuatro modelos
+con tendencia y calendario, la Ridge con quiebre en 2022 y los cuatro modelos del mercado corridos con su propio código (Tabla {TABLAS.index('desc_ron_usd') + 1} y
+{F['mape_ron']}). {mayus(lista(nd(m) for m in falla_h1))} tienen el menor error a 3 años ({num(em_ru.loc[falla_h1, 'mape_h3'].min(), 2)}% a
+{num(em_ru.loc[falla_h1, 'mape_h3'].max(), 2)}%), pero se descartan porque pierden contra el baseline a 1 año en los dos periodos:
+aciertan la dirección de largo plazo, no el año siguiente. El <code>ridge_var</code> se descarta por un solo caso, h1 desde 2020
+({num(em_ru.loc['ridge_var', 'm_2020_h1'], 2)} puntos). La Ridge con quiebre en 2022 no se puede evaluar a 3 años y queda como
+escenario. El único que cumple es el <b>{c_ron}</b>: mejora {num(r_e('todos los cortes', 1)['mejora_pts'])},
+{num(r_e('todos los cortes', 2)['mejora_pts'])} y {num(r_e('todos los cortes', 3)['mejora_pts'])} puntos con todos los cortes y
+{num(r_e('cortes de 2020 en adelante', 1)['mejora_pts'])}, {num(r_e('cortes de 2020 en adelante', 2)['mejora_pts'])} y
+{num(r_e('cortes de 2020 en adelante', 3)['mejora_pts'])} desde 2020 (Tabla {TABLAS.index('regla') + 1}). A 1 año desde 2020 la
+mejora ({num(r_e('cortes de 2020 en adelante', 1)['mejora_pts'])} ± {num(r_e('cortes de 2020 en adelante', 1)['mejora_de'])}) es
+mucho menor que su dispersión: la central es la proyección con menos riesgo de perder contra el baseline, no una certeza.</p>
+{tabs['desc_ron_usd']}
 {figs['mape_ron']}
 {tabs['regla']}
+
+<h3>10.4 Las mismas predicciones en litros</h3>
+<p>En litros el mercado crecía hasta 2019 y desde 2022 cae, así que el baseline es más difícil de vencer (Tabla
+{TABLAS.index('desc_mer_l') + 1}). <b>Ningún modelo cumple la regla</b>: todos pierden contra el baseline desde 2020 en al menos un
+horizonte. El candidato que mejor resiste, {nd(mejor_ml)}, pierde hasta {num(abs(em_ml.loc[mejor_ml, 'peor']), 2)} puntos, y el
+KNN en niveles, que casi reproduce al baseline, tampoco le gana. La central del mercado, el tequila, el whisky y el vodka en litros es el
+baseline.</p>
+{tabs['desc_mer_l']}
+<p>En el ron se probaron también los modelos del temario, directos sobre log(litros) o sobre los residuos de la Ridge (Tabla
+{TABLAS.index('desc_ron_l') + 1}). Cumplen la regla tres candidatos, {lista(nd(m) for m in cand_rl)},
+{'y uno de comparación, ' + lista(nd(m) for m in comp_rl) if comp_rl else 'y ningún modelo de comparación'}. Gana el <code>{c_rl}</code>, con la mayor
+mejora promedio entre los candidatos ({num(em_rl.loc[c_rl, 'promedio'], 2)} puntos).
+{('' if not comp_rl else f"{mayus(lista(nd(m) for m in comp_rl))} tiene una mejora promedio de {num(em_rl.loc[comp_rl[0], 'promedio'], 2)} puntos, pero no puede ser la central: salió de comparar {int((~em_rl.index.isin(CAND_RON)).sum())} modelos más, y entre tantos alguno gana por suerte. ")}
+Los modelos directos de árboles, boosting, KNN y SVR pierden en
+{num((6 - em_rl.loc[directos, 'gana']).mean(), 1)} de 6 casos en promedio, porque lejos de los datos vistos repiten el final del
+entrenamiento o regresan a la media; la red neuronal directa es inestable con 100 a 170 meses
+({num(em_rl.loc['mlp', 'mape_h1'], 1)}% de error a 1 año), y los modelos sobre residuos dan casi lo mismo que la Ridge sola
+(MAPE a 3 años de {num(em_rl.loc[residuos, 'mape_h3'].min(), 2)}% a {num(em_rl.loc[residuos, 'mape_h3'].max(), 2)}%).</p>
+{tabs['desc_ron_l']}
 <p><b>Resultado de la regla.</b> En dólares, la central es el <b>{c_mer}</b> en el mercado, tequila, whisky y vodka y el
-<b>{c_ron}</b> en el ron: el mismo modelo gana la regla en las dos partes. En litros (Anexo A) la central del mercado es el
-baseline, porque ningún modelo cumple, y la del ron es el <code>{modelo_central['litros']['ron']}</code>.</p>
-<h3>10.3 Comparación con los 14 modelos de regresión del temario</h3>
-<p>Para no depender de la familia de modelos elegida, se probaron todos los modelos de regresión del curso en las series del
-mercado, con la misma validación (Tabla {TABLAS.index('temario') + 1} y Figura 6). Con todos los cortes casi todos le ganan al
-baseline; con los cortes desde 2020, <b>{'ninguno' if not ganan_2020_mer else ', '.join(ganan_2020_mer)} cumple la regla</b>. Los
-lineales (PCA + regresión, Elastic Net, Lasso, Ridge) son los mejores; los no lineales (árboles, boosting, SVR, KNN y la red
-neuronal) aprenden ruido con 192 a 528 filas de entrenamiento. El mejor, PCA + regresión, tiene {num(pcr['mape_h3'], 2)}% a 3 años
-con todos los cortes, pero pierde contra el baseline a 1 año desde 2020. En el ron, la misma comparación en litros da el mismo
-patrón (Anexo C).</p>
-{tabs['temario']}
-{figs['temario']}
-<h3>10.4 Proyecciones a 2029</h3>
+<b>{c_ron}</b> en el ron: el mismo modelo gana la regla en las dos partes. En litros la central del mercado es el baseline,
+porque ningún modelo cumple, y la del ron es el <code>{c_rl}</code>. Recalcular la regla desde el detalle de la validación da
+las mismas centrales que la proyección oficial.</p>
+<h3>10.5 Proyecciones a 2029</h3>
 <p>La Tabla {TABLAS.index('proyecciones') + 1} y la Figura 8 dan la proyección de las 17 series en dólares. 2026 cierra abajo de
 2025 en casi todas (enero–octubre de 2026 ya va abajo) y de 2027 en adelante la central sigue la mitad del ritmo histórico de
 cada serie.</p>
 {tabs['proyecciones']}
 {figs['bacardi']}
 {figs['cambio_2029']}
-<h3>10.5 Calibración de los intervalos</h3>
+<h3>10.6 Calibración de los intervalos</h3>
 <p>La Tabla {TABLAS.index('cobertura') + 1} mide la cobertura del intervalo del ron dejando un corte fuera: al 80% queda entre
 {num(cob80['cobertura_pct'].min(), 0)}% y {num(cob80['cobertura_pct'].max(), 0)}% según el horizonte, y al 95% entre
 {num(cob95['cobertura_pct'].min(), 0)}% y {num(cob95['cobertura_pct'].max(), 0)}%: cerca de lo nominal. El método alternativo, un
 cuantil con los 6 a 8 errores de cada serie, cubre de más (el cuantil al 80% es el error máximo) y no da el 95%. Por serie, la
 cobertura al 80% del método normalizado va de {num(cs_ens['cobertura_80_pct'].min(), 0)}% a {num(cs_ens['cobertura_80_pct'].max(), 0)}%
-(Anexo E).</p>
+(Anexo D).</p>
 {tabs['cobertura']}
-<h3>10.6 Qué movió las tendencias (parte 4)</h3>
+<p>Se probaron tres maneras de construir el intervalo (Tabla {TABLAS.index('metodos_intervalo') + 1}). La medida para elegir es la
+cobertura dejando un corte fuera, por horizonte y por serie. El <b>ancho común</b> cubre bien en promedio, pero no por serie: se
+queda corto en las series volátiles, como Malibu y el saborizado, y sobra en las estables. El <b>cuantil con los errores de cada
+serie</b> cubre de más al 80% y no da un intervalo finito al 95%. Se eligió el normalizado por serie.</p>
+{tabs['metodos_intervalo']}
+<h3>10.7 Qué movió las tendencias (parte 4)</h3>
 <p>La Tabla {TABLAS.index('quiebres') + 1} fecha los quiebres. <b>Malibu</b> cambia de tendencia en {int(mal_tr.iloc[1]['desde'])}: de
 {int(mal_tr.iloc[1]['desde'])} a {int(mal_tr.iloc[1]['hasta'])} crece {pct(mal_tr.iloc[1]['crecimiento_anual_pct'])} al año en litros
 y después cae {pa(mal_tr.iloc[2]['crecimiento_anual_pct'])} al año. El <b>tequila</b> acelera a {pct(teq_tr.iloc[1]['crecimiento_anual_pct'])}
@@ -1322,6 +1612,12 @@ al año en {int(teq_tr.iloc[1]['desde'])}–{int(teq_tr.iloc[1]['hasta'])} y baj
 de {A0} a {A1} su precio por litro subió {pct(teq_desc.loc['usd_por_litro', 'cambio_pct'], 0)}, sobre todo por la mezcla hacia marcas
 caras ({pct(teq_desc.loc['precio_mezcla', 'cambio_pct'], 0)}).</p>
 {tabs['quiebres']}
+<p><b>Cómo se eligió el número de quiebres.</b> Para cada serie se ajustaron todos los modelos con 0, 1 o 2 quiebres y se
+eligió el de menor BIC; la columna de alternativas lista los que quedan a menos de 2 puntos de BIC, que el dato no distingue
+del elegido. La penalización se eligió antes por simulación (Tabla {TABLAS.index('calibracion_bic') + 1}): con la usual de 2
+parámetros por quiebre, {num(falsos.loc[(0.02, 2), 'falsos_pct'], 0)}% de las rectas sin quiebre muestran uno falso; con 3,
+{num(falsos.loc[(0.02, 3), 'falsos_pct'], 0)}%, y los quiebres verdaderos se siguen encontrando igual de bien.</p>
+{tabs['calibracion_bic']}
 <p>La Tabla {TABLAS.index('continuas') + 1} y la Figura 9 aíslan lo que pasó dentro de las mismas tiendas. En las
 {int(malibu_cont['tiendas_continuas'].iloc[0]):,} tiendas que compraban ron en 2014 y en 2021, Malibu creció
 {pct(malibu_cont.loc['Malibu', 'cambio_continuas_pct'], 0)} mientras el ron se quedó igual
@@ -1331,11 +1627,11 @@ ganó litros a otras marcas en la misma tienda. De {A0} a {A1}, en las tiendas q
 compran ron) bajó de {num(cobertura_bac.loc[2021] * 100, 0)}% en 2021 a {num(cobertura_bac.loc[A1] * 100, 0)}% en {A1}.</p>
 {tabs['continuas']}
 {figs['continuas']}
-<h3>10.7 Acciones para Bacardi (parte 5)</h3>
+<h3>10.8 Acciones para Bacardi (parte 5)</h3>
 <p>La Tabla {TABLAS.index('acciones') + 1} y la Figura 10 dimensionan cuatro acciones. Con la efectividad supuesta, cada una
 vale entre ${min(v_acc.values()) / 1e3:,.0f} mil y ${max(v_acc.values()) / 1e3:,.0f} mil de venta en 2029, frente a una caída
 proyectada de {usd_m(abs(caida_bac_usd))}. El orden en dólares {'no cambia en ningún caso' if orden_estable else 'cambia en algunos casos'}
-de la sensibilidad (Anexo F).</p>
+de la sensibilidad (Anexo E).</p>
 {tabs['acciones']}
 {figs['acciones']}
 </section>"""
@@ -1363,7 +1659,7 @@ al año en el ron desde {A0} y {pct(tendencias.set_index(['serie', 'escenario'])
 desde 2022, y en Bacardi {pct(tendencias.set_index(['serie', 'escenario']).loc[('Bacardi', 'tendencia_larga'), 'tendencia_anual_pct'])}
 y {pct(tendencias.set_index(['serie', 'escenario']).loc[('Bacardi', 'tendencia_reciente'), 'tendencia_anual_pct'])}.</li>
 <li><b>Pandemia</b>: un salto temporal en 2020–2021 ({pct(tendencias.set_index(['serie', 'escenario']).loc[('Ron', 'tendencia_larga'), 'efecto_pandemia_pct'], 0)}
-en el ron, controlando la tendencia). Si no se aísla, el modelo lo confunde con tendencia. Cambiar su definición mueve poco el error (Anexo D).</li>
+en el ron, controlando la tendencia). Si no se aísla, el modelo lo confunde con tendencia. Cambiar su definición mueve poco el error (Anexo C).</li>
 <li><b>Días hábiles</b>: un día hábil más en el mes sube la venta del ron
 {pct(tendencias.set_index(['serie', 'escenario']).loc[('Ron', 'tendencia_larga'), 'efecto_dia_habil_pct'], 1)}: el estado surte en días hábiles.</li>
 <li><b>Rezagos a 12 meses</b>: sin poder predictivo, como se discutió arriba.</li>
@@ -1487,29 +1783,27 @@ s15 = f"""
 <section id="s15"><h2>15. Anexos</h2>
 <h3>Anexo A. Resultados en litros</h3>
 {tabs['a_litros_proy']}
-{tabs['a_litros_val']}
+<p>La validación en litros está en la sección 10.4.</p>
 <h3>Anexo B. Validación por periodo: la advertencia de 2023–2025</h3>
 <p>Separando la validación del ron por año objetivo, a 3 años y en dólares, los modelos subestimaron en 2017–2022 y
 sobreestimaron en 2023–2025: el baseline {pct(sesgo_reciente.loc['baseline', '2023-2025'])}, el ensamble
 {pct(sesgo_reciente.loc['ensamble', '2023-2025'])}, el <code>ridge_var</code> {pct(sesgo_reciente.loc['ridge_var', '2023-2025'])} y la
 Ridge desde 2012 {pct(sesgo_reciente.loc['tendencia_larga', '2023-2025'])}. La caída del ron se aceleró después de 2021 y ningún
 modelo entrenado antes la anticipa.</p>
-<h3>Anexo C. Modelos del temario en el ron</h3>
-{tabs['a_ron_temario']}
-<h3>Anexo D. Variantes de la indicadora de pandemia</h3>
+<h3>Anexo C. Variantes de la indicadora de pandemia</h3>
 {tabs['a_pandemia']}
-<h3>Anexo E. Intervalo conformal por serie</h3>
+<h3>Anexo D. Intervalo conformal por serie</h3>
 {tabs['a_cobertura_series']}
-<h3>Anexo F. Sensibilidad de las acciones</h3>
+<h3>Anexo E. Sensibilidad de las acciones</h3>
 {tabs['a_sensibilidad']}
-<h3>Anexo G. Reproducibilidad</h3>
+<h3>Anexo F. Reproducibilidad</h3>
 <p>Todo el código está en el repositorio (<a href="{REPO}">{REPO}</a>), con dependencias en <code>requirements.txt</code>,
 semillas fijas (42) y pruebas automáticas (<code>python -m pytest</code>), que revisan, entre otras cosas, que no haya fuga de
 información, que las líneas sumen el ron y que los archivos de salida respeten su contrato. Este reporte lo genera
 <code>src/reporte/reporte.py</code> a partir de los datos y de las tablas de resultados, así que sus cifras coinciden con las
 del código.</p>
 {tabs['a_scripts']}
-<h3>Anexo H. Uso de herramientas de inteligencia artificial</h3>
+<h3>Anexo G. Uso de herramientas de inteligencia artificial</h3>
 <p>El equipo usó un asistente de inteligencia artificial (Claude, de Anthropic, a través de Claude Code) como apoyo para escribir y revisar código.</p>
 </section>"""
 
@@ -1545,7 +1839,9 @@ thead th{border-top:1.5px solid var(--txt);border-bottom:1px solid var(--txt);pa
 tbody td{padding:5px 6px;border-bottom:1px solid #eee;vertical-align:top}
 tbody tr:last-child td{border-bottom:1.5px solid var(--txt)}
 tr.destacada td{background:var(--destacada);font-weight:bold}
-td.r{white-space:nowrap}
+td.r,td.c{white-space:nowrap}
+tr.grupo td{padding-top:9px;background:#fafafa}
+.nw{white-space:nowrap}
 .l{text-align:left}.r{text-align:right}.c{text-align:center}
 ol.refs li{margin-bottom:.4em;text-align:left}
 @media print{

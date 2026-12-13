@@ -213,6 +213,17 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13 (Miranda): el reporte enfatiza los modelos probados y por qué se descartaron
+
+**Hecho:** pedido de Miranda. `src/reporte/reporte.py` ahora tiene 25 tablas (antes 22):
+- **§9.3, Tabla 7:** las medidas para evaluar y descartar modelos, con su umbral. Las 5 primeras son la regla (`elegir_central`) en orden; MAPE, sesgo, cobertura y BIC describen o eligen método.
+- **§10.1, Tabla 8 (embudo):** por predicción (mercado y ron, en dólares y en litros), cuántos modelos se probaron (candidatos + comparación), cuántos le ganan al baseline con todos los cortes, cuántos además desde 2020 y cuál es la central.
+- **§10.2–10.4, Tablas 9, 10, 12 y 13:** cada modelo probado en cada predicción con MAPE h1/h3, sesgo, mejora promedio y peor mejora contra el baseline, casos que gana (de 6), dónde pierde y la decisión. Se calculan del detalle de la validación (`e_validacion_detalle_*`, `e_comparacion_modelos_detalle_*`, `e_ron_*_detalle`) con el corte como unidad; el script **verifica** que las mejoras coinciden con los CSV oficiales y que la regla elige las mismas centrales.
+- **§10.6, Tabla 16:** los 3 métodos de intervalo probados y su cobertura. **§10.7:** la Tabla 17 suma BIC y alternativas; la Tabla 18 es la calibración de la penalización.
+- Se quitaron las tablas que quedaron repetidas (MAPE del mercado y del ron, temario en el mercado, validación en litros y temario en el ron). Los anexos cambiaron de letra: el Anexo C (temario en el ron) pasó al cuerpo; **el uso de IA ahora es el Anexo G**.
+
+**Falta:** que el equipo revise el reporte; sacar el PDF desde el navegador.
+
 ### 2026-12-13 (Miranda): el reporte escrito, completo
 
 **Hecho:** `src/reporte/reporte.py` → `reports/reporte_final.html` (unos 10 s). Lee `data/` y las tablas de las partes 3 a 5 (`reports/e_*`, `f_*`, `d_*`) y escribe cada cifra desde ahí; no entrena nada.
@@ -225,7 +236,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 **Pendiente**
 - ~~Nombres completos en la portada~~ hechos (constante `INTEGRANTES`, por apellido).
 - Que el equipo lo revise; para el PDF, imprimir desde el navegador.
-- ~~Decidir si se declara el uso de IA~~: sí, en el Anexo H del reporte (decisión de Miranda).
+- ~~Decidir si se declara el uso de IA~~: sí, en el Anexo G del reporte (decisión de Miranda).
 
 ### 2026-12-13 (Miranda): el titular va en dólares
 
