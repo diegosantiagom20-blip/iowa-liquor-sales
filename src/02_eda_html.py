@@ -22,6 +22,17 @@ GRUPOS = ["Whisky", "Vodka", "Ron", "Tequila/Mezcal", "Licores", "Brandy/Cognac"
 COLOR_GRUPO = dict(zip(GRUPOS, C))
 SEQ = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
 
+# El estado reescribió los nombres de proveedor en 2016 (p. ej. BROWN-FORMAN CORPORATION -> BROWN FORMAN CORP.)
+# y algunos después (Fifth Generation en 2025). Para que la historia de un proveedor sea continua se juntan
+# por el inicio del nombre. Solo se usa en las gráficas de proveedores; vendor_name queda intacto.
+PROVEEDORES = [("DIAGEO%", "Diageo"), ("SAZERAC%", "Sazerac"), ("JIM BEAM%", "Jim Beam"), ("PERNOD RICARD%", "Pernod Ricard"),
+    ("HEAVEN HILL%", "Heaven Hill"), ("FIFTH GENERATION%", "Fifth Generation (Tito's)"), ("BROWN%FORMAN%", "Brown-Forman"),
+    ("BACARDI%", "Bacardi USA"), ("PROXIMO%", "Proximo"), ("LUXCO%", "Luxco"), ("MOET HENNESSY%", "Moët Hennessy"),
+    ("CONSTELLATION%", "Constellation"), ("E%J GALLO%", "E & J Gallo"), ("PHILLIPS BEVERAGE%", "Phillips"),
+    ("MCCORMICK DISTILLING%", "McCormick"), ("LAIRD%", "Laird"), ("%PATRON SPIRITS%", "Patrón Spirits"), ("CAMPARI%", "Campari")]
+BACARDI = "Bacardi USA"
+caso_proveedor = " ".join(f"WHEN vendor_name ILIKE '{patron}' THEN '{nombre.replace(chr(39), chr(39) * 2)}'" for patron, nombre in PROVEEDORES)
+
 con = duckdb.connect()
 con.execute(f"""
 CREATE VIEW v AS
@@ -37,7 +48,8 @@ SELECT *,
     WHEN regexp_matches(upper(category_name), 'BRAND|COGNAC|ARMAGNAC') THEN 'Brandy/Cognac'
     WHEN regexp_matches(upper(category_name), 'SCHNAPP|LIQUEUR|CORDIAL|CREME|AMARETTO|TRIPLE SEC|ANISETTE|ROCK & RYE|COCKTAIL') THEN 'Licores'
     ELSE 'Otros' END AS grupo,
-  vendor_name ILIKE '%BACARDI%' AS es_bacardi
+  vendor_name ILIKE '%BACARDI%' AS es_bacardi,
+  CASE {caso_proveedor} ELSE vendor_name END AS proveedor
 FROM read_parquet('{PQ}/iowa_*.parquet')
 WHERE ordered_on IS NOT NULL
 """)
@@ -56,7 +68,7 @@ mens = q("""SELECT mes, sum(sales_dollars) usd, sum(litros_calc) litros, sum(sal
 mens_grupo = q("""SELECT mes, grupo, sum(sales_dollars) usd, sum(litros_calc) litros,
   count(DISTINCT store_no) tiendas FROM v GROUP BY 1,2 ORDER BY 1,2""")
 anual_grupo = q("""SELECT anio, grupo, sum(sales_dollars) usd, sum(litros_calc) litros FROM v GROUP BY 1,2""")
-anual_vendor = q("""SELECT anio, vendor_name, sum(sales_dollars) usd FROM v GROUP BY 1,2""")
+anual_vendor = q("""SELECT anio, proveedor, sum(sales_dollars) usd FROM v GROUP BY 1,2""")
 bac_ron = q("""SELECT mes, sum(sales_dollars) usd, sum(litros_calc) litros, count(DISTINCT store_no) tiendas
   FROM v WHERE es_bacardi AND grupo='Ron' GROUP BY 1 ORDER BY 1""")
 ron_mes = mens_grupo[mens_grupo.grupo == "Ron"].set_index("mes")
@@ -113,9 +125,11 @@ con.execute(f"""COPY (SELECT mes, store_no, any_value(county_name) county_name, 
 
 # ---------- figuras ----------
 def base(fig, h=360, titulo=None, yfmt=None):
-    fig.update_layout(height=h, margin=dict(l=8, r=8, t=40 if titulo else 12, b=8), paper_bgcolor=SURF,
+    # El título no va dentro de la gráfica (se encimaba con la leyenda): se guarda en `meta`
+    # y fig_html lo pone como encabezado de la tarjeta.
+    fig.update_layout(height=h, margin=dict(l=8, r=8, t=12, b=8), paper_bgcolor=SURF,
         plot_bgcolor=SURF, font=dict(family="Inter, system-ui, sans-serif", size=12, color=TXT2),
-        title=dict(text=titulo, font=dict(size=14, color=TXT), x=0, xanchor="left") if titulo else None,
+        meta=dict(titulo=titulo),
         hovermode="x unified", hoverlabel=dict(bgcolor="white", font_color=TXT),
         legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, font=dict(color=TXT2)))
     fig.update_xaxes(showgrid=False, linecolor=GRID, tickcolor=GRID)
@@ -169,6 +183,15 @@ for g in GRUPOS:
                       marker=dict(size=8, line=dict(color=SURF, width=2)), hovertemplate="%{y:$,.3s}")
 figs["cat_anual"] = base(f, 420, "Venta anual por categoría (USD)", "$,.2s")
 
+# la misma vista en litros: los dólares se mueven con precio e inflación, los litros con el consumo
+f = go.Figure()
+for g in GRUPOS:
+    d = ag[ag.grupo == g].sort_values("anio")
+    if len(d):
+        f.add_scatter(x=d.anio, y=d.litros, name=g, mode="lines+markers", line=dict(color=COLOR_GRUPO[g], width=2),
+                      marker=dict(size=8, line=dict(color=SURF, width=2)), hovertemplate="%{y:,.3s} L")
+figs["cat_anual_litros"] = base(f, 420, "Litros vendidos por año y categoría", ",.2s")
+
 tot = ag.groupby("anio").usd.transform("sum")
 ag = ag.assign(share=ag.usd / tot)
 f = go.Figure()
@@ -188,30 +211,68 @@ for g in GRUPOS:
                       line=dict(color=COLOR_GRUPO[g], width=2), hovertemplate="%{y:.0f}")
 figs["cat_indice"] = base(f, 420, f"Crecimiento por categoría (índice {anios_compl[0]} = 100)", ",.0f")
 
-# proveedores top 7 + otros
-av = anual_vendor[anual_vendor.anio.isin(anios_compl)]
-top_v = av[av.anio == anios_compl[-1]].nlargest(7, "usd").vendor_name.tolist()
-av = av.assign(v=av.vendor_name.where(av.vendor_name.isin(top_v), "Otros")).groupby(["anio", "v"]).usd.sum().reset_index()
+# proveedores: los 7 más grandes del último año completo, más Bacardi (el proveedor del proyecto) y el resto
+av = anual_vendor[anual_vendor.anio.isin(anios_compl)].dropna(subset=["proveedor"])
+total_anio = av.groupby("anio").usd.sum()
+ultimo = av[av.anio == anios_compl[-1]]
+top_v = ultimo.nlargest(7, "usd").proveedor.tolist()
+serie_v = [BACARDI] * (BACARDI not in top_v and BACARDI in set(av.proveedor)) + top_v      # Bacardi primero: queda en la base
+nombres_fijos = {nombre for _, nombre in PROVEEDORES}
+etiqueta = lambda v: v if v in nombres_fijos or v == "Otros" else v.title()
+color_v = {v: c for v, c in zip([v for v in serie_v if v != BACARDI], C)}
+color_v[BACARDI], color_v["Otros"] = "#0b0b0b", GRIS
+av = av.assign(v=av.proveedor.where(av.proveedor.isin(serie_v), "Otros")).groupby(["anio", "v"]).usd.sum().reset_index()
+av["share"] = av.usd / av.anio.map(total_anio)
 f = go.Figure()
-for i, v in enumerate(top_v + ["Otros"]):
+for v in serie_v + ["Otros"]:
     d = av[av.v == v].sort_values("anio")
-    f.add_bar(x=d.anio, y=d.usd, name=v.title(), marker=dict(color=C[i] if v != "Otros" else GRIS,
-              line=dict(color=SURF, width=1)), hovertemplate="%{y:$,.3s}")
-figs["vendors"] = base(f, 440, f"Venta anual por proveedor (top 7 de {anios_compl[-1]})", "$,.2s")
+    f.add_bar(x=d.anio, y=d.usd, name=etiqueta(v), marker=dict(color=color_v[v], line=dict(color=SURF, width=1)),
+              hovertemplate="%{y:$,.3s}")
+figs["vendors"] = base(f, 440, f"Venta anual por proveedor (los 7 más grandes de {anios_compl[-1]} y Bacardi)", "$,.2s")
 figs["vendors"].update_layout(barmode="stack", bargap=.25)
 
-# Bacardi ron: descomposición KPI
+# la misma historia en participación: quién gana y quién pierde pedazo del mercado
+f = go.Figure()
+for v in serie_v:
+    d = av[av.v == v].sort_values("anio")
+    f.add_scatter(x=d.anio, y=d.share, name=etiqueta(v), mode="lines+markers",
+                  line=dict(color=color_v[v], width=3.5 if v == BACARDI else 2),
+                  marker=dict(size=8 if v == BACARDI else 6, line=dict(color=SURF, width=1.5)), hovertemplate="%{y:.1%}")
+figs["vendors_share"] = base(f, 420, "Participación de cada proveedor en la venta total", ".0%")
+
+# posición de Bacardi entre los proveedores, primer y último año completo (para el texto)
+def lugar_bacardi(anio):
+    d = anual_vendor[anual_vendor.anio == anio].dropna(subset=["proveedor"]).sort_values("usd", ascending=False).reset_index(drop=True)
+    fila = d[d.proveedor == BACARDI]
+    return (int(fila.index[0]) + 1, float(fila.usd.iloc[0]), float(fila.usd.iloc[0] / d.usd.sum())) if len(fila) else None
+bac_ini, bac_fin = lugar_bacardi(anios_compl[0]), lugar_bacardi(anios_compl[-1])
+if bac_ini and bac_fin:
+    crec_bac, crec_merc = bac_fin[1] / bac_ini[1] - 1, total_anio[anios_compl[-1]] / total_anio[anios_compl[0]] - 1
+    texto_bacardi = (f"<b>Qué decir de esta gráfica:</b> Bacardi USA (todas sus marcas, no solo el ron) fue el proveedor "
+        f"n.º {bac_fin[0]} de Iowa en {anios_compl[-1]} con {bac_fin[2]:.1%} de la venta; en {anios_compl[0]} era el n.º {bac_ini[0]} "
+        f"con {bac_ini[2]:.1%}. Su venta cambió {crec_bac:+.0%} en ese lapso y la del mercado {crec_merc:+.0%}: "
+        f"{'creció menos que el mercado y perdió participación' if crec_bac < crec_merc else 'creció más que el mercado'}.")
+else:
+    texto_bacardi = "Bacardi USA no aparece como proveedor en los años completos."
+
+# Bacardi ron: descomposición KPI (venta = litros × precio por litro = tiendas activas × USD por tienda)
 b = parcial(bac_ron).copy()
 b["usd_tienda"] = b.usd / b.tiendas
 b["usd_l"] = b.usd / b.litros
 b["share"] = b.mes.map(ron_mes.usd).rdiv(b.usd)
-f = make_subplots(rows=2, cols=2, vertical_spacing=.16, horizontal_spacing=.08,
-    subplot_titles=["Venta (USD)", "Distribución: tiendas activas", "Rotación: USD por tienda activa", "Share del ron total"])
-for (r, c_, y, col, fmt) in [(1,1,"usd",C[0],"$,.3s"), (1,2,"tiendas",C[1],",.0f"), (2,1,"usd_tienda",C[2],"$,.0f"), (2,2,"share",C[6],".1%")]:
+b["usd_l_ron"] = b.mes.map(ron_mes.usd / ron_mes.litros)      # precio por litro de todo el ron, de referencia
+f = make_subplots(rows=3, cols=2, vertical_spacing=.11, horizontal_spacing=.08,
+    subplot_titles=["Venta (USD)", "Volumen (litros)", "Precio por litro (USD/L): Bacardi y, en gris, todo el ron",
+                    "Share del ron total (en USD)", "Distribución: tiendas activas", "Rotación: USD por tienda activa"])
+for (r, c_, y, col, fmt) in [(1,1,"usd",C[0],"$,.3s"), (1,2,"litros",C[3],",.3s"), (2,1,"usd_l",C[7],"$,.2f"), (2,2,"share",C[6],".1%"),
+                             (3,1,"tiendas",C[1],",.0f"), (3,2,"usd_tienda",C[2],"$,.0f")]:
     f.add_scatter(x=b.mes, y=b[y], line=dict(color=col, width=1.2), opacity=.4, showlegend=False, row=r, col=c_, hovertemplate=f"%{{y:{fmt}}}")
     f.add_scatter(x=b.mes, y=b[y].rolling(12).mean(), line=dict(color=col, width=2.5), showlegend=False, row=r, col=c_, hovertemplate=f"12m: %{{y:{fmt}}}")
-figs["bacardi"] = base(f, 560)
-figs["bacardi"].update_yaxes(tickformat="$,.2s", row=1, col=1); figs["bacardi"].update_yaxes(tickformat=".0%", row=2, col=2)
+f.add_scatter(x=b.mes, y=b.usd_l_ron.rolling(12).mean(), line=dict(color=GRIS, width=2, dash="dot"), showlegend=False, row=2, col=1,
+              hovertemplate="Ron total 12m: %{y:$,.2f}")
+figs["bacardi"] = base(f, 820)
+figs["bacardi"].update_yaxes(tickformat="$,.2s", row=1, col=1); figs["bacardi"].update_yaxes(tickformat=",.2s", row=1, col=2)
+figs["bacardi"].update_yaxes(tickformat="$,.2f", row=2, col=1); figs["bacardi"].update_yaxes(tickformat=".0%", row=2, col=2)
 figs["bacardi"].update_annotations(font=dict(size=13, color=TXT))
 
 # distribuciones
@@ -254,7 +315,9 @@ figs["pareto"].update_xaxes(tickformat=".0%"); figs["pareto"].update_layout(hove
 
 # ---------- HTML ----------
 def fig_html(k, first=False):
-    return figs[k].to_html(full_html=False, include_plotlyjs=True if first else False, config={"displaylogo": False, "responsive": True})
+    titulo = (figs[k].layout.meta or {}).get("titulo")
+    encabezado = f'<h3 class="ft">{html.escape(titulo)}</h3>' if titulo else ""
+    return encabezado + figs[k].to_html(full_html=False, include_plotlyjs=True if first else False, config={"displaylogo": False, "responsive": True})
 
 def tile(lbl, val, sub=""):
     return f'<div class="tile"><div class="lbl">{lbl}</div><div class="val">{val}</div><div class="sub">{sub}</div></div>'
@@ -294,7 +357,8 @@ nav a:hover{{color:var(--acc);border-color:var(--acc)}}
 .tile{{background:var(--surf);border:1px solid var(--grid);border-radius:10px;padding:12px 14px}}
 .lbl{{font-size:12px;color:var(--txt2)}} .val{{font-size:24px;font-weight:650;margin:2px 0}} .sub{{font-size:12px;color:var(--txt2)}}
 .card{{background:var(--surf);border:1px solid var(--grid);border-radius:10px;padding:10px 12px;margin:10px 0}}
-.grid2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:10px}} .grid2 .card{{margin:0}}
+.grid2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:10px}} .grid2 .card{{margin:0;min-width:0}}
+.ft{{font-size:14px;font-weight:600;margin:2px 0 4px}}
 .note{{font-size:13px;color:var(--txt2);margin:6px 0 0}} .callout{{border-left:3px solid var(--acc);padding:8px 12px;background:var(--surf);border-radius:0 8px 8px 0;margin:10px 0}}
 .tw{{overflow-x:auto}} table{{border-collapse:collapse;width:100%;font-size:13px}} th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}}
 th{{color:var(--txt2);font-weight:600;position:sticky;top:0;background:var(--surf)}} td.num{{text-align:right;font-variant-numeric:tabular-nums}} td.ej{{color:var(--txt2);font-family:ui-monospace,monospace;font-size:12px}}
@@ -319,12 +383,23 @@ code{{font-size:12px}} ul{{margin:6px 0;padding-left:20px}}
 
 <section id="cat"><h2>Categorías</h2><p class="note">Las ~{resumen.categorias} categorías originales se agrupan en 8 familias por palabra clave.</p>
 <div class="card">{fig_html("cat_anual")}</div>
+<div class="card">{fig_html("cat_anual_litros")}</div>
 <div class="grid2"><div class="card">{fig_html("cat_share")}</div><div class="card">{fig_html("cat_indice")}</div></div></section>
 
-<section id="vend"><h2>Proveedores</h2><div class="card">{fig_html("vendors")}</div></section>
+<section id="vend"><h2>Proveedores</h2>
+<div class="callout">{texto_bacardi}</div>
+<div class="card">{fig_html("vendors")}</div>
+<div class="card">{fig_html("vendors_share")}</div>
+<p class="note">Los nombres de proveedor cambiaron en 2016 (y algunos después): aquí se juntan por el inicio del nombre para que
+cada proveedor tenga una sola historia. Dos avisos al leer a Bacardi: incluye todas sus marcas, y Patrón aparece con otro
+proveedor antes de 2020 (ver <code>HANDOFF.md</code> §4), así que parte de su aumento desde ese año es una marca que cambió de dueño.</p></section>
 
 <section id="bac"><h2>Ron Bacardi: descomposición de KPIs</h2>
-<div class="callout">Venta = <b>tiendas activas</b> × <b>USD por tienda</b>. Si la venta cae, estos paneles dicen si es por distribución (perdemos cuentas) o por rotación (cada cuenta compra menos).</div>
+<div class="callout">La venta se puede partir de dos maneras. Venta = <b>litros</b> × <b>precio por litro</b>: dice si se vende menos producto o si cambió el precio.
+Venta = <b>tiendas activas</b> × <b>USD por tienda</b>: dice si es por distribución (perdemos cuentas) o por rotación (cada cuenta compra menos).
+La línea delgada es el dato del mes y la gruesa el promedio de 12 meses. El precio es dólares entre litros, en dólares corrientes (sin quitar inflación).</div>
+<p class="note">Aquí «ron Bacardi» es todo el ron que factura el proveedor Bacardi: la marca Bacardi y otras menores del mismo proveedor (Castillo, Havana Club).
+El pronóstico y la lista de tiendas en riesgo usan solo la marca Bacardi, así que sus totales son un poco menores que los de esta sección.</p>
 <div class="card">{fig_html("bacardi")}</div></section>
 
 <section id="dist"><h2>Distribuciones</h2>
@@ -340,6 +415,14 @@ code{{font-size:12px}} ul{{margin:6px 0;padding-left:20px}}
 <li>Es <b>sell-in</b> (estado → tienda), no venta al consumidor; sin bares/restaurantes; solo Iowa.</li>
 </ul></div></section>
 <p class="note">Agregados guardados en <code>data/</code> para modelar: mensual total, por categoría, Bacardi ron y tienda × categoría × mes.</p>
-</main></body></html>"""
+</main>
+<script>
+// Las gráficas se dibujan mientras carga la página, antes de que la cuadrícula tenga sus dos
+// columnas, y quedaban al doble de ancho. Se reajustan al ancho de su tarjeta al cargar y
+// cada vez que la tarjeta cambia de tamaño.
+window.addEventListener("load", () => document.querySelectorAll(".js-plotly-plot").forEach(el =>
+  new ResizeObserver(() => Plotly.Plots.resize(el)).observe(el.closest(".card"))));
+</script>
+</body></html>"""
 (OUT_REP / "eda_iowa.html").write_text(page, encoding="utf-8")
 print("OK ->", OUT_REP / "eda_iowa.html")
