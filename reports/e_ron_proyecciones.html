@@ -1,0 +1,1080 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Parte 3: proyecciones del ron a 2030</title>
+<style>body{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#191919;max-width:1200px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+.tabla{border-collapse:collapse;font-size:0.82rem;margin:1rem 0}.tabla th,.tabla td{padding:4px 9px;border-bottom:1px solid #e6e6e6;text-align:right}
+.tabla th{color:#666}.tabla td:first-child,.tabla th:first-child{text-align:left}
+.nota{color:#666;font-size:0.9rem}.leyenda{font-size:0.85rem;color:#444}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:0.5rem}
+.aviso{background:#fff6ef;border-left:4px solid #f47230;padding:0.6rem 1rem;margin:1rem 0}
+code{background:#f3f3f3;padding:0 3px}</style></head><body>
+<h1>Parte 3: proyecciones del ron a 2030</h1>
+<p>El ron y sus cuatro líneas, sus formatos, y Bacardi, Captain Morgan y Malibu, en litros por año.
+Sin modelos de series de tiempo univariados: regresión Ridge con variables temporales (aprendizaje
+automático supervisado) y un VAR por grupo de series. El método completo está en
+<code>src/e_proyecciones_ron/METODO.md</code>.</p>
+
+<div class="aviso"><b>Cómo leer los escenarios.</b> La Ridge con <b>tendencia larga</b> y el <b>VAR</b>
+fueron los más precisos a 2–4 años en la validación (≈30% menos error que el baseline). Pero en los
+años 2023–2025 <b>todos los modelos sobreestimaron</b> entre 7% y 14%: la caída del ron se aceleró
+después de 2021. La <b>tendencia reciente</b> proyecta esa caída de después de la pandemia y es el
+escenario bajo. Cuál es el escenario central lo decide la Parte 2 (efecto de la pandemia).
+<br><b>Rebote:</b> en Malibu y el saborizado, que crecieron hasta 2021 y caen desde entonces, la
+tendencia larga y el VAR regresan a la tendencia de 2012–2021 (Malibu pasa de 258 a 298 mil L entre
+2026 y 2027 con la tendencia larga). Es un supuesto del modelo, no algo que muestren los años recientes.</div>
+
+<h2>1. Proyecciones</h2>
+<p class="leyenda"><span style="color:#257de0">━━</span> Real &nbsp; <span style="color:#f47230">━━</span> Ridge, tendencia larga (desde 2012) &nbsp; <span style="color:#8a3ffc">━━</span> Ridge, tendencia reciente (últimos 5 años) &nbsp; <span style="color:#1a9e77">━━</span> VAR por grupo &nbsp; <span style="color:#999999">┈┈</span> Baseline: repetir los últimos 12 meses &nbsp; <span style="color:#bbb">██</span> Rango de los 3 modelos con su intervalo al 80%</p>
+<h3>El ron</h3><div class='rejilla'><div><div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.0.min.js" integrity="sha256-Ei4740bWZhaUTQuD6q9yQlgVCMPBz6CZWhevDYPv93A=" crossorigin="anonymous"></script>                <div id="ddc392e2-5e7e-46b4-9f24-67e91f1b2649" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ddc392e2-5e7e-46b4-9f24-67e91f1b2649")) {                    Plotly.newPlot(                        "ddc392e2-5e7e-46b4-9f24-67e91f1b2649",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[2227.8851,2205.7019,2486.45179,2542.04353,2580.14994,2610.9062999999996],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[2227.8851,2081.60712,1857.16796,1685.26909,1560.18479,1423.53378],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"znFuE\u002fZipUDtnjws1LWkQEymCkb9k6RAWmQ733eypECgGi\u002fdJJKkQPyp8dKlw6RAdSSX\u002f3ABpUBSSZ2AFnekQFz+Q\u002frVdaVA5q4l5OsIpkC5awn5EOmjQC2yne9fMqRAUPwYc1+mokBhw9MrxWehQA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[2227.8851,2149.95256,2260.2077000000004,2240.8792200000003,2210.5636099999997,2180.81225],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[2227.8851,2141.38274,2044.7033700000002,1953.8958400000001,1861.16804,1771.35069],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[2227.8851,2134.73016,2134.63583,2146.69445,2122.54333,2095.07956],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[2227.8851,2171.786,2171.786,2171.786,2171.786,2171.786],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div></div><h3>Las cuatro líneas del ron</h3><div class='rejilla'><div><div>                            <div id="3fddd2fb-4bfd-4e97-9269-396908d97733" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("3fddd2fb-4bfd-4e97-9269-396908d97733")) {                    Plotly.newPlot(                        "3fddd2fb-4bfd-4e97-9269-396908d97733",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[446.2038,439.44607,464.73513,463.82276,459.04044,452.59522999999996],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[446.2038,413.44890999999996,366.32754,331.09137,305.08226,277.16134000000005],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"E0NyMvEIiEA2PL1SNrCGQOeMKO3tfIZAI2x4esUdhUDeAgmKH1eEQDqSy3\u002fogYNAHVpkO39ig0DRs1n1+QSDQKkT0ERYRYJAcoqO5FL4gkCLbOf7STGBQOeMKO0NkH9Ax9y1hPxXfUDM7snDQuN7QA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[446.2038,428.33902,422.44854,408.87214,393.28648,378.03932000000003],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[446.2038,422.60332,403.31902,383.86633,363.93725,344.88112],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[446.2038,424.31325,408.89623,399.28065000000004,384.10214,368.95834],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[446.2038,423.83452,423.83452,423.83452,423.83452,423.83452],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron blanco: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div><div><div>                            <div id="6fd214a7-6aec-4476-8652-b2ab98f19773" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("6fd214a7-6aec-4476-8652-b2ab98f19773")) {                    Plotly.newPlot(                        "6fd214a7-6aec-4476-8652-b2ab98f19773",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1289.0267,1283.5996,1414.07171,1452.58367,1481.48688,1507.24649],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[1289.0267,1198.30778,1092.85227,1001.7438000000001,936.29337,862.22862],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"Vks6ykHqlUDwOEVH0tKVQFD8GHOX9JVAw2SqYOSFlkBvgQTF32OWQAK8BRJk1ZZAqmBUUpcMl0BlGeJYJyWWQPVKWYZInJdAtFn1uap6l0CPMXctEWqVQB1aZDsfDZdA9wZfmOyXlUA2qz5XGySUQA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[1289.0267,1229.38049,1285.40428,1280.49128,1269.27546,1258.95809],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[1289.0267,1255.7943400000001,1203.2076599999998,1161.4187,1116.91853,1072.8999],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[1289.0267,1236.67306,1237.44408,1238.7391599999999,1229.60944,1219.00731],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[1289.0267,1277.0341799999999,1277.0341799999999,1277.0341799999999,1277.0341799999999,1277.0341799999999],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron especiado: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div><div><div>                            <div id="1c9ce81d-8825-43fa-aaf7-664639bbde77" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("1c9ce81d-8825-43fa-aaf7-664639bbde77")) {                    Plotly.newPlot(                        "1c9ce81d-8825-43fa-aaf7-664639bbde77",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[390.54357500000003,391.84929,479.7717,499.64882,517.64527,534.0743],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[390.54357500000003,361.40702000000005,314.89225,280.17427000000004,254.34117999999998,227.52427],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"yO2XTxaPeUCJQWDlEJ13QE5iEFi55nZAT6+UZYjgeEA5I0p7A895QKRwPQoX0XpA24r9ZXclfEBQHhZqDUp8QBueXinLWX9AjZduEiOxgUAwKqkTkG5\u002fQM07TtFROn5AF2pN845iekDG\u002frJ7smh4QA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[390.54357500000003,381.94526,436.11690999999996,440.45377,443.49663,446.09636],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[390.54357500000003,369.40914000000004,346.68982,324.83319,303.40744,283.11605],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[390.54357500000003,371.99831,389.74291999999997,410.38251,413.02903000000003,413.94127000000003],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[390.54357500000003,369.55965000000003,369.55965000000003,369.55965000000003,369.55965000000003,369.55965000000003],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron saborizado: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div><div><div>                            <div id="0caecd6e-4383-4222-91c6-39c469b3644b" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("0caecd6e-4383-4222-91c6-39c469b3644b")) {                    Plotly.newPlot(                        "0caecd6e-4383-4222-91c6-39c469b3644b",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[102.111025,106.09728,115.10454,116.24607,116.60885,116.61471],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[102.111025,98.76923,87.28335000000001,79.03406,73.05882000000001,66.62599],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"UdobfGGbY0Bns+pztctiQAmKH2Pu2WFAYhBYOTTAYECZTBWMyghhQIGVQ4ts5WFAysNCrWndYUAOvjCZKqBhQEcDeAsksmJAyJi7lpATYkAaUdobfDxfQAaBlUOLUF5ALv8h\u002ffZiXEB1ApoIG4dZQA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[102.111025,103.41566,104.63109,102.47402000000001,99.90553999999999,97.40480000000001],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[102.111025,100.95614,96.09716,91.63184,87.15298,82.90494],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[102.111025,101.74553999999999,98.55260000000001,98.29213,95.80272000000001,93.17264],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[102.111025,101.35764999999999,101.35764999999999,101.35764999999999,101.35764999999999,101.35764999999999],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron oro \u002f a\u00f1ejo: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div></div><h3>Los formatos del ron</h3><div class='rejilla'><div><div>                            <div id="42791165-208e-47b1-b99f-9bbbf0208f7d" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("42791165-208e-47b1-b99f-9bbbf0208f7d")) {                    Plotly.newPlot(                        "42791165-208e-47b1-b99f-9bbbf0208f7d",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[5.068350000000001,5.9485,7.3264499999999995,8.13005,8.98236,9.88825],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[5.068350000000001,5.430149999999999,4.9041999999999994,4.70733,4.62587,4.4845299999999995],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"sz9QbttPOEBTliGOdWE4QOYdp+hIpjtAPQrXo3A1QEAy5q4l5P9AQN5xio7kgkNAejarPleTREAYt9EA3jI9QHzysFBrmhJAJJf\u002fkH77E0B\u002f2T15WIgTQGPuWkI+qBVAgLdAguLnFUD2udqK\u002fUUUQA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[5.068350000000001,5.79815,6.65981,7.16686,7.69571,8.259360000000001],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[5.068350000000001,5.5503800000000005,5.39942,5.45767,5.51827,5.58025],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[5.068350000000001,5.5329,5.5329,5.5329,5.5329,5.5329],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron mini (\u2264100 ml): litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div><div><div>                            <div id="d205157a-7579-460d-8b9e-f85d84fac3ce" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("d205157a-7579-460d-8b9e-f85d84fac3ce")) {                    Plotly.newPlot(                        "d205157a-7579-460d-8b9e-f85d84fac3ce",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[124.64885000000001,123.48464999999999,155.46772,167.81922,180.22395,192.97763],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[124.64885000000001,113.62248,108.39801,101.67188,97.41841000000001,92.04905000000001],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"iPTb14FsUkBLWYY41s1SQKjGSzeJ\u002flNApHA9CtdeVUAvbqMBvNFWQLIMcayLeFdA1zTvOEX1WEAZBFYOLfRZQL6fGi\u002fdAVxAuriNBvBTXkBHlPYGXyZfQISezapPdWBAI7n8h3QoYECegCbChilfQA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[124.64885000000001,120.36357000000001,141.32160000000002,147.93712,154.40828,161.18847],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[124.64885000000001,116.67854,119.34394999999999,117.87807000000001,116.2119,114.53971],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[124.64885000000001,116.52215,124.67378,135.02806,141.36712,147.10168],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[124.64885000000001,117.22295,117.22295,117.22295,117.22295,117.22295],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron 200\u2013375 ml: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div><div><div>                            <div id="55e765ee-fe6d-4baf-92d9-536fef9a637c" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("55e765ee-fe6d-4baf-92d9-536fef9a637c")) {                    Plotly.newPlot(                        "55e765ee-fe6d-4baf-92d9-536fef9a637c",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[489.41115,491.12988,556.68479,558.4022199999999,557.2256,554.27526],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[489.41115,451.92284,392.2447,344.37538,308.82491,273.05346000000003],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"xSCwcqgdiEBkO99PDQiIQEa28\u002f1Us4dAO99PjZdOh0DHSzeJAV+GQP7UeOnmZoZA+n5qvDR1hkBkO99PzRaGQGDl0CLbxYhArBxaZDvyiEC4jQbwVgaFQJI6AU2ESINAuB6F69EwgUACvAUSlJZ+QA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[489.41115,478.71652,506.03163,492.24646,477.40739,462.96962],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[489.41115,464.41952000000003,431.85327,399.26777000000004,368.40191,339.76956],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[489.41115,463.45601,437.39975,439.09812,426.52145,411.82051],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[489.41115,471.9429,471.9429,471.9429,471.9429,471.9429],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron 750 ml: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div><div><div>                            <div id="698dc520-c908-44e4-9e67-b557924d09fd" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("698dc520-c908-44e4-9e67-b557924d09fd")) {                    Plotly.newPlot(                        "698dc520-c908-44e4-9e67-b557924d09fd",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[498.744,492.33189,547.04174,547.00593,543.3407,537.77498],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[498.744,456.30934,391.45317,358.93755,325.768,291.44351],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"qvHSTWJCjEA\u002fNV66SfSIQDeJQWDl+IdA4XoUrkdqh0DdJAaBlTCHQFyPwvUoIYZAbxKDwMoqhkAEVg4tsteFQF66SQwCVYBAhjjWxe0thEBMN4lBYI+DQOxRuB6FUINAcT0K16MggUCWQ4ts5yt\u002fQA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[498.744,479.88815,497.266,482.20033,465.51139,449.18742],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[498.744,467.78029,443.40067,416.1511,388.61357,362.65290999999996],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[498.744,467.95445,428.36082,427.37140999999997,412.97301,396.03346999999997],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[498.744,465.72,465.72,465.72,465.72,465.72],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron 1 L: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div><div><div>                            <div id="e4766785-98ea-4bf2-92bd-4e7f9e1433b6" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e4766785-98ea-4bf2-92bd-4e7f9e1433b6")) {                    Plotly.newPlot(                        "e4766785-98ea-4bf2-92bd-4e7f9e1433b6",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[1110.01275,1120.71047,1223.50754,1277.42857,1320.6035,1362.43538],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[1110.01275,1028.35158,955.19984,900.61779,856.09663,801.8169499999999],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"ObTIdr4bjkAzMzMzM76OQPCnxku3Ro9ASgwCK+cwkEDZzvdTY2eQQHE9CtejL5FAMzMzM\u002fN+kUDRItv53uKQQOxRuB6Fi5RAEFg5tIiIk0DTTWIQWIGRQFyPwvXo85JAsHJokQ0JkkAZBFYODViRQA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[1110.01275,1064.0223700000001,1112.17968,1126.08738,1131.43737,1138.00169],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[1110.01275,1096.43371,1063.829,1044.17352,1021.25062,997.72765],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[1110.01275,1054.5953200000001,1045.25962,1068.89143,1074.58786,1079.69626],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[1110.01275,1111.36725,1111.36725,1111.36725,1111.36725,1111.36725],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Ron 1.75 L o m\u00e1s: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div></div><h3>Bacardi, Captain Morgan y Malibu</h3><div class='rejilla'><div><div>                            <div id="401d623d-e442-47c6-bd9e-99dbebb8e2aa" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("401d623d-e442-47c6-bd9e-99dbebb8e2aa")) {                    Plotly.newPlot(                        "401d623d-e442-47c6-bd9e-99dbebb8e2aa",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[329.085375,329.84846999999996,359.76008,363.99033000000003,364.98965000000004,364.44597],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[329.085375,309.64101,274.71522,248.71089999999998,229.47771,208.80626],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"QL\u002fv3xwYgEBnRGlvMLp+QCqpE9BEGX5AXrpJDMJ8fEBoAG+BRGl7QLRZ9bmaJ3tATKYKRiWeekDs4jYaQNN5QOSDns3qTntA5IOezepTe0DlP6Tffhd5QIV80LNZAHhAke18PzVjdkBWDi2yXZF0QA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[329.085375,321.51151,327.02524,320.86719,312.70772999999997,304.41086],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[329.085375,316.49695,302.45575,288.35465999999997,273.74744,259.82461],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[329.085375,318.59514,317.15284,312.49753000000004,303.63041,295.26899],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[329.085375,317.45475,317.45475,317.45475,317.45475,317.45475],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Bacardi: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div><div><div>                            <div id="1898faa9-0f7b-4c56-a0e1-b454e1393f2a" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("1898faa9-0f7b-4c56-a0e1-b454e1393f2a")) {                    Plotly.newPlot(                        "1898faa9-0f7b-4c56-a0e1-b454e1393f2a",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[901.1222,908.7579300000001,957.27381,976.19625,987.82604,997.7887900000001],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[901.1222,841.15986,737.2958000000001,663.7861800000001,609.53108,551.41723],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"Z\u002fD3izlXkEA+V1uxf72PQLRZ9bmqFJBAbVZ9rsaLkECaKhiVtIeQQHE9CtdD3JBAc9cS8gGokEDKw0KtKTKPQP5l9+TheJBAVg4tsi0\u002fkUDUmuYdBwqPQNnO91ODwZBA8KfGSxeVjkCSXP5D+iiMQA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[901.1222,862.9715500000001,870.17075,860.54305,846.3276800000001,833.42326],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[901.1222,889.07247,811.74737,769.59167,727.11884,686.1469000000001],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[901.1222,884.5740699999999,852.5565799999999,848.32753,835.33633,823.86213],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[901.1222,919.2726,919.2726,919.2726,919.2726,919.2726],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Captain Morgan: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div><div><div>                            <div id="820d0518-1454-4a29-ae19-1b5275f060e1" class="plotly-graph-div" style="height:360px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("820d0518-1454-4a29-ae19-1b5275f060e1")) {                    Plotly.newPlot(                        "820d0518-1454-4a29-ae19-1b5275f060e1",                        [{"hoverinfo":"skip","line":{"width":0},"mode":"lines","showlegend":false,"x":[2025,2026,2027,2028,2029,2030],"y":[250.30965,264.29816999999997,328.13145000000003,349.2894,370.19231,390.68976000000004],"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(120,120,120,0.13)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"Rango de los 3 modelos con su intervalo al 80%","x":[2025,2026,2027,2028,2029,2030],"y":[250.30965,245.63047,221.3282,203.58335,191.16170000000002,176.90485],"type":"scatter"},{"hovertemplate":"Real: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2.5},"marker":{"size":5},"mode":"lines+markers","name":"Real","x":{"dtype":"i4","bdata":"3AcAAN0HAADeBwAA3wcAAOAHAADhBwAA4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAAA="},"y":{"dtype":"f8","bdata":"vW4RGGvqaECTGARWDj1oQG3n+6lxfmdAqvHSTWKWaUDn+6nxUndrQNV46SYxZWxAGy\u002fdJIZcb0BI4XoUbpBwQCo6kss\u002f2HFAio7k8h8ZdUDLoUW2cyZzQJxVn6st03JAAAAAAEAlcUCb5h2n6ElvQA=="},"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia larga (desde 2012)","x":[2025,2026,2027,2028,2029,2030],"y":[250.30965,257.61801,298.27452,307.90792999999996,317.16515999999996,326.33152],"type":"scatter"},{"hovertemplate":"Ridge: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8a3ffc","dash":"solid","width":2},"mode":"lines","name":"Ridge, tendencia reciente (\u00faltimos 5 a\u00f1os)","x":[2025,2026,2027,2028,2029,2030],"y":[250.30965,251.06912,243.67776,236.03391,228.03968,220.12861999999998],"type":"scatter"},{"hovertemplate":"VAR por grupo: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1a9e77","dash":"solid","width":2},"mode":"lines","name":"VAR por grupo","x":[2025,2026,2027,2028,2029,2030],"y":[250.30965,252.13569,280.64118,299.76541,307.70590000000004,316.03106],"type":"scatter"},{"hovertemplate":"Baseline: %{y:,.0f} mil L\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#999999","dash":"dot","width":2},"mode":"lines","name":"Baseline: repetir los \u00faltimos 12 meses","x":[2025,2026,2027,2028,2029,2030],"y":[250.30965,248.36145000000002,248.36145000000002,248.36145000000002,248.36145000000002,248.36145000000002],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"font":{"color":"#191919","size":15},"text":"Malibu: litros por a\u00f1o (miles)"},"font":{"color":"#666666","family":"Segoe UI, Helvetica, Arial, sans-serif"},"margin":{"l":55,"r":15,"t":50,"b":35},"yaxis":{"gridcolor":"#e6e6e6","tickformat":",.0f","rangemode":"tozero"},"xaxis":{"gridcolor":"#e6e6e6","dtick":2},"hovermode":"x unified","height":360,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></div></div>
+<h2>2. Tabla de 2030 (miles de litros, cambio contra 2025)</h2>
+<p class="nota">IC 80% conformal. 2026 = enero–octubre reales + noviembre–diciembre proyectados.
+Los minis no entran al VAR y su intervalo es aproximado (ver METODO.md).</p>
+<table class="dataframe tabla">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Serie</th>
+      <th>2025 real</th>
+      <th>T. larga: 2030 (cambio)</th>
+      <th>T. larga: IC 80%</th>
+      <th>T. reciente: 2030 (cambio)</th>
+      <th>T. reciente: IC 80%</th>
+      <th>VAR: 2030 (cambio)</th>
+      <th>VAR: IC 80%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ron</td>
+      <td>2,228</td>
+      <td>2,181 (-2%)</td>
+      <td>1,822–2,611</td>
+      <td>1,771 (-20%)</td>
+      <td>1,424–2,204</td>
+      <td>2,095 (-6%)</td>
+      <td>1,752–2,505</td>
+    </tr>
+    <tr>
+      <td>Ron blanco</td>
+      <td>446</td>
+      <td>378 (-15%)</td>
+      <td>316–453</td>
+      <td>345 (-23%)</td>
+      <td>277–429</td>
+      <td>369 (-17%)</td>
+      <td>309–441</td>
+    </tr>
+    <tr>
+      <td>Ron especiado</td>
+      <td>1,289</td>
+      <td>1,259 (-2%)</td>
+      <td>1,052–1,507</td>
+      <td>1,073 (-17%)</td>
+      <td>862–1,335</td>
+      <td>1,219 (-5%)</td>
+      <td>1,019–1,458</td>
+    </tr>
+    <tr>
+      <td>Ron saborizado</td>
+      <td>391</td>
+      <td>446 (+14%)</td>
+      <td>373–534</td>
+      <td>283 (-28%)</td>
+      <td>228–352</td>
+      <td>414 (+6%)</td>
+      <td>346–495</td>
+    </tr>
+    <tr>
+      <td>Ron oro / añejo</td>
+      <td>102</td>
+      <td>97 (-5%)</td>
+      <td>81–117</td>
+      <td>83 (-19%)</td>
+      <td>67–103</td>
+      <td>93 (-9%)</td>
+      <td>78–111</td>
+    </tr>
+    <tr>
+      <td>Ron mini (≤100 ml)</td>
+      <td>5</td>
+      <td>8 (+63%)</td>
+      <td>7–10</td>
+      <td>6 (+10%)</td>
+      <td>4–7</td>
+      <td>—</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Ron 200–375 ml</td>
+      <td>125</td>
+      <td>161 (+29%)</td>
+      <td>135–193</td>
+      <td>115 (-8%)</td>
+      <td>92–143</td>
+      <td>147 (+18%)</td>
+      <td>123–176</td>
+    </tr>
+    <tr>
+      <td>Ron 750 ml</td>
+      <td>489</td>
+      <td>463 (-5%)</td>
+      <td>387–554</td>
+      <td>340 (-31%)</td>
+      <td>273–423</td>
+      <td>412 (-16%)</td>
+      <td>344–492</td>
+    </tr>
+    <tr>
+      <td>Ron 1 L</td>
+      <td>499</td>
+      <td>449 (-10%)</td>
+      <td>375–538</td>
+      <td>363 (-27%)</td>
+      <td>291–451</td>
+      <td>396 (-21%)</td>
+      <td>331–474</td>
+    </tr>
+    <tr>
+      <td>Ron 1.75 L o más</td>
+      <td>1,110</td>
+      <td>1,138 (+3%)</td>
+      <td>951–1,362</td>
+      <td>998 (-10%)</td>
+      <td>802–1,242</td>
+      <td>1,080 (-3%)</td>
+      <td>903–1,291</td>
+    </tr>
+    <tr>
+      <td>Bacardi</td>
+      <td>329</td>
+      <td>304 (-8%)</td>
+      <td>254–364</td>
+      <td>260 (-21%)</td>
+      <td>209–323</td>
+      <td>295 (-10%)</td>
+      <td>247–353</td>
+    </tr>
+    <tr>
+      <td>Captain Morgan</td>
+      <td>901</td>
+      <td>833 (-8%)</td>
+      <td>696–998</td>
+      <td>686 (-24%)</td>
+      <td>551–854</td>
+      <td>824 (-9%)</td>
+      <td>689–985</td>
+    </tr>
+    <tr>
+      <td>Malibu</td>
+      <td>250</td>
+      <td>326 (+30%)</td>
+      <td>273–391</td>
+      <td>220 (-12%)</td>
+      <td>177–274</td>
+      <td>316 (+26%)</td>
+      <td>264–378</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Validación al mismo horizonte</h2>
+<p class="nota">Origen en octubre de cada año de 2016 a 2024 (como octubre de 2026 en la proyección
+final), entrenando solo con datos hasta ese mes. Horizonte 0 = el año del origen (10 meses reales + 2
+proyectados), 1 a 4 = los años siguientes; 2030 es el horizonte 4. Error del total anual, en las 12
+series sin minis. Sesgo positivo = sobreestimó.</p>
+<table class="dataframe tabla">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Modelo</th>
+      <th>Horizonte (años)</th>
+      <th>MAPE %</th>
+      <th>MAPE baseline %</th>
+      <th>Mejora vs baseline %</th>
+      <th>Gana al baseline (% de casos)</th>
+      <th>Sesgo %</th>
+      <th>Casos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>baseline</td>
+      <td>0</td>
+      <td>1.5</td>
+      <td>1.5</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.1</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <td>baseline</td>
+      <td>1</td>
+      <td>6.5</td>
+      <td>6.5</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>2.0</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <td>baseline</td>
+      <td>2</td>
+      <td>10.2</td>
+      <td>10.2</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>3.5</td>
+      <td>96</td>
+    </tr>
+    <tr>
+      <td>baseline</td>
+      <td>3</td>
+      <td>12.2</td>
+      <td>12.2</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>4.5</td>
+      <td>84</td>
+    </tr>
+    <tr>
+      <td>baseline</td>
+      <td>4</td>
+      <td>15.0</td>
+      <td>15.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>5.2</td>
+      <td>72</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>0</td>
+      <td>1.6</td>
+      <td>1.5</td>
+      <td>-7.2</td>
+      <td>51.9</td>
+      <td>-0.5</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>1</td>
+      <td>6.4</td>
+      <td>6.5</td>
+      <td>1.5</td>
+      <td>54.6</td>
+      <td>0.8</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>2</td>
+      <td>7.9</td>
+      <td>10.2</td>
+      <td>22.5</td>
+      <td>65.6</td>
+      <td>1.0</td>
+      <td>96</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>3</td>
+      <td>9.0</td>
+      <td>12.2</td>
+      <td>26.2</td>
+      <td>65.5</td>
+      <td>1.4</td>
+      <td>84</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>4</td>
+      <td>10.3</td>
+      <td>15.0</td>
+      <td>31.6</td>
+      <td>68.1</td>
+      <td>1.8</td>
+      <td>72</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>0</td>
+      <td>1.5</td>
+      <td>1.5</td>
+      <td>-4.3</td>
+      <td>51.9</td>
+      <td>-0.5</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>1</td>
+      <td>6.0</td>
+      <td>6.5</td>
+      <td>7.0</td>
+      <td>57.4</td>
+      <td>1.1</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>2</td>
+      <td>8.6</td>
+      <td>10.2</td>
+      <td>16.1</td>
+      <td>65.6</td>
+      <td>2.2</td>
+      <td>96</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>3</td>
+      <td>10.3</td>
+      <td>12.2</td>
+      <td>15.3</td>
+      <td>60.7</td>
+      <td>3.3</td>
+      <td>84</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>4</td>
+      <td>12.1</td>
+      <td>15.0</td>
+      <td>19.6</td>
+      <td>62.5</td>
+      <td>4.5</td>
+      <td>72</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>0</td>
+      <td>1.5</td>
+      <td>1.5</td>
+      <td>-2.6</td>
+      <td>53.7</td>
+      <td>-0.2</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>1</td>
+      <td>6.2</td>
+      <td>6.5</td>
+      <td>4.0</td>
+      <td>57.4</td>
+      <td>1.0</td>
+      <td>108</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>2</td>
+      <td>7.8</td>
+      <td>10.2</td>
+      <td>24.0</td>
+      <td>70.8</td>
+      <td>1.3</td>
+      <td>96</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>3</td>
+      <td>9.0</td>
+      <td>12.2</td>
+      <td>26.3</td>
+      <td>63.1</td>
+      <td>1.7</td>
+      <td>84</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>4</td>
+      <td>10.4</td>
+      <td>15.0</td>
+      <td>30.3</td>
+      <td>69.4</td>
+      <td>2.1</td>
+      <td>72</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Años antiguos contra años recientes</h3>
+<p class="nota">El mismo error, separado por el año que se proyectaba. En 2023–2025 todos los modelos
+se quedaron arriba de lo real.</p>
+<table class="dataframe tabla">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Años objetivo</th>
+      <th>Horizonte</th>
+      <th>MAPE baseline</th>
+      <th>MAPE tendencia_larga</th>
+      <th>MAPE tendencia_reciente</th>
+      <th>MAPE var</th>
+      <th>Sesgo baseline</th>
+      <th>Sesgo tendencia_larga</th>
+      <th>Sesgo tendencia_reciente</th>
+      <th>Sesgo var</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2017-2022</td>
+      <td>0</td>
+      <td>1.6</td>
+      <td>1.3</td>
+      <td>1.4</td>
+      <td>1.3</td>
+      <td>-0.1</td>
+      <td>-0.6</td>
+      <td>-0.5</td>
+      <td>-0.2</td>
+    </tr>
+    <tr>
+      <td>2017-2022</td>
+      <td>1</td>
+      <td>5.7</td>
+      <td>4.9</td>
+      <td>4.6</td>
+      <td>4.9</td>
+      <td>-0.4</td>
+      <td>-2.5</td>
+      <td>-1.6</td>
+      <td>-2.1</td>
+    </tr>
+    <tr>
+      <td>2017-2022</td>
+      <td>2</td>
+      <td>8.0</td>
+      <td>6.5</td>
+      <td>5.7</td>
+      <td>6.3</td>
+      <td>-1.8</td>
+      <td>-3.9</td>
+      <td>-2.4</td>
+      <td>-3.6</td>
+    </tr>
+    <tr>
+      <td>2017-2022</td>
+      <td>3</td>
+      <td>9.0</td>
+      <td>7.9</td>
+      <td>7.1</td>
+      <td>7.6</td>
+      <td>-2.7</td>
+      <td>-4.5</td>
+      <td>-2.6</td>
+      <td>-4.2</td>
+    </tr>
+    <tr>
+      <td>2017-2022</td>
+      <td>4</td>
+      <td>11.8</td>
+      <td>9.8</td>
+      <td>9.3</td>
+      <td>9.7</td>
+      <td>-3.6</td>
+      <td>-6.3</td>
+      <td>-4.2</td>
+      <td>-6.0</td>
+    </tr>
+    <tr>
+      <td>2023-2025</td>
+      <td>0</td>
+      <td>1.1</td>
+      <td>2.6</td>
+      <td>2.2</td>
+      <td>2.2</td>
+      <td>0.8</td>
+      <td>-0.4</td>
+      <td>-0.4</td>
+      <td>-0.3</td>
+    </tr>
+    <tr>
+      <td>2023-2025</td>
+      <td>1</td>
+      <td>8.0</td>
+      <td>9.3</td>
+      <td>8.8</td>
+      <td>8.9</td>
+      <td>6.9</td>
+      <td>7.4</td>
+      <td>6.4</td>
+      <td>7.2</td>
+    </tr>
+    <tr>
+      <td>2023-2025</td>
+      <td>2</td>
+      <td>13.9</td>
+      <td>10.3</td>
+      <td>13.4</td>
+      <td>10.3</td>
+      <td>12.5</td>
+      <td>9.1</td>
+      <td>9.7</td>
+      <td>9.3</td>
+    </tr>
+    <tr>
+      <td>2023-2025</td>
+      <td>3</td>
+      <td>16.5</td>
+      <td>10.5</td>
+      <td>14.7</td>
+      <td>10.9</td>
+      <td>14.0</td>
+      <td>9.3</td>
+      <td>11.2</td>
+      <td>9.7</td>
+    </tr>
+    <tr>
+      <td>2023-2025</td>
+      <td>4</td>
+      <td>18.2</td>
+      <td>10.8</td>
+      <td>14.9</td>
+      <td>11.2</td>
+      <td>14.0</td>
+      <td>9.8</td>
+      <td>13.1</td>
+      <td>10.1</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Por serie (MAPE % del total anual, horizontes 1 y 4)</h3>
+<table class="dataframe tabla">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Serie</th>
+      <th>h=1: baseline</th>
+      <th>h=1: tendencia_larga</th>
+      <th>h=1: tendencia_reciente</th>
+      <th>h=1: var</th>
+      <th>h=4: baseline</th>
+      <th>h=4: tendencia_larga</th>
+      <th>h=4: tendencia_reciente</th>
+      <th>h=4: var</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ron</td>
+      <td>4.0</td>
+      <td>3.8</td>
+      <td>3.6</td>
+      <td>3.5</td>
+      <td>8.9</td>
+      <td>7.6</td>
+      <td>8.3</td>
+      <td>7.7</td>
+    </tr>
+    <tr>
+      <td>Ron blanco</td>
+      <td>5.9</td>
+      <td>3.9</td>
+      <td>4.8</td>
+      <td>4.1</td>
+      <td>18.4</td>
+      <td>7.1</td>
+      <td>12.1</td>
+      <td>7.3</td>
+    </tr>
+    <tr>
+      <td>Ron especiado</td>
+      <td>3.9</td>
+      <td>3.6</td>
+      <td>3.8</td>
+      <td>3.5</td>
+      <td>6.0</td>
+      <td>5.9</td>
+      <td>2.7</td>
+      <td>6.0</td>
+    </tr>
+    <tr>
+      <td>Ron saborizado</td>
+      <td>8.9</td>
+      <td>10.3</td>
+      <td>8.9</td>
+      <td>8.5</td>
+      <td>20.3</td>
+      <td>16.5</td>
+      <td>18.6</td>
+      <td>16.5</td>
+    </tr>
+    <tr>
+      <td>Ron oro / añejo</td>
+      <td>6.9</td>
+      <td>8.3</td>
+      <td>5.3</td>
+      <td>7.5</td>
+      <td>19.4</td>
+      <td>15.8</td>
+      <td>23.6</td>
+      <td>14.5</td>
+    </tr>
+    <tr>
+      <td>Ron mini (≤100 ml)</td>
+      <td>5.7</td>
+      <td>19.4</td>
+      <td>11.3</td>
+      <td>—</td>
+      <td>8.7</td>
+      <td>57.9</td>
+      <td>40.3</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Ron 200–375 ml</td>
+      <td>5.1</td>
+      <td>3.5</td>
+      <td>3.4</td>
+      <td>3.8</td>
+      <td>17.1</td>
+      <td>4.8</td>
+      <td>4.2</td>
+      <td>6.1</td>
+    </tr>
+    <tr>
+      <td>Ron 750 ml</td>
+      <td>8.6</td>
+      <td>7.0</td>
+      <td>6.2</td>
+      <td>7.1</td>
+      <td>24.2</td>
+      <td>15.3</td>
+      <td>17.4</td>
+      <td>15.7</td>
+    </tr>
+    <tr>
+      <td>Ron 1 L</td>
+      <td>9.7</td>
+      <td>9.9</td>
+      <td>10.9</td>
+      <td>10.5</td>
+      <td>17.5</td>
+      <td>9.1</td>
+      <td>12.4</td>
+      <td>9.3</td>
+    </tr>
+    <tr>
+      <td>Ron 1.75 L o más</td>
+      <td>5.4</td>
+      <td>5.4</td>
+      <td>5.2</td>
+      <td>5.7</td>
+      <td>9.9</td>
+      <td>7.9</td>
+      <td>5.7</td>
+      <td>8.3</td>
+    </tr>
+    <tr>
+      <td>Bacardi</td>
+      <td>5.1</td>
+      <td>5.2</td>
+      <td>4.3</td>
+      <td>5.2</td>
+      <td>11.6</td>
+      <td>8.9</td>
+      <td>9.3</td>
+      <td>9.1</td>
+    </tr>
+    <tr>
+      <td>Captain Morgan</td>
+      <td>4.7</td>
+      <td>4.1</td>
+      <td>5.8</td>
+      <td>4.2</td>
+      <td>5.7</td>
+      <td>6.1</td>
+      <td>6.2</td>
+      <td>6.4</td>
+    </tr>
+    <tr>
+      <td>Malibu</td>
+      <td>9.2</td>
+      <td>11.1</td>
+      <td>9.7</td>
+      <td>10.9</td>
+      <td>21.1</td>
+      <td>18.1</td>
+      <td>24.3</td>
+      <td>18.5</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Intervalos conformales</h2>
+<p class="nota">Split Conformal (notebook 18): el ancho sale de los errores de validación de cada
+modelo en cada horizonte. Cobertura medida dejando fuera un origen a la vez; la nominal es 80% y 95%.</p>
+<table class="dataframe tabla">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Modelo</th>
+      <th>Horizonte</th>
+      <th>Cobertura 80 %</th>
+      <th>Cobertura 95 %</th>
+      <th>Ancho ± 80 %</th>
+      <th>Ancho ± 95 %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>baseline</td>
+      <td>0</td>
+      <td>77.8</td>
+      <td>95.4</td>
+      <td>2.4</td>
+      <td>5.5</td>
+    </tr>
+    <tr>
+      <td>baseline</td>
+      <td>1</td>
+      <td>78.7</td>
+      <td>97.2</td>
+      <td>10.6</td>
+      <td>19.8</td>
+    </tr>
+    <tr>
+      <td>baseline</td>
+      <td>2</td>
+      <td>80.2</td>
+      <td>96.9</td>
+      <td>18.2</td>
+      <td>30.1</td>
+    </tr>
+    <tr>
+      <td>baseline</td>
+      <td>3</td>
+      <td>81.0</td>
+      <td>97.6</td>
+      <td>24.0</td>
+      <td>38.4</td>
+    </tr>
+    <tr>
+      <td>baseline</td>
+      <td>4</td>
+      <td>81.9</td>
+      <td>94.4</td>
+      <td>29.7</td>
+      <td>46.4</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>0</td>
+      <td>81.5</td>
+      <td>97.2</td>
+      <td>2.6</td>
+      <td>6.2</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>1</td>
+      <td>79.6</td>
+      <td>95.4</td>
+      <td>10.0</td>
+      <td>24.9</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>2</td>
+      <td>81.2</td>
+      <td>96.9</td>
+      <td>13.4</td>
+      <td>30.0</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>3</td>
+      <td>82.1</td>
+      <td>96.4</td>
+      <td>16.7</td>
+      <td>32.6</td>
+    </tr>
+    <tr>
+      <td>tendencia_larga</td>
+      <td>4</td>
+      <td>80.6</td>
+      <td>97.2</td>
+      <td>19.7</td>
+      <td>35.3</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>0</td>
+      <td>80.6</td>
+      <td>96.3</td>
+      <td>2.2</td>
+      <td>6.2</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>1</td>
+      <td>79.6</td>
+      <td>97.2</td>
+      <td>10.1</td>
+      <td>18.2</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>2</td>
+      <td>80.2</td>
+      <td>96.9</td>
+      <td>15.9</td>
+      <td>30.8</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>3</td>
+      <td>82.1</td>
+      <td>96.4</td>
+      <td>19.3</td>
+      <td>40.9</td>
+    </tr>
+    <tr>
+      <td>tendencia_reciente</td>
+      <td>4</td>
+      <td>81.9</td>
+      <td>95.8</td>
+      <td>24.4</td>
+      <td>43.0</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>0</td>
+      <td>82.4</td>
+      <td>96.3</td>
+      <td>2.6</td>
+      <td>5.5</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>1</td>
+      <td>81.5</td>
+      <td>96.3</td>
+      <td>9.4</td>
+      <td>22.6</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>2</td>
+      <td>81.2</td>
+      <td>96.9</td>
+      <td>12.8</td>
+      <td>29.2</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>3</td>
+      <td>81.0</td>
+      <td>96.4</td>
+      <td>15.8</td>
+      <td>32.7</td>
+    </tr>
+    <tr>
+      <td>var</td>
+      <td>4</td>
+      <td>81.9</td>
+      <td>94.4</td>
+      <td>19.6</td>
+      <td>38.8</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5. Qué tendencia estimó cada modelo</h2>
+<p class="nota">Coeficiente de la tendencia de la Ridge en log(litros), convertido a % por año
+(exp(b) − 1), con mes del año, días hábiles y pandemia controlados.</p>
+<table class="dataframe tabla">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Serie</th>
+      <th>Tendencia larga (% anual)</th>
+      <th>Tendencia reciente (% anual)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ron</td>
+      <td>-1.3</td>
+      <td>-4.7</td>
+    </tr>
+    <tr>
+      <td>Ron blanco</td>
+      <td>-3.8</td>
+      <td>-5.2</td>
+    </tr>
+    <tr>
+      <td>Ron especiado</td>
+      <td>-0.7</td>
+      <td>-3.6</td>
+    </tr>
+    <tr>
+      <td>Ron saborizado</td>
+      <td>0.6</td>
+      <td>-6.6</td>
+    </tr>
+    <tr>
+      <td>Ron oro / añejo</td>
+      <td>-2.5</td>
+      <td>-4.9</td>
+    </tr>
+    <tr>
+      <td>Ron mini (≤100 ml)</td>
+      <td>7.3</td>
+      <td>1.1</td>
+    </tr>
+    <tr>
+      <td>Ron 200–375 ml</td>
+      <td>4.3</td>
+      <td>-1.4</td>
+    </tr>
+    <tr>
+      <td>Ron 750 ml</td>
+      <td>-3.1</td>
+      <td>-7.8</td>
+    </tr>
+    <tr>
+      <td>Ron 1 L</td>
+      <td>-3.4</td>
+      <td>-6.6</td>
+    </tr>
+    <tr>
+      <td>Ron 1.75 L o más</td>
+      <td>0.7</td>
+      <td>-2.0</td>
+    </tr>
+    <tr>
+      <td>Bacardi</td>
+      <td>-2.6</td>
+      <td>-5.1</td>
+    </tr>
+    <tr>
+      <td>Captain Morgan</td>
+      <td>-1.4</td>
+      <td>-5.3</td>
+    </tr>
+    <tr>
+      <td>Malibu</td>
+      <td>2.9</td>
+      <td>-3.5</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Los VAR ajustados con toda la serie</h3>
+<p class="nota">Estable: todas las raíces del polinomio característico están dentro del círculo
+unitario (la raíz mayor en módulo es menor a 1), así que la proyección converge a la tendencia más la
+estacionalidad en lugar de explotar.</p>
+<table class="dataframe tabla">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Grupo</th>
+      <th>Series</th>
+      <th>Rezagos (AIC)</th>
+      <th>Estable</th>
+      <th>Raíz mayor (módulo)</th>
+      <th>Meses</th>
+      <th>Parámetros por ecuación</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>linea</td>
+      <td>Ron blanco, Ron especiado, Ron saborizado, Ron oro / añejo</td>
+      <td>3</td>
+      <td>True</td>
+      <td>0.900</td>
+      <td>175</td>
+      <td>27</td>
+    </tr>
+    <tr>
+      <td>marca</td>
+      <td>Bacardi, Captain Morgan, Malibu</td>
+      <td>3</td>
+      <td>True</td>
+      <td>0.854</td>
+      <td>175</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <td>formato</td>
+      <td>Ron 200–375 ml, Ron 750 ml, Ron 1 L, Ron 1.75 L o más</td>
+      <td>3</td>
+      <td>True</td>
+      <td>0.929</td>
+      <td>175</td>
+      <td>27</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Coherencia</h2>
+<p class="nota">Las cuatro líneas deben sumar el ron. Y Bacardi de abajo hacia arriba = litros
+proyectados de cada línea × la parte de Bacardi en esa línea en los últimos 12 meses (supuesto: se
+mantiene). Año 2030.</p>
+<table class="dataframe tabla">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Revisión</th>
+      <th>Escenario</th>
+      <th>Proyección directa (L)</th>
+      <th>De abajo hacia arriba (L)</th>
+      <th>Diferencia %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>lineas_vs_ron</td>
+      <td>baseline</td>
+      <td>2,171,786.0</td>
+      <td>2,171,786.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>lineas_vs_ron</td>
+      <td>tendencia_larga</td>
+      <td>2,180,812.2</td>
+      <td>2,180,498.6</td>
+      <td>-0.0</td>
+    </tr>
+    <tr>
+      <td>lineas_vs_ron</td>
+      <td>tendencia_reciente</td>
+      <td>1,771,350.7</td>
+      <td>1,783,802.0</td>
+      <td>0.7</td>
+    </tr>
+    <tr>
+      <td>lineas_vs_ron</td>
+      <td>var</td>
+      <td>2,095,079.6</td>
+      <td>2,095,079.6</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>bacardi_lineas_x_parte</td>
+      <td>baseline</td>
+      <td>317,454.8</td>
+      <td>317,454.8</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>bacardi_lineas_x_parte</td>
+      <td>tendencia_larga</td>
+      <td>304,410.9</td>
+      <td>305,507.3</td>
+      <td>0.4</td>
+    </tr>
+    <tr>
+      <td>bacardi_lineas_x_parte</td>
+      <td>tendencia_reciente</td>
+      <td>259,824.6</td>
+      <td>255,539.0</td>
+      <td>-1.6</td>
+    </tr>
+    <tr>
+      <td>bacardi_lineas_x_parte</td>
+      <td>var</td>
+      <td>295,269.0</td>
+      <td>293,887.1</td>
+      <td>-0.5</td>
+    </tr>
+  </tbody>
+</table>
+</body></html>

@@ -270,6 +270,37 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-12 (noche, Miranda): Parte 3 del ron, proyecciones a 2030
+
+**Hecho**
+- Se unió `origin/main` (bloque C, EDA nuevo, plan replanteado) a `rama_miranda`; conflictos de `HANDOFF.md` y `README.md` resueltos conservando las dos partes.
+- `src/e_proyecciones_ron/`: `series.py` → `validacion.py` (≈20 s) → `proyeccion.py` (≈15 s) → `graficas.py`. El método completo, con el VAR explicado paso a paso, está en `METODO.md`.
+- Alcance: Ron, sus 4 líneas, 5 formatos y Bacardi, Captain Morgan y Malibu (13 series, litros y dólares). El mercado, el tequila, el whisky y el vodka los hace el compañero.
+- Decisión del equipo: **sin modelos de series de tiempo**. Modelos:
+  - baseline (repetir los últimos 12 meses);
+  - Ridge con variables temporales (tendencia, mes, días hábiles, pandemia) en dos escenarios: `tendencia_larga` (desde 2012) y `tendencia_reciente` (últimos 60 meses);
+  - un VAR por grupo (líneas, formatos y marcas; rezagos por AIC, estables).
+  
+  Datos mensuales sumados a años.
+- Validación con origen en octubre de 2016 a 2024 y horizontes de 0 a 4 años (2030 = h4). MAPE del total anual a 4 años: baseline 15.0%, tendencia larga 10.3%, reciente 12.1%, VAR 10.4%. A 1 año casi empatan (6.0% a 6.5%).
+- **Advertencia:** en 2023–2025 todos los modelos sobreestimaron (9% a 14% a 2–4 años). La tendencia larga y el VAR proyectan un rebote en Malibu y el saborizado. El escenario central lo decide la Parte 2.
+- 2030 contra 2025, en litros (tendencia larga / reciente / VAR):
+  - Ron: −2% / −20% / −6%;
+  - Bacardi: −8% / −21% / −10%;
+  - Captain Morgan: −8% / −24% / −9%;
+  - Malibu: +30% / −12% / +26%.
+- Intervalos conformales por modelo y horizonte. Cobertura dejando un origen fuera: 78–82% (nominal 80%) y 94–98% (nominal 95%).
+- Coherencia: las líneas suman el ron (<1% de diferencia); Bacardi de abajo hacia arriba (línea × su parte) difiere de su proyección directa entre −1.6% y +0.4%.
+- Minis: su registro cambia en **agosto de 2019** (no en 2020). Llevan una indicadora en la Ridge, no entran al VAR y su intervalo es aproximado.
+- Salidas: `data/proyecciones_2030_ron.parquet` (serie, grupo, anio, escenario, litros, li_80, ls_80, li_95, ls_95), `reports/e_ron_*.csv` y `reports/e_ron_proyecciones.html`.
+- `tests/test_e_proyecciones_ron.py`: 9 pruebas (incluye una prueba de fuga que sí altera los datos que reciben los modelos). En total pasan las 25 del repo.
+
+**Pendiente**
+- Que el compañero use las mismas columnas para el mercado, el tequila, el whisky y el vodka, para juntar las dos tablas.
+- La Parte 2 decide el escenario central.
+- `test_sin_fuga_temporal` del bloque B sigue sin poder fallar (ver la revisión del 12 de diciembre); falta corregirla.
+- Push de `rama_miranda` y PR a `main`: pendientes de que Miranda los autorice.
+
 ### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)
 
 - **Qué cambió:** `PLAN.md` se reescribió y `TAREAS.md` tiene una sección nueva, "Plan nuevo: partes 2 a 5". Es propuesta de Diego; **falta que el equipo la confirme y la reparta**. No se escribió código nuevo.

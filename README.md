@@ -66,6 +66,9 @@ src/
   06_eda_exploracion.py    -> reports/eda_exploracion.html (solo necesita data/)
   b_pronostico/            bloque B: serie.py -> validacion.py -> pronostico.py -> conformal.py -> graficas.py
                            (-> data/pronostico_2027.parquet, reports/b_pronostico.html)
+  e_proyecciones_ron/      parte 3 (ron, líneas, formatos, Bacardi/Captain Morgan/Malibu):
+                           series.py -> validacion.py -> proyeccion.py -> graficas.py; método en METODO.md
+                           (-> data/proyecciones_2030_ron.parquet, reports/e_ron_proyecciones.html)
   c_riesgo/                bloque C: panel.py -> validacion.py -> riesgo.py -> graficas.py
                            (-> data/tiendas_riesgo.parquet, reports/c_riesgo.html)
 data/

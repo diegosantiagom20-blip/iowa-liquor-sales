@@ -1,0 +1,4 @@
+grupo,series,rezagos,estable,modulo_raiz_mayor,n_meses,exogenas,parametros_por_ecuacion
+linea,"Ron blanco, Ron especiado, Ron saborizado, Ron oro / añejo",3,True,0.9004,175,"dias_habiles, pandemia, mes_2, mes_3, mes_4, mes_5, mes_6, mes_7, mes_8, mes_9, mes_10, mes_11, mes_12",27
+marca,"Bacardi, Captain Morgan, Malibu",3,True,0.8535,175,"dias_habiles, pandemia, mes_2, mes_3, mes_4, mes_5, mes_6, mes_7, mes_8, mes_9, mes_10, mes_11, mes_12",24
+formato,"Ron 200–375 ml, Ron 750 ml, Ron 1 L, Ron 1.75 L o más",3,True,0.9288,175,"dias_habiles, pandemia, mes_2, mes_3, mes_4, mes_5, mes_6, mes_7, mes_8, mes_9, mes_10, mes_11, mes_12",27
