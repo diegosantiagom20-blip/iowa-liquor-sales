@@ -37,6 +37,7 @@ Salidas:
   unidad (mismas columnas que reports/e_validacion_vs_baseline.csv de Ramsés, más variable).
 Uso: python src/e_proyecciones_ron/validacion.py  (≈1 min; usa todos los núcleos)
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -170,6 +171,7 @@ def elegir_central(comparacion, variable="litros"):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no es UTF-8
     panel = cargar_panel()
     detalle = correr_validacion(panel)
     por_serie, por_horizonte = resumir(detalle)

@@ -17,6 +17,7 @@ No cambia la proyección oficial. Salidas:
 - reports/e_ron_otros_modelos.csv: MAPE y mejora contra el baseline por modelo y horizonte.
 Uso: python src/e_proyecciones_ron/otros_modelos.py  (varios minutos; usa todos los núcleos)
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -84,6 +85,7 @@ def resumir(detalle):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no es UTF-8
     panel = cargar_panel()
     tareas = [(m, o) for m in MODELOS_CLASE for o in ORIGENES]
     resultados = Parallel(n_jobs=-1)(delayed(evaluar)(panel, *t) for t in tareas)

@@ -21,6 +21,7 @@ Salidas (no cambian la salida oficial ni reports/e_ron_validacion_detalle.csv):
   cada modelo cumple la regla.
 Uso: python src/e_proyecciones_ron/modelos_ramses.py  (antes: validacion.py)
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -78,6 +79,7 @@ def cumple_regla(comparacion, variable):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no es UTF-8
     panel = cargar_panel()
     nuevo = pd.DataFrame([f for v in VARIABLES for o in ORIGENES
                           for f in evaluar_origen(panel, v, o)])

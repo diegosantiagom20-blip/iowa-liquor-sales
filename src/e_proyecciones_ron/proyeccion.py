@@ -42,6 +42,7 @@ Salidas:
   reports/e_ron_validacion_reciente.csv (error en años objetivo 2017–2022 contra 2023–2025).
 Uso: python src/e_proyecciones_ron/proyeccion.py  (antes: validacion.py)
 """
+import sys
 from math import ceil
 from pathlib import Path
 
@@ -292,6 +293,7 @@ def validacion_reciente(detalle):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no es UTF-8
     panel = cargar_panel()
     detalle = pd.read_csv(RUTA_DETALLE)
     comparacion = comparar_con_baseline(detalle)

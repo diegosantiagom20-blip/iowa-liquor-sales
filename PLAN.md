@@ -50,7 +50,7 @@ Se quitó el 12 de diciembre. El efecto de la pandemia entró en los modelos de 
 
 ### Parte 3. Proyecciones a 2029 (Ramsés y Miranda) — hecha
 
-Se repartió en dos. Ramsés hizo el mercado, el tequila, el whisky y el vodka (`src/e_proyecciones/`, ya en `main`). Miranda hizo el ron, sus líneas, sus formatos y las marcas (`src/e_proyecciones_ron/`, en `rama_miranda`). El detalle y las decisiones están en `TAREAS.md`.
+Se repartió en dos. Ramsés hizo el mercado, el tequila, el whisky y el vodka (`src/e_proyecciones/`, ya en `main`). Miranda hizo el ron, sus líneas, sus formatos y las marcas (`src/e_proyecciones_ron/`, también en `main`). El detalle y las decisiones están en `TAREAS.md`.
 
 - **Series:**
   - el mercado;

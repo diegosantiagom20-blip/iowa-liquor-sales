@@ -265,6 +265,7 @@ def valor(df, **filtros):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no es UTF-8
     panel = cargar_panel()
     real = anual(panel)
     proy = pd.read_csv(REPORTES / "e_ron_proyecciones.csv")

@@ -38,7 +38,7 @@ Limitaciones que van en el reporte:
 - **Formatos:** los minis son el 21% de las botellas del mercado y solo el 4.7% de las de Bacardi.
 - **Canal:** en tiendas de conveniencia (que crecieron 162% en litros), Bacardi bajó de 17% a 11% del ron.
 
-**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. Del plan nuevo (`PLAN.md`), también están hechas la parte 1 (EDA) y la parte 3 (proyecciones a 2029). Lo de Ramsés ya está en `main` y lo de Miranda está en `rama_miranda`. Faltan la parte 4, la parte 5 (que toma el lugar del bloque D) y la integración del reporte final.
+**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. B y C se quitaron del repo el 12 de diciembre. Del plan nuevo (`PLAN.md`) están hechas y en `main` las partes 1 (EDA, Diego), 3 (proyecciones a 2029, Ramsés y Miranda), 4 (qué movió las tendencias, Carlos) y 5 (oportunidad y acciones, Carlos, que toma el lugar del bloque D). Faltan el reporte escrito, la presentación y la integración final.
 
 ---
 
@@ -212,6 +212,20 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 ## 8. Bitácora de avance (se actualiza en cada sesión)
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-13 (Miranda): revisión de `main` y `rama_miranda` al día
+
+**Hecho**
+- `rama_miranda` se adelantó a `origin/rama_miranda` (merges de los PR #5 a #8) y se le juntó `origin/main` (limpieza de Diego, partes 4 y 5 de Carlos). Sin conflictos; los archivos quedaron iguales a `main`.
+- **Revisión de `main`** (en una copia aparte):
+  - Pasan las 77 pruebas.
+  - Se volvió a correr el ron (`validacion.py`, `proyeccion.py`, `otros_modelos.py`, `modelos_ramses.py`). `data/proyecciones_2029_ron.parquet` y sus `reports/e_ron_*.csv` salen idénticos byte por byte: el cambio del calendario a `calendario_base.py` no movió nada. Central en dólares: `ensamble`.
+  - Partes 4 y 5 (`f_tendencias`, `d_negocio`): se reproducen. Solo cambian decimales a partir del 13.º y la versión de plotly incrustada en los HTML; ninguna cifra de los informes cambia.
+- **Corregido:**
+  - Los scripts de `src/e_proyecciones_ron/` fallaban en la consola de Windows al imprimir "≤" (`UnicodeEncodeError`). Ahora imprimen en UTF-8 (`sys.stdout.reconfigure`). Comprobado: `series.py` y `proyeccion.py` corren sin `PYTHONIOENCODING` y las salidas no cambian.
+  - `TAREAS.md`, `PLAN.md` y la línea de estado de este archivo decían que lo del ron faltaba juntarlo a `main` y que las partes 4 y 5 estaban sin repartir o sin hacer.
+
+**Pendiente:** el reporte escrito (15 secciones) y la presentación; las personas 3 y 4 siguen sin nombre en `TAREAS.md`. Falta hacer push de `rama_miranda` (con autorización de Miranda) y abrir el PR a `main`.
 
 ### 2026-12-13 (Carlos): parte 5, oportunidad y acciones para Bacardi
 

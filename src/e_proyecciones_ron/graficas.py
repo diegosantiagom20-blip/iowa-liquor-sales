@@ -3,6 +3,7 @@
 Lee la serie real y las salidas de validacion.py y proyeccion.py. No ajusta nada.
 Uso: python src/e_proyecciones_ron/graficas.py  (después de validacion.py y proyeccion.py)
 """
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -116,6 +117,7 @@ def tabla_final(proy, anio=ANIO_FINAL, variable="litros"):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no es UTF-8
     panel = cargar_panel()
     real = anual(panel)
     proy = pd.read_csv(REPORTES / "e_ron_proyecciones.csv")

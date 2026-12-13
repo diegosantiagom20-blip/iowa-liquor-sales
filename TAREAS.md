@@ -3,7 +3,7 @@
 > **Este archivo es la fuente de verdad** del reparto, las fechas, el alcance y las decisiones. Si `PLAN.md` o `HANDOFF.md` dicen otra cosa, manda este archivo.
 > **Entrega del reporte y del repo: domingo 13 de diciembre de 2026, 11:59 PM.** (Se recorrió: antes era a las 10:00 AM. Aviso de Diego, 12 de diciembre.)
 
-> **Replanteamiento del 12 de diciembre.** Después de ver el EDA, Diego propone cambiar el rumbo: proyectar a 2030 las partes del mercado, ubicar qué movió las tendencias y de ahí sacar las acciones para Bacardi. El plan nuevo está en [`PLAN.md`](PLAN.md) y sus tareas en "Plan nuevo: partes 3 a 5", más abajo. **Falta que el equipo lo confirme y lo reparta.** La parte 3 está hecha: Ramsés hizo el mercado, el tequila, el whisky y el vodka (ya en `main`); Miranda hizo el ron, sus líneas, sus formatos y las marcas, en dólares y en litros, con el contrato de Ramsés (en `rama_miranda`, falta juntarlo a `main`). La parte 2 (efecto de la pandemia) se quitó porque quedó dentro de la parte 3.
+> **Replanteamiento del 12 de diciembre.** Después de ver el EDA, Diego propone cambiar el rumbo: proyectar a 2030 las partes del mercado, ubicar qué movió las tendencias y de ahí sacar las acciones para Bacardi. El plan nuevo está en [`PLAN.md`](PLAN.md) y sus tareas en "Plan nuevo: partes 3 a 5", más abajo. **Falta que el equipo lo confirme y lo reparta.** La parte 3 está hecha: Ramsés hizo el mercado, el tequila, el whisky y el vodka (ya en `main`); Miranda hizo el ron, sus líneas, sus formatos y las marcas, en dólares y en litros, con el contrato de Ramsés (en `main` desde los PR #5 y #7). La parte 2 (efecto de la pandemia) se quitó porque quedó dentro de la parte 3.
 
 > **Limpieza del 12 de diciembre (Diego).** Se quitó del repo lo que era del plan anterior: el pronóstico mensual de 2027 (bloque B, `src/b_pronostico/`), las tiendas en riesgo (bloque C, `src/c_riesgo/`), los reportes del primer EDA (`historia_bacardi.html`, `vias_litros.html` y los scripts `02`, `03` y `04`) y tres tablas de `data/` que ningún script leía. Todo sigue en el historial de git: el último commit que lo tiene es `0bef2cb`.
 
@@ -72,7 +72,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 - ~~Si se usa toda la serie con una variable de pandemia o se corta en 2022.~~ Propuesta de B: toda la serie con la indicadora de pandemia. Cortar en 2022 no es viable: el primer corte de validación tendría solo 12 meses de entrenamiento y los modelos estacionales necesitan varios años. **Falta que el equipo lo confirme.** Lo que hizo Ramsés de la parte 3 ya lo hace así: toda la serie con la indicadora de marzo de 2020 a diciembre de 2021, y probó 4 variantes de la indicadora (`src/e_proyecciones/variantes_pandemia.py`).
 - Si hay que declarar el uso de IA. El PDF no lo pide; hay que preguntarle al profesor.
 
-## Reparto (pendiente de que el equipo lo confirme; las partes 4 y 5 del plan nuevo están sin repartir)
+## Reparto (pendiente de que el equipo lo confirme; las partes 4 y 5 del plan nuevo las hizo Carlos)
 
 | Persona | Bloque | Entrega |
 |---|---|---|
@@ -122,12 +122,12 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 - [x] Tiendas, condados, estacionalidad y qué series se dejan pronosticar.
 - [x] Resumen de dos páginas para el equipo con los hallazgos y hacia dónde dirigir la investigación (PDF, enviado por fuera del repo).
 
-## Plan nuevo: partes 3 a 5 (la 3 hecha por Ramsés y Miranda; la 4 y la 5 sin repartir)
+## Plan nuevo: partes 3 a 5 (hechas: la 3 por Ramsés y Miranda; la 4 y la 5 por Carlos)
 El detalle de cada parte está en [`PLAN.md`](PLAN.md) §3.
 
-**Parte 3. Proyecciones** — **hecha** (lo de Miranda falta juntarlo a `main`). Se repartió en dos:
+**Parte 3. Proyecciones** — **hecha** (las dos partes están en `main`). Se repartió en dos:
 - **Ramsés (hecho, 12 de diciembre): mercado, tequila, whisky y vodka** (`src/e_proyecciones/`, metodología en su `README.md`).
-- **Miranda (hecho en `rama_miranda`, en dólares y litros con el contrato de Ramsés): el ron, sus líneas, sus formatos y las marcas** (`src/e_proyecciones_ron/`, método en su `METODO.md`).
+- **Miranda (hecho, en `main` desde los PR #5 y #7, en dólares y litros con el contrato de Ramsés): el ron, sus líneas, sus formatos y las marcas** (`src/e_proyecciones_ron/`, método en su `METODO.md`).
 
 Lo que sigue es lo de Ramsés. Se acordó usar modelos de ML con variables temporales, no ARIMA/ETS, y un horizonte de **3 años (cierre de 2026 y 2027–2029)** en lugar de 2030: a 5 años no había cortes suficientes para validar. El código acepta más series si se agregan a `SERIES` en `src/e_proyecciones/series.py`.
 - **Variable principal: dólares** (decisión del 12 de diciembre: el caso de negocio se mide en dinero). Los litros se proyectan igual y quedan como vista alternativa (anexo del reporte).

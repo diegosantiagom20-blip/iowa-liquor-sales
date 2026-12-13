@@ -25,6 +25,7 @@ Variables temporales por mes (las mismas para todas las series):
 No se interpola: si a una serie le falta un mes, cargar_panel() falla.
 Uso: python src/e_proyecciones_ron/series.py  (imprime los totales anuales)
 """
+import sys
 import importlib.util
 from pathlib import Path
 
@@ -103,6 +104,7 @@ def anual(panel: pd.DataFrame, variable: str = "litros") -> pd.DataFrame:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no es UTF-8
     panel = cargar_panel()
     pd.set_option("display.width", 250)
     print(f"Meses: {len(panel)} ({panel.index.min():%Y-%m} a {panel.index.max():%Y-%m}), "
