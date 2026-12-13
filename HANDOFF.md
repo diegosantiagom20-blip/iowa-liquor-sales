@@ -297,7 +297,7 @@ Se revisó `origin/rama_ramses` (hasta `ec27787`) y se igualó la parte del ron 
 - **Pruebas: pasan 47 de 47** en el repo. Nuevas: validación como la de Ramsés, quiebre de 2022, regla de la central, cuantil monótono, cuantil de Ramsés y el contrato nuevo. La de fuga ya cubre los 6 modelos.
 
 **Pendiente**
-- Push de `rama_miranda` y PR a `main` (pedir autorización a Miranda).
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `958bf1b`). Falta el PR a `main`.
 - Avisar a Ramsés:
   - la central del ron no es el baseline: su regla la elige;
   - su método de intervalo, con 6 a 8 errores por serie, da intervalos al 80% con cobertura de 86% a 93% en el ron.
