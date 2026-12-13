@@ -3,7 +3,7 @@
 > **Este archivo es la fuente de verdad** del reparto, las fechas, el alcance y las decisiones. Si `PLAN.md` o `HANDOFF.md` dicen otra cosa, manda este archivo.
 > **Entrega del reporte y del repo: domingo 13 de diciembre de 2026, 11:59 PM.** (Se recorrió: antes era a las 10:00 AM. Aviso de Diego, 12 de diciembre.)
 
-> **Replanteamiento del 12 de diciembre.** Después de ver el EDA, Diego propone cambiar el rumbo: proyectar a 2030 las partes del mercado, ubicar qué movió las tendencias y de ahí sacar las acciones para Bacardi. El plan nuevo está en [`PLAN.md`](PLAN.md) y sus tareas en "Plan nuevo: partes 2 a 5", más abajo. **Falta que el equipo lo confirme y lo reparta.**
+> **Replanteamiento del 12 de diciembre.** Después de ver el EDA, Diego propone cambiar el rumbo: proyectar a 2030 las partes del mercado, ubicar qué movió las tendencias y de ahí sacar las acciones para Bacardi. El plan nuevo está en [`PLAN.md`](PLAN.md) y sus tareas en "Plan nuevo: partes 3 a 5", más abajo. **Falta que el equipo lo confirme y lo reparta.** La parte 3 está a medias: Ramsés ya hizo el mercado, el tequila, el whisky y el vodka; Miranda ya hizo el ron, sus líneas, sus formatos y las marcas en litros, pero falta adaptarlo al contrato nuevo (dólares). La parte 2 (efecto de la pandemia) se quitó porque quedó dentro de la parte 3.
 
 Marca `[x]` cuando termines una tarea. Si algo no queda claro, **pregunta al equipo antes de actuar**.
 
@@ -59,23 +59,24 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 ## Propuestas del replanteamiento (Diego, 12 de diciembre; falta que el equipo las confirme)
 - **La pregunta:** hacia dónde va cada parte del mercado de aquí a 2030, qué movió las tendencias y en qué líneas le conviene estar a Bacardi.
 - **Horizonte:** proyecciones anuales a 2030. El pronóstico mensual de 2027 que ya está hecho se conserva como detalle.
-- **Variable principal:** litros. Los dólares mezclan volumen y precio, y van como segunda vista.
+- ~~**Variable principal:** litros.~~ En la parte de Ramsés de la parte 3 se decidió usar **dólares** como variable principal y dejar los litros como vista alternativa (Ramsés, 13 de diciembre).
 - **Modelo de las proyecciones:** uno del temario del curso (regresión lineal o Ridge) igual para todas las series, contra el baseline de repetir el último año, con intervalos conformales.
 - **Validación:** temporal y al mismo horizonte que se proyecta (1, 3 y 5 años adelante).
-- **Orden:** el efecto de la pandemia va antes de las proyecciones, porque decide qué tendencia se proyecta.
+- ~~**Orden:** el efecto de la pandemia va antes de las proyecciones.~~ La parte 2 se quitó: el efecto de la pandemia entra en los modelos de la parte 3 (ver abajo).
 
 ## Pendiente de decidir
-- Confirmar el replanteamiento y repartir las partes 2 a 5.
-- La variable del titular: dólares, litros o ambos. Propuesta del replanteamiento: litros.
-- ~~Si se usa toda la serie con una variable de pandemia o se corta en 2022.~~ Propuesta de B: toda la serie con la indicadora de pandemia. Cortar en 2022 no es viable: el primer corte de validación tendría solo 12 meses de entrenamiento y los modelos estacionales necesitan varios años. **Falta que el equipo lo confirme.**
+- Confirmar el replanteamiento y repartir las partes 4 y 5. (La parte 3 ya está repartida: Ramsés y Miranda.)
+- La variable del titular: dólares, litros o ambos. Propuesta del replanteamiento: litros. Lo que hizo Ramsés de la parte 3 usa dólares.
+- ~~Si se usa toda la serie con una variable de pandemia o se corta en 2022.~~ Propuesta de B: toda la serie con la indicadora de pandemia. Cortar en 2022 no es viable: el primer corte de validación tendría solo 12 meses de entrenamiento y los modelos estacionales necesitan varios años. **Falta que el equipo lo confirme.** Lo que hizo Ramsés de la parte 3 ya lo hace así: toda la serie con la indicadora de marzo de 2020 a diciembre de 2021, y probó 4 variantes de la indicadora (`src/e_proyecciones/variantes_pandemia.py`).
 - Si hay que declarar el uso de IA. El PDF no lo pide; hay que preguntarle al profesor.
 
-## Reparto (pendiente de que el equipo lo confirme; las partes 2 a 5 del plan nuevo están sin repartir)
+## Reparto (pendiente de que el equipo lo confirme; las partes 4 y 5 del plan nuevo están sin repartir)
 
 | Persona | Bloque | Entrega |
 |---|---|---|
-| **1. Miranda** | Preparar el repo y el **B. Pronóstico 2027** | `src/b_pronostico/`, `data/pronostico_2027.parquet` |
+| **1. Miranda** | Preparar el repo y el **B. Pronóstico 2027**. En la **parte 3**, el resto de las series: el ron, sus líneas, sus formatos y las marcas (hecho en litros; falta adaptarlo a dólares) | `src/b_pronostico/`, `data/pronostico_2027.parquet`; `src/e_proyecciones_ron/`, `data/proyecciones_2029_ron.parquet` |
 | **2. Diego** | **Parte 1. EDA** (hecha). El bloque **C. Tiendas en riesgo** también está hecho y entregado en su rama | `src/06_eda_exploracion.py`, `reports/eda_exploracion.html`; `src/c_riesgo/`, `data/tiendas_riesgo.parquet` |
+| **Ramsés** | **Parte 3. Proyecciones**, su parte (hecha): mercado, tequila, whisky y vodka a 2029, en dólares, con el efecto de la pandemia dentro de los modelos | `src/e_proyecciones/`, `data/proyecciones_2029.parquet`, `reports/e_proyecciones.html` |
 | **3.** _(nombre)_ | **D. Caso de negocio** y la **presentación** | `src/d_negocio/`, las láminas |
 | **4.** _(nombre)_ | El **reporte escrito** y la **integración final** (README, revisar que todo corra) | `docs/reporte.pdf` |
 
@@ -102,7 +103,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 | Cuándo | Qué |
 |---|---|
-| **Sábado 12, noche** | Partes 2 y 3: efecto de la pandemia y proyecciones a 2030. Es el mismo código corrido sobre unas 12 series. |
+| **Sábado 12, noche** | Parte 3: proyecciones. Ramsés hizo su parte el domingo 13 (mercado, tequila, whisky y vodka a 2029); Miranda hizo el ron, sus líneas, sus formatos y las marcas en litros (falta adaptarlo a dólares). |
 | **Domingo 13, mañana** | Parte 4: qué movió las tendencias (Malibu, tequila). El reporte avanza con el EDA y la metodología. |
 | **Domingo 13, tarde** | Parte 5: oportunidad y acciones. El reporte cierra resultados y conclusiones. Se corre el repo de cero. |
 | **Domingo 13, 11:59 PM** | **Entrega.** |
@@ -122,20 +123,25 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 - [x] Tiendas, condados, estacionalidad y qué series se dejan pronosticar.
 - [x] Resumen de dos páginas para el equipo con los hallazgos y hacia dónde dirigir la investigación (PDF, enviado por fuera del repo).
 
-## Plan nuevo: partes 2 a 5 (sin repartir)
+## Plan nuevo: partes 3 a 5 (la 3 repartida entre Ramsés y Miranda; la 4 y la 5 sin repartir)
 El detalle de cada parte está en [`PLAN.md`](PLAN.md) §3.
 
-**Parte 2. Efecto de la pandemia**
-- [ ] Entrenar hasta 2019, proyectar 2020–2025 y comparar con lo real: mercado, ron y sus líneas, tequila.
-- [ ] Decir, por serie, si 2025 está arriba, abajo o dentro de la tendencia previa. De ahí sale el escenario central de la parte 3.
+**Parte 3. Proyecciones** — **a medias.** Se reparte en dos:
+- **Ramsés (hecho, 13 de diciembre): mercado, tequila, whisky y vodka** (`src/e_proyecciones/`, metodología en su `README.md`).
+- **Miranda (hecho en litros en `rama_miranda`; falta adaptarlo al contrato nuevo): el ron, sus líneas, sus formatos y las marcas** (`src/e_proyecciones_ron/`, método en su `METODO.md`).
 
-**Parte 3. Proyecciones a 2030**
-> **Ron (Miranda, hecho en `rama_miranda`, homologado con la parte de Ramsés el 13 de diciembre):** el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morgan y Malibu, en `src/e_proyecciones_ron/` → `data/proyecciones_2029_ron.parquet` (mismas columnas que `data/proyecciones_2029.parquet` de Ramsés). Horizonte 2026–2029, validación con cortes en octubre de 2017 a 2024 y la regla de Ramsés para la central. Solo variables temporales, sin rezagos. **Central en litros: la Ridge con los últimos 5 años** (la única que cumple la regla; su ventaja a 1 año es mínima); escenarios: Ridge desde 2012 y Ridge con quiebre en 2022, sin intervalo. Método en `src/e_proyecciones_ron/METODO.md`.
-- [ ] Series anuales en litros: mercado; tequila, whisky y vodka (compañero). ~~Ron y sus cuatro líneas; formatos del ron; Bacardi, Captain Morgan y Malibu~~ (hecho).
-- [ ] Modelo del temario (regresión lineal o Ridge) contra el baseline de repetir el último año, con dos escenarios: tendencia larga y tendencia reciente.
-- [ ] Validación temporal a 1, 3 y 5 años adelante, con el error por horizonte y la mejora contra el baseline.
-- [ ] Intervalos conformales con los errores de validación.
-- [ ] `data/proyecciones_2030.parquet` (serie, año, escenario, litros, límite inferior, límite superior) y la tabla de errores para el reporte.
+Lo que sigue es lo de Ramsés. Se acordó usar modelos de ML con variables temporales, no ARIMA/ETS, y un horizonte de **3 años (cierre de 2026 y 2027–2029)** en lugar de 2030: a 5 años no había cortes suficientes para validar. El código acepta más series si se agregan a `SERIES` en `src/e_proyecciones/series.py`.
+- **Variable principal: dólares** (decisión del 13 de diciembre: el caso de negocio se mide en dinero). Los litros se proyectan igual y quedan como vista alternativa (anexo del reporte).
+- [x] Series anuales en dólares y en litros: mercado; tequila, whisky y vodka.
+- [x] Modelos de ML con variables temporales (Ridge con tendencia, Ridge sobre crecimientos con la idea del VAR, gradient boosting y un promedio) contra el baseline de repetir el último año. **En dólares la central es el promedio baseline + Ridge sobre crecimientos** (único que cumple la regla, por poco desde 2020); en litros ninguno le gana y la central es el baseline. Ambas con intervalo por serie; los modelos dan dos escenarios (ritmo 2012–2026 y ritmo desde 2022).
+- [x] Validación temporal a 0–3 años adelante (cortes en octubre, como el dato real), con el error por horizonte y la mejora contra el baseline. Se compararon además los 14 modelos de regresión del temario.
+- [x] Intervalos conformales con los errores de validación (80%, por serie).
+- [x] Efecto de la pandemia (antes era la parte 2; se quitó porque quedó aquí): todos los modelos llevan la indicadora de marzo de 2020 a diciembre de 2021, se probaron 4 variantes (`variantes_pandemia.py`) y los dos escenarios separan el ritmo de 2012–2026 del ritmo desde 2022.
+- [x] `data/proyecciones_2029.parquet` (`serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`) y el reporte `reports/e_proyecciones.html` (dólares; litros en anexo).
+
+Lo de Miranda (el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morgan y Malibu):
+- [x] Proyecciones en **litros** a 2026–2029 en `src/e_proyecciones_ron/` → `data/proyecciones_2029_ron.parquet`. Validación con cortes en octubre de 2017 a 2024 y la regla de Ramsés para la central. Solo variables temporales, sin rezagos. **Central: la Ridge con los últimos 5 años** (la única que cumple la regla; su ventaja a 1 año es mínima). Escenarios: Ridge desde 2012 y Ridge con quiebre en 2022, sin intervalo. Informe en `reports/e_ron_informe.html`.
+- [ ] Adaptar al contrato nuevo de Ramsés: agregar `venta_usd` y pasar a las columnas `variable`/`valor`. Falta decidir si la central y los escenarios del ron se igualan a los suyos (`ensamble`/`ingenuo` y `ridge_var`).
 
 **Parte 4. Qué movió las tendencias**
 - [ ] Malibu y tequila: en qué año cambia la tendencia y por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio).
@@ -164,7 +170,7 @@ El detalle de cada parte está en [`PLAN.md`](PLAN.md) §3.
 ## Persona 4: reporte escrito e integración
 - [ ] **Desde ya:** secciones 1 a 7 del reporte (portada, resumen, introducción, objetivos, datos, EDA y preparación). El material sale del `README.md`, de `data/DICCIONARIO.md` y de `reports/`. Para el EDA (sección 6), la fuente es `reports/eda_exploracion.html` y el resumen de dos páginas de Diego.
 - [ ] Referencias bibliográficas: la fuente de datos, Hyndman (*Forecasting: Principles and Practice*), ISLR y la documentación de statsmodels y scikit-learn.
-- [ ] Secciones 8 a 15 cuando lleguen B, C y las partes 2 a 5.
+- [ ] Secciones 8 a 15 cuando lleguen B, C y las partes 3 a 5 (de la 3 ya está lo de Ramsés: `src/e_proyecciones/README.md` y `reports/e_proyecciones.html`).
 - [ ] Tablas y figuras numeradas, y que el reporte sea autocontenido.
 - [ ] README final con instrucciones de ejecución para Windows y Mac. Revisar que el repo corra de cero.
 - [ ] Revisar que cada número del reporte coincida con lo que produce el código.
