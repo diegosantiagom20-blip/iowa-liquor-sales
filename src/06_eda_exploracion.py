@@ -100,8 +100,10 @@ entidades.append(("mercado", "Mercado", "Todo el mercado de destilados", paquete
 entidades.append(("proyecto", "Proyecto", PROYECTO, paquete(m[es_ron_bacardi], [("Línea de ron", "segmento_ron", 4)] + BASICOS)))
 for f in FAMILIAS:
     entidades.append((f"fam:{f}", "Familias", f, paquete(m[m.familia == f], [("Marca", "marca", 8)] + BASICOS)))
-for s_ in m.segmento_ron.dropna().unique():
-    entidades.append((f"seg:{s_}", "Ron por línea", f"Ron {s_.lower()}", paquete(m[m.segmento_ron == s_], [("Marca", "marca", 8)] + BASICOS)))
+# Solo la familia Ron: la tabla trae algunas filas de otras familias con línea de ron asignada.
+es_ron = m.familia == "Ron"
+for s_ in m[es_ron].segmento_ron.dropna().unique():
+    entidades.append((f"seg:{s_}", "Ron por línea", f"Ron {s_.lower()}", paquete(m[es_ron & (m.segmento_ron == s_)], [("Marca", "marca", 8)] + BASICOS)))
 top_marcas = m[m.anio == ANIO_FIN].groupby("marca").venta_usd.sum().nlargest(MARCAS_EXPLORADOR).index.tolist()
 for marca in sorted(set(top_marcas) | set(MARCAS_RON)):
     de_marca = m[m.marca == marca]
