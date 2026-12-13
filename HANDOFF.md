@@ -286,6 +286,9 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
   Escenarios del ron: larga +4.5%, reciente −15.4%. Los números en litros no cambiaron (ron −19.2%, Bacardi −16.8%).
 - **Ojo para el reporte:** la central en dólares casi no cae porque es el baseline, mientras que la de litros cae 19%. Los dólares mezclan volumen y precio.
 - La tabla de 2029 en dólares se agregó a `reports/e_ron_proyecciones.html` y a la tabla 4.2 de `reports/e_ron_informe.html`. El resto del informe sigue analizando en litros.
+- **Resumen del informe** (`5ebd464`): suma un indicador en dólares, explica por qué dólares y litros difieren y anota el criterio de la central.
+  - Por qué difieren: con el mismo modelo las dos variables dan casi lo mismo. Con el baseline el ron da −1.8% en dólares y −2.5% en litros; con la Ridge de 5 años, −16.8% y −19.2%. La brecha viene de qué modelo ganó en cada variable. El precio por litro del ron subió solo 7.7% de 2019 a 2025.
+  - Criterio de la central: el modelo que mejor predice cada parte, no el mismo modelo.
 - `test_contrato_proyecciones` revisa las dos variables y la central de cada una.
 - `informe.py` falla al imprimir "≈" en una consola cp1252 de Windows. Se corre con `PYTHONIOENCODING=utf-8`.
 
