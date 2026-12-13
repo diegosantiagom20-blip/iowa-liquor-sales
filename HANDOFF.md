@@ -223,7 +223,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 - Anexo D: el MAPE promedio de las variantes de pandemia es el promedio de los MAPE por horizonte, igual que Ramsés (9.27 y 6.62).
 
 **Pendiente**
-- Nombres completos en la portada (constante `INTEGRANTES`; hoy van los nombres de pila).
+- ~~Nombres completos en la portada~~ hechos (constante `INTEGRANTES`, por apellido).
 - Que el equipo lo revise; para el PDF, imprimir desde el navegador.
 - Decidir si se declara el uso de IA.
 

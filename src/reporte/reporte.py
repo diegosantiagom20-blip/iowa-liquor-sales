@@ -35,7 +35,8 @@ SALIDA = REP / "reporte_final.html"
 TITULO = "¿Hacia dónde va el ron Bacardi en Iowa?"
 SUBTITULO = ("Proyecciones a 2029 con aprendizaje de máquina, qué movió las tendencias del mercado "
              "y qué acciones le convienen a la marca")
-INTEGRANTES = ["Carlos", "Diego", "Miranda", "Ramsés Naranjo"]
+INTEGRANTES = ["Carlos Iván Aguirre Martínez", "Mauricio Ramsés Naranjo Hernández", "Miranda Ramírez García",
+               "Diego Santiago Muñoz"]  # por apellido
 CURSO = "Aprendizaje de máquina – estadístico"
 PROFESOR = "Prof. Braulio Piña Amaros"
 INSTITUCION = "Instituto Tecnológico Autónomo de México (ITAM)"

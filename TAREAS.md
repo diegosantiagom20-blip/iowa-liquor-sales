@@ -166,7 +166,7 @@ Lo de Miranda (el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morg
 - [ ] Presentación de 10–12 láminas que siga el contenido sugerido en el PDF (4.3.1).
 
 ## Persona 4: reporte escrito e integración
-> **Borrador completo (Miranda, 13 de diciembre):** `reports/reporte_final.html`, generado por `src/reporte/reporte.py` con las 15 secciones, en dólares. Falta que el equipo lo revise y poner los nombres completos en la portada (`INTEGRANTES` en el script).
+> **Borrador completo (Miranda, 13 de diciembre):** `reports/reporte_final.html`, generado por `src/reporte/reporte.py` con las 15 secciones, en dólares. Falta que el equipo lo revise.
 - [x] **Desde ya:** secciones 1 a 7 del reporte (portada, resumen, introducción, objetivos, datos, EDA y preparación). El material sale del `README.md`, de `data/DICCIONARIO.md` y de `reports/`. Para el EDA (sección 6), la fuente es `reports/eda_exploracion.html` y el resumen de dos páginas de Diego.
 - [x] Referencias bibliográficas: la fuente de datos, Hyndman (*Forecasting: Principles and Practice*), ISLR y la documentación de statsmodels y scikit-learn.
 - [x] Secciones 8 a 15 cuando lleguen B, C y las partes 3 a 5 (de la 3 ya está lo de Ramsés: `src/e_proyecciones/README.md` y `reports/e_proyecciones.html`).
