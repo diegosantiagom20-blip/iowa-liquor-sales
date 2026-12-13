@@ -142,7 +142,7 @@ Lo que sigue es lo de Ramsés. Se acordó usar modelos de ML con variables tempo
 Lo de Miranda (el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morgan y Malibu):
 - [x] Proyecciones a 2026–2029 en `src/e_proyecciones_ron/` → `data/proyecciones_2029_ron.parquet`. Validación con cortes en octubre de 2017 a 2024 y la regla de Ramsés para la central. Solo variables temporales, sin rezagos. **Central en litros: la Ridge con los últimos 5 años** (la única que cumple la regla; su ventaja a 1 año es mínima). Escenarios: Ridge desde 2012 y Ridge con quiebre en 2022, sin intervalo. Informe en `reports/e_ron_informe.html`.
 - [x] Contrato de Ramsés: `data/proyecciones_2029_ron.parquet` con `variable` (`venta_usd`, la principal, y `litros`) y `valor`. **Central en dólares: el baseline** (ningún modelo del ron cumple la regla). Ron 2029 contra 2025, central: −1.8% en dólares y −19.2% en litros.
-- [ ] Decidir si la central en dólares del ron debe ser el `ensamble` de Ramsés, para que las dos partes usen el mismo modelo.
+- **Decisión de Miranda (13 de diciembre): cada parte usa el modelo que mejor predice sus series, según la regla común; no tiene que ser el mismo modelo.** Por eso el ron y la parte de Ramsés tienen centrales distintas.
 
 **Parte 4. Qué movió las tendencias**
 - [ ] Malibu y tequila: en qué año cambia la tendencia y por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio).

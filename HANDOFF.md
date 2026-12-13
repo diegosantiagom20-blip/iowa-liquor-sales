@@ -291,7 +291,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 
 **Pendiente**
 - PR de `rama_miranda` a `main`.
-- Decidir con el equipo si la central en dólares del ron debe ser el `ensamble` de Ramsés, para que las dos partes usen el mismo modelo.
+- ~~Igualar la central en dólares al `ensamble` de Ramsés~~. **Decisión de Miranda: no tienen que usar el mismo modelo, sino el que mejor predice cada serie** (lo que ya hace la regla). Opcional: probar el `ensamble` y el `ridge_var` de Ramsés con las series del ron, porque hoy no están entre los candidatos.
 - Avisar a Ramsés y a Diego (ver las entradas anteriores).
 
 ### 2026-12-13 (Miranda, 2): se junta `main` con el PR #4 de Ramsés
