@@ -44,7 +44,7 @@ Limitaciones que van en el reporte:
 
 1. **Clonar** el repo o el bundle en una carpeta **fuera de iCloud/OneDrive**. Las carpetas sincronizadas mandan archivos a la nube y los scripts se cuelgan al escribir.
 2. **Instalar dependencias:** `pip install -r requirements.txt`. Ya incluye `statsmodels`, `scikit-learn` y `pytest` para modelar.
-   - **No usar LightGBM ni XGBoost en Mac:** piden `libomp` y en las Macs del equipo da problemas. Usar `sklearn.ensemble.HistGradientBoostingClassifier`.
+   - LightGBM sí se puede usar; ya está en `requirements.txt`. (Antes este punto decía que no se usara en Mac: fue un error, corregido el 13 de diciembre).
 3. **Dato completo**, solo si vas a tocar el bloque A o regenerar los reportes: correr `python3 src/00_descargar.py` (unos 30 min y 9 GB) y luego `python3 src/01_convertir_parquet.py`. **B, C y D no lo necesitan:** usan las tablas de `data/`.
 4. **Abrir Claude Code en la carpeta con Opus 5.5:** en la app, seleccionar el modelo Opus 5.5; en terminal, `claude --model claude-opus-5-5`. `CLAUDE.md` carga `AGENTS.md` solo.
 5. **Crear los agentes de la sección 5** (dos archivos en `.claude/agents/`).
@@ -269,6 +269,21 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 ## 8. Bitácora de avance (se actualiza en cada sesión)
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-13: parte 3, proyecciones a 2029 del mercado, tequila, whisky y vodka (Ramsés)
+
+- **Alcance acordado:** esta es solo una parte de la parte 3: esas 4 series. El ron, sus líneas, sus formatos y las marcas los va a hacer Miranda (pendiente). Se usan modelos de ML con variables temporales (no ARIMA, ETS ni GARCH). **El horizonte es de 3 años** (cierre de 2026 y 2027–2029), no 2030: a 5 años solo había 4 cortes para validar. Código en `src/e_proyecciones/`; metodología y números en su `README.md`.
+- **Variable principal: dólares corrientes (`venta_usd`)**, porque el caso de negocio se mide en dinero. Los litros se corren igual y van como anexo. Ojo: los dólares mezclan volumen y precio (de 2019 a 2025 el mercado subió +21.6% en dólares y bajó −0.5% en litros; descontando el CPI, −3.4%).
+- **Validación:** cortes en **octubre** de 2017 a 2024, igual que el dato real (que termina en octubre de 2026). Así 2026 se valida como horizonte 0 y 2027–2029 como horizontes 1–3. La unidad es el corte, porque las 4 series no son independientes (correlación de errores mercado–whisky: 0.97 a 0.98).
+- **Dólares: central = promedio de baseline y Ridge sobre crecimientos** (`ensamble`), el único que cumple la regla de `validacion.elegir_central`. Mejora contra el baseline a 1, 2 y 3 años: +1.3, +2.9 y +5.0 puntos con todos los cortes; +0.1, +0.7 y +1.9 desde 2020 (chica frente a su dispersión). En 2029 (millones de dólares, contra 2025): mercado 445.0 (+4.8%, 80%: 370–535), tequila 49.3 (+11.5%, 31–78), whisky 175.6 (+7.9%, 146–211), vodka 95.0 (+4.1%, 86–105).
+- **Litros (anexo): ningún modelo le gana al baseline** desde 2020, así que la central es repetir los últimos 12 meses (2029 contra 2025: mercado −2.8%, tequila −2.2%, whisky −2.9%, vodka −1.7%).
+- **Modelos del temario** (`comparar_modelos.py`, en las dos variables): regresión lineal, Ridge, Lasso, Elastic Net, PCR, KNN en crecimientos y en niveles, árbol, Random Forest, Extra Trees, HistGradientBoosting, LightGBM, SVR y MLP. Ninguno cumple la regla en ninguna variable; en dólares PCR es el que más se acerca.
+- **Escenarios sin intervalo** (Ridge sobre crecimientos, que en la práctica es "crecer al ritmo promedio"). En dólares, ritmo 2012–2026 / ritmo desde 2022, 2029 contra 2025: mercado +11.4% / +1.7%; tequila +26.6% / +16.8%; whisky +16.8% / +4.8%; vodka +10.1% / +0.7%.
+- **El VAR no encontró relaciones entre series:** Ridge dejó los rezagos casi en cero. No venderlo como tal en el reporte.
+- **Indicadora de pandemia** (`variantes_pandemia.py`): en litros la actual (mar 2020 – dic 2021) es la mejor o empata; en dólares al `ensamble` le va algo mejor sin indicadora. No se cambió (sería ajustar a la validación); queda como sensibilidad.
+- **Contrato** `data/proyecciones_2029.parquet`: `serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`. Los límites solo vienen en la central. **Cambió el 13 de diciembre:** antes la columna era `litros` y no había `variable`; ahora hay que filtrar `variable == "venta_usd"` para la vista principal. Los CSV de `reports/` llevan sufijo `_venta_usd` o `_litros`.
+- **Pruebas:** `tests/test_e_proyecciones.py` (17 casos: la serie y la ausencia de fuga temporal en los 5 modelos, para cada variable, más el ensamble, el baseline y el contrato). Con B y C pasan las 32.
+- **La parte 2 (efecto de la pandemia) se quitó de `TAREAS.md`:** quedó dentro de esta parte (indicadora de pandemia, sus variantes y los dos escenarios).
 
 ### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)
 
