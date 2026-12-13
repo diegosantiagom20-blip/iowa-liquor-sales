@@ -291,7 +291,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 - No se citan The Spirits Business ni BevNET: sus páginas negaron el acceso y no se pudieron verificar.
 
 **Pendiente**
-- Push de este commit a `rama_miranda` (pedir autorización) y el PR a `main`.
+- ~~Push a `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `b6f9fb4`). Falta el PR a `main`.
 - Avisar a Diego de lo de los minis en el EDA.
 
 ### 2026-12-12 (noche, Miranda): Parte 3 del ron, proyecciones a 2030
