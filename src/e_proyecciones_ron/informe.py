@@ -275,6 +275,12 @@ if __name__ == "__main__":
     rec = reciente[reciente["variable"] == "litros"].set_index(["periodo", "modelo", "horizonte"])
     pf = proy[(proy["variable"] == "litros") & (proy["anio"] == ANIO_FINAL)].set_index(["serie", "escenario"])
     cambio = lambda s, e: pf.loc[(s, e), "cambio_vs_2025_pct"]  # noqa: E731
+    # Dólares: la variable principal del contrato (como en Ramsés).
+    pf_usd = proy[(proy["variable"] == "venta_usd") & (proy["anio"] == ANIO_FINAL)].set_index(["serie", "escenario"])
+    cambio_usd = lambda s, e: pf_usd.loc[(s, e), "cambio_vs_2025_pct"]  # noqa: E731
+    nombre_central_usd = NOMBRES_MODELO[central_usd]
+    precio = anual(panel, "venta_usd")["Ron"] / anual(panel, "litros")["Ron"]
+    precio_19_25 = (precio.loc[2025] / precio.loc[2019] - 1) * 100
     cl = conformal[(conformal["variable"] == "litros") & (conformal["modelo"] == central)]
     cob80, cob95 = cl[cl["nivel_pct"] == 80]["cobertura_pct"], cl[cl["nivel_pct"] == 95]["cobertura_pct"]
     q_c = cl[cl["nivel_pct"] == 80].set_index("horizonte")["q_relativo_pct"]
@@ -419,20 +425,38 @@ columnas de salida. Generado por <code>src/e_proyecciones_ron/informe.py</code>;
 <div class="kpi">Ron total en {A} vs. 2025<b>{cambio('Ron', central):+.0f}%</b><span class="nota">central ({nombre_central}); escenarios {cambio('Ron', 'tendencia_larga'):+.0f}% (larga) y {cambio('Ron', 'tendencia_reciente'):+.0f}% (reciente)</span></div>
 <div class="kpi">Bacardi en {A} vs. 2025<b>{cambio('Bacardi', central):+.0f}%</b><span class="nota">{num(pf.loc[('Bacardi', central), 'valor'] / 1e3, 0)} mil L (IC 80%: {num(pf.loc[('Bacardi', central), 'li_80'] / 1e3, 0)} a {num(pf.loc[('Bacardi', central), 'ls_80'] / 1e3, 0)})</span></div>
 <div class="kpi">Error a 3 años, central vs. baseline<b>{num(mape(central, 3))}% vs. {num(mape('baseline', 3))}%</b><span class="nota">MAPE del total anual en la validación</span></div>
+<div class="kpi">Ron en dólares, {A} vs. 2025<b>{cambio_usd('Ron', central_usd):+.0f}%</b><span class="nota">central en dólares ({nombre_central_usd}); Bacardi {cambio_usd('Bacardi', central_usd):+.0f}%, {num(pf_usd.loc[('Bacardi', central_usd), 'valor'] / 1e6, 1)} millones (IC 80%: {num(pf_usd.loc[('Bacardi', central_usd), 'li_80'] / 1e6, 1)} a {num(pf_usd.loc[('Bacardi', central_usd), 'ls_80'] / 1e6, 1)})</span></div>
 <div class="kpi">Pruebas automáticas<b>{pasan} de {total}</b><span class="nota">pasan (todo el repo)</span></div>
 </div>
 <ul>
-<li><b>La central es la {nombre_central}</b>, elegida con la regla común con la parte de Ramsés: un modelo
-reemplaza al baseline (repetir los últimos 12 meses) solo si le gana en promedio en todos los horizontes de 1 a 3
-años, con todos los cortes y con los de 2020 en adelante. En el mercado, el tequila, el whisky y el vodka ninguno
-la cumple; en el ron, sí. Con ella el ron cae {abs(cambio('Ron', central)):.0f}% de 2025 a {A} y Bacardi
+<li><b>En litros, la central es la {nombre_central}</b>, elegida con la regla común con la parte de Ramsés: un
+modelo reemplaza al baseline (repetir los últimos 12 meses) solo si le gana en promedio en todos los horizontes de 1
+a 3 años, con todos los cortes y con los de 2020 en adelante. En litros, en el mercado, el tequila, el whisky y el
+vodka ninguno la cumple; en el ron, sí. Con ella el ron cae {abs(cambio('Ron', central)):.0f}% de 2025 a {A} y Bacardi
 {abs(cambio('Bacardi', central)):.0f}%; con el baseline caerían {abs(cambio('Ron', 'baseline')):.1f}% y
 {abs(cambio('Bacardi', 'baseline')):.1f}%.</li>
 <li><b>Su ventaja a 1 año es mínima:</b> con cortes desde 2020 mejora al baseline {m1['mejora_pts']:+.1f} ±
 {m1['mejora_de']:.1f} puntos de MAPE ({int(m1['n_cortes'])} cortes; gana en {m1['cortes_que_gana_pct']:.0f}% de ellos). A
 2 y 3 años la ventaja es más clara ({mej(D2020, central, 2)['mejora_pts']:+.1f} y
-{mej(D2020, central, 3)['mejora_pts']:+.1f}). La regla se aplicó tal cual, sin excepciones, para que las dos partes
-usen el mismo criterio.</li>
+{mej(D2020, central, 3)['mejora_pts']:+.1f}). La regla se aplicó tal cual, sin excepciones.</li>
+<li><b>En dólares</b> (la variable principal de la tabla de salida, como en la parte de Ramsés) ningún modelo del
+ron cumple la regla y <b>la central es el {nombre_central_usd}</b>: el ron cambia {cambio_usd('Ron', central_usd):+.1f}% de
+2025 a {A} y Bacardi {cambio_usd('Bacardi', central_usd):+.1f}%.</li>
+<li><b>Por qué dólares y litros dan cifras tan distintas.</b> Casi toda la diferencia sale de que en cada variable
+ganó un modelo distinto, no del precio. Con el mismo modelo las dos variables dicen casi lo mismo:
+<ul>
+<li>con el baseline, el ron cambia {cambio_usd('Ron', 'baseline'):+.1f}% en dólares y {cambio('Ron', 'baseline'):+.1f}% en litros;</li>
+<li>con la {nombre_central}, {cambio_usd('Ron', central):+.1f}% en dólares y {cambio('Ron', central):+.1f}% en litros.</li>
+</ul>
+Los pocos puntos de diferencia sí son precio: el precio por litro del ron subió {precio_19_25:.1f}% de 2019 a 2025
+(de {num(precio.loc[2019], 2)} a {num(precio.loc[2025], 2)} dólares por litro). La lectura es que, si el ron sigue
+la tendencia de los últimos 5 años, cae cerca de {abs(cambio('Ron', central)):.0f}% en volumen y algo menos en
+dinero; si repite 2025, se queda casi igual.</li>
+<li><b>Criterio de la central: el modelo que mejor predice cada serie, no el mismo modelo en todas las partes</b>
+(decisión de Miranda, 13 de diciembre). Las dos partes aplican la misma regla, pero a sus propias series; por eso
+la parte de Ramsés tiene como central su <code>ensamble</code> (promedio del baseline y una Ridge sobre
+crecimientos) en dólares y el baseline en litros, y el ron, el baseline en dólares y la {nombre_central} en
+litros. Sus modelos (<code>ensamble</code> y <code>ridge_var</code>) no están entre los candidatos del ron.</li>
 <li><b>Bacardi cae porque su línea principal, el ron blanco, cae</b> ({cambio('Ron blanco', central):+.0f}% en la
 central).</li>
 <li><b>Escenarios</b> (sin intervalo, como en Ramsés): si el ron regresa a su tendencia de 2012–2026, cambia
