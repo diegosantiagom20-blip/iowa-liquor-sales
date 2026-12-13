@@ -41,6 +41,7 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 - `reports/e_ron_proyecciones.html` y `reports/e_ron_informe.html`: proyecciones a 2029 del ron, sus líneas, sus formatos y Bacardi, Captain Morgan y Malibu, en dólares y en litros. El informe trae la validación, los modelos probados, las pruebas y la investigación externa (parte 3).
 - `reports/f_tendencias.html`: qué movió las tendencias de Malibu y del tequila: año de quiebre (regresión por tramos con BIC), por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio) y fuentes externas cruzadas con el dato (parte 4).
 - `reports/d_negocio.html`: cuánto vale en 2029 cada acción para Bacardi (especiado, saborizado, conveniencia, 1.75 L), con un comparable del dato, los supuestos marcados, el gasto máximo que se paga, la sensibilidad y la recomendación (parte 5).
+- **`reports/reporte_final.html`: el reporte escrito para el profesor**, con las 15 secciones de los lineamientos, 10 figuras y 22 tablas numeradas. Lo genera `src/reporte/reporte.py` desde `data/` y las tablas de `reports/`, así que sus cifras coinciden con las del código. Para el PDF: abrirlo en el navegador e imprimir a PDF.
 
 ## Plan de trabajo
 
@@ -75,6 +76,8 @@ src/
                            (-> reports/f_*.csv, reports/f_tendencias.html)
   d_negocio/               parte 5: acciones.py -> informe.py (necesita data/ y, para la evidencia, reports/f_*.csv; ~5 s)
                            (-> reports/d_*.csv, reports/d_negocio.html)
+  reporte/                 reporte escrito: reporte.py (después de las partes 3 a 5; ~10 s)
+                           (-> reports/reporte_final.html)
 data/
   DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
   iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal

@@ -213,6 +213,20 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13 (Miranda): el reporte escrito, completo
+
+**Hecho:** `src/reporte/reporte.py` → `reports/reporte_final.html` (unos 10 s). Lee `data/` y las tablas de las partes 3 a 5 (`reports/e_*`, `f_*`, `d_*`) y escribe cada cifra desde ahí; no entrena nada.
+- **15 secciones** de los lineamientos (portada a anexos), **10 figuras** (SVG con matplotlib, paleta de referencia de la skill de visualización) y **22 tablas**, numeradas, con título y nota de fuente.
+- **Titular en dólares**; los litros en el Anexo A.
+- Enfoque de la clase: formulación como regresión supervisada, baseline, validación de origen móvil, regla de selección fijada antes, prevención de fuga, comparación con los 14 modelos del temario, predicción conformal y su cobertura, sesgo-varianza.
+- Revisado en capturas del navegador (Edge sin ventana): etiquetas, tablas y saltos.
+- Anexo D: el MAPE promedio de las variantes de pandemia es el promedio de los MAPE por horizonte, igual que Ramsés (9.27 y 6.62).
+
+**Pendiente**
+- Nombres completos en la portada (constante `INTEGRANTES`; hoy van los nombres de pila).
+- Que el equipo lo revise; para el PDF, imprimir desde el navegador.
+- Decidir si se declara el uso de IA.
+
 ### 2026-12-13 (Miranda): el titular va en dólares
 
 **Decisión de Miranda:** la variable del titular del reporte y de la presentación es **dólares**. Los litros van como comparación y en el anexo. Coincide con la variable principal de las partes 3 y 5, así que no cambia ningún código ni número. Anotado en `TAREAS.md` ("Decisiones tomadas"; se tacha en "Pendiente de decidir").

@@ -166,12 +166,13 @@ Lo de Miranda (el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morg
 - [ ] Presentación de 10–12 láminas que siga el contenido sugerido en el PDF (4.3.1).
 
 ## Persona 4: reporte escrito e integración
-- [ ] **Desde ya:** secciones 1 a 7 del reporte (portada, resumen, introducción, objetivos, datos, EDA y preparación). El material sale del `README.md`, de `data/DICCIONARIO.md` y de `reports/`. Para el EDA (sección 6), la fuente es `reports/eda_exploracion.html` y el resumen de dos páginas de Diego.
-- [ ] Referencias bibliográficas: la fuente de datos, Hyndman (*Forecasting: Principles and Practice*), ISLR y la documentación de statsmodels y scikit-learn.
-- [ ] Secciones 8 a 15 cuando lleguen B, C y las partes 3 a 5 (de la 3 ya está lo de Ramsés: `src/e_proyecciones/README.md` y `reports/e_proyecciones.html`).
-- [ ] Tablas y figuras numeradas, y que el reporte sea autocontenido.
+> **Borrador completo (Miranda, 13 de diciembre):** `reports/reporte_final.html`, generado por `src/reporte/reporte.py` con las 15 secciones, en dólares. Falta que el equipo lo revise y poner los nombres completos en la portada (`INTEGRANTES` en el script).
+- [x] **Desde ya:** secciones 1 a 7 del reporte (portada, resumen, introducción, objetivos, datos, EDA y preparación). El material sale del `README.md`, de `data/DICCIONARIO.md` y de `reports/`. Para el EDA (sección 6), la fuente es `reports/eda_exploracion.html` y el resumen de dos páginas de Diego.
+- [x] Referencias bibliográficas: la fuente de datos, Hyndman (*Forecasting: Principles and Practice*), ISLR y la documentación de statsmodels y scikit-learn.
+- [x] Secciones 8 a 15 cuando lleguen B, C y las partes 3 a 5 (de la 3 ya está lo de Ramsés: `src/e_proyecciones/README.md` y `reports/e_proyecciones.html`).
+- [x] Tablas y figuras numeradas, y que el reporte sea autocontenido.
 - [ ] README final con instrucciones de ejecución para Windows y Mac. Revisar que el repo corra de cero.
-- [ ] Revisar que cada número del reporte coincida con lo que produce el código.
+- [x] Revisar que cada número del reporte coincida con lo que produce el código: el script lee cada cifra de `data/` y `reports/`.
 
 ## Para todas y todos
 - Trabaja en **tu rama** (`rama_<tu-nombre>`), nunca en `main`. Tus cambios entran a `main` con un pull request.
