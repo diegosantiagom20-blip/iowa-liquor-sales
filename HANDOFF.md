@@ -85,6 +85,8 @@ Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las ruta
 El pronóstico mensual de 2027 (B) y las tiendas en riesgo (C) se hicieron y se quitaron el 12 de diciembre. La parte 3 ya da el total anual de 2027 de Bacardi, y el plan nuevo no usa el modelo por tienda. El código, sus contratos y sus reportes están en el historial de git (último commit que los tiene: `0bef2cb`).
 
 ### Bloque D: caso de negocio → `src/d_negocio/`
+> **Reemplazado por la parte 5 (hecha, Carlos, 13 de diciembre).** Ver la bitácora (§8). La lista de abajo es la del plan anterior.
+
 - [ ] **D1. Escenario base:** sale de las proyecciones de la parte 3 (`data/proyecciones_2029_ron.parquet`).
 - [ ] **D2. Palancas,** cada una dimensionada con un comparable del propio dataset:
   - **Ejecución:** recuperar una fracción de la caída por tienda (el modelo de tiendas en riesgo ya no está en el repo).
@@ -210,6 +212,65 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 ## 8. Bitácora de avance (se actualiza en cada sesión)
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-13 (Carlos): parte 5, oportunidad y acciones para Bacardi
+
+**Hecho:** `src/d_negocio/` con `acciones.py` (cálculo, unos 2 s) e `informe.py`. Salidas: `reports/d_negocio.html` y `reports/d_acciones.csv`, `d_sensibilidad.csv`, `d_contexto.csv`, `d_supuestos.csv`. Lee `data/iowa_mensual_marca.parquet`, `data/proyecciones_2029_ron.parquet` y, para la evidencia del informe, `reports/f_*.csv` de la parte 4.
+
+**Método**
+- **Meta** de cada acción: una participación de Bacardi en el segmento que ya se vio en el dato.
+  - Especiado: la marca que entró a la línea con más éxito (menos de 0.5% en 2019, la mayor en 2025, sin Bacardi ni Members Mark / Kirkland). Sale Calypso.
+  - Saborizado: la participación de Bacardi en 2019.
+  - Conveniencia y 1.75 L: la participación de Bacardi en el resto de los canales o formatos.
+- **Valor de la meta en 2029** = (meta − participación de 2025) × tamaño del segmento en 2029 (parte 3, central). La conveniencia no está proyectada: ron proyectado × la parte del canal en 2025 (supuesto).
+- **Economía:** valor esperado = valor × efectividad (supuesto, 50%). Lo que le llega a Bacardi = venta del estado / 1.5 (Iowa Code § 123.24: recargo de hasta 50% en promedio). Gasto máximo anual = eso × margen (supuesto, 50%). No hay costo inventado.
+- **Sensibilidad:** un factor a la vez: efectividad, margen y brecha ±50%; el segmento a li_80, ls_80 y al escenario reciente.
+
+**Resultados**
+- Bacardi: $4.98 M (2025) → $4.65 M en 2029 (−6.7%; en litros −11.7%).
+- Valor esperado en 2029, en dólares: saborizado $150 mil (meta 21.6% vs 17.0% en litros), 1.75 L $112 mil, conveniencia $100 mil, especiado $91 mil. Gasto máximo: de $30 mil a $50 mil al año.
+- El orden en dólares no cambia en ningún caso de la sensibilidad. En litros, el especiado sube al segundo lugar porque Calypso es barata.
+- Recomendación: recuperar el saborizado (en 750 ml y 1.75 L), cerrar la brecha en 1.75 L, conveniencia como participación y no apostar al especiado.
+
+**Para el reporte:** las acciones se traslapan (no se suman); las metas son comparables, no pruebas de que funcionen. Se usa 2029 y no 2030 porque las proyecciones llegan a 2029.
+
+**Pruebas:** `tests/test_d_negocio.py`, 11 pruebas (participaciones entre 0 y 1 y que suman 1, brecha y valor de la meta, tamaños iguales a la parte 3, conveniencia, comparable sin Bacardi ni marcas propias, economía, sensibilidad en la dirección esperada). En el repo pasan las 77.
+
+**Pendiente:** reporte escrito (15 secciones) y presentación.
+
+### 2026-12-13 (Carlos): parte 4, qué movió las tendencias
+
+**Hecho:** `src/f_tendencias/` con `tendencias.py` (cálculo, unos 10 s) e `informe.py`. Salidas: `reports/f_tendencias.html` y `reports/f_*.csv`. Solo lee `data/`.
+
+**Método**
+- **Año de quiebre:** regresión lineal por tramos, continua, sobre el log de la serie anual de 2012 a 2025.
+  - Admite 0, 1 o 2 quiebres, con al menos 3 años por tramo, y se elige por BIC.
+  - Cada quiebre cuenta como 3 parámetros. Con 2, la simulación de `calibrar()` da quiebres falsos en 28% de las rectas con ruido de 2–3%; con 3, en 10%. Acierta los dos quiebres, a ±1 año, en 96–100% de los casos. Ver `reports/f_calibracion.csv`.
+- **Por dónde llegó el crecimiento:** factores que se multiplican, cuyos logaritmos suman exacto.
+  - Venta = litros × precio.
+  - Precio = precio dentro de la marca o formato × mezcla.
+  - Litros = tiendas que compran ron × cobertura × litros por tienda.
+  - Además, el cambio en litros se parte entre tiendas continuas, nuevas y las que salen, y se reparte por formato, canal y marca.
+- **Fuentes externas:** 11 hechos citados, cada uno cruzado con el dato (Tabla 4.8). Consultadas el 13 de diciembre.
+
+**Resultados**
+- **Malibu:** cambia de tendencia en 2014.
+  - De 2014 a 2021 crece 8.2% al año en litros; desde 2021 cae 5.4% al año.
+  - En las 912 tiendas que compraban ron en 2014 y en 2021 creció 69.9%, contra Bacardi −13.4%, Captain Morgan −2.4% y el ron −0.4%. Le ganó litros a otras marcas en las mismas tiendas.
+  - El crecimiento vino del 750 ml (44%) y del 1.75 L (42%), con el precio real a la baja (−7%).
+- **Tiendas nuevas:** son unas 4 veces más chicas (598 L de ron contra 2,423 L en 2021). Por eso la venta por tienda baja en todas las marcas.
+- **Bacardi:** de 2012 a 2025, en las tiendas que siguen, cae 41.8%; Malibu sube 11.2%.
+  - Alerta: su cobertura bajó de 95% a 85% de las tiendas de ron entre 2021 y 2025.
+- **Tequila:** crece 4.6% al año hasta 2019, acelera a 18.9% en 2019–2021 y baja a 2.2% después.
+  - De 2012 a 2025: dólares +226%, litros +94% y precio por litro +69% (la mezcla +41%, el precio dentro de cada marca +20%; el precio real +20%).
+  - De 2021 a 2025 crecen Don Julio y Teremana y caen Juárez y Patrón. Patrón es de Bacardi: en el dato aparece con su proveedor desde 2020.
+- **Bacardí Spiced:** se relanzó en 2020, pero su especiado en Iowa bajó de 6.7 mil L (2020) a 3.3 mil L (2025).
+
+**Para el reporte:** son cuentas contables, no causales. Los quiebres de 2021 coinciden con la pandemia. El tequila no tiene la cuenta por tiendas porque la tabla por tienda solo trae ron.
+
+**Pruebas:** `tests/test_f_tendencias.py`, 15 pruebas (quiebre conocido, recta sin quiebre, calibración, identidades de las descomposiciones y cuadre entre la tabla por tienda y la tabla por marca). En el repo pasan las 66 (después de que `main` quitó los bloques B y C).
+
+**Pendiente:** parte 5, que usa la sección 6 del informe como insumo.
 
 ### 2026-12-12 (noche, Diego): limpieza del repo, fuera lo del plan anterior
 

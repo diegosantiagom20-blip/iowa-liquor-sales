@@ -67,7 +67,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 - ~~**Orden:** el efecto de la pandemia va antes de las proyecciones.~~ La parte 2 se quitó: el efecto de la pandemia entra en los modelos de la parte 3 (ver abajo).
 
 ## Pendiente de decidir
-- Confirmar el replanteamiento y repartir las partes 4 y 5. (La parte 3 ya está repartida: Ramsés y Miranda.)
+- Confirmar el replanteamiento. Las partes 4 y 5 las hizo Carlos; faltan el reporte escrito y la presentación. (La parte 3 ya está repartida: Ramsés y Miranda.)
 - La variable del titular: dólares, litros o ambos. Propuesta del replanteamiento: litros. Lo que hizo Ramsés de la parte 3 usa dólares.
 - ~~Si se usa toda la serie con una variable de pandemia o se corta en 2022.~~ Propuesta de B: toda la serie con la indicadora de pandemia. Cortar en 2022 no es viable: el primer corte de validación tendría solo 12 meses de entrenamiento y los modelos estacionales necesitan varios años. **Falta que el equipo lo confirme.** Lo que hizo Ramsés de la parte 3 ya lo hace así: toda la serie con la indicadora de marzo de 2020 a diciembre de 2021, y probó 4 variantes de la indicadora (`src/e_proyecciones/variantes_pandemia.py`).
 - Si hay que declarar el uso de IA. El PDF no lo pide; hay que preguntarle al profesor.
@@ -78,6 +78,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 |---|---|---|
 | **1. Miranda** | Preparar el repo. El **B. Pronóstico 2027** se hizo y se quitó del repo. En la **parte 3**, el resto de las series: el ron, sus líneas, sus formatos y las marcas (hecho, en dólares y litros) | `src/e_proyecciones_ron/`, `data/proyecciones_2029_ron.parquet` |
 | **2. Diego** | **Parte 1. EDA** (hecha). El bloque **C. Tiendas en riesgo** se hizo y se quitó del repo | `src/06_eda_exploracion.py`, `reports/eda_exploracion.html` |
+| **Carlos** | **Parte 4. Qué movió las tendencias** y **Parte 5. Oportunidad y acciones** (hechas). Sigue con lo que falta (por confirmar con el equipo) | `src/f_tendencias/`, `reports/f_tendencias.html`, `src/d_negocio/`, `reports/d_negocio.html` |
 | **Ramsés** | **Parte 3. Proyecciones**, su parte (hecha): mercado, tequila, whisky y vodka a 2029, en dólares, con el efecto de la pandemia dentro de los modelos | `src/e_proyecciones/`, `data/proyecciones_2029.parquet`, `reports/e_proyecciones.html` |
 | **3.** _(nombre)_ | **D. Caso de negocio** y la **presentación** | `src/d_negocio/`, las láminas |
 | **4.** _(nombre)_ | El **reporte escrito** y la **integración final** (README, revisar que todo corra) | `docs/reporte.pdf` |
@@ -142,13 +143,15 @@ Lo de Miranda (el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morg
 - [x] Contrato de Ramsés: `data/proyecciones_2029_ron.parquet` con `variable` (`venta_usd`, la principal, y `litros`) y `valor`. Ron 2029 contra 2025, central: −2.6% en dólares y −7.1% en litros. Bacardi: −6.7% y −11.7%.
 - **Decisión de Miranda (12 de diciembre): cada parte usa el modelo que mejor predice sus series, según la regla común; no tiene que ser el mismo modelo.** Por eso el ron y la parte de Ramsés tienen centrales distintas.
 
-**Parte 4. Qué movió las tendencias**
-- [ ] Malibu y tequila: en qué año cambia la tendencia y por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio).
-- [ ] Buscar fuera los lanzamientos y campañas, y citarlos como fuente externa.
+**Parte 4. Qué movió las tendencias** — **hecha (Carlos, 13 de diciembre)**: `src/f_tendencias/` → `reports/f_tendencias.html` y `reports/f_*.csv`.
+- [x] Malibu y tequila: en qué año cambia la tendencia y por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio). Año de quiebre con regresión lineal por tramos sobre el log de la serie anual (0 a 2 quiebres, elegidos por BIC; cada quiebre cuenta como 3 parámetros, calibrado con simulación). Bacardi, Captain Morgan y el ron van de comparación.
+- [x] Buscar fuera los lanzamientos y campañas, y citarlos como fuente externa (Tabla 4.8 del informe, cada hecho cruzado con lo que se ve en Iowa).
+- Resultado principal: Malibu crece 8.2% al año en litros de 2014 a 2021 y lo hace **en las mismas tiendas** (+70% en las 912 tiendas que compraban ron en 2014 y 2021, contra −13% de Bacardi y −0.4% del ron). El tequila acelera en 2019–2021 y sube de precio por mezcla de marcas caras. Las lecciones para la parte 5 están en la sección 6 del informe.
 
-**Parte 5. Oportunidad y acciones para Bacardi** (toma el lugar del bloque D)
-- [ ] Dimensionar cada acción con un comparable del dato: especiado, saborizado, conveniencia y 1.75 L.
-- [ ] Valor de cada acción en litros y dólares de 2030, con el costo y la efectividad marcados como supuesto, y sensibilidad.
+**Parte 5. Oportunidad y acciones para Bacardi** (toma el lugar del bloque D) — **hecha (Carlos, 13 de diciembre)**: `src/d_negocio/` → `reports/d_negocio.html` y `reports/d_*.csv`.
+- [x] Dimensionar cada acción con un comparable del dato: especiado (Calypso, la marca que entró a la línea con más éxito desde 2019), saborizado (la participación de Bacardi en 2019), conveniencia y 1.75 L (la participación de Bacardi en el resto del ron).
+- [x] Valor de cada acción en litros y dólares de **2029** (no 2030: las proyecciones llegan a 2029), con la efectividad y el margen marcados como supuesto, el recargo del estado de Iowa Code § 123.24 y sensibilidad. No se inventa un costo: se da el **gasto máximo anual** que la acción puede costar y aun así pagarse.
+- Resultado principal: con 50% de efectividad (supuesto), cada acción vale de $91 mil a $150 mil de venta en 2029 (1.9% a 3.2% de Bacardi), contra una caída proyectada de $333 mil. Orden en dólares: saborizado, 1.75 L, conveniencia, especiado; no cambia en ningún caso de la sensibilidad. Las acciones se traslapan y no se suman.
 
 ## Bloque C: tiendas en riesgo (quitado del repo)
 - [x] Se hizo (modelo de clasificación de tiendas en riesgo) y se quitó del repo el 12 de diciembre, porque el plan nuevo ya no lo usa. Está en el historial de git.
