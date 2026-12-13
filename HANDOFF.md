@@ -306,7 +306,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 - La Parte 2 decide el escenario central.
 - Avisar a Diego de lo de los minis en el EDA.
 - `test_sin_fuga_temporal` del bloque B sigue sin poder fallar (ver la revisión del 12 de diciembre); falta corregirla.
-- Push de `rama_miranda` y PR a `main`: pendientes de que Miranda los autorice.
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `2d6fef6`). Falta el PR a `main`.
 
 ### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)
 
