@@ -279,6 +279,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 - **2030 contra 2025 (larga / reciente):** mercado +1.6% / −4.2%; tequila +11.0% / +5.9%; whisky +1.6% / −6.0%; vodka +4.3% / −0.4%. Intervalo conformal al 80% de 2030: ±33%.
 - **Dólares** (segunda vista, CSV con sufijo `_venta_usd`): ahí los modelos sí le ganan al baseline en todos los horizontes; el elegido es `ridge_var`.
 - **Pruebas:** `tests/test_e_proyecciones.py` (6 pruebas, entre ellas la de que no hay fuga temporal en los 5 modelos). Con B y C pasan las 24.
+- **Indicadora de pandemia:** se probaron 4 variantes (sin indicadora, años completos 2020–2021, 2020 y 2021 por separado, resaca en 2022) con `variantes_pandemia.py`. La actual (mar 2020 – dic 2021) es la mejor o empata; quitarla empeora a los modelos lineales.
 - **Pendiente:** la parte 2 debe decir cuál escenario es el central. Las demás series de la parte 3 (ron, líneas, formatos y marcas) se pueden agregar en `SERIES`, pero ojo: la idea del VAR junta las series de la tabla.
 
 ### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)

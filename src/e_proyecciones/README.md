@@ -10,6 +10,7 @@ Desde la raíz del repo, en este orden (unos 20 s en total):
 python3 src/e_proyecciones/validacion.py      # validación a 1–5 años  -> reports/e_validacion_*.csv
 python3 src/e_proyecciones/proyeccion.py      # proyección 2026–2030   -> data/proyecciones_2030.parquet
 python3 src/e_proyecciones/graficas.py        # reporte                -> reports/e_proyecciones.html
+python3 src/e_proyecciones/variantes_pandemia.py  # opcional: variantes de la indicadora de pandemia (~45 s)
 python3 -m pytest tests/test_e_proyecciones.py
 ```
 
@@ -77,6 +78,24 @@ Es temporal y al mismo horizonte que se proyecta. Con un **origen móvil anual**
 - **La ventaja viene de antes de la pandemia.** Con cortes de 2017 a 2019 el ensamble le gana al baseline en 85% a 100% de los casos; con cortes de 2020 a 2022, en 25% a 38%; con cortes de 2023 y 2024, en ninguno. Desde 2020 todos los modelos **sobreestiman**: el ensamble, entre +0.7% y +6.9% en promedio según el corte, y el baseline, entre −2.8% y +4.5%. El mercado dejó de crecer en litros desde 2022, y cualquier tendencia aprendida antes proyecta de más.
 - En la tendencia reciente (2 cortes) el baseline es el mejor a 1 y 2 años (MAPE de 3.0% y 5.8%, contra 4.1% y 8.4% del ensamble). Hasta 2023 la caída no se veía todavía, y se aceleró en 2024–2025.
 - **En dólares la historia cambia:** todos los modelos de ML le ganan al baseline en todos los horizontes de la tendencia larga (a 5 años, MAPE de 15.5% del `ridge_var` contra 25.6% del baseline), porque el precio por litro sigue subiendo. Ahí el elegido es `ridge_var`.
+
+### Variantes de la indicadora de pandemia
+
+`variantes_pandemia.py` repite la validación de la tendencia larga cambiando solo cómo entra la pandemia (`reports/e_variantes_pandemia.csv`, ~45 s). MAPE promedio a 1, 3 y 5 años:
+
+| Variante | Ensamble | Ridge VAR | Ridge tendencia | GBM VAR |
+|---|---|---|---|---|
+| **Actual: una indicadora de marzo de 2020 a diciembre de 2021** | **8.00** | **10.12** | **11.15** | 11.00 |
+| Sin indicadora | 8.29 | 11.13 | 11.62 | 10.89 |
+| Años completos (enero de 2020 a diciembre de 2021) | 8.12 | 10.62 | 11.23 | 11.02 |
+| 2020 y 2021 por separado | 8.17 | 10.76 | 11.32 | 10.78 |
+| Actual + "resaca" en 2022 | 8.11 | 10.39 | 11.49 | 11.00 |
+
+- La indicadora ayuda: quitarla empeora a los tres modelos lineales.
+- La versión actual es la mejor en los tres modelos lineales y en el ensamble; en el GBM las diferencias son chicas y no cambian el orden de los modelos.
+- Partir la pandemia en dos o agregar 2022 suma variables que se estiman con muy pocos meses y no mejora.
+- Con cortes de 2017 a 2019 el entrenamiento no ve la pandemia y la indicadora no cambia nada. Por eso varias columnas a 5 años son idénticas (esos errores salen de cortes en 2017–2020).
+- Se queda la versión actual.
 
 ## Intervalos conformales (80%)
 
