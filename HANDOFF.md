@@ -36,7 +36,7 @@ Limitaciones que van en el reporte:
 - **Formatos:** los minis son el 21% de las botellas del mercado y solo el 4.7% de las de Bacardi.
 - **Canal:** en tiendas de conveniencia (que crecieron 162% en litros), Bacardi bajó de 17% a 11% del ron.
 
-**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. Faltan D (caso de negocio) y la integración del reporte final.
+**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. Del plan nuevo (`PLAN.md`), también están hechas la parte 1 (EDA) y la parte 3 (proyecciones a 2029). Lo de Ramsés ya está en `main` y lo de Miranda está en `rama_miranda`. Faltan la parte 4, la parte 5 (que toma el lugar del bloque D) y la integración del reporte final.
 
 ---
 
@@ -44,7 +44,7 @@ Limitaciones que van en el reporte:
 
 1. **Clonar** el repo o el bundle en una carpeta **fuera de iCloud/OneDrive**. Las carpetas sincronizadas mandan archivos a la nube y los scripts se cuelgan al escribir.
 2. **Instalar dependencias:** `pip install -r requirements.txt`. Ya incluye `statsmodels`, `scikit-learn` y `pytest` para modelar.
-   - LightGBM sí se puede usar; ya está en `requirements.txt`. (Antes este punto decía que no se usara en Mac: fue un error, corregido el 13 de diciembre).
+   - LightGBM sí se puede usar; ya está en `requirements.txt`. (Antes este punto decía que no se usara en Mac: fue un error, corregido el 12 de diciembre).
 3. **Dato completo**, solo si vas a tocar el bloque A o regenerar los reportes: correr `python3 src/00_descargar.py` (unos 30 min y 9 GB) y luego `python3 src/01_convertir_parquet.py`. **B, C y D no lo necesitan:** usan las tablas de `data/`.
 4. **Abrir Claude Code en la carpeta con Opus 5.5:** en la app, seleccionar el modelo Opus 5.5; en terminal, `claude --model claude-opus-5-5`. `CLAUDE.md` carga `AGENTS.md` solo.
 5. **Crear los agentes de la sección 5** (dos archivos en `.claude/agents/`).
@@ -67,7 +67,7 @@ assert b.mes.nunique() == 178            # ene 2012 – oct 2026
 
 ## 3. Lo que falta (outline)
 
-> **Ojo:** este outline es del plan original. Los bloques B y C ya están hechos. El bloque D y lo que sigue se replantearon el 12 de diciembre: ver `PLAN.md` §3 (partes 2 a 5) y sus tareas en `TAREAS.md`. Las trampas de §4 siguen valiendo igual.
+> **Ojo:** este outline es del plan original. Los bloques B y C ya están hechos. El bloque D y lo que sigue se replantearon el 12 de diciembre: ver `PLAN.md` §3 (partes 3 a 5; la 2 quedó dentro de la 3) y sus tareas en `TAREAS.md`. Las trampas de §4 siguen valiendo igual.
 
 Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las rutas de salida son el **contrato entre bloques**: no las cambies sin avisar al equipo.
 
@@ -258,7 +258,7 @@ Pégalo tal cual en Claude Code (con Opus 5.5 seleccionado):
 
 - Una rama por persona: `rama_<nombre>` (por ejemplo, `rama_miranda`). Cada integrante hace commit con **su** cuenta.
 - Cada bloque entra a `main` por pull request revisado por otro integrante.
-- Los archivos de `data/` que producen B y C son el contrato. Si cambia una columna, se avisa antes del merge.
+- Los archivos de `data/` que producen B, C y la parte 3 son el contrato: `pronostico_2027`, `tiendas_riesgo`, `proyecciones_2029` y `proyecciones_2029_ron`. Si cambia una columna, se avisa antes del merge.
 
 ## 7. Pendiente de decidir en equipo
 
@@ -270,7 +270,31 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
-### 2026-12-13 (Miranda, 5): la central del ron pasa a los modelos de Ramsés
+### 2026-12-12 (noche, Miranda, 9): fechas corregidas, documentos al día y rama lista para el PR
+
+- **Fechas:** las entradas que decían 2026-12-13 se escribieron el sábado 12 en la noche. El 13 salió de la hora UTC: los commits de las 19:00 a las 22:30 de hora local ya eran el día 13 en UTC. Se corrigieron en esta bitácora, en `TAREAS.md`, en `METODO.md`, en `informe.py` y en `modelos.py`, y se regeneró `reports/e_ron_informe.html` (solo cambia esa fecha y los identificadores de las gráficas). La entrega sí es el domingo 13 y no se tocó.
+  - Las entradas de Miranda se renumeraron: "(noche, Miranda, 4)" a "(noche, Miranda, 8)".
+  - `src/e_proyecciones/README.md` todavía dice "13 de diciembre", pero es de Ramsés y no se tocó.
+- **`TAREAS.md`:** la parte 3 ya no está "a medias": está hecha, y lo de Miranda falta juntarlo a `main`. Se actualizó lo que lleva el PR de `rama_miranda`.
+- **`PLAN.md`:**
+  - la parte 2 aparece como quitada, porque quedó dentro de la 3;
+  - la parte 3 se reescribió con lo que se hizo: 2029, dólares, la regla de la central por parte, los cortes en octubre y los dos archivos de salida;
+  - se quitó la dependencia de la 3 en la 2.
+- **`README.md`:** lista los informes del ron.
+- **`AGENTS.md`:** dice "2029" en lugar de "2030".
+- **`HANDOFF.md`:** se actualizaron el estado (§1), la nota de §3 y los contratos (§6).
+- **Nombres, como los marcaron Diego y Ramsés:**
+  - `TAREAS.md`: "Persona 1 (Miranda)" y el bloque B "(hecho)" en el reparto;
+  - `PLAN.md`: "Parte 3 … (Ramsés y Miranda) — hecha".
+- **Sigue diciendo 2030:** la parte 5 de `PLAN.md` y de `TAREAS.md` ("valor de cada acción en 2030"), aunque las proyecciones llegan a 2029. Lo tiene que decidir el equipo.
+- **Pruebas: pasan 67 de 67.**
+
+**Pendiente**
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda. Falta abrir el PR a `main` desde GitHub, porque en esta máquina no está `gh`.
+- Avisar a Ramsés y a Diego (ver las entradas de abajo).
+- `test_sin_fuga_temporal` del bloque B sigue sin poder fallar.
+
+### 2026-12-12 (noche, Miranda, 8): la central del ron pasa a los modelos de Ramsés
 
 **Decisión de Miranda: se adoptan `ridge_var` como central en litros y `ensamble` como central en dólares**, porque son los que mejor predicen el ron según la regla.
 
@@ -303,7 +327,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
   - su `ridge_var` y su `ensamble` son la central del ron;
   - en el ron, en litros, `ridge_var` sí cumple su regla.
 
-### 2026-12-13 (Miranda, 4): los modelos de Ramsés, probados con el ron
+### 2026-12-12 (noche, Miranda, 7): los modelos de Ramsés, probados con el ron
 
 `src/e_proyecciones_ron/modelos_ramses.py` corre el `ingenuo`, el `ridge_var` y el `ensamble` de Ramsés con su propio código (`proyectar`, escenario larga). Usa las 12 series del ron sin minis como sistema, los mismos cortes y la misma regla. Salidas: `reports/e_ron_modelos_ramses*.csv`. Tarda unos 25 segundos. **No cambia la salida oficial.**
 
@@ -333,7 +357,7 @@ En dólares el `ensamble` cumple la regla por poco, igual que en la parte de Ram
 **Pendiente**
 - ~~Decidir si se adoptan como central~~: se adoptaron (entrada de arriba).
 
-### 2026-12-13 (Miranda, 3): el ron, en dólares y con el contrato de Ramsés
+### 2026-12-12 (noche, Miranda, 6): el ron, en dólares y con el contrato de Ramsés
 
 **Decisión de Miranda: el ron usa el contrato nuevo de Ramsés, con los dólares como variable principal.**
 - `data/proyecciones_2029_ron.parquet` tiene ahora las 8 columnas de `data/proyecciones_2029.parquet` en su orden: `serie, anio, variable, escenario, modelo, valor, li_80, ls_80`. Les siguen `grupo, li_95, ls_95`. Son 312 filas: 2 variables × 13 series × 3 escenarios × 4 años. `venta_usd` va primero.
@@ -360,7 +384,7 @@ En dólares el `ensamble` cumple la regla por poco, igual que en la parte de Ram
 - ~~Igualar la central en dólares al `ensamble` de Ramsés~~. **Decisión de Miranda: no tienen que usar el mismo modelo, sino el que mejor predice cada serie** (lo que ya hace la regla). Opcional: probar el `ensamble` y el `ridge_var` de Ramsés con las series del ron, porque hoy no están entre los candidatos.
 - Avisar a Ramsés y a Diego (ver las entradas anteriores).
 
-### 2026-12-13 (Miranda, 2): se junta `main` con el PR #4 de Ramsés
+### 2026-12-12 (noche, Miranda, 5): se junta `main` con el PR #4 de Ramsés
 
 Se juntó `origin/main` (`e02c34c`) en `rama_miranda`. Solo hubo conflicto en `HANDOFF.md` y `TAREAS.md`; se conservaron los dos lados. El código no choca (`src/e_proyecciones/` contra `src/e_proyecciones_ron/`).
 
@@ -376,7 +400,7 @@ Después de la revisión del ron (hasta `ec27787`), Ramsés cambió su parte:
 - ~~Push de `rama_miranda`~~ hecho con autorización de Miranda. Falta el PR a `main`.
 - Los pendientes de la entrada anterior siguen abiertos.
 
-### 2026-12-13 (Miranda): Parte 3 del ron homologada con la de Ramsés
+### 2026-12-12 (noche, Miranda, 4): Parte 3 del ron homologada con la de Ramsés
 
 Se revisó `origin/rama_ramses` (hasta `ec27787`) y se igualó la parte del ron a la suya.
 - **Horizonte 2026–2029** (antes 2030) y **validación igual a la suya:** cortes en octubre de 2017 a 2024, horizontes 0 a 3.
@@ -491,7 +515,7 @@ Cambios tras revisar `rama_ramses` (mercado, tequila, whisky y vodka):
 - `test_sin_fuga_temporal` del bloque B sigue sin poder fallar (ver la revisión del 12 de diciembre); falta corregirla.
 - ~~Push de `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `2d6fef6`). Falta el PR a `main`.
 
-### 2026-12-13: parte 3, proyecciones a 2029 del mercado, tequila, whisky y vodka (Ramsés)
+### 2026-12-12 (noche): parte 3, proyecciones a 2029 del mercado, tequila, whisky y vodka (Ramsés)
 
 - **Alcance acordado:** esta es solo una parte de la parte 3: esas 4 series. El ron, sus líneas, sus formatos y las marcas los va a hacer Miranda (pendiente). Se usan modelos de ML con variables temporales (no ARIMA, ETS ni GARCH). **El horizonte es de 3 años** (cierre de 2026 y 2027–2029), no 2030: a 5 años solo había 4 cortes para validar. Código en `src/e_proyecciones/`; metodología y números en su `README.md`.
 - **Variable principal: dólares corrientes (`venta_usd`)**, porque el caso de negocio se mide en dinero. Los litros se corren igual y van como anexo. Ojo: los dólares mezclan volumen y precio (de 2019 a 2025 el mercado subió +21.6% en dólares y bajó −0.5% en litros; descontando el CPI, −3.4%).
@@ -502,7 +526,7 @@ Cambios tras revisar `rama_ramses` (mercado, tequila, whisky y vodka):
 - **Escenarios sin intervalo** (Ridge sobre crecimientos, que en la práctica es "crecer al ritmo promedio"). En dólares, ritmo 2012–2026 / ritmo desde 2022, 2029 contra 2025: mercado +11.4% / +1.7%; tequila +26.6% / +16.8%; whisky +16.8% / +4.8%; vodka +10.1% / +0.7%.
 - **El VAR no encontró relaciones entre series:** Ridge dejó los rezagos casi en cero. No venderlo como tal en el reporte.
 - **Indicadora de pandemia** (`variantes_pandemia.py`): en litros la actual (mar 2020 – dic 2021) es la mejor o empata; en dólares al `ensamble` le va algo mejor sin indicadora. No se cambió (sería ajustar a la validación); queda como sensibilidad.
-- **Contrato** `data/proyecciones_2029.parquet`: `serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`. Los límites solo vienen en la central. **Cambió el 13 de diciembre:** antes la columna era `litros` y no había `variable`; ahora hay que filtrar `variable == "venta_usd"` para la vista principal. Los CSV de `reports/` llevan sufijo `_venta_usd` o `_litros`.
+- **Contrato** `data/proyecciones_2029.parquet`: `serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`. Los límites solo vienen en la central. **Cambió el 12 de diciembre en la noche:** antes la columna era `litros` y no había `variable`; ahora hay que filtrar `variable == "venta_usd"` para la vista principal. Los CSV de `reports/` llevan sufijo `_venta_usd` o `_litros`.
 - **Pruebas:** `tests/test_e_proyecciones.py` (17 casos: la serie y la ausencia de fuga temporal en los 5 modelos, para cada variable, más el ensamble, el baseline y el contrato). Con B y C pasan las 32.
 - **La parte 2 (efecto de la pandemia) se quitó de `TAREAS.md`:** quedó dentro de esta parte (indicadora de pandemia, sus variantes y los dos escenarios).
 

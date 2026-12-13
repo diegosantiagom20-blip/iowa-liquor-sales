@@ -4,7 +4,7 @@ Los modelos 1 a 6 usan solo variables temporales: cada mes se predice con su cal
 rezagos. Los modelos 7 y 8 son los de la parte de Ramsés (src/e_proyecciones), que modelan el
 crecimiento interanual con el rezago estacional de las series; se agregaron como candidatos
 porque el criterio de la central es el modelo que mejor predice cada serie (decisión de
-Miranda, 13 de diciembre), y la regla los eligió: ridge_var en litros y ensamble en dólares.
+Miranda, 12 de diciembre), y la regla los eligió: ridge_var en litros y ensamble en dólares.
 
 Todos los modelos reciben el panel mensual de entrenamiento (índice = mes, columnas = series,
 en una sola variable: litros o dólares) y la lista de meses a proyectar, y devuelven una

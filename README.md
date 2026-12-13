@@ -38,11 +38,12 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 - `reports/b_pronostico.html`: el pronóstico de 2027 y su validación (bloque B).
 - `reports/c_riesgo.html`: las tiendas en riesgo, la validación de los modelos y qué explica el riesgo (bloque C).
 - `reports/e_proyecciones.html`: proyecciones a 2029 de la venta en dólares del mercado, tequila, whisky y vodka (litros en un anexo), con su validación a 0–3 años y la comparación de los modelos del temario (parte 3).
+- `reports/e_ron_proyecciones.html` y `reports/e_ron_informe.html`: proyecciones a 2029 del ron, sus líneas, sus formatos y Bacardi, Captain Morgan y Malibu, en dólares y en litros. El informe trae la validación, los modelos probados, las pruebas y la investigación externa (parte 3).
 
 ## Plan de trabajo
 
 - **[`TAREAS.md`](TAREAS.md): la fuente de verdad del equipo.** Reparto, calendario, requisitos del profesor, alcance, decisiones y pendientes.
-- `PLAN.md`: el plan vigente. Se replanteó el 12 de diciembre, después del EDA: efecto de la pandemia, proyecciones a 2030, qué movió las tendencias, y oportunidad y acciones para Bacardi. Falta que el equipo lo confirme.
+- `PLAN.md`: el plan vigente. Se replanteó el 12 de diciembre, después del EDA: proyecciones a 2029 (ya hechas, con el efecto de la pandemia dentro), qué movió las tendencias, y oportunidad y acciones para Bacardi. Falta que el equipo lo confirme.
 
 ### Para agentes de código: `HANDOFF.md`
 
