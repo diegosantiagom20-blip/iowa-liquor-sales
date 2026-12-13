@@ -5,6 +5,8 @@
 
 > **Replanteamiento del 12 de diciembre.** Después de ver el EDA, Diego propone cambiar el rumbo: proyectar a 2030 las partes del mercado, ubicar qué movió las tendencias y de ahí sacar las acciones para Bacardi. El plan nuevo está en [`PLAN.md`](PLAN.md) y sus tareas en "Plan nuevo: partes 3 a 5", más abajo. **Falta que el equipo lo confirme y lo reparta.** La parte 3 está hecha: Ramsés hizo el mercado, el tequila, el whisky y el vodka (ya en `main`); Miranda hizo el ron, sus líneas, sus formatos y las marcas, en dólares y en litros, con el contrato de Ramsés (en `rama_miranda`, falta juntarlo a `main`). La parte 2 (efecto de la pandemia) se quitó porque quedó dentro de la parte 3.
 
+> **Limpieza del 12 de diciembre (Diego).** Se quitó del repo lo que era del plan anterior: el pronóstico mensual de 2027 (bloque B, `src/b_pronostico/`), las tiendas en riesgo (bloque C, `src/c_riesgo/`), los reportes del primer EDA (`historia_bacardi.html`, `vias_litros.html` y los scripts `02`, `03` y `04`) y tres tablas de `data/` que ningún script leía. Todo sigue en el historial de git: el último commit que lo tiene es `0bef2cb`.
+
 Marca `[x]` cuando termines una tarea. Si algo no queda claro, **pregunta al equipo antes de actuar**.
 
 ## Requisitos del profesor
@@ -58,7 +60,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 ## Propuestas del replanteamiento (Diego, 12 de diciembre; falta que el equipo las confirme)
 - **La pregunta:** hacia dónde va cada parte del mercado de aquí a 2030, qué movió las tendencias y en qué líneas le conviene estar a Bacardi.
-- **Horizonte:** proyecciones anuales a 2030. El pronóstico mensual de 2027 que ya está hecho se conserva como detalle.
+- **Horizonte:** proyecciones anuales a 2030. ~~El pronóstico mensual de 2027 que ya está hecho se conserva como detalle.~~ El pronóstico mensual de 2027 se quitó del repo (12 de diciembre).
 - ~~**Variable principal:** litros.~~ En la parte de Ramsés de la parte 3 se decidió usar **dólares** como variable principal y dejar los litros como vista alternativa (Ramsés, 12 de diciembre).
 - **Modelo de las proyecciones:** uno del temario del curso (regresión lineal o Ridge) igual para todas las series, contra el baseline de repetir el último año, con intervalos conformales.
 - **Validación:** temporal y al mismo horizonte que se proyecta (1, 3 y 5 años adelante).
@@ -74,8 +76,8 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 | Persona | Bloque | Entrega |
 |---|---|---|
-| **1. Miranda** | Preparar el repo y el **B. Pronóstico 2027** (hecho). En la **parte 3**, el resto de las series: el ron, sus líneas, sus formatos y las marcas (hecho, en dólares y litros) | `src/b_pronostico/`, `data/pronostico_2027.parquet`; `src/e_proyecciones_ron/`, `data/proyecciones_2029_ron.parquet` |
-| **2. Diego** | **Parte 1. EDA** (hecha). El bloque **C. Tiendas en riesgo** también está hecho y entregado en su rama | `src/06_eda_exploracion.py`, `reports/eda_exploracion.html`; `src/c_riesgo/`, `data/tiendas_riesgo.parquet` |
+| **1. Miranda** | Preparar el repo. El **B. Pronóstico 2027** se hizo y se quitó del repo. En la **parte 3**, el resto de las series: el ron, sus líneas, sus formatos y las marcas (hecho, en dólares y litros) | `src/e_proyecciones_ron/`, `data/proyecciones_2029_ron.parquet` |
+| **2. Diego** | **Parte 1. EDA** (hecha). El bloque **C. Tiendas en riesgo** se hizo y se quitó del repo | `src/06_eda_exploracion.py`, `reports/eda_exploracion.html` |
 | **Ramsés** | **Parte 3. Proyecciones**, su parte (hecha): mercado, tequila, whisky y vodka a 2029, en dólares, con el efecto de la pandemia dentro de los modelos | `src/e_proyecciones/`, `data/proyecciones_2029.parquet`, `reports/e_proyecciones.html` |
 | **3.** _(nombre)_ | **D. Caso de negocio** y la **presentación** | `src/d_negocio/`, las láminas |
 | **4.** _(nombre)_ | El **reporte escrito** y la **integración final** (README, revisar que todo corra) | `docs/reporte.pdf` |
@@ -109,12 +111,8 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 | **Domingo 13, 11:59 PM** | **Entrega.** |
 
 ## Persona 1 (Miranda): preparar el repo y el pronóstico (B)
-- [ ] Juntar a `main` el PR de `rama_miranda` (bloque B con técnicas del curso, parte 3 del ron, `HANDOFF.md` y este archivo).
-- [x] B1. Serie mensual del ron Bacardi, en dólares y litros, con variables de calendario.
-- [x] B2. Modelos: el **baseline ingenuo estacional**, Holt-Winters y SARIMA.
-- [x] B3. Validación temporal con origen móvil (probar en 2023, 2024 y 2025): MAPE, RMSE y MASE.
-- [x] B4. Pronóstico de 2027 con intervalos → `data/pronostico_2027.parquet` (columnas de `HANDOFF.md` §3) y la cifra del titular.
-- [x] Mandar al reporte una tabla de métricas y una gráfica del pronóstico.
+- [x] Juntar a `main` el PR de `rama_miranda` (parte 3 del ron, `HANDOFF.md` y este archivo): entró con los PR #5 y #7.
+- [x] Bloque B (pronóstico mensual de 2027): se hizo y se quitó del repo el 12 de diciembre, porque la parte 3 ya da el total anual de 2027 de Bacardi y las dos cifras no coincidían. Está en el historial de git.
 
 ## Persona 2 (Diego): Parte 1, el EDA
 - [x] Reporte de exploración que sale solo de `data/`: `src/06_eda_exploracion.py` → `reports/eda_exploracion.html`.
@@ -151,14 +149,9 @@ Lo de Miranda (el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morg
 **Parte 5. Oportunidad y acciones para Bacardi** (toma el lugar del bloque D)
 - [ ] Dimensionar cada acción con un comparable del dato: especiado, saborizado, conveniencia y 1.75 L.
 - [ ] Valor de cada acción en litros y dólares de 2030, con el costo y la efectividad marcados como supuesto, y sensibilidad.
-- [ ] Usar las tiendas en riesgo para decir dónde ejecutar.
 
-## Bloque C: tiendas en riesgo (hecho)
-- [x] C1. Panel tienda-periodo (periodos de nov a oct) y un test de que no hay fuga de datos del futuro.
-- [x] C2. Modelos: la **logística como baseline** y Random Forest o Gradient Boosting, con `random_state=42`.
-- [x] C3. Validación temporal: AUC, PR-AUC y precisión en el top 100.
-- [x] C4. `data/tiendas_riesgo.parquet` (columnas de `HANDOFF.md` §3) y las variables que más explican el riesgo.
-- [x] Mandar al reporte una tabla de métricas y la importancia de las variables: `reports/c_riesgo.html` y los `reports/c_*.csv` (resumen en la bitácora de `HANDOFF.md` §8).
+## Bloque C: tiendas en riesgo (quitado del repo)
+- [x] Se hizo (modelo de clasificación de tiendas en riesgo) y se quitó del repo el 12 de diciembre, porque el plan nuevo ya no lo usa. Está en el historial de git.
 
 ## Persona 3: caso de negocio (D) y presentación
 > Con el replanteamiento, D1 a D4 se cambian por la **Parte 5** de arriba. La presentación sigue igual.

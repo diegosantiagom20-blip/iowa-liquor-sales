@@ -27,7 +27,7 @@ SERIES = {
     "whisky": ["Whisky"],
     "vodka": ["Vodka"],
 }
-INICIO_PANDEMIA, FIN_PANDEMIA = "2020-03-01", "2021-12-01"  # igual que el bloque B
+INICIO_PANDEMIA, FIN_PANDEMIA = "2020-03-01", "2021-12-01"
 ULTIMO_ANIO_COMPLETO = 2025
 # Variable principal: dólares (venta_usd). Litros queda como vista alternativa.
 VARIABLES = ["venta_usd", "litros"]
