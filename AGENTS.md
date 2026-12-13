@@ -5,7 +5,7 @@ Proyecto escolar de Aprendizaje Estadístico. **Empieza por `TAREAS.md`** (la fu
 ## Qué es
 Pronosticar la venta de 2027 del ron Bacardi en Iowa con datos públicos (Iowa Liquor Sales, 2012–2026) y convertir el pronóstico en un caso de negocio: venta = tiendas que la venden × venta por tienda × precio por litro; cada tienda es una "cuenta"; las palancas comerciales (portafolio, formatos, canal, ejecución) son las acciones a cuantificar.
 
-**Replanteamiento (12 de diciembre, falta que el equipo lo confirme):** el EDA mostró que la caída de Bacardi se explica casi toda por el ron y por la línea de ron blanco. El plan nuevo proyecta a 2030 el mercado, los licores principales, el ron y sus líneas, ubica qué movió las tendencias y de ahí saca las acciones para Bacardi. Ver `PLAN.md`.
+**Replanteamiento (12 de diciembre, falta que el equipo lo confirme):** el EDA mostró que la caída de Bacardi se explica casi toda por el ron y por la línea de ron blanco. El plan nuevo proyecta a 2029 el mercado, los licores principales, el ron y sus líneas (parte 3, ya hecha), ubica qué movió las tendencias y de ahí saca las acciones para Bacardi. Ver `PLAN.md`.
 
 ## Dónde está cada cosa
 - `src/00`–`05`: descarga → Parquet por año (sin duplicados) → reportes → dataset exportado. Se corren en orden.

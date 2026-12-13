@@ -36,7 +36,7 @@ Limitaciones que van en el reporte:
 - **Formatos:** los minis son el 21% de las botellas del mercado y solo el 4.7% de las de Bacardi.
 - **Canal:** en tiendas de conveniencia (que crecieron 162% en litros), Bacardi bajó de 17% a 11% del ron.
 
-**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. Faltan D (caso de negocio) y la integración del reporte final.
+**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. Del plan nuevo (`PLAN.md`), también están hechas la parte 1 (EDA) y la parte 3 (proyecciones a 2029). Lo de Ramsés ya está en `main` y lo de Miranda está en `rama_miranda`. Faltan la parte 4, la parte 5 (que toma el lugar del bloque D) y la integración del reporte final.
 
 ---
 
@@ -67,7 +67,7 @@ assert b.mes.nunique() == 178            # ene 2012 – oct 2026
 
 ## 3. Lo que falta (outline)
 
-> **Ojo:** este outline es del plan original. Los bloques B y C ya están hechos. El bloque D y lo que sigue se replantearon el 12 de diciembre: ver `PLAN.md` §3 (partes 2 a 5) y sus tareas en `TAREAS.md`. Las trampas de §4 siguen valiendo igual.
+> **Ojo:** este outline es del plan original. Los bloques B y C ya están hechos. El bloque D y lo que sigue se replantearon el 12 de diciembre: ver `PLAN.md` §3 (partes 3 a 5; la 2 quedó dentro de la 3) y sus tareas en `TAREAS.md`. Las trampas de §4 siguen valiendo igual.
 
 Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las rutas de salida son el **contrato entre bloques**: no las cambies sin avisar al equipo.
 
@@ -258,7 +258,7 @@ Pégalo tal cual en Claude Code (con Opus 5.5 seleccionado):
 
 - Una rama por persona: `rama_<nombre>` (por ejemplo, `rama_miranda`). Cada integrante hace commit con **su** cuenta.
 - Cada bloque entra a `main` por pull request revisado por otro integrante.
-- Los archivos de `data/` que producen B y C son el contrato. Si cambia una columna, se avisa antes del merge.
+- Los archivos de `data/` que producen B, C y la parte 3 son el contrato: `pronostico_2027`, `tiendas_riesgo`, `proyecciones_2029` y `proyecciones_2029_ron`. Si cambia una columna, se avisa antes del merge.
 
 ## 7. Pendiente de decidir en equipo
 
@@ -270,12 +270,23 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
-### 2026-12-12 (noche, Miranda, 9): fechas corregidas y rama lista para el PR
+### 2026-12-12 (noche, Miranda, 9): fechas corregidas, documentos al día y rama lista para el PR
 
 - **Fechas:** las entradas que decían 2026-12-13 se escribieron el sábado 12 en la noche. El 13 salió de la hora UTC: los commits de las 19:00 a las 22:30 de hora local ya eran el día 13 en UTC. Se corrigieron en esta bitácora, en `TAREAS.md`, en `METODO.md`, en `informe.py` y en `modelos.py`, y se regeneró `reports/e_ron_informe.html` (solo cambia esa fecha y los identificadores de las gráficas). La entrega sí es el domingo 13 y no se tocó.
   - Las entradas de Miranda se renumeraron: "(noche, Miranda, 4)" a "(noche, Miranda, 8)".
   - `src/e_proyecciones/README.md` todavía dice "13 de diciembre", pero es de Ramsés y no se tocó.
 - **`TAREAS.md`:** la parte 3 ya no está "a medias": está hecha, y lo de Miranda falta juntarlo a `main`. Se actualizó lo que lleva el PR de `rama_miranda`.
+- **`PLAN.md`:**
+  - la parte 2 aparece como quitada, porque quedó dentro de la 3;
+  - la parte 3 se reescribió con lo que se hizo: 2029, dólares, la regla de la central por parte, los cortes en octubre y los dos archivos de salida;
+  - se quitó la dependencia de la 3 en la 2.
+- **`README.md`:** lista los informes del ron.
+- **`AGENTS.md`:** dice "2029" en lugar de "2030".
+- **`HANDOFF.md`:** se actualizaron el estado (§1), la nota de §3 y los contratos (§6).
+- **Nombres, como los marcaron Diego y Ramsés:**
+  - `TAREAS.md`: "Persona 1 (Miranda)" y el bloque B "(hecho)" en el reparto;
+  - `PLAN.md`: "Parte 3 … (Ramsés y Miranda) — hecha".
+- **Sigue diciendo 2030:** la parte 5 de `PLAN.md` y de `TAREAS.md` ("valor de cada acción en 2030"), aunque las proyecciones llegan a 2029. Lo tiene que decidir el equipo.
 - **Pruebas: pasan 67 de 67.**
 
 **Pendiente**

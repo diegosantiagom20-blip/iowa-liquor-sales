@@ -74,7 +74,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 | Persona | Bloque | Entrega |
 |---|---|---|
-| **1. Miranda** | Preparar el repo y el **B. Pronóstico 2027**. En la **parte 3**, el resto de las series: el ron, sus líneas, sus formatos y las marcas (hecho, en dólares y litros) | `src/b_pronostico/`, `data/pronostico_2027.parquet`; `src/e_proyecciones_ron/`, `data/proyecciones_2029_ron.parquet` |
+| **1. Miranda** | Preparar el repo y el **B. Pronóstico 2027** (hecho). En la **parte 3**, el resto de las series: el ron, sus líneas, sus formatos y las marcas (hecho, en dólares y litros) | `src/b_pronostico/`, `data/pronostico_2027.parquet`; `src/e_proyecciones_ron/`, `data/proyecciones_2029_ron.parquet` |
 | **2. Diego** | **Parte 1. EDA** (hecha). El bloque **C. Tiendas en riesgo** también está hecho y entregado en su rama | `src/06_eda_exploracion.py`, `reports/eda_exploracion.html`; `src/c_riesgo/`, `data/tiendas_riesgo.parquet` |
 | **Ramsés** | **Parte 3. Proyecciones**, su parte (hecha): mercado, tequila, whisky y vodka a 2029, en dólares, con el efecto de la pandemia dentro de los modelos | `src/e_proyecciones/`, `data/proyecciones_2029.parquet`, `reports/e_proyecciones.html` |
 | **3.** _(nombre)_ | **D. Caso de negocio** y la **presentación** | `src/d_negocio/`, las láminas |
@@ -108,7 +108,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 | **Domingo 13, tarde** | Parte 5: oportunidad y acciones. El reporte cierra resultados y conclusiones. Se corre el repo de cero. |
 | **Domingo 13, 11:59 PM** | **Entrega.** |
 
-## Persona 1: preparar el repo y el pronóstico (B)
+## Persona 1 (Miranda): preparar el repo y el pronóstico (B)
 - [ ] Juntar a `main` el PR de `rama_miranda` (bloque B con técnicas del curso, parte 3 del ron, `HANDOFF.md` y este archivo).
 - [x] B1. Serie mensual del ron Bacardi, en dólares y litros, con variables de calendario.
 - [x] B2. Modelos: el **baseline ingenuo estacional**, Holt-Winters y SARIMA.
