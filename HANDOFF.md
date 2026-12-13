@@ -283,7 +283,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 - **Indicadora de pandemia** (`variantes_pandemia.py`): en litros la actual (mar 2020 – dic 2021) es la mejor o empata; en dólares al `ensamble` le va algo mejor sin indicadora. No se cambió (sería ajustar a la validación); queda como sensibilidad.
 - **Contrato** `data/proyecciones_2029.parquet`: `serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`. Los límites solo vienen en la central. **Cambió el 13 de diciembre:** antes la columna era `litros` y no había `variable`; ahora hay que filtrar `variable == "venta_usd"` para la vista principal. Los CSV de `reports/` llevan sufijo `_venta_usd` o `_litros`.
 - **Pruebas:** `tests/test_e_proyecciones.py` (17 casos: la serie y la ausencia de fuga temporal en los 5 modelos, para cada variable, más el ensamble, el baseline y el contrato). Con B y C pasan las 32.
-- **Pendiente:** la parte 2 debe decir cómo leer los escenarios.
+- **La parte 2 (efecto de la pandemia) se quitó de `TAREAS.md`:** quedó dentro de esta parte (indicadora de pandemia, sus variantes y los dos escenarios).
 
 ### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)
 

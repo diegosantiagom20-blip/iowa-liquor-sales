@@ -221,7 +221,6 @@ Millones de dólares corrientes (`reports/e_proyecciones_anual_venta_usd.csv`):
 
 - La central en litros es plana a propósito: es el último dato observado (noviembre de 2025 a octubre de 2026), no un pronóstico de que el mercado se detiene.
 - Comparada con la de dólares dice lo mismo que la nota de precios: el volumen no crece; lo que crece en dólares es el precio.
-- La parte 2 (efecto de la pandemia) decide cómo leer los escenarios.
 
 ## Archivos
 
