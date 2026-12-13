@@ -270,6 +270,40 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13 (Miranda, 4): los modelos de Ramsés, probados con el ron
+
+`src/e_proyecciones_ron/modelos_ramses.py` corre el `ingenuo`, el `ridge_var` y el `ensamble` de Ramsés con su propio código (`proyectar`, escenario larga). Usa las 12 series del ron sin minis como sistema, los mismos cortes y la misma regla. Salidas: `reports/e_ron_modelos_ramses*.csv`. Tarda unos 25 segundos. **No cambia la salida oficial.**
+
+**Comprobación:** su `ingenuo` es idéntico a nuestro baseline (diferencia de 0.0000% en 696 filas).
+
+**Con los modelos de Ramsés como candidatos, la regla cambia la central en las dos variables.**
+
+| Variable | Central actual | Central con la regla | Mejora del ganador sobre el baseline (desde 2020, h = 1/2/3) | Mejora de la central actual |
+|---|---|---|---|---|
+| Litros | `ventana_reciente` | `ridge_var` | +0.9 / +3.5 / +3.7 puntos (gana en 80%/100%/100% de los cortes) | +0.2 / +2.0 / +2.3 (gana en 40%/75%/100%) |
+| Dólares | baseline | `ensamble` | +0.1 / +1.2 / +1.0 (gana en 60%/75%/67%) | — |
+
+En dólares el `ensamble` cumple la regla por poco, igual que en la parte de Ramsés.
+
+**2029 contra 2025 si se adoptan:**
+
+| Variable | Ron | Bacardi |
+|---|---|---|
+| Litros, `ridge_var` | −7.1% (hoy −19.2%) | −11.7% (hoy −16.8%) |
+| Dólares, `ensamble` | −2.6% (hoy −1.8%) | −6.7% (hoy −3.1%) |
+
+**Lectura:**
+- El `ridge_var` deja los rezagos casi en cero (coeficiente máximo de 0.06, estandarizado). En la práctica es "crecer al ritmo interanual promedio desde 2014": −1.6% al año en litros del ron, más pandemia y calendario. Ramsés vio lo mismo.
+- Cambiar la central suavizaría mucho la caída en litros.
+- Para el ron, sus modelos son una prueba fuera de muestra: se definieron con otras series.
+
+**Pendiente**
+- Decidir si se adoptan como central. Si sí:
+  - integrarlos a `modelos.py` y a `validacion.py`, con intervalos y minis;
+  - rehacer el contrato y el informe.
+
+  Esto cambia el titular del ron.
+
 ### 2026-12-13 (Miranda, 3): el ron, en dólares y con el contrato de Ramsés
 
 **Decisión de Miranda: el ron usa el contrato nuevo de Ramsés, con los dólares como variable principal.**
