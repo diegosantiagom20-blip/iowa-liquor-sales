@@ -290,7 +290,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 - **Pruebas: pasan 67 de 67.**
 
 **Pendiente**
-- Push de `rama_miranda` (lo hace Miranda) y PR a `main`.
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda. Falta abrir el PR a `main` desde GitHub, porque en esta máquina no está `gh`.
 - Avisar a Ramsés y a Diego (ver las entradas de abajo).
 - `test_sin_fuga_temporal` del bloque B sigue sin poder fallar.
 
