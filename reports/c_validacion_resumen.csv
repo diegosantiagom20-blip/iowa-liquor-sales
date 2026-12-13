@@ -1,4 +1,0 @@
-modelo,prevalencia,auc,pr_auc,precision_top100,precision_top300,brier,brier_referencia,prob_media,venta_en_riesgo_pct,venta_tiendas_caen_pct,perdida_pct,razon_perdida,perdida_top100_pct,perdida_top100_tamano_pct,precision_top100_venta_riesgo,precision_top100_tamano,pr_auc_desv,auc_desv
-boosting,47.1881,0.6885,0.6692,85.6667,74.4444,0.2277,0.2489,39.7921,28.9101,30.7421,13.4504,0.4656,27.0077,24.1423,32.3333,25.3333,0.021,0.0064
-bosque,47.1881,0.6884,0.6644,84.0,72.3333,0.2287,0.2489,39.5526,29.7063,30.7421,13.4504,0.453,25.7933,24.1423,30.6667,25.3333,0.0235,0.0123
-logistica,47.1881,0.6593,0.6199,75.3333,68.4444,0.2365,0.2489,40.6162,30.7206,30.7421,13.4504,0.4379,26.2531,24.1423,29.0,25.3333,0.0175,0.0062

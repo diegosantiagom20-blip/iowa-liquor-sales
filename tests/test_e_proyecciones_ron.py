@@ -50,7 +50,7 @@ def test_series_completas_y_cordura(panel):
     assert list(panel["litros"].columns) == series.SERIES
     anual = series.anual(panel)
     assert np.allclose(anual[series.GRUPOS["linea"]].sum(axis=1), anual["Ron"])
-    assert round(anual.loc[2025, "Bacardi"] / 1e3) == 329  # igual que el bloque B
+    assert round(anual.loc[2025, "Bacardi"] / 1e3) == 329  # igual que el EDA
 
 
 def test_corte_de_minis(panel):

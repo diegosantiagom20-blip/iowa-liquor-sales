@@ -18,11 +18,8 @@ PQ = BASE / "parquet"
 OUT_FULL = BASE / "iowa_liquor_sales_2012_2026_limpio.parquet"
 DATA = PROY / "data"
 
-# lista curada de marcas: se toma de 03_historia_bacardi.py sin ejecutarlo
-src = (PROY / "src" / "03_historia_bacardi.py").read_text()
-ns = {}
-exec(src[src.index("MARCAS = ["):src.index("PORTAFOLIO_BACARDI")], ns)
-MARCAS = ns["MARCAS"]
+# lista curada de marcas (src/marcas_curadas.py)
+from marcas_curadas import MARCAS
 
 con = duckdb.connect()
 descs = con.execute(f"""SELECT DISTINCT regexp_replace(upper(im_desc), '[^A-Z0-9 &]', '', 'g') d

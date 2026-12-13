@@ -2,6 +2,8 @@
 
 > **El reparto, las fechas, el alcance y las decisiones vigentes están en [`TAREAS.md`](TAREAS.md).** Si algo de este documento lo contradice, manda `TAREAS.md`.
 
+> **Limpieza del 12 de diciembre (Diego).** Se quitó del repo lo que era del plan anterior: el pronóstico mensual de 2027 (bloque B, `src/b_pronostico/`), las tiendas en riesgo (bloque C, `src/c_riesgo/`), los reportes del primer EDA (`historia_bacardi.html`, `vias_litros.html` y los scripts `02`, `03` y `04`) y tres tablas de `data/` que ningún script leía. Todo sigue en el historial de git: el último commit que lo tiene es `0bef2cb`. Las entradas viejas de la bitácora (§8) y los ejemplos de §5 todavía los nombran: son historia, no instrucciones.
+
 Para quien toma el proyecto. Léelo completo antes de escribir código. Complementa a `README.md` (datos y hallazgos), `PLAN.md` (el plan vigente, replanteado el 12 de diciembre) y `AGENTS.md` (reglas para cualquier IA).
 
 ---
@@ -36,7 +38,7 @@ Limitaciones que van en el reporte:
 - **Formatos:** los minis son el 21% de las botellas del mercado y solo el 4.7% de las de Bacardi.
 - **Canal:** en tiendas de conveniencia (que crecieron 162% en litros), Bacardi bajó de 17% a 11% del ron.
 
-**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. Faltan D (caso de negocio) y la integración del reporte final.
+**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. Del plan nuevo (`PLAN.md`), también están hechas la parte 1 (EDA) y la parte 3 (proyecciones a 2029). Lo de Ramsés ya está en `main` y lo de Miranda está en `rama_miranda`. Faltan la parte 4, la parte 5 (que toma el lugar del bloque D) y la integración del reporte final.
 
 ---
 
@@ -44,7 +46,7 @@ Limitaciones que van en el reporte:
 
 1. **Clonar** el repo o el bundle en una carpeta **fuera de iCloud/OneDrive**. Las carpetas sincronizadas mandan archivos a la nube y los scripts se cuelgan al escribir.
 2. **Instalar dependencias:** `pip install -r requirements.txt`. Ya incluye `statsmodels`, `scikit-learn` y `pytest` para modelar.
-   - LightGBM sí se puede usar; ya está en `requirements.txt`. (Antes este punto decía que no se usara en Mac: fue un error, corregido el 13 de diciembre).
+   - LightGBM sí se puede usar; ya está en `requirements.txt`. (Antes este punto decía que no se usara en Mac: fue un error, corregido el 12 de diciembre).
 3. **Dato completo**, solo si vas a tocar el bloque A o regenerar los reportes: correr `python3 src/00_descargar.py` (unos 30 min y 9 GB) y luego `python3 src/01_convertir_parquet.py`. **B, C y D no lo necesitan:** usan las tablas de `data/`.
 4. **Abrir Claude Code en la carpeta con Opus 5.5:** en la app, seleccionar el modelo Opus 5.5; en terminal, `claude --model claude-opus-5-5`. `CLAUDE.md` carga `AGENTS.md` solo.
 5. **Crear los agentes de la sección 5** (dos archivos en `.claude/agents/`).
@@ -67,7 +69,7 @@ assert b.mes.nunique() == 178            # ene 2012 – oct 2026
 
 ## 3. Lo que falta (outline)
 
-> **Ojo:** este outline es del plan original. Los bloques B y C ya están hechos. El bloque D y lo que sigue se replantearon el 12 de diciembre: ver `PLAN.md` §3 (partes 2 a 5) y sus tareas en `TAREAS.md`. Las trampas de §4 siguen valiendo igual.
+> **Ojo:** este outline es del plan original. Los bloques B y C ya están hechos. El bloque D y lo que sigue se replantearon el 12 de diciembre: ver `PLAN.md` §3 (partes 3 a 5; la 2 quedó dentro de la 3) y sus tareas en `TAREAS.md`. Las trampas de §4 siguen valiendo igual.
 
 Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las rutas de salida son el **contrato entre bloques**: no las cambies sin avisar al equipo.
 
@@ -78,75 +80,14 @@ Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las ruta
   - Terminado cuando: hay 99 condados por año y ningún nulo en `fips`.
 - [ ] **A2. Sección de datos del reporte:** fuente, limpieza y limitaciones. Ya están documentadas en `README.md` y `data/DICCIONARIO.md`.
 
-### Bloque B: pronóstico 2027 → `src/b_pronostico/`
+### Bloques B y C (quitados del repo)
 
-**B1. Serie objetivo** (`src/b_pronostico/serie.py`)
-- [ ] Serie mensual del ron Bacardi en `venta_usd` y `litros`, a partir de `data/iowa_mensual_marca.parquet` con el filtro `familia=="Ron" & marca=="Bacardi"`.
-- [ ] Revisar octubre de 2026: el dato llega al 30 de octubre, pero el 31 es sábado y las tiendas piden en días hábiles. Compararlo contra octubre de 2025 antes de tratarlo como mes completo.
-- [ ] Variables de calendario: mes, días hábiles del mes, festivos de EE.UU. (4 de julio, Thanksgiving, Navidad, Año Nuevo) y una indicadora de pandemia (mar 2020 – dic 2021).
-
-**B2. Modelos** (`src/b_pronostico/modelos.py`)
-
-> Alcance mínimo para la entrega: baseline, Holt-Winters y SARIMA (ver `TAREAS.md`). El resto es opcional.
-
-- [ ] **Base ingenuo estacional:** el valor del mismo mes del año anterior.
-- [ ] **Holt-Winters:** `statsmodels.tsa.holtwinters.ExponentialSmoothing`, con tendencia aditiva amortiguada y estacionalidad multiplicativa de 12 meses.
-- [ ] **SARIMA:** `statsmodels.tsa.statespace.SARIMAX`. Elegir órdenes con AIC sobre el set de entrenamiento únicamente.
-- [ ] **Regresión:** tendencia + mes + calendario + pandemia (con `statsmodels` OLS, o SARIMAX con variables exógenas).
-- [ ] **Versión de negocio:** pronosticar por separado `tiendas_activas` y `venta por tienda`, y multiplicarlas. Las tiendas activas se calculan del dato de tiendas, contando tiendas distintas por mes; no se suman celdas de `tiendas_activas`.
-- [ ] Probar en logaritmos y en niveles. Reportar ambos y elegir uno con justificación.
-
-**B3. Validación** (`src/b_pronostico/validacion.py`)
-- [ ] Origen móvil: entrenar hasta dic 2022 → probar 2023; hasta dic 2023 → probar 2024; hasta dic 2024 → probar 2025.
-- [ ] Métricas por año y promedio: MAPE, RMSE y MASE (contra el base ingenuo).
-- [ ] Decidir con datos si conviene toda la serie con indicadora de pandemia, o cortar en 2022. Documentar la decisión.
-
-**B4. Pronóstico final** (`src/b_pronostico/pronostico.py`)
-- [ ] Reentrenar el modelo elegido con todo el dato y pronosticar del primer mes faltante hasta **dic 2027**.
-- [ ] Produce `data/pronostico_2027.parquet` con columnas `mes, variable (venta_usd|litros), modelo, esperado, li, ls`, donde `li`/`ls` son el intervalo al 80% y al 95% en columnas separadas.
-- [ ] La cifra del titular: el % de cambio de 2027 contra 2025, con su intervalo.
-- [ ] Terminado cuando: el modelo elegido le gana al base ingenuo en los 3 años de prueba (o se explica por qué no), y el script corre de cero en menos de 2 minutos.
-
-### Bloque C: tiendas en riesgo → `src/c_riesgo/`
-
-**C1. Panel tienda-periodo** (`src/c_riesgo/panel.py`)
-- [ ] Partir de `data/iowa_mensual_tienda_ron.parquet`.
-- [ ] Usar periodos de **12 meses que terminan en octubre** (nov–oct). Así se aprovecha 2026 hasta octubre sin mezclar meses incompletos.
-- [ ] Variables del periodo *t* (solo con información de *t* y anteriores):
-  - venta y litros de Bacardi;
-  - cambio contra *t−1* y *t−2*;
-  - meses activos;
-  - share de Bacardi en el ron de la tienda;
-  - venta de Captain Morgan y Malibu en la tienda;
-  - venta total de ron (tamaño);
-  - canal, condado (más A1 si existe) y mix de formatos.
-- [ ] **Objetivo:** en *t+1*, la compra de Bacardi cae más de 20% o la tienda deja de comprar. Solo cuenta para tiendas con compra de Bacardi en *t* mayor a $0.
-- [ ] Terminado cuando: hay una fila por tienda-periodo y se comprueba que ninguna variable usa datos de *t+1* (escribir un test que lo verifique).
-
-**C2. Modelos** (`src/c_riesgo/modelos.py`)
-
-> Alcance mínimo para la entrega: la logística y Random Forest o HistGradientBoosting (ver `TAREAS.md`). El resto es opcional.
-
-- [ ] Regresión logística (base) con variables estandarizadas.
-- [ ] Logística con Lasso (`penalty="l1"`, `solver="saga"`) para seleccionar variables.
-- [ ] Árbol de decisión poco profundo (`max_depth` ≤ 4), para tener reglas explicables.
-- [ ] `RandomForestClassifier` y `HistGradientBoostingClassifier`.
-- [ ] Desbalance: usar `class_weight="balanced"` o ajustar el umbral. Nunca sobremuestrear antes de partir los datos.
-- [ ] Fijar `random_state=42` en todo.
-
-**C3. Validación** (`src/c_riesgo/validacion.py`)
-- [ ] Temporal: entrenar con periodos hasta *t*, probar en *t+1*. Hacerlo en al menos 2 cortes.
-- [ ] Métricas: AUC, PR-AUC, precisión en el top 100 y top 300, y curva de calibración.
-
-**C4. Lista final**
-- [ ] Puntuar el último periodo (nov 2025 – oct 2026).
-- [ ] Produce `data/tiendas_riesgo.parquet` con columnas `tienda, periodo, prob_riesgo, venta_actual, venta_en_riesgo (= prob × venta_actual), canal, condado`.
-- [ ] Explicación global (coeficientes e importancia por permutación) y perfiles de las tiendas de mayor riesgo.
+El pronóstico mensual de 2027 (B) y las tiendas en riesgo (C) se hicieron y se quitaron el 12 de diciembre. La parte 3 ya da el total anual de 2027 de Bacardi, y el plan nuevo no usa el modelo por tienda. El código, sus contratos y sus reportes están en el historial de git (último commit que los tiene: `0bef2cb`).
 
 ### Bloque D: caso de negocio → `src/d_negocio/`
-- [ ] **D1. Escenario base:** sale de `data/pronostico_2027.parquet`. Mientras B no entregue, usar un supuesto marcado (por ejemplo, −8% anual).
+- [ ] **D1. Escenario base:** sale de las proyecciones de la parte 3 (`data/proyecciones_2029_ron.parquet`).
 - [ ] **D2. Palancas,** cada una dimensionada con un comparable del propio dataset:
-  - **Ejecución:** recuperar una fracción de la caída en las tiendas del top de `tiendas_riesgo`.
+  - **Ejecución:** recuperar una fracción de la caída por tienda (el modelo de tiendas en riesgo ya no está en el repo).
   - **Minis y conveniencia:** llevar el % de botellas mini de Bacardi en conveniencia al de Captain Morgan (hoy 4.7% contra 7.8%).
   - **Especiado y sabores:** que Bacardi Spiced alcance en N tiendas la venta por tienda de Malibu.
 - [ ] **D3. ROI:** tabla de supuestos explícita (costo por tienda, % de recuperación), venta recuperada y ROI por palanca.
@@ -191,7 +132,7 @@ Esta es la lista completa. README y AGENTS apuntan aquí.
 ```markdown
 ---
 name: programador
-description: Implementa una tarea acotada del HANDOFF.md (un script o módulo de src/b_pronostico, src/c_riesgo o src/d_negocio) y la corre sobre los datos reales.
+description: Implementa una tarea acotada del HANDOFF.md (un script o módulo de src/) y la corre sobre los datos reales.
 model: sonnet
 ---
 Eres programador del proyecto de Iowa Liquor Sales. Antes de escribir, lee AGENTS.md, PLAN.md y la sección del HANDOFF.md de tu tarea.
@@ -199,7 +140,7 @@ Eres programador del proyecto de Iowa Liquor Sales. Antes de escribir, lee AGENT
 Reglas:
 - Implementa SOLO la tarea asignada, en la ruta indicada. No toques src/00–05 ni archivos de otro bloque.
 - Respeta todas las trampas de la sección 4 del HANDOFF.md.
-- Código en español (nombres y comentarios), con el estilo de src/03_historia_bacardi.py: funciones cortas, sin clases innecesarias, rutas relativas.
+- Código en español (nombres y comentarios), con el estilo de src/06_eda_exploracion.py: funciones cortas, sin clases innecesarias, rutas relativas.
 - Corre tu script de principio a fin sobre los datos reales antes de terminar.
 - Escribe pruebas mínimas en tests/ (pytest) para lo verificable: formas, columnas del contrato, ausencia de fuga temporal.
 
@@ -258,7 +199,7 @@ Pégalo tal cual en Claude Code (con Opus 5.5 seleccionado):
 
 - Una rama por persona: `rama_<nombre>` (por ejemplo, `rama_miranda`). Cada integrante hace commit con **su** cuenta.
 - Cada bloque entra a `main` por pull request revisado por otro integrante.
-- Los archivos de `data/` que producen B y C son el contrato. Si cambia una columna, se avisa antes del merge.
+- Los archivos de `data/` que produce la parte 3 son el contrato: `proyecciones_2029` y `proyecciones_2029_ron`. Si cambia una columna, se avisa antes del merge.
 
 ## 7. Pendiente de decidir en equipo
 
@@ -300,11 +241,46 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 
 **Para el reporte:** son cuentas contables, no causales. Los quiebres de 2021 coinciden con la pandemia. El tequila no tiene la cuenta por tiendas porque la tabla por tienda solo trae ron.
 
-**Pruebas:** `tests/test_f_tendencias.py`, 15 pruebas (quiebre conocido, recta sin quiebre, calibración, identidades de las descomposiciones y cuadre entre la tabla por tienda y la tabla por marca). En el repo pasan las 82.
+**Pruebas:** `tests/test_f_tendencias.py`, 15 pruebas (quiebre conocido, recta sin quiebre, calibración, identidades de las descomposiciones y cuadre entre la tabla por tienda y la tabla por marca). En el repo pasan las 66 (después de que `main` quitó los bloques B y C).
 
 **Pendiente:** parte 5, que usa la sección 6 del informe como insumo.
 
-### 2026-12-13 (Miranda, 5): la central del ron pasa a los modelos de Ramsés
+### 2026-12-12 (noche, Diego): limpieza del repo, fuera lo del plan anterior
+
+- **Se quitó:** `src/b_pronostico/`, `src/c_riesgo/`, sus pruebas, `data/pronostico_2027.parquet`, `data/tiendas_riesgo.parquet`, los `reports/b_*` y `reports/c_*`; `src/02_eda_html.py`, `src/03_historia_bacardi.py`, `src/04_vias_litros.py`, `reports/historia_bacardi.html`, `reports/vias_litros.html`; y `data/mensual_total.parquet`, `data/mensual_categoria.parquet` y `data/mensual_bacardi_ron.parquet`. `clase/` no se tocó.
+- **Por qué:** eran del plan anterior al replanteamiento. El bloque B daba $4.61M para Bacardi en 2027 y la parte 3 da $4.77M; `mensual_bacardi_ron.parquet` definía Bacardi por proveedor y no por marca ($5.16M contra $4.98M en 2025) y nadie lo leía.
+- **Dos piezas que lo vigente sí usaba se movieron sin cambios:**
+  - el calendario de días hábiles, festivos y pandemia, de `src/b_pronostico/serie.py` a `src/e_proyecciones_ron/calendario_base.py` (lo carga `series.py` del ron). Comprobado: da lo mismo para los 216 meses de 2012 a 2029;
+  - la lista curada de marcas, de `src/03_historia_bacardi.py` a `src/marcas_curadas.py` (la importa `05_exportar_dataset.py`). Comprobado: son las mismas 100 marcas. **Aviso por la regla de no tocar `05`:** solo cambió de dónde lee la lista, no la limpieza; `05` no se pudo correr aquí porque necesita el dato completo.
+- **Regenerado:** `reports/eda_exploracion.html` (sin los enlaces a los dos reportes viejos) y `reports/e_ron_informe.html` (ya no nombra el bloque B y lista las pruebas que quedan).
+- **Pruebas:** pasan las 51 que quedan (`tests/test_e_proyecciones.py` y `tests/test_e_proyecciones_ron.py`).
+- **Para recuperar algo:** `git show 0bef2cb:<ruta>` o `git checkout 0bef2cb -- <ruta>`.
+
+### 2026-12-12 (noche, Miranda, 9): fechas corregidas, documentos al día y rama lista para el PR
+
+- **Fechas:** las entradas que decían 2026-12-13 se escribieron el sábado 12 en la noche. El 13 salió de la hora UTC: los commits de las 19:00 a las 22:30 de hora local ya eran el día 13 en UTC. Se corrigieron en esta bitácora, en `TAREAS.md`, en `METODO.md`, en `informe.py` y en `modelos.py`, y se regeneró `reports/e_ron_informe.html` (solo cambia esa fecha y los identificadores de las gráficas). La entrega sí es el domingo 13 y no se tocó.
+  - Las entradas de Miranda se renumeraron: "(noche, Miranda, 4)" a "(noche, Miranda, 8)".
+  - `src/e_proyecciones/README.md` todavía dice "13 de diciembre", pero es de Ramsés y no se tocó.
+- **`TAREAS.md`:** la parte 3 ya no está "a medias": está hecha, y lo de Miranda falta juntarlo a `main`. Se actualizó lo que lleva el PR de `rama_miranda`.
+- **`PLAN.md`:**
+  - la parte 2 aparece como quitada, porque quedó dentro de la 3;
+  - la parte 3 se reescribió con lo que se hizo: 2029, dólares, la regla de la central por parte, los cortes en octubre y los dos archivos de salida;
+  - se quitó la dependencia de la 3 en la 2.
+- **`README.md`:** lista los informes del ron.
+- **`AGENTS.md`:** dice "2029" en lugar de "2030".
+- **`HANDOFF.md`:** se actualizaron el estado (§1), la nota de §3 y los contratos (§6).
+- **Nombres, como los marcaron Diego y Ramsés:**
+  - `TAREAS.md`: "Persona 1 (Miranda)" y el bloque B "(hecho)" en el reparto;
+  - `PLAN.md`: "Parte 3 … (Ramsés y Miranda) — hecha".
+- **Sigue diciendo 2030:** la parte 5 de `PLAN.md` y de `TAREAS.md` ("valor de cada acción en 2030"), aunque las proyecciones llegan a 2029. Lo tiene que decidir el equipo.
+- **Pruebas: pasan 67 de 67.**
+
+**Pendiente**
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda. Falta abrir el PR a `main` desde GitHub, porque en esta máquina no está `gh`.
+- Avisar a Ramsés y a Diego (ver las entradas de abajo).
+- `test_sin_fuga_temporal` del bloque B sigue sin poder fallar.
+
+### 2026-12-12 (noche, Miranda, 8): la central del ron pasa a los modelos de Ramsés
 
 **Decisión de Miranda: se adoptan `ridge_var` como central en litros y `ensamble` como central en dólares**, porque son los que mejor predicen el ron según la regla.
 
@@ -337,7 +313,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
   - su `ridge_var` y su `ensamble` son la central del ron;
   - en el ron, en litros, `ridge_var` sí cumple su regla.
 
-### 2026-12-13 (Miranda, 4): los modelos de Ramsés, probados con el ron
+### 2026-12-12 (noche, Miranda, 7): los modelos de Ramsés, probados con el ron
 
 `src/e_proyecciones_ron/modelos_ramses.py` corre el `ingenuo`, el `ridge_var` y el `ensamble` de Ramsés con su propio código (`proyectar`, escenario larga). Usa las 12 series del ron sin minis como sistema, los mismos cortes y la misma regla. Salidas: `reports/e_ron_modelos_ramses*.csv`. Tarda unos 25 segundos. **No cambia la salida oficial.**
 
@@ -367,7 +343,7 @@ En dólares el `ensamble` cumple la regla por poco, igual que en la parte de Ram
 **Pendiente**
 - ~~Decidir si se adoptan como central~~: se adoptaron (entrada de arriba).
 
-### 2026-12-13 (Miranda, 3): el ron, en dólares y con el contrato de Ramsés
+### 2026-12-12 (noche, Miranda, 6): el ron, en dólares y con el contrato de Ramsés
 
 **Decisión de Miranda: el ron usa el contrato nuevo de Ramsés, con los dólares como variable principal.**
 - `data/proyecciones_2029_ron.parquet` tiene ahora las 8 columnas de `data/proyecciones_2029.parquet` en su orden: `serie, anio, variable, escenario, modelo, valor, li_80, ls_80`. Les siguen `grupo, li_95, ls_95`. Son 312 filas: 2 variables × 13 series × 3 escenarios × 4 años. `venta_usd` va primero.
@@ -394,7 +370,7 @@ En dólares el `ensamble` cumple la regla por poco, igual que en la parte de Ram
 - ~~Igualar la central en dólares al `ensamble` de Ramsés~~. **Decisión de Miranda: no tienen que usar el mismo modelo, sino el que mejor predice cada serie** (lo que ya hace la regla). Opcional: probar el `ensamble` y el `ridge_var` de Ramsés con las series del ron, porque hoy no están entre los candidatos.
 - Avisar a Ramsés y a Diego (ver las entradas anteriores).
 
-### 2026-12-13 (Miranda, 2): se junta `main` con el PR #4 de Ramsés
+### 2026-12-12 (noche, Miranda, 5): se junta `main` con el PR #4 de Ramsés
 
 Se juntó `origin/main` (`e02c34c`) en `rama_miranda`. Solo hubo conflicto en `HANDOFF.md` y `TAREAS.md`; se conservaron los dos lados. El código no choca (`src/e_proyecciones/` contra `src/e_proyecciones_ron/`).
 
@@ -410,7 +386,7 @@ Después de la revisión del ron (hasta `ec27787`), Ramsés cambió su parte:
 - ~~Push de `rama_miranda`~~ hecho con autorización de Miranda. Falta el PR a `main`.
 - Los pendientes de la entrada anterior siguen abiertos.
 
-### 2026-12-13 (Miranda): Parte 3 del ron homologada con la de Ramsés
+### 2026-12-12 (noche, Miranda, 4): Parte 3 del ron homologada con la de Ramsés
 
 Se revisó `origin/rama_ramses` (hasta `ec27787`) y se igualó la parte del ron a la suya.
 - **Horizonte 2026–2029** (antes 2030) y **validación igual a la suya:** cortes en octubre de 2017 a 2024, horizontes 0 a 3.
@@ -525,7 +501,7 @@ Cambios tras revisar `rama_ramses` (mercado, tequila, whisky y vodka):
 - `test_sin_fuga_temporal` del bloque B sigue sin poder fallar (ver la revisión del 12 de diciembre); falta corregirla.
 - ~~Push de `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `2d6fef6`). Falta el PR a `main`.
 
-### 2026-12-13: parte 3, proyecciones a 2029 del mercado, tequila, whisky y vodka (Ramsés)
+### 2026-12-12 (noche): parte 3, proyecciones a 2029 del mercado, tequila, whisky y vodka (Ramsés)
 
 - **Alcance acordado:** esta es solo una parte de la parte 3: esas 4 series. El ron, sus líneas, sus formatos y las marcas los va a hacer Miranda (pendiente). Se usan modelos de ML con variables temporales (no ARIMA, ETS ni GARCH). **El horizonte es de 3 años** (cierre de 2026 y 2027–2029), no 2030: a 5 años solo había 4 cortes para validar. Código en `src/e_proyecciones/`; metodología y números en su `README.md`.
 - **Variable principal: dólares corrientes (`venta_usd`)**, porque el caso de negocio se mide en dinero. Los litros se corren igual y van como anexo. Ojo: los dólares mezclan volumen y precio (de 2019 a 2025 el mercado subió +21.6% en dólares y bajó −0.5% en litros; descontando el CPI, −3.4%).
@@ -536,7 +512,7 @@ Cambios tras revisar `rama_ramses` (mercado, tequila, whisky y vodka):
 - **Escenarios sin intervalo** (Ridge sobre crecimientos, que en la práctica es "crecer al ritmo promedio"). En dólares, ritmo 2012–2026 / ritmo desde 2022, 2029 contra 2025: mercado +11.4% / +1.7%; tequila +26.6% / +16.8%; whisky +16.8% / +4.8%; vodka +10.1% / +0.7%.
 - **El VAR no encontró relaciones entre series:** Ridge dejó los rezagos casi en cero. No venderlo como tal en el reporte.
 - **Indicadora de pandemia** (`variantes_pandemia.py`): en litros la actual (mar 2020 – dic 2021) es la mejor o empata; en dólares al `ensamble` le va algo mejor sin indicadora. No se cambió (sería ajustar a la validación); queda como sensibilidad.
-- **Contrato** `data/proyecciones_2029.parquet`: `serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`. Los límites solo vienen en la central. **Cambió el 13 de diciembre:** antes la columna era `litros` y no había `variable`; ahora hay que filtrar `variable == "venta_usd"` para la vista principal. Los CSV de `reports/` llevan sufijo `_venta_usd` o `_litros`.
+- **Contrato** `data/proyecciones_2029.parquet`: `serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`. Los límites solo vienen en la central. **Cambió el 12 de diciembre en la noche:** antes la columna era `litros` y no había `variable`; ahora hay que filtrar `variable == "venta_usd"` para la vista principal. Los CSV de `reports/` llevan sufijo `_venta_usd` o `_litros`.
 - **Pruebas:** `tests/test_e_proyecciones.py` (17 casos: la serie y la ausencia de fuga temporal en los 5 modelos, para cada variable, más el ensamble, el baseline y el contrato). Con B y C pasan las 32.
 - **La parte 2 (efecto de la pandemia) se quitó de `TAREAS.md`:** quedó dentro de esta parte (indicadora de pandemia, sus variantes y los dos escenarios).
 

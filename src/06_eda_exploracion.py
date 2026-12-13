@@ -100,8 +100,10 @@ entidades.append(("mercado", "Mercado", "Todo el mercado de destilados", paquete
 entidades.append(("proyecto", "Proyecto", PROYECTO, paquete(m[es_ron_bacardi], [("Línea de ron", "segmento_ron", 4)] + BASICOS)))
 for f in FAMILIAS:
     entidades.append((f"fam:{f}", "Familias", f, paquete(m[m.familia == f], [("Marca", "marca", 8)] + BASICOS)))
-for s_ in m.segmento_ron.dropna().unique():
-    entidades.append((f"seg:{s_}", "Ron por línea", f"Ron {s_.lower()}", paquete(m[m.segmento_ron == s_], [("Marca", "marca", 8)] + BASICOS)))
+# Solo la familia Ron: la tabla trae algunas filas de otras familias con línea de ron asignada.
+es_ron = m.familia == "Ron"
+for s_ in m[es_ron].segmento_ron.dropna().unique():
+    entidades.append((f"seg:{s_}", "Ron por línea", f"Ron {s_.lower()}", paquete(m[es_ron & (m.segmento_ron == s_)], [("Marca", "marca", 8)] + BASICOS)))
 top_marcas = m[m.anio == ANIO_FIN].groupby("marca").venta_usd.sum().nlargest(MARCAS_EXPLORADOR).index.tolist()
 for marca in sorted(set(top_marcas) | set(MARCAS_RON)):
     de_marca = m[m.marca == marca]
@@ -672,8 +674,7 @@ code{{font-size:12px}} ul{{margin:6px 0;padding-left:20px}} a{{color:var(--acc)}
 </style></head><body><main>
 <h1>Iowa Liquor Sales — exploración de los datos</h1>
 <p class="lead">Para ver los datos antes de decidir qué pregunta contestar. Sale solo de las tablas de <code>data/</code>
-(venta mensual por marca, formato y canal; y por tienda para el ron). Los otros reportes cuentan la historia ya armada:
-<a href="historia_bacardi.html">historia del ron Bacardi</a> y <a href="vias_litros.html">vías en litros</a>.
+(venta mensual por marca, formato y canal; y por tienda para el ron).
 Todo es venta del estado a las tiendas (sell-in), en dólares corrientes. {ULTIMO_MES.year} llega a {NOMBRE_MES[ULTIMO_MES.month - 1].lower()}, así que las comparaciones por año usan {ANIO_INI}–{ANIO_FIN}.</p>
 <nav><a href="#explorador">Explorador</a><a href="#ron">Dentro del ron</a><a href="#marcas">Marcas</a><a href="#pronosticable">¿Qué se deja pronosticar?</a><a href="#mapa">Bacardi dentro del ron</a><a href="#tiendas">Tiendas</a><a href="#condados">Condados</a><a href="#estacionalidad">Estacionalidad</a><a href="#alcance">Qué aguantan los datos</a></nav>
 <div class="tiles">{fichas}</div>

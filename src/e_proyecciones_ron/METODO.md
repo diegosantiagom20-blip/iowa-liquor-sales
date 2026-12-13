@@ -9,9 +9,9 @@ Alcance de esta carpeta, dentro de la Parte 3 de `PLAN.md`:
 - los formatos del ron;
 - Bacardi, Captain Morgan y Malibu.
 
-El mercado, el tequila, el whisky y el vodka los proyecta Ramsés (`src/e_proyecciones/`). **Esta parte está homologada con la suya** (13 de diciembre): mismo horizonte (cierre de 2026 y 2027–2029), mismos cortes de validación, misma regla para la central, escenario reciente con el mismo quiebre de 2022, escenarios sin intervalo y las mismas columnas de salida. Lo que difiere, y por qué, está en §3.3 (escenarios), §4.1 (la central es distinta porque las series son otras) y §5 (método del intervalo).
+El mercado, el tequila, el whisky y el vodka los proyecta Ramsés (`src/e_proyecciones/`). **Esta parte está homologada con la suya** (12 de diciembre): mismo horizonte (cierre de 2026 y 2027–2029), mismos cortes de validación, misma regla para la central, escenario reciente con el mismo quiebre de 2022, escenarios sin intervalo y las mismas columnas de salida. Lo que difiere, y por qué, está en §3.3 (escenarios), §4.1 (la central es distinta porque las series son otras) y §5 (método del intervalo).
 
-Los seis modelos propios usan solo **variables temporales**: no son modelos de series de tiempo (ARIMA, Holt-Winters) ni autorregresivos, y cada mes se predice con su calendario. **Además se prueban los modelos de Ramsés** (§3.5). El criterio de la central es el modelo que mejor predice estas series (decisión de Miranda, 13 de diciembre), y la regla eligió dos de los suyos: `ridge_var` en litros y `ensamble` en dólares. `ridge_var` usa el crecimiento de hace 12 meses.
+Los seis modelos propios usan solo **variables temporales**: no son modelos de series de tiempo (ARIMA, Holt-Winters) ni autorregresivos, y cada mes se predice con su calendario. **Además se prueban los modelos de Ramsés** (§3.5). El criterio de la central es el modelo que mejor predice estas series (decisión de Miranda, 12 de diciembre), y la regla eligió dos de los suyos: `ridge_var` en litros y `ensamble` en dólares. `ridge_var` usa el crecimiento de hace 12 meses.
 
 Para correrlo, desde la raíz del repo:
 
@@ -40,7 +40,7 @@ python src/e_proyecciones_ron/informe.py      # reports/e_ron_informe.html (≈2
 | formato | Ron mini (≤100 ml), 200–375 ml, 750 ml, 1 L, 1.75 L o más | `formato` |
 | marca | Bacardi, Captain Morgan, Malibu | `marca` |
 
-**Mismas definiciones que el EDA** (`src/06_eda_exploracion.py`) y que el bloque B. "Ron Bacardi" es `familia == "Ron"` y `marca == "Bacardi"`, y las líneas y los formatos son las mismas categorías.
+**Mismas definiciones que el EDA** (`src/06_eda_exploracion.py`). "Ron Bacardi" es `familia == "Ron"` y `marca == "Bacardi"`, y las líneas y los formatos son las mismas categorías.
 
 **Revisiones:**
 - No hay meses faltantes ni en cero. Si los hubiera, `cargar_panel()` falla: no se interpola (trampa 6 de `HANDOFF.md` §4).
@@ -64,7 +64,7 @@ Son las mismas para todas las series y se conocen de antemano para cualquier mes
 |---|---|
 | `tendencia` | Años desde enero de 2012 (0, 1/12, 2/12, …). En log, su coeficiente es el % de cambio anual. |
 | `mes_2` … `mes_12` | Indicadoras del mes del año (enero es la referencia): la estacionalidad. |
-| `dias_habiles` | Lunes a viernes menos los festivos federales entre semana. El estado surte en días hábiles. Se reusa el calendario del bloque B. |
+| `dias_habiles` | Lunes a viernes menos los festivos federales entre semana. El estado surte en días hábiles. El calendario está en `calendario_base.py`. |
 | `festivos` | Número de festivos federales entre semana en el mes. |
 | `pandemia` | 1 de marzo de 2020 a diciembre de 2021, 0 en otro caso; en el futuro vale 0. |
 | `registro_minis` | 1 desde agosto de 2019; solo en la serie de minis. |
@@ -202,7 +202,7 @@ Se usa la regla de `validacion.elegir_central` de Ramsés, copiada en `validacio
 | Desde 2020 | 2 | +4.1 ± 3.5 | +4.1 ± 3.4 | +4.0 ± 3.5 | +2.0 ± 2.8 | +3.5 ± 2.9 | +2.5 ± 2.2 |
 | Desde 2020 | 3 | +5.9 ± 3.2 | +6.1 ± 3.1 | +6.0 ± 3.2 | +2.3 ± 1.4 | +3.7 ± 2.0 | +2.4 ± 1.6 |
 
-**Resultado: en litros la central es el `ridge_var` de Ramsés.** Cumplen la regla el `ridge_var`, el `ensamble` y la Ridge de los últimos 5 años (`ventana_reciente`), y el `ridge_var` tiene la mayor mejora promedio. **Decisión de Miranda (13 de diciembre): la central es el modelo que mejor predice cada serie, no el mismo modelo en todas las partes.** Hay que reportarlo con sus salvedades:
+**Resultado: en litros la central es el `ridge_var` de Ramsés.** Cumplen la regla el `ridge_var`, el `ensamble` y la Ridge de los últimos 5 años (`ventana_reciente`), y el `ridge_var` tiene la mayor mejora promedio. **Decisión de Miranda (12 de diciembre): la central es el modelo que mejor predice cada serie, no el mismo modelo en todas las partes.** Hay que reportarlo con sus salvedades:
 - **Ventaja a 1 año:** con cortes desde 2020 es +0.9 ± 1.1 puntos y gana en 4 de 5 cortes. Es más clara que la de la Ridge de 5 años, que era la central antes (+0.2 ± 2.4; gana en 2 de 5).
 - **Ritmo de la proyección:** crece al ritmo promedio desde 2014, más lento que la caída de 2021–2025 (§4, advertencia).
 - **Pandemia:** a diferencia del mercado, en el ron los cortes de 2020 y 2021 castigan al baseline, que repite años de la pandemia. Parte de la ventaja a 2–3 años viene de ahí.
