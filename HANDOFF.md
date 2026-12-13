@@ -270,31 +270,22 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
-### 2026-12-13: parte 3, proyecciones a 2030 del mercado, tequila, whisky y vodka (Ramsés)
+### 2026-12-13: parte 3, proyecciones a 2029 del mercado, tequila, whisky y vodka (Ramsés)
 
-- **Alcance acordado:** solo esas 4 series, con modelos de ML con variables temporales (no ARIMA, ETS ni GARCH). Código en `src/e_proyecciones/` (`series.py` → `modelos_proyeccion.py` → `validacion.py` → `proyeccion.py` → `graficas.py`). Metodología y números en `src/e_proyecciones/README.md`.
-- **Modelos probados** contra el baseline de repetir el último año, sobre la serie mensual sumada por año:
-  - Ridge con tendencia;
-  - Ridge sobre crecimientos interanuales con los rezagos de las 4 series (la idea del VAR);
-  - gradient boosting con las mismas variables;
-  - el promedio del baseline y del Ridge sobre crecimientos;
-  - en sensibilidad: Random Forest, Extra Trees y 4 variantes de la indicadora de pandemia.
-- **Resultado: ningún modelo le gana claramente al baseline.**
-  - Con todos los cortes (2017–2024), el mejor (el promedio) mejora +2.0 ± 5.1 puntos de MAPE a 5 años (4 cortes).
-  - Con cortes de 2020 en adelante, ninguno le gana en ningún horizonte.
-  - La validación se resume con el corte como unidad, porque las 4 series no son independientes (correlación de errores mercado–whisky: 0.99).
-- **Proyección central:** repetir los últimos 12 meses (noviembre de 2025 a octubre de 2026), con un intervalo conformal al 80% **por serie**. A 5 años: ±17% para el mercado y el whisky, ±12% para el vodka y ±60% para el tequila. La regla para que un modelo reemplace al baseline está en `validacion.elegir_central`.
-- **Comparación de 14 modelos de regresión del temario** (`comparar_modelos.py` → `reports/e_comparacion_modelos.csv`):
-  - los modelos: regresión lineal, Ridge, Lasso, Elastic Net, PCR, KNN en crecimientos y en niveles, árbol, Random Forest, Extra Trees, HistGradientBoosting, LightGBM, SVR y MLP;
-  - **ninguno cumple la regla.** Los lineales le ganan al baseline a 1–3 años con todos los cortes (MAPE a 1 año: Ridge 3.60% contra 4.17%), pero desde 2020 pierden en todos los horizontes;
-  - LightGBM tiene 17.1% a 5 años, contra 13.4% del baseline;
-  - KNN en niveles casi siempre elige k = 1, es decir, el baseline.
-- **Escenarios sin intervalo** (Ridge sobre crecimientos, que en la práctica es "crecer al ritmo promedio"). Ritmo 2012–2026 / ritmo desde 2022, 2030 contra 2025: mercado +3.3% / −8.3%; tequila +22.0% / +11.7%; whisky +3.2% / −12.0%; vodka +8.6% / −0.8%.
+- **Alcance acordado:** solo esas 4 series, con modelos de ML con variables temporales (no ARIMA, ETS ni GARCH). **El horizonte es de 3 años** (cierre de 2026 y 2027–2029), no 2030: a 5 años solo había 4 cortes para validar. Código en `src/e_proyecciones/`; metodología y números en su `README.md`.
+- **Validación:** cortes en **octubre** de 2017 a 2024, igual que el dato real (que termina en octubre de 2026). Así 2026 se valida como horizonte 0 y 2027–2029 como horizontes 1–3. La unidad es el corte, porque las 4 series no son independientes (correlación de errores mercado–whisky: 0.97).
+- **Resultado en litros: ningún modelo le gana claramente al baseline** (repetir los últimos 12 meses):
+  - se probaron los 4 modelos del flujo principal y los 14 de regresión del temario (`comparar_modelos.py`): regresión lineal, Ridge, Lasso, Elastic Net, PCR, KNN en crecimientos y en niveles, árbol, Random Forest, Extra Trees, HistGradientBoosting, LightGBM, SVR y MLP;
+  - los lineales le ganan con todos los cortes (Lasso a 3 años: 8.9% contra 9.8%), pero con cortes de 2020 en adelante ninguno le gana a 1–3 años;
+  - la regla para reemplazar al baseline está en `validacion.elegir_central`.
+- **Proyección central = baseline**, con intervalo conformal al 80% por serie. En 2029: ±14% para el mercado y el whisky, ±12% para el vodka y ±47% para el tequila.
+- **Escenarios sin intervalo** (Ridge sobre crecimientos, que en la práctica es "crecer al ritmo promedio"). Ritmo 2012–2026 / ritmo desde 2022, 2029 contra 2025: mercado +1.9% / −6.9%; tequila +15.8% / +8.4%; whisky +1.7% / −10.0%; vodka +6.4% / −0.6%.
+- **Dólares:** el promedio baseline + Ridge sí cumple la regla (el precio por litro sigue subiendo); desde 2020 su ventaja es chica (+0.1 a +1.9 puntos).
 - **El VAR no encontró relaciones entre series:** Ridge dejó los rezagos casi en cero. No venderlo como tal en el reporte.
-- **Contrato** `data/proyecciones_2030.parquet`: `serie, anio, escenario (central|larga|reciente), modelo, litros, li_80, ls_80`. Los límites solo vienen en la central.
-- **Dólares** (CSV con sufijo `_venta_usd`): la misma regla da también el baseline como central.
+- **Indicadora de pandemia:** se probaron 4 variantes (`variantes_pandemia.py`); la actual (mar 2020 – dic 2021) es la mejor o empata.
+- **Contrato** `data/proyecciones_2029.parquet` (antes `proyecciones_2030.parquet`): `serie, anio (2026–2029), escenario (central|larga|reciente), modelo, litros, li_80, ls_80`. Los límites solo vienen en la central.
 - **Pruebas:** `tests/test_e_proyecciones.py` (9 casos: la serie, la ausencia de fuga temporal en cada uno de los 5 modelos, el ensamble, el baseline y el contrato). Con B y C pasan las 24.
-- **Pendiente:** la parte 2 debe decir cómo leer los escenarios. Las demás series de la parte 3 se pueden agregar en `SERIES`.
+- **Pendiente:** la parte 2 debe decir cómo leer los escenarios.
 
 ### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)
 

@@ -58,15 +58,15 @@ def test_ingenuo_repite_ultimos_12_meses(tabla):
 
 
 def test_contrato_parquet():
-    ruta = RAIZ / "data" / "proyecciones_2030.parquet"
+    ruta = RAIZ / "data" / "proyecciones_2029.parquet"
     if not ruta.exists():
         pytest.skip("correr antes validacion.py y proyeccion.py")
     p = pd.read_parquet(ruta)
     assert list(p.columns) == ["serie", "anio", "escenario", "modelo", "litros", "li_80", "ls_80"]
     assert set(p["serie"]) == set(SERIES)
     assert set(p["escenario"]) == {"central", "larga", "reciente"}
-    assert sorted(p["anio"].unique()) == [2026, 2027, 2028, 2029, 2030]
+    assert sorted(p["anio"].unique()) == [2026, 2027, 2028, 2029]
     c = p[p["escenario"] == "central"]
     assert (c["li_80"] <= c["litros"]).all() and (c["litros"] <= c["ls_80"]).all()
     assert p.loc[p["escenario"] != "central", ["li_80", "ls_80"]].isna().all().all()
-    assert len(p) == 4 * 3 * 5
+    assert len(p) == 4 * 3 * 4

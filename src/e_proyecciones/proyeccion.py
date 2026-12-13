@@ -1,24 +1,28 @@
-"""Parte 3. Proyecciones anuales a 2030: una central con intervalo y dos escenarios.
+"""Parte 3. Proyecciones anuales a 2029: una central con intervalo y dos escenarios.
+
+Horizonte: el cierre de 2026 y los 3 años siguientes (2027–2029). El dato real llega a
+octubre de 2026.
 
 1. Proyección central: el modelo que dicta la regla de validacion.elegir_central (un
-   modelo reemplaza al baseline solo si le gana en promedio en todos los horizontes, con
-   todos los cortes y con los de 2020 en adelante). Con los datos actuales ninguno cumple,
-   así que la central es el baseline: repetir los últimos 12 meses observados
-   (noviembre de 2025 a octubre de 2026).
-2. Intervalo conformal al 80%, POR SERIE. Para la serie s y el horizonte h se usan los
-   errores de validación del modelo central, e = |log(real / proyectado)| del total
-   anual, solo de esa serie (un error por corte: n = 8 a 1 año … 4 a 5 años). Se toma el
-   cuantil de orden ⌈(n+1)·0.8⌉/n (con n = 4 es el error máximo) y q no baja con h.
-   Intervalo: proyectado × [exp(−q), exp(q)]. Horizonte h = año − 2025; en 2026 solo se
-   aplica a noviembre y diciembre. Supuesto: los errores de 2017–2025 se parecen a los de
-   2026–2030; con un cambio de tendencia no es cierto del todo, así que es aproximado.
+   modelo reemplaza al baseline solo si le gana en promedio en todos los horizontes de 1 a
+   3 años, con todos los cortes y con los de 2020 en adelante). Con los datos actuales
+   ninguno cumple, así que la central es el baseline: repetir los últimos 12 meses
+   observados (noviembre de 2025 a octubre de 2026).
+2. Intervalo conformal al 80%, POR SERIE. La validación se hace con cortes en octubre,
+   igual que la proyección real, así que el horizonte h = año − 2026 tiene sus propios
+   errores: 2026 es h = 0 (cierre del año), 2027 es h = 1, …, 2029 es h = 3. Para la serie s
+   y el horizonte h se usan los errores del modelo central, e = |log(real / proyectado)|
+   del total anual, solo de esa serie (un error por corte: n = 8 a 0 y 1 año … 6 a 3
+   años). Se toma el cuantil de orden ⌈(n+1)·0.8⌉/n y q no baja con h. Intervalo:
+   proyectado × [exp(−q), exp(q)]. Supuesto: los errores de 2017–2025 se parecen a los de
+   2026–2029; con un cambio de tendencia no es cierto del todo, así que es aproximado.
 3. Escenarios (sin intervalo; dicen "qué pasa si", no "qué es lo más probable"), con
    ridge_var, que en la práctica es crecer al ritmo promedio del entrenamiento:
    - larga: al ritmo promedio de 2012 a 2026 (pandemia aislada);
    - reciente: al ritmo posterior a enero de 2022.
 
 Salidas:
-- data/proyecciones_2030.parquet: serie, anio, escenario (central|larga|reciente), modelo,
+- data/proyecciones_2029.parquet: serie, anio, escenario (central|larga|reciente), modelo,
   litros, li_80, ls_80 (los límites solo en la central).
 - reports/e_proyecciones_anual.csv: historia 2012–2025 y todos los modelos y escenarios.
 - reports/e_cuantiles_conformales.csv (por serie y horizonte) y reports/e_coeficientes_var.csv.
@@ -37,7 +41,8 @@ from validacion import comparar_con_baseline, elegir_central
 
 RAIZ = Path(__file__).resolve().parents[2]
 REPORTES = RAIZ / "reports"
-HASTA = "2030-12-01"
+HASTA = "2029-12-01"
+ANIO_CORTE = 2026  # el último dato es octubre de 2026
 NIVEL = 0.80
 MODELO_ESCENARIOS = "ridge_var"
 
@@ -75,11 +80,12 @@ def proyectar_todo(tabla: pd.DataFrame) -> pd.DataFrame:
 
 def agregar_intervalos(proy: pd.DataFrame, q: pd.DataFrame) -> pd.DataFrame:
     proy = proy.copy()
-    h = (proy["anio"] - ULTIMO_ANIO_COMPLETO).clip(upper=q["horizonte"].max())
+    # El error de validación es el del total anual (en el horizonte 0 incluye los meses
+    # reales), así que el intervalo se aplica al total.
+    h = proy["anio"] - ANIO_CORTE
     qv = pd.Series(list(zip(proy["serie"], h))).map(q.set_index(["serie", "horizonte"])["q"]).to_numpy()
-    real = proy["valor"] - proy["proyectado_meses"]  # meses reales (solo en 2026)
-    proy["li_80"] = real + proy["proyectado_meses"] * np.exp(-qv)
-    proy["ls_80"] = real + proy["proyectado_meses"] * np.exp(qv)
+    proy["li_80"] = proy["valor"] * np.exp(-qv)
+    proy["ls_80"] = proy["valor"] * np.exp(qv)
     return proy
 
 
@@ -112,7 +118,7 @@ if __name__ == "__main__":
     if variable == "litros":
         contrato = final.rename(columns={"valor": "litros"})
         contrato = contrato[["serie", "anio", "escenario", "modelo", "litros", "li_80", "ls_80"]]
-        contrato.to_parquet(RAIZ / "data" / "proyecciones_2030.parquet", index=False)
+        contrato.to_parquet(RAIZ / "data" / "proyecciones_2029.parquet", index=False)
 
     print(f"Proyección central: {central}; escenarios: {MODELO_ESCENARIOS}")
     print("\nCuantiles conformales al 80% por serie (± %):")
@@ -123,5 +129,5 @@ if __name__ == "__main__":
     for col in ["valor", "li_80", "ls_80"]:
         f[col] = f[col] / 1e3
     print(f"\n{variable} (miles):")
-    print(f[f["anio"].isin([2026, 2027, 2030])][["escenario", "serie", "anio", "valor", "li_80", "ls_80",
+    print(f[f["anio"].isin([2026, 2027, 2029])][["escenario", "serie", "anio", "valor", "li_80", "ls_80",
                                                  "cambio_vs_2025_pct"]].round(1).to_string(index=False))

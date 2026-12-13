@@ -1,12 +1,16 @@
-"""Parte 3. Validación temporal al mismo horizonte que se proyecta (1 a 5 años adelante).
+"""Parte 3. Validación temporal en la misma posición que la proyección real (0 a 3 años).
 
-Origen móvil anual: para cada año de corte T se entrena con los meses hasta diciembre de T
-y se proyectan los años T+1 … T+5 que ya se conocen (hasta 2025). Así, el error a 5 años
-sale de cortes en 2017–2020; el de 1 año, de cortes en 2017–2024.
+La proyección real parte de octubre de 2026 (el último mes con datos) y llega a 2029. La
+validación reproduce esa situación: para cada año de corte T se entrena con los meses hasta
+OCTUBRE de T y se proyectan
+- el cierre de T (enero–octubre reales + noviembre–diciembre proyectados): horizonte 0;
+- los años T+1, T+2 y T+3 ya conocidos (hasta 2025): horizontes 1 a 3.
+Así, 2026 se valida como horizonte 0 y 2027, 2028 y 2029 como horizontes 1, 2 y 3.
 
-- Escenario "larga": cortes 2017 a 2024 (el primero deja 6 años de entrenamiento).
-- Escenario "reciente": solo cortes 2023 y 2024; antes no hay meses después del quiebre
-  de 2022 para estimarlo. Con eso solo hay errores a 1 y 2 años.
+- Escenario "larga": cortes de octubre de 2017 a octubre de 2024 (8 cortes a 0 y 1 año,
+  7 a 2 años y 6 a 3 años).
+- Escenario "reciente": solo cortes de 2023 y 2024; antes casi no hay meses después del
+  quiebre de 2022 para estimarlo.
 
 Por serie, modelo, horizonte y corte se guarda el error del total anual:
 - error_pct = (proyectado / real − 1) × 100;
@@ -33,11 +37,16 @@ from series import ULTIMO_ANIO_COMPLETO, anual, cargar_series
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = RAIZ / "reports"
 CORTES = {"larga": list(range(2017, 2025)), "reciente": [2023, 2024]}
-HORIZONTE_MAX = 5
+HORIZONTE_MAX = 3
+MES_CORTE = 10  # el dato real termina en octubre de 2026: los cortes de validación también
+
+
+def fecha_corte(anio: int) -> pd.Timestamp:
+    return pd.Timestamp(year=anio, month=MES_CORTE, day=1)
 
 
 def evaluar_corte(tabla, real_anual, modelo, escenario, anio_corte):
-    corte = pd.Timestamp(f"{anio_corte}-12-01")
+    corte = fecha_corte(anio_corte)
     ultimo = min(anio_corte + HORIZONTE_MAX, ULTIMO_ANIO_COMPLETO)
     pred = proyectar(modelo, tabla, corte, f"{ultimo}-12-01", escenario)
     anual_pred = anual_proyectado(tabla, pred, corte)
@@ -106,8 +115,10 @@ def comparar_con_baseline(detalle: pd.DataFrame) -> pd.DataFrame:
 
 def elegir_central(comparacion: pd.DataFrame) -> str:
     """Regla fijada de antemano: un modelo reemplaza al baseline solo si mejora en promedio
-    en TODOS los horizontes, tanto con todos los cortes como con los de 2020 en adelante.
-    Entre los que cumplan, el de mayor mejora promedio. Si ninguno cumple, el baseline."""
+    en TODOS los horizontes de 1 a 3 años, tanto con todos los cortes como con los de 2020 en
+    adelante. Entre los que cumplan, el de mayor mejora promedio. Si ninguno cumple, el
+    baseline. (El horizonte 0, el cierre del año en curso, no cuenta: casi todo es dato real.)"""
+    comparacion = comparacion[comparacion["horizonte"] >= 1]
     ok = comparacion.groupby("modelo")["mejora_pts"].min() > 0
     candidatos = ok[ok].index
     if len(candidatos) == 0:

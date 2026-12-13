@@ -129,12 +129,12 @@ El detalle de cada parte está en [`PLAN.md`](PLAN.md) §3.
 - [ ] Entrenar hasta 2019, proyectar 2020–2025 y comparar con lo real: mercado, ron y sus líneas, tequila.
 - [ ] Decir, por serie, si 2025 está arriba, abajo o dentro de la tendencia previa. De ahí sale el escenario central de la parte 3.
 
-**Parte 3. Proyecciones a 2030** — hecha para **mercado, tequila, whisky y vodka** (Ramsés, 13 de diciembre; `src/e_proyecciones/`, metodología en su `README.md`). Se acordó usar modelos de ML con variables temporales, no ARIMA/ETS. El ron, sus líneas, formatos y marcas no entran en este alcance.
+**Parte 3. Proyecciones** — hecha para **mercado, tequila, whisky y vodka** (Ramsés, 13 de diciembre; `src/e_proyecciones/`, metodología en su `README.md`). Se acordó usar modelos de ML con variables temporales, no ARIMA/ETS, y un horizonte de **3 años (cierre de 2026 y 2027–2029)** en lugar de 2030: a 5 años no había cortes suficientes para validar. El ron, sus líneas, formatos y marcas no entran en este alcance.
 - [x] Series anuales en litros: mercado; tequila, whisky y vodka. (Ron y sus líneas, formatos y marcas: fuera del alcance acordado.)
 - [x] Modelos de ML con variables temporales (Ridge con tendencia, Ridge sobre crecimientos con la idea del VAR, gradient boosting y un promedio) contra el baseline de repetir el último año. **Ninguno le gana claramente**, así que la central es el baseline con intervalo por serie; los modelos dan dos escenarios (ritmo 2012–2026 y ritmo desde 2022).
-- [x] Validación temporal a 1, 3 y 5 años adelante, con el error por horizonte y la mejora contra el baseline.
+- [x] Validación temporal a 0–3 años adelante (cortes en octubre, como el dato real), con el error por horizonte y la mejora contra el baseline. Se compararon además los 14 modelos de regresión del temario.
 - [x] Intervalos conformales con los errores de validación (80%, por serie).
-- [x] `data/proyecciones_2030.parquet` (`serie, anio, escenario (central|larga|reciente), modelo, litros, li_80, ls_80`) y la tabla de errores para el reporte (`reports/e_validacion_resumen.csv`, `reports/e_proyecciones.html`).
+- [x] `data/proyecciones_2029.parquet` (`serie, anio (2026–2029), escenario (central|larga|reciente), modelo, litros, li_80, ls_80`) y la tabla de errores para el reporte (`reports/e_validacion_resumen.csv`, `reports/e_proyecciones.html`).
 
 **Parte 4. Qué movió las tendencias**
 - [ ] Malibu y tequila: en qué año cambia la tendencia y por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio).

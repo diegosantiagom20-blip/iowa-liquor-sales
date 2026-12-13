@@ -20,7 +20,8 @@ Hiperparámetros: GridSearchCV con validación temporal DENTRO del entrenamiento
 corte (los últimos 3 bloques de 12 meses, partidos por mes: las 4 series de un mes quedan
 del mismo lado; ver modelos_proyeccion.cv_por_meses). random_state=42 en todo.
 
-Validación: la misma que validacion.py (cortes 2017–2024, horizontes 1–5, tendencia larga).
+Validación: la misma que validacion.py (cortes de octubre de 2017 a 2024, horizontes 0–3,
+tendencia larga).
 Se compara contra el baseline con el corte como unidad y se aplica la regla de
 validacion.elegir_central: un modelo solo reemplaza al baseline si le gana en promedio en
 todos los horizontes, con todos los cortes y con los de 2020 en adelante.
@@ -48,7 +49,7 @@ from sklearn.tree import DecisionTreeRegressor
 
 from modelos_proyeccion import SEMILLA, anual_proyectado, cv_por_meses, proyectar, proyectar_crecimiento
 from series import ULTIMO_ANIO_COMPLETO, anual, cargar_series
-from validacion import CORTES, HORIZONTE_MAX, comparar_con_baseline
+from validacion import CORTES, HORIZONTE_MAX, comparar_con_baseline, fecha_corte
 
 RAIZ = Path(__file__).resolve().parents[2]
 REP = RAIZ / "reports"
@@ -124,7 +125,7 @@ def proyectar_knn_niveles(tabla, corte, hasta):
 
 def evaluar(nombre, tabla, real, anio_corte):
     warnings.filterwarnings("ignore")
-    corte = pd.Timestamp(f"{anio_corte}-12-01")
+    corte = fecha_corte(anio_corte)
     fin = f"{min(anio_corte + HORIZONTE_MAX, ULTIMO_ANIO_COMPLETO)}-12-01"
     if nombre == "ingenuo":
         pred = proyectar("ingenuo", tabla, corte, fin)
@@ -152,17 +153,19 @@ if __name__ == "__main__":
     mape = detalle.pivot_table(index="modelo", columns="horizonte", values="ape")
     mape_post = detalle[detalle["anio_corte"] >= 2020].pivot_table(index="modelo", columns="horizonte", values="ape")
     comp = comparar_con_baseline(detalle)
-    pasa = comp.groupby("modelo")["mejora_pts"].min() > 0
+    pasa = comp[comp["horizonte"] >= 1].groupby("modelo")["mejora_pts"].min() > 0
     tabla_res = pd.concat([mape.add_prefix("mape_h"), mape_post.add_prefix("mape_desde2020_h")], axis=1)
-    tabla_res["mejora_h5_todos"] = comp[(comp["periodo"] == "todos los cortes") & (comp["horizonte"] == 5)].set_index("modelo")["mejora_pts"]
-    tabla_res["peor_mejora_desde2020"] = comp[comp["periodo"] == "cortes de 2020 en adelante"].groupby("modelo")["mejora_pts"].min()
+    h = HORIZONTE_MAX
+    tabla_res[f"mejora_h{h}_todos"] = comp[(comp["periodo"] == "todos los cortes") & (comp["horizonte"] == h)].set_index("modelo")["mejora_pts"]
+    tabla_res["peor_mejora_desde2020"] = comp[(comp["periodo"] == "cortes de 2020 en adelante")
+                                              & (comp["horizonte"] >= 1)].groupby("modelo")["mejora_pts"].min()
     tabla_res["cumple_regla"] = pasa.reindex(tabla_res.index).fillna(False)
-    tabla_res = tabla_res.sort_values("mape_h5")
+    tabla_res = tabla_res.sort_values(f"mape_h{h}")
     tabla_res.reset_index().to_csv(REP / "e_comparacion_modelos.csv", index=False)
 
     print("MAPE del total anual (%), todos los cortes 2017–2024:")
     print(mape.loc[tabla_res.index].round(2).to_string())
     print("\nMAPE con cortes de 2020 en adelante:")
     print(mape_post.loc[tabla_res.index].round(2).to_string())
-    print("\nMejora a 5 años (todos los cortes), peor mejora desde 2020 y si cumple la regla:")
-    print(tabla_res[["mejora_h5_todos", "peor_mejora_desde2020", "cumple_regla"]].round(2).to_string())
+    print(f"\nMejora a {HORIZONTE_MAX} años (todos los cortes), peor mejora desde 2020 y si cumple la regla:")
+    print(tabla_res[[f"mejora_h{HORIZONTE_MAX}_todos", "peor_mejora_desde2020", "cumple_regla"]].round(2).to_string())
