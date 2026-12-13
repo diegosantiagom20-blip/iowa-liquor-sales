@@ -29,8 +29,9 @@ regla para la central, mismas columnas de salida y escenarios sin intervalo.
 
 Salidas:
 - data/proyecciones_2029_ron.parquet: las columnas de data/proyecciones_2029.parquet de Ramsés
-  (serie, anio, escenario, modelo, litros, li_80, ls_80) más grupo, li_95 y ls_95. Los límites
-  solo vienen en la central, como en su tabla;
+  (serie, anio, variable, escenario, modelo, valor, li_80, ls_80) más grupo, li_95 y ls_95. Trae
+  las dos variables: venta_usd (la principal, como en Ramsés) y litros; la central de cada una
+  sale de la regla. Los límites solo vienen en la central, como en su tabla;
 - reports/e_ron_proyecciones.csv: todos los modelos, en litros y dólares, con el real de 2025,
   el cambio contra 2025 y el intervalo conformal de cada modelo (con su propia calibración);
 - reports/e_ron_conformal.csv: cuantiles conformes por modelo y horizonte y su cobertura;
@@ -62,8 +63,10 @@ ESCENARIOS = {"larga": "tendencia_larga", "reciente": "tendencia_reciente"}
 NOMBRE_CONTRATO = {"baseline": "ingenuo", "tendencia_larga": "ridge_tendencia",
                    "tendencia_reciente": "ridge_tendencia", "ventana_reciente": "ridge_ventana_5a",
                    "lineal": "regresion_lineal", "ridge_boosting": "ridge_boosting"}
-COLUMNAS_CONTRATO = ["serie", "anio", "escenario", "modelo", "litros", "li_80", "ls_80",
+COLUMNAS_CONTRATO = ["serie", "anio", "variable", "escenario", "modelo", "valor", "li_80", "ls_80",
                      "grupo", "li_95", "ls_95"]
+# Orden de las variables en el contrato: primero la principal, como en Ramsés.
+VARIABLES_CONTRATO = ["venta_usd", "litros"]
 
 
 def cuantil_conforme(scores, nivel):
@@ -213,20 +216,24 @@ def agregar_intervalos(proy, conformal, factores):
     return proy.drop(columns=["q_80", "q_95"])
 
 
-def contrato(proy, central):
-    """Central (con intervalo) y los dos escenarios (sin intervalo), en litros, con las columnas
-    de la tabla de Ramsés (más grupo, li_95 y ls_95)."""
-    litros = proy[proy["variable"] == "litros"]
-    partes = [litros[litros["escenario"] == central].assign(escenario="central",
-                                                            modelo=NOMBRE_CONTRATO[central])]
-    for escenario, modelo in ESCENARIOS.items():
-        e = litros[litros["escenario"] == modelo].assign(escenario=escenario,
-                                                         modelo=NOMBRE_CONTRATO[modelo])
-        partes.append(e.assign(li_80=np.nan, ls_80=np.nan, li_95=np.nan, ls_95=np.nan))
-    c = pd.concat(partes, ignore_index=True).rename(columns={"valor": "litros"})
-    orden = {"central": 0, "larga": 1, "reciente": 2}
-    c = c.sort_values(["serie", "anio", "escenario"],
-                      key=lambda x: x.map(orden) if x.name == "escenario" else x)
+def contrato(proy, centrales):
+    """Central (con intervalo) y los dos escenarios (sin intervalo) de cada variable, con las
+    columnas de la tabla de Ramsés (más grupo, li_95 y ls_95). centrales: {variable: modelo}."""
+    partes = []
+    for variable in VARIABLES_CONTRATO:
+        v = proy[proy["variable"] == variable]
+        central = centrales[variable]
+        partes.append(v[v["escenario"] == central].assign(escenario="central",
+                                                          modelo=NOMBRE_CONTRATO[central]))
+        for escenario, modelo in ESCENARIOS.items():
+            e = v[v["escenario"] == modelo].assign(escenario=escenario,
+                                                   modelo=NOMBRE_CONTRATO[modelo])
+            partes.append(e.assign(li_80=np.nan, ls_80=np.nan, li_95=np.nan, ls_95=np.nan))
+    c = pd.concat(partes, ignore_index=True)
+    orden = {"central": 0, "larga": 1, "reciente": 2,
+             **{v: i for i, v in enumerate(VARIABLES_CONTRATO)}}
+    c = c.sort_values(["variable", "serie", "anio", "escenario"],
+                      key=lambda x: x.map(orden) if x.name in ("escenario", "variable") else x)
     return c[COLUMNAS_CONTRATO].reset_index(drop=True)
 
 
@@ -292,7 +299,7 @@ if __name__ == "__main__":
     proy["es_central"] = proy["escenario"] == proy["variable"].map(centrales)
     tabla_coherencia, parte = coherencia(proy, panel)
 
-    tabla_contrato = contrato(proy, centrales["litros"])
+    tabla_contrato = contrato(proy, centrales)
     tabla_contrato.to_parquet(RUTA_SALIDA, index=False)
     proy.drop(columns="factor").round(2).to_csv(RAIZ / "reports" / "e_ron_proyecciones.csv",
                                                 index=False)

@@ -2,7 +2,7 @@
 
 ## Qué se estima
 
-Los **litros que se venderán cada año de 2026 a 2029** en 13 series del ron de Iowa: una central con intervalo y dos escenarios. Los dólares van como segunda vista. 2026 es el año en curso: diez meses reales (enero a octubre) más noviembre y diciembre estimados.
+Los **litros que se venderán cada año de 2026 a 2029** en 13 series del ron de Iowa: una central con intervalo y dos escenarios, también en dólares. En la salida, como en la parte de Ramsés, los dólares son la variable principal y los litros, la alternativa; el análisis de este documento se hace en litros. 2026 es el año en curso: diez meses reales (enero a octubre) más noviembre y diciembre estimados.
 
 Alcance de esta carpeta, dentro de la Parte 3 de `PLAN.md`:
 - el ron y sus cuatro líneas (blanco, especiado, saborizado, oro / añejo);
@@ -188,7 +188,7 @@ Se usa la regla de `validacion.elegir_central` de Ramsés, copiada en `validacio
 - a 1 año, con cortes desde 2020, su ventaja es +0.2 ± 2.4 puntos y gana en 2 de 5 cortes: la dispersión es mucho mayor que la mejora;
 - a diferencia del mercado, en el ron los cortes de 2020 y 2021 castigan al baseline, que repite años de la pandemia; parte de la ventaja a 2–3 años viene de ahí.
 
-En el mercado, el tequila, el whisky y el vodka ningún modelo cumple la regla y la central es el baseline. **En dólares** la central del ron es el baseline: ningún modelo cumple.
+En el mercado, el tequila, el whisky y el vodka, en litros ningún modelo cumple la regla y la central es el baseline; en dólares la cumple su `ensamble` (promedio de baseline y Ridge sobre crecimientos), que no está entre los modelos del ron. **En dólares** la central del ron es el baseline: ninguno de sus modelos cumple.
 
 ### 4.2 Los demás modelos del curso
 
@@ -268,7 +268,7 @@ La tabla completa, con intervalos, está en `reports/e_ron_proyecciones.html` y 
 
 | Archivo | Qué es |
 |---|---|
-| `data/proyecciones_2029_ron.parquet` | Contrato de la Parte 3, con las 7 columnas de `data/proyecciones_2029.parquet` de Ramsés, en el mismo orden (`serie, anio, escenario, modelo, litros, li_80, ls_80`), más `grupo, li_95, ls_95`. Años 2026–2029. `escenario` ∈ central (`modelo` = `ridge_ventana_5a`), larga y reciente (`modelo` = `ridge_tendencia`). Como en Ramsés, solo la central lleva intervalo. Las dos tablas se pueden juntar. |
+| `data/proyecciones_2029_ron.parquet` | Contrato de la Parte 3, con las 8 columnas de `data/proyecciones_2029.parquet` de Ramsés, en el mismo orden (`serie, anio, variable, escenario, modelo, valor, li_80, ls_80`), más `grupo, li_95, ls_95`. `variable` ∈ `venta_usd` (la principal, primero) y `litros`. Años 2026–2029. `escenario` ∈ central, larga y reciente. La central sale de la regla en cada variable: en dólares `modelo` = `ingenuo` y en litros `ridge_ventana_5a`. Los escenarios usan `modelo` = `ridge_tendencia`. Como en Ramsés, solo la central lleva intervalo. Las dos tablas se pueden juntar. |
 | `reports/e_ron_proyecciones.csv` | Todos los modelos, en litros y dólares, con el real de 2025, el cambio %, el intervalo de cada modelo y la columna `es_central`. |
 | `reports/e_ron_validacion_vs_baseline.csv` | Mejora contra el baseline con el corte como unidad (columnas de Ramsés más `variable`). |
 | `reports/e_ron_otros_modelos.csv`, `reports/e_ron_otros_modelos_detalle.csv` | Los demás modelos del curso: MAPE, mejora contra el baseline y si cumplen la regla. |

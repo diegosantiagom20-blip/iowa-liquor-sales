@@ -3,7 +3,7 @@
 > **Este archivo es la fuente de verdad** del reparto, las fechas, el alcance y las decisiones. Si `PLAN.md` o `HANDOFF.md` dicen otra cosa, manda este archivo.
 > **Entrega del reporte y del repo: domingo 13 de diciembre de 2026, 11:59 PM.** (Se recorrió: antes era a las 10:00 AM. Aviso de Diego, 12 de diciembre.)
 
-> **Replanteamiento del 12 de diciembre.** Después de ver el EDA, Diego propone cambiar el rumbo: proyectar a 2030 las partes del mercado, ubicar qué movió las tendencias y de ahí sacar las acciones para Bacardi. El plan nuevo está en [`PLAN.md`](PLAN.md) y sus tareas en "Plan nuevo: partes 3 a 5", más abajo. **Falta que el equipo lo confirme y lo reparta.** La parte 3 está a medias: Ramsés ya hizo el mercado, el tequila, el whisky y el vodka; Miranda ya hizo el ron, sus líneas, sus formatos y las marcas en litros, pero falta adaptarlo al contrato nuevo (dólares). La parte 2 (efecto de la pandemia) se quitó porque quedó dentro de la parte 3.
+> **Replanteamiento del 12 de diciembre.** Después de ver el EDA, Diego propone cambiar el rumbo: proyectar a 2030 las partes del mercado, ubicar qué movió las tendencias y de ahí sacar las acciones para Bacardi. El plan nuevo está en [`PLAN.md`](PLAN.md) y sus tareas en "Plan nuevo: partes 3 a 5", más abajo. **Falta que el equipo lo confirme y lo reparta.** La parte 3 está a medias: Ramsés ya hizo el mercado, el tequila, el whisky y el vodka; Miranda ya hizo el ron, sus líneas, sus formatos y las marcas, en dólares y en litros, con el contrato de Ramsés. La parte 2 (efecto de la pandemia) se quitó porque quedó dentro de la parte 3.
 
 Marca `[x]` cuando termines una tarea. Si algo no queda claro, **pregunta al equipo antes de actuar**.
 
@@ -74,7 +74,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 | Persona | Bloque | Entrega |
 |---|---|---|
-| **1. Miranda** | Preparar el repo y el **B. Pronóstico 2027**. En la **parte 3**, el resto de las series: el ron, sus líneas, sus formatos y las marcas (hecho en litros; falta adaptarlo a dólares) | `src/b_pronostico/`, `data/pronostico_2027.parquet`; `src/e_proyecciones_ron/`, `data/proyecciones_2029_ron.parquet` |
+| **1. Miranda** | Preparar el repo y el **B. Pronóstico 2027**. En la **parte 3**, el resto de las series: el ron, sus líneas, sus formatos y las marcas (hecho, en dólares y litros) | `src/b_pronostico/`, `data/pronostico_2027.parquet`; `src/e_proyecciones_ron/`, `data/proyecciones_2029_ron.parquet` |
 | **2. Diego** | **Parte 1. EDA** (hecha). El bloque **C. Tiendas en riesgo** también está hecho y entregado en su rama | `src/06_eda_exploracion.py`, `reports/eda_exploracion.html`; `src/c_riesgo/`, `data/tiendas_riesgo.parquet` |
 | **Ramsés** | **Parte 3. Proyecciones**, su parte (hecha): mercado, tequila, whisky y vodka a 2029, en dólares, con el efecto de la pandemia dentro de los modelos | `src/e_proyecciones/`, `data/proyecciones_2029.parquet`, `reports/e_proyecciones.html` |
 | **3.** _(nombre)_ | **D. Caso de negocio** y la **presentación** | `src/d_negocio/`, las láminas |
@@ -103,7 +103,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 
 | Cuándo | Qué |
 |---|---|
-| **Sábado 12, noche** | Parte 3: proyecciones. Ramsés hizo su parte el domingo 13 (mercado, tequila, whisky y vodka a 2029); Miranda hizo el ron, sus líneas, sus formatos y las marcas en litros (falta adaptarlo a dólares). |
+| **Sábado 12, noche** | Parte 3: proyecciones. Ramsés hizo su parte el domingo 13 (mercado, tequila, whisky y vodka a 2029); Miranda hizo el ron, sus líneas, sus formatos y las marcas, en dólares y en litros. |
 | **Domingo 13, mañana** | Parte 4: qué movió las tendencias (Malibu, tequila). El reporte avanza con el EDA y la metodología. |
 | **Domingo 13, tarde** | Parte 5: oportunidad y acciones. El reporte cierra resultados y conclusiones. Se corre el repo de cero. |
 | **Domingo 13, 11:59 PM** | **Entrega.** |
@@ -128,7 +128,7 @@ El detalle de cada parte está en [`PLAN.md`](PLAN.md) §3.
 
 **Parte 3. Proyecciones** — **a medias.** Se reparte en dos:
 - **Ramsés (hecho, 13 de diciembre): mercado, tequila, whisky y vodka** (`src/e_proyecciones/`, metodología en su `README.md`).
-- **Miranda (hecho en litros en `rama_miranda`; falta adaptarlo al contrato nuevo): el ron, sus líneas, sus formatos y las marcas** (`src/e_proyecciones_ron/`, método en su `METODO.md`).
+- **Miranda (hecho en `rama_miranda`, en dólares y litros con el contrato de Ramsés): el ron, sus líneas, sus formatos y las marcas** (`src/e_proyecciones_ron/`, método en su `METODO.md`).
 
 Lo que sigue es lo de Ramsés. Se acordó usar modelos de ML con variables temporales, no ARIMA/ETS, y un horizonte de **3 años (cierre de 2026 y 2027–2029)** en lugar de 2030: a 5 años no había cortes suficientes para validar. El código acepta más series si se agregan a `SERIES` en `src/e_proyecciones/series.py`.
 - **Variable principal: dólares** (decisión del 13 de diciembre: el caso de negocio se mide en dinero). Los litros se proyectan igual y quedan como vista alternativa (anexo del reporte).
@@ -140,8 +140,9 @@ Lo que sigue es lo de Ramsés. Se acordó usar modelos de ML con variables tempo
 - [x] `data/proyecciones_2029.parquet` (`serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`) y el reporte `reports/e_proyecciones.html` (dólares; litros en anexo).
 
 Lo de Miranda (el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morgan y Malibu):
-- [x] Proyecciones en **litros** a 2026–2029 en `src/e_proyecciones_ron/` → `data/proyecciones_2029_ron.parquet`. Validación con cortes en octubre de 2017 a 2024 y la regla de Ramsés para la central. Solo variables temporales, sin rezagos. **Central: la Ridge con los últimos 5 años** (la única que cumple la regla; su ventaja a 1 año es mínima). Escenarios: Ridge desde 2012 y Ridge con quiebre en 2022, sin intervalo. Informe en `reports/e_ron_informe.html`.
-- [ ] Adaptar al contrato nuevo de Ramsés: agregar `venta_usd` y pasar a las columnas `variable`/`valor`. Falta decidir si la central y los escenarios del ron se igualan a los suyos (`ensamble`/`ingenuo` y `ridge_var`).
+- [x] Proyecciones a 2026–2029 en `src/e_proyecciones_ron/` → `data/proyecciones_2029_ron.parquet`. Validación con cortes en octubre de 2017 a 2024 y la regla de Ramsés para la central. Solo variables temporales, sin rezagos. **Central en litros: la Ridge con los últimos 5 años** (la única que cumple la regla; su ventaja a 1 año es mínima). Escenarios: Ridge desde 2012 y Ridge con quiebre en 2022, sin intervalo. Informe en `reports/e_ron_informe.html`.
+- [x] Contrato de Ramsés: `data/proyecciones_2029_ron.parquet` con `variable` (`venta_usd`, la principal, y `litros`) y `valor`. **Central en dólares: el baseline** (ningún modelo del ron cumple la regla). Ron 2029 contra 2025, central: −1.8% en dólares y −19.2% en litros.
+- [ ] Decidir si la central en dólares del ron debe ser el `ensamble` de Ramsés, para que las dos partes usen el mismo modelo.
 
 **Parte 4. Qué movió las tendencias**
 - [ ] Malibu y tequila: en qué año cambia la tendencia y por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio).

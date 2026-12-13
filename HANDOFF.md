@@ -270,6 +270,30 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13 (Miranda, 3): el ron, en dólares y con el contrato de Ramsés
+
+**Decisión de Miranda: el ron usa el contrato nuevo de Ramsés, con los dólares como variable principal.**
+- `data/proyecciones_2029_ron.parquet` tiene ahora las 8 columnas de `data/proyecciones_2029.parquet` en su orden: `serie, anio, variable, escenario, modelo, valor, li_80, ls_80`. Les siguen `grupo, li_95, ls_95`. Son 312 filas: 2 variables × 13 series × 3 escenarios × 4 años. `venta_usd` va primero.
+- La regla de la central se aplica por variable, sin cambios:
+  - en dólares, ningún modelo del ron cumple y la central es `ingenuo`;
+  - en litros sigue `ridge_ventana_5a`.
+
+  Los escenarios siguen con `ridge_tendencia`. No se adoptaron el `ensamble` ni el `ridge_var` de Ramsés.
+- **2029 contra 2025 en dólares, central:**
+  - ron −1.8%: 33.3 millones (IC 80%: 29.2 a 37.9);
+  - Bacardi −3.1%: 4.8 millones (4.1 a 5.7).
+
+  Escenarios del ron: larga +4.5%, reciente −15.4%. Los números en litros no cambiaron (ron −19.2%, Bacardi −16.8%).
+- **Ojo para el reporte:** la central en dólares casi no cae porque es el baseline, mientras que la de litros cae 19%. Los dólares mezclan volumen y precio.
+- La tabla de 2029 en dólares se agregó a `reports/e_ron_proyecciones.html` y a la tabla 4.2 de `reports/e_ron_informe.html`. El resto del informe sigue analizando en litros.
+- `test_contrato_proyecciones` revisa las dos variables y la central de cada una.
+- `informe.py` falla al imprimir "≈" en una consola cp1252 de Windows. Se corre con `PYTHONIOENCODING=utf-8`.
+
+**Pendiente**
+- PR de `rama_miranda` a `main`.
+- Decidir con el equipo si la central en dólares del ron debe ser el `ensamble` de Ramsés, para que las dos partes usen el mismo modelo.
+- Avisar a Ramsés y a Diego (ver las entradas anteriores).
+
 ### 2026-12-13 (Miranda, 2): se junta `main` con el PR #4 de Ramsés
 
 Se juntó `origin/main` (`e02c34c`) en `rama_miranda`. Solo hubo conflicto en `HANDOFF.md` y `TAREAS.md`; se conservaron los dos lados. El código no choca (`src/e_proyecciones/` contra `src/e_proyecciones_ron/`).
@@ -282,8 +306,8 @@ Después de la revisión del ron (hasta `ec27787`), Ramsés cambió su parte:
 **`data/proyecciones_2029_ron.parquet` ya no sigue ese contrato:** solo trae litros, con columna `litros` y sin `variable`. Su central en litros es `ridge_ventana_5a`, y sus escenarios, `ridge_tendencia`.
 
 **Pendiente**
-- Decidir con el equipo si el ron también va en dólares. Si sí: agregar `venta_usd`, pasar la salida a `variable`/`valor` y revisar si la central y los escenarios se igualan a los de Ramsés.
-- Push de `rama_miranda` y PR a `main` (falta la autorización de Miranda).
+- ~~Decidir si el ron también va en dólares~~ hecho (entrada de arriba).
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda. Falta el PR a `main`.
 - Los pendientes de la entrada anterior siguen abiertos.
 
 ### 2026-12-13 (Miranda): Parte 3 del ron homologada con la de Ramsés

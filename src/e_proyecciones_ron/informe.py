@@ -19,7 +19,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from graficas import (ANIO_FINAL, AZUL, NOMBRE_CENTRAL, REJILLA, TEXTO, TEXTO_2, central_de, figura,
-                      lineas, tabla_html)
+                      lineas, tabla_final, tabla_html)
 from series import GRUPOS, SERIE_MINIS, SERIES, anual, cargar_panel
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -109,9 +109,9 @@ PRUEBAS = {  # qué revisa cada prueba automática de tests/test_e_proyecciones_
         "horizontes no puede ganar; entre dos que cumplen, gana el de mayor mejora."),
     "test_contrato_proyecciones": (
         "Contrato del archivo de salida",
-        "data/proyecciones_2029_ron.parquet tiene las 7 columnas de data/proyecciones_2029.parquet "
-        "de Ramsés, en el mismo orden, más grupo y el 95%; los años 2026–2029, las 13 series, la "
-        "central que dicta la regla con su intervalo (95% ⊇ 80% ⊇ proyección, más ancho cada año "
+        "data/proyecciones_2029_ron.parquet tiene las 8 columnas de data/proyecciones_2029.parquet "
+        "de Ramsés, en el mismo orden, más grupo y el 95%; dólares y litros; los años 2026–2029, las "
+        "13 series, la central que dicta la regla en cada variable con su intervalo (95% ⊇ 80% ⊇ proyección, más ancho cada año "
         "y más ancho en Malibu que en el ron) y los escenarios larga y reciente sin intervalo."),
     "test_modelos_clase_sin_fuga": (
         "Modelos del curso sin fuga de información",
@@ -448,8 +448,8 @@ entre tantos alguno gana por suerte (Ramsés tampoco elige la central entre los 
 <div class="caja">Los <b>litros que se venderán cada año de 2026 a {A}</b> en 13 series del ron de Iowa: una
 central con intervalo (al 80% y al 95%) y dos escenarios. Es el mismo horizonte que la parte de Ramsés: el
 cierre de 2026 y 3 años más (antes este trabajo llegaba a 2030; a 4 años solo había 6 cortes para validar).
-Los dólares van como segunda vista en <code>reports/e_ron_proyecciones.csv</code> (en dólares la central es
-{NOMBRES_MODELO[central_usd]}). 2026 es el año en curso: enero–octubre son reales y noviembre–diciembre se
+Los dólares, la variable principal del contrato en la parte de Ramsés, también van en la salida y en la
+tabla 4.2 (en dólares la central es {NOMBRES_MODELO[central_usd]}). 2026 es el año en curso: enero–octubre son reales y noviembre–diciembre se
 estiman.</div>
 <table class="tabla texto"><thead><tr><th>Grupo</th><th>Series</th></tr></thead><tbody>
 <tr><td>Ron</td><td>Todo el ron</td></tr>
@@ -460,8 +460,9 @@ estiman.</div>
 (<i>sell-in</i>), de enero de 2012 a octubre de 2026: {len(panel)} meses por serie. Se modela por mes y luego se
 suman los meses de cada año, como Ramsés. Mismas definiciones que el EDA y el bloque B.</p>
 <p><b>Salida:</b> <code>data/proyecciones_2029_ron.parquet</code>, con las columnas de
-<code>data/proyecciones_2029.parquet</code> de Ramsés (<code>serie, anio, escenario, modelo, litros, li_80,
-ls_80</code>) más <code>grupo, li_95, ls_95</code>. Las dos tablas se pueden juntar.</p>
+<code>data/proyecciones_2029.parquet</code> de Ramsés (<code>serie, anio, variable, escenario, modelo, valor,
+li_80, ls_80</code>) más <code>grupo, li_95, ls_95</code>, con <code>variable</code> = <code>venta_usd</code> (la
+principal, como en Ramsés) y <code>litros</code>. Las dos tablas se pueden juntar.</p>
 
 <h2 id="modelos">3. Modelos</h2>
 <p>Decisión del equipo: <b>solo variables temporales</b>. Cada mes se predice con su calendario, sin rezagos de
@@ -496,7 +497,11 @@ rezagos casi en cero, así que en la práctica los dos son "crecer al ritmo prom
 <h4>Bacardi, Captain Morgan y Malibu</h4>{graficas_series[3]}
 
 <h3>4.2 Tabla de {A}</h3>
-<p class="nota">Miles de litros. Cambio contra 2025 real. IC 80% = intervalo conformal al 80% de la central; los
+<p class="nota"><b>En dólares</b> (millones de dólares corrientes), la variable principal del contrato, como en
+la parte de Ramsés. Central en dólares: {NOMBRES_MODELO[central_usd]} (la regla se aplica por variable). Los
+dólares mezclan volumen y precio. Cambio contra 2025 real; IC 80% de la central.</p>
+{tabla_html(tabla_final(proy, variable="venta_usd"))}
+<p class="nota"><b>En litros</b> (miles de litros). Cambio contra 2025 real. IC 80% = intervalo conformal al 80% de la central; los
 escenarios no llevan intervalo. El intervalo de los minis es aproximado.</p>
 {tabla_html(t_final)}
 

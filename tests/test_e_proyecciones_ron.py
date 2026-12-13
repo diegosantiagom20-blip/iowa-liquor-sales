@@ -167,35 +167,39 @@ def test_regla_de_la_central():
 
 
 def test_contrato_proyecciones():
-    """Las columnas de data/proyecciones_2029.parquet de Ramsés (más grupo y el 95%), los años
-    2026–2029, la central que dicta la regla común y los escenarios sin intervalo."""
+    """Las columnas de data/proyecciones_2029.parquet de Ramsés (más grupo y el 95%), las dos
+    variables, los años 2026–2029, la central que dicta la regla común en cada variable y los
+    escenarios sin intervalo."""
     ruta = RAIZ / "data" / "proyecciones_2029_ron.parquet"
     detalle = RAIZ / "reports" / "e_ron_validacion_detalle.csv"
     if not ruta.exists() or not detalle.exists():
         pytest.skip("Primero corre validacion.py y proyeccion.py de src/e_proyecciones_ron")
     p = pd.read_parquet(ruta)
-    assert list(p.columns)[:7] == ["serie", "anio", "escenario", "modelo", "litros", "li_80",
-                                   "ls_80"]  # mismas 7 columnas y orden que Ramsés
-    assert list(p.columns)[7:] == ["grupo", "li_95", "ls_95"]
+    assert list(p.columns)[:8] == ["serie", "anio", "variable", "escenario", "modelo", "valor",
+                                   "li_80", "ls_80"]  # mismas 8 columnas y orden que Ramsés
+    assert list(p.columns)[8:] == ["grupo", "li_95", "ls_95"]
+    assert list(p["variable"].unique()) == ["venta_usd", "litros"]  # la principal primero
     assert sorted(p["anio"].unique()) == [2026, 2027, 2028, 2029]
     assert set(p["serie"]) == set(series.SERIES)
     assert set(p["escenario"]) == {"central", "larga", "reciente"}
-    assert len(p) == 13 * 3 * 4  # series × (central, larga, reciente) × años
-    central = validacion.elegir_central(validacion.comparar_con_baseline(pd.read_csv(detalle)))
-    assert set(p.loc[p["escenario"] == "central", "modelo"]) == {
-        proyeccion.NOMBRE_CONTRATO[central]}
+    assert len(p) == 2 * 13 * 3 * 4  # variables × series × (central, larga, reciente) × años
+    comparacion = validacion.comparar_con_baseline(pd.read_csv(detalle))
+    for variable, v in p.groupby("variable"):
+        central = validacion.elegir_central(comparacion, variable)
+        assert set(v.loc[v["escenario"] == "central", "modelo"]) == {
+            proyeccion.NOMBRE_CONTRATO[central]}
     assert set(p.loc[p["escenario"] != "central", "modelo"]) == {"ridge_tendencia"}
     c = p[p["escenario"] == "central"]
-    assert c[["litros", "li_80", "ls_80", "li_95", "ls_95"]].notna().all().all()
-    assert (c["li_95"] <= c["li_80"]).all() and (c["li_80"] <= c["litros"]).all()
-    assert (c["litros"] <= c["ls_80"]).all() and (c["ls_80"] <= c["ls_95"]).all()
+    assert c[["valor", "li_80", "ls_80", "li_95", "ls_95"]].notna().all().all()
+    assert (c["li_95"] <= c["li_80"]).all() and (c["li_80"] <= c["valor"]).all()
+    assert (c["valor"] <= c["ls_80"]).all() and (c["ls_80"] <= c["ls_95"]).all()
     # Como en Ramsés: los escenarios no llevan intervalo.
     assert p.loc[p["escenario"] != "central", ["li_80", "ls_80", "li_95", "ls_95"]].isna().all().all()
     # El intervalo se abre con el horizonte y es más ancho en una serie volátil que en el ron.
-    ancho = (c["ls_80"] / c["litros"]).to_numpy()
-    c = c.assign(ancho=ancho)
-    assert (c.groupby("serie")["ancho"].apply(lambda a: a.is_monotonic_increasing)).all()
-    assert (c.loc[c["serie"] == "Malibu", "ancho"].max() > c.loc[c["serie"] == "Ron", "ancho"].max())
+    c = c.assign(ancho=c["ls_80"] / c["valor"])
+    for _, v in c.groupby("variable"):
+        assert (v.groupby("serie")["ancho"].apply(lambda a: a.is_monotonic_increasing)).all()
+        assert v.loc[v["serie"] == "Malibu", "ancho"].max() > v.loc[v["serie"] == "Ron", "ancho"].max()
 
 
 @pytest.mark.parametrize("modelo", modelos_clase.MODELOS_CLASE)

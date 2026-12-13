@@ -93,15 +93,19 @@ def tabla_html(df, decimales=1):
                       float_format=lambda x: f"{x:,.{decimales}f}")
 
 
-def tabla_final(proy, anio=ANIO_FINAL):
-    """Central con su IC 80% y los dos escenarios (sin intervalo) en el último año."""
-    p = proy[(proy["variable"] == "litros") & (proy["anio"] == anio)].copy()
-    p["texto"] = p.apply(lambda f: f"{f['valor'] / 1e3:,.0f} ({f['cambio_vs_2025_pct']:+.0f}%)", axis=1)
-    p["ic80"] = p.apply(lambda f: f"{f['li_80'] / 1e3:,.0f}–{f['ls_80'] / 1e3:,.0f}", axis=1)
+def tabla_final(proy, anio=ANIO_FINAL, variable="litros"):
+    """Central con su IC 80% y los dos escenarios (sin intervalo) en el último año. Litros en
+    miles; dólares en millones."""
+    escala, fmt = (1e3, "{:,.0f}") if variable == "litros" else (1e6, "{:,.2f}")
+    p = proy[(proy["variable"] == variable) & (proy["anio"] == anio)].copy()
+    p["texto"] = p.apply(lambda f: f"{fmt.format(f['valor'] / escala)} ({f['cambio_vs_2025_pct']:+.0f}%)",
+                         axis=1)
+    p["ic80"] = p.apply(lambda f: f"{fmt.format(f['li_80'] / escala)}–{fmt.format(f['ls_80'] / escala)}",
+                        axis=1)
     t = p.pivot(index="serie", columns="escenario", values=["texto", "ic80"]).loc[SERIES]
-    real = proy[proy["variable"] == "litros"].groupby("serie")["real_2025"].first().loc[SERIES] / 1e3
-    salida = pd.DataFrame({"Serie": SERIES, "2025 real": real.map("{:,.0f}".format).to_numpy()})
-    central = central_de(proy)
+    real = proy[proy["variable"] == variable].groupby("serie")["real_2025"].first().loc[SERIES] / escala
+    salida = pd.DataFrame({"Serie": SERIES, "2025 real": real.map(fmt.format).to_numpy()})
+    central = central_de(proy, variable)
     salida[f"Central: {anio} (cambio)"] = t[("texto", central)].to_numpy()
     salida["Central: IC 80%"] = t[("ic80", central)].to_numpy()
     for e, corto in [("tendencia_larga", "Escenario larga"), ("tendencia_reciente", "Escenario reciente")]:
@@ -217,9 +221,13 @@ sobreestimaron (tabla 3.3).</div>
 <h2>1. Proyecciones</h2>
 {leyenda(proy)}
 {''.join(secciones)}
-<h2>2. Tabla de {ANIO_FINAL} (miles de litros, cambio contra 2025)</h2>
-<p class="nota">IC 80% conformal, solo de la central. 2026 = enero–octubre reales + noviembre–diciembre
-proyectados. El intervalo de los minis es aproximado (ver METODO.md).</p>
+<h2>2. Tabla de {ANIO_FINAL} en dólares (millones de dólares corrientes, cambio contra 2025)</h2>
+<p class="nota">La variable principal del contrato, como en la parte de Ramsés. Central en dólares:
+<b>{central_usd}</b> (la regla se aplica por variable). Los dólares mezclan volumen y precio. IC 80%
+conformal, solo de la central. 2026 = enero–octubre reales + noviembre–diciembre proyectados.</p>
+{tabla_html(tabla_final(proy, variable="venta_usd"))}
+<h3>La misma tabla en litros (miles de litros, cambio contra 2025)</h3>
+<p class="nota">El intervalo de los minis es aproximado (ver METODO.md).</p>
 {tabla_html(tabla_final(proy))}
 <h3>Todos los modelos: cambio % de {ANIO_FINAL} contra 2025</h3>
 <p class="nota">La regresión lineal y la Ridge + boosting usan la misma ventana que la Ridge desde 2012 y
