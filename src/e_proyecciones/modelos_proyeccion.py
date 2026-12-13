@@ -148,8 +148,37 @@ def _x_crecimiento(log_y: pd.DataFrame, meses: pd.DatetimeIndex, escenario: str)
     return x
 
 
-def _crecimiento(hist, futuros, escenario, tipo):
-    """Ajusta con los meses de entrenamiento y proyecta año por año, de forma recursiva."""
+def _panel(x: pd.DataFrame, series) -> pd.DataFrame:
+    """Apila las 4 series en un panel, con la serie como indicadoras, ordenado por mes."""
+    partes = [x.assign(**{f"es_{o}": int(o == s) for o in series}, _serie=s) for s in series]
+    return pd.concat(partes).sort_index(kind="stable")
+
+
+def cv_por_meses(meses: pd.DatetimeIndex, n_bloques: int = 3, tamano: int = 12):
+    """Validación temporal para el panel: los últimos n_bloques de 12 meses, ventana creciente.
+
+    Divide por MES (no por fila), así que las 4 series de un mismo mes caen siempre del
+    mismo lado: no hay fuga entre series del mismo mes.
+    """
+    unicos = pd.DatetimeIndex(meses).unique().sort_values()
+    tamano = min(tamano, len(unicos) // (n_bloques + 1))
+    pliegues = []
+    for b in range(n_bloques, 0, -1):
+        corte = unicos[-b * tamano]
+        fin = unicos[-(b - 1) * tamano] if b > 1 else None
+        ent = np.where(meses < corte)[0]
+        pru = np.where((meses >= corte) & ((meses < fin) if fin is not None else True))[0]
+        pliegues.append((ent, pru))
+    return pliegues
+
+
+def _crecimiento(hist, futuros, escenario, tipo, fabrica=None):
+    """Ajusta con los meses de entrenamiento y proyecta año por año, de forma recursiva.
+
+    tipo "ridge": una ecuación por serie (la idea del VAR). tipo "panel": un solo modelo
+    para las 4 series; `fabrica(cv)` devuelve el estimador de scikit-learn (o un
+    GridSearchCV que usa el cv temporal que recibe).
+    """
     log_y = np.log(hist)
     meses_ent = hist.index[24:]  # se pierden 2 años: g_t y su rezago g_{t−12}
     x_ent = _x_crecimiento(log_y, meses_ent, escenario)
@@ -157,11 +186,10 @@ def _crecimiento(hist, futuros, escenario, tipo):
 
     if tipo == "ridge":
         modelos = {s: _ridge(len(meses_ent)).fit(x_ent, g_ent[s]) for s in hist.columns}
-    else:  # panel: un solo GBM para las 4 series
-        partes = [x_ent.assign(**{f"es_{o}": int(o == s) for o in hist.columns})
-                  for s in hist.columns]
-        y_panel = np.concatenate([g_ent[s].to_numpy() for s in hist.columns])
-        gbm = _gbm().fit(pd.concat(partes), y_panel)
+    else:  # panel: un solo modelo para las 4 series
+        panel = _panel(x_ent, hist.columns)
+        y_panel = np.array([g_ent.loc[m, s] for m, s in zip(panel.index, panel["_serie"])])
+        modelo_panel = fabrica(cv_por_meses(panel.index)).fit(panel.drop(columns="_serie"), y_panel)
 
     # Recursión en bloques de 12 meses: cada bloque solo necesita g de 12 meses antes,
     # que es real (si es anterior al corte) o ya proyectado.
@@ -174,12 +202,19 @@ def _crecimiento(hist, futuros, escenario, tipo):
                 g = modelos[s].predict(x_fut)
             else:
                 x_s = x_fut.assign(**{f"es_{o}": int(o == s) for o in hist.columns})
-                g = gbm.predict(x_s)
+                g = modelo_panel.predict(x_s)
             previo = log_ext[s].reindex(bloque - pd.DateOffset(years=1)).to_numpy()
             nuevo = pd.Series(previo + g, index=bloque)
             log_ext = log_ext.reindex(log_ext.index.union(bloque))
             log_ext.loc[bloque, s] = nuevo
     return np.exp(log_ext.loc[futuros])
+
+
+def proyectar_crecimiento(fabrica, tabla: pd.DataFrame, corte, hasta, escenario: str = "larga") -> pd.DataFrame:
+    """Como proyectar(), pero con cualquier estimador en el panel de crecimientos."""
+    corte, hasta = pd.Timestamp(corte), pd.Timestamp(hasta)
+    hist = tabla[tabla.index <= corte]
+    return _crecimiento(hist, meses_futuros(corte, hasta), escenario, "panel", fabrica)
 
 
 # ---------------------------------------------------------------- interfaz
@@ -200,7 +235,7 @@ def proyectar(modelo: str, tabla: pd.DataFrame, corte, hasta, escenario: str = "
     if modelo == "ridge_var":
         return _crecimiento(hist, futuros, escenario, "ridge")
     if modelo == "gbm_var":
-        return _crecimiento(hist, futuros, escenario, "gbm")
+        return _crecimiento(hist, futuros, escenario, "panel", lambda cv: _gbm())
     if modelo == "ensamble":
         return (_ingenuo(hist, futuros) + _crecimiento(hist, futuros, escenario, "ridge")) / 2
     raise ValueError(f"Modelo desconocido: {modelo}")

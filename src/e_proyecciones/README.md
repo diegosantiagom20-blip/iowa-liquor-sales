@@ -25,7 +25,7 @@ Opcionales (análisis de sensibilidad, no cambian las salidas oficiales):
 
 ```bash
 python3 src/e_proyecciones/variantes_pandemia.py        # variantes de la indicadora de pandemia (~45 s)
-python3 src/e_proyecciones/otros_modelos.py             # Random Forest y Extra Trees (~20 s)
+python3 src/e_proyecciones/comparar_modelos.py          # 14 modelos de regresión del temario (~30 s)
 ```
 
 ## Datos
@@ -65,10 +65,37 @@ Las variables de calendario y de pandemia se conocen a futuro. Los rezagos de 12
    - **Cómo se estima:** con Ridge en lugar de mínimos cuadrados. El alfa se elige con `GridSearchCV` y `TimeSeriesSplit` solo con los meses de entrenamiento.
    - **Cómo se proyecta:** de forma recursiva, por bloques de 12 meses; el nivel sale de y<sub>t</sub> = y<sub>t−12</sub> · exp(ĝ<sub>t</sub>).
    - **Lo que quedó en realidad:** Ridge eligió alfas de 32 a 100 y dejó los rezagos casi en cero (el más grande mide 0.022 en unidades estandarizadas; `reports/e_coeficientes_var.csv`). Con 14 años, el crecimiento de una categoría no anticipa el de otra ni el propio. **El modelo es "crecer al ritmo promedio del entrenamiento" (el intercepto) más pandemia y calendario.** No hay que venderlo como un VAR que encontró relaciones entre series: la idea del VAR solo dejó la estructura (modelar crecimientos y proyectar de forma recursiva).
-4. **`gbm_var`:** las mismas variables con `HistGradientBoostingRegressor` (`max_depth=3`, `learning_rate=0.05`, `max_iter=300`, `min_samples_leaf=20`, `random_state=42`). Es un solo modelo para las 4 series (panel). Modela crecimientos porque los árboles no extrapolan tendencias (notebook 08). Es el mismo algoritmo que LightGBM (boosting con histogramas); LightGBM no se usa porque da problemas en las Mac del equipo (HANDOFF §2).
+4. **`gbm_var`:** las mismas variables con `HistGradientBoostingRegressor` (`max_depth=3`, `learning_rate=0.05`, `max_iter=300`, `min_samples_leaf=20`, `random_state=42`). Es un solo modelo para las 4 series (panel). Modela crecimientos porque los árboles no extrapolan tendencias (notebook 08). LightGBM se probó aparte, en la comparación de abajo.
 5. **`ensamble`:** el promedio de `ingenuo` y `ridge_var`, es decir, "crecer a la mitad del ritmo promedio". Se agregó después de ver la validación (se probaron los 15 promedios posibles), así que sus métricas son optimistas. Queda en las tablas de validación y no se usa para proyectar.
 
-**Otros ensambles de árboles** (`otros_modelos.py`, `reports/e_otros_modelos.csv`): Random Forest y Extra Trees con las mismas variables tienen un MAPE a 5 años de 17.9% y 17.2%, contra 13.4% del baseline. Tampoco mejoran.
+### Comparación con todos los modelos de regresión del temario
+
+`comparar_modelos.py` (`reports/e_comparacion_modelos.csv` y `_detalle.csv`) prueba cada modelo de regresión del curso en el mismo marco que `gbm_var`: un panel con las 4 series, el crecimiento interanual como variable objetivo, las mismas variables y la proyección recursiva. Se usa ese marco porque KNN, árboles, SVR y redes no extrapolan niveles.
+- **Hiperparámetros:** se eligen con `GridSearchCV` y una validación temporal dentro del entrenamiento de cada corte (`cv_por_meses`: los últimos 3 bloques de 12 meses, partidos por mes, para que las 4 series de un mes queden del mismo lado).
+- **KNN en niveles:** se agrega aparte. Los vecinos de un mes futuro son ese mismo mes en los últimos k años, así que con k = 1 es el baseline y con k > 1 es un baseline suavizado.
+
+| Modelo (notebook) | MAPE 1 año | MAPE 3 años | MAPE 5 años | MAPE 1 año, cortes desde 2020 | MAPE 5 años, cortes desde 2020 | ¿Cumple la regla? |
+|---|---|---|---|---|---|---|
+| **Baseline: repetir el último año** | 4.17 | 9.68 | **13.37** | **3.52** | **11.54** | — |
+| KNN en niveles (06) | 4.25 | 9.76 | 13.37 | 3.64 | 11.54 | no |
+| Regresión lineal (02) | 3.68 | 8.86 | 13.95 | 4.39 | 14.93 | no |
+| PCA + regresión (13) | 3.89 | 9.52 | 14.43 | 4.81 | 16.37 | no |
+| Ridge (04) | **3.60** | 8.89 | 14.57 | 4.28 | 15.37 | no |
+| Lasso (04) | 3.66 | **8.67** | 15.77 | 4.29 | 16.28 | no |
+| Elastic Net (04) | 3.67 | 8.95 | 16.29 | 4.31 | 17.27 | no |
+| KNN en crecimientos (06) | 4.04 | 10.52 | 16.59 | 4.90 | 21.32 | no |
+| HistGradientBoosting (16) | 4.62 | 11.34 | 17.05 | 5.94 | 22.86 | no |
+| LightGBM (16, láminas de GBM) | 4.41 | 10.93 | 17.12 | 5.73 | 21.85 | no |
+| Árbol de regresión (08) | 4.99 | 12.31 | 17.14 | 6.43 | 23.13 | no |
+| Extra Trees (16) | 4.44 | 10.94 | 17.26 | 5.72 | 21.96 | no |
+| SVR con kernel RBF (11) | 4.08 | 10.62 | 17.62 | 5.00 | 21.54 | no |
+| Random Forest (16) | 4.65 | 11.39 | 18.41 | 6.07 | 22.88 | no |
+| Red neuronal MLP (17) | 7.12 | 18.78 | 31.02 | 8.68 | 66.26 | no |
+
+- **Los lineales son los mejores modelos de ML.** Con todos los cortes le ganan al baseline a 1–3 años, porque de 2012 a 2019 el mercado crecía a un ritmo estable. Desde 2020 pierden en todos los horizontes: aprendieron ese ritmo y el mercado cambió.
+- **Los no lineales (árboles, boosting, SVR, KNN y MLP) son peores.** Con 192 a 528 filas de entrenamiento (48 a 132 meses × 4 series, según el corte) aprenden ruido del pasado. La red neuronal se desborda a 5 años porque la recursión acumula su error.
+- **KNN en niveles** casi siempre elige k = 1, que es el baseline. Promediar más años no ayuda: con una tendencia, el promedio de varios años se queda más atrás que el último año.
+- **Conclusión:** el problema no es la familia de modelos. Ninguna variable que conozcamos anticipa el cambio de tendencia de 2022.
 
 ### Escenarios
 
@@ -154,7 +181,7 @@ Es temporal y al mismo horizonte que se proyecta. Con un **origen móvil anual**
 | `reports/e_validacion_detalle.csv` / `_resumen.csv` / `_vs_baseline.csv` | errores por serie, modelo, corte y horizonte; su resumen, y la mejora contra el baseline por corte |
 | `reports/e_cuantiles_conformales.csv` | q por serie y horizonte |
 | `reports/e_coeficientes_var.csv` | coeficientes estandarizados del `ridge_var` |
-| `reports/e_variantes_pandemia.csv`, `reports/e_otros_modelos.csv` | análisis de sensibilidad |
+| `reports/e_variantes_pandemia.csv`, `reports/e_comparacion_modelos.csv` (y `_detalle.csv`) | análisis de sensibilidad y comparación de los 14 modelos |
 | `*_venta_usd.csv` | lo mismo, en dólares |
 
 ## Limitaciones

@@ -44,7 +44,7 @@ Limitaciones que van en el reporte:
 
 1. **Clonar** el repo o el bundle en una carpeta **fuera de iCloud/OneDrive**. Las carpetas sincronizadas mandan archivos a la nube y los scripts se cuelgan al escribir.
 2. **Instalar dependencias:** `pip install -r requirements.txt`. Ya incluye `statsmodels`, `scikit-learn` y `pytest` para modelar.
-   - **No usar LightGBM ni XGBoost en Mac:** piden `libomp` y en las Macs del equipo da problemas. Usar `sklearn.ensemble.HistGradientBoostingClassifier`.
+   - LightGBM sí se puede usar; ya está en `requirements.txt`. (Antes este punto decía que no se usara en Mac: fue un error, corregido el 13 de diciembre).
 3. **Dato completo**, solo si vas a tocar el bloque A o regenerar los reportes: correr `python3 src/00_descargar.py` (unos 30 min y 9 GB) y luego `python3 src/01_convertir_parquet.py`. **B, C y D no lo necesitan:** usan las tablas de `data/`.
 4. **Abrir Claude Code en la carpeta con Opus 5.5:** en la app, seleccionar el modelo Opus 5.5; en terminal, `claude --model claude-opus-5-5`. `CLAUDE.md` carga `AGENTS.md` solo.
 5. **Crear los agentes de la sección 5** (dos archivos en `.claude/agents/`).
@@ -284,6 +284,11 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
   - Con cortes de 2020 en adelante, ninguno le gana en ningún horizonte.
   - La validación se resume con el corte como unidad, porque las 4 series no son independientes (correlación de errores mercado–whisky: 0.99).
 - **Proyección central:** repetir los últimos 12 meses (noviembre de 2025 a octubre de 2026), con un intervalo conformal al 80% **por serie**. A 5 años: ±17% para el mercado y el whisky, ±12% para el vodka y ±60% para el tequila. La regla para que un modelo reemplace al baseline está en `validacion.elegir_central`.
+- **Comparación de 14 modelos de regresión del temario** (`comparar_modelos.py` → `reports/e_comparacion_modelos.csv`):
+  - los modelos: regresión lineal, Ridge, Lasso, Elastic Net, PCR, KNN en crecimientos y en niveles, árbol, Random Forest, Extra Trees, HistGradientBoosting, LightGBM, SVR y MLP;
+  - **ninguno cumple la regla.** Los lineales le ganan al baseline a 1–3 años con todos los cortes (MAPE a 1 año: Ridge 3.60% contra 4.17%), pero desde 2020 pierden en todos los horizontes;
+  - LightGBM tiene 17.1% a 5 años, contra 13.4% del baseline;
+  - KNN en niveles casi siempre elige k = 1, es decir, el baseline.
 - **Escenarios sin intervalo** (Ridge sobre crecimientos, que en la práctica es "crecer al ritmo promedio"). Ritmo 2012–2026 / ritmo desde 2022, 2030 contra 2025: mercado +3.3% / −8.3%; tequila +22.0% / +11.7%; whisky +3.2% / −12.0%; vodka +8.6% / −0.8%.
 - **El VAR no encontró relaciones entre series:** Ridge dejó los rezagos casi en cero. No venderlo como tal en el reporte.
 - **Contrato** `data/proyecciones_2030.parquet`: `serie, anio, escenario (central|larga|reciente), modelo, litros, li_80, ls_80`. Los límites solo vienen en la central.
