@@ -3,6 +3,14 @@ litros,todos los cortes,ensamble_ramses,0,8,0.301,0.379,87.5,0.735,1.752,True,ri
 litros,todos los cortes,ensamble_ramses,1,8,0.887,0.658,100.0,0.735,1.752,True,ridge_var_ramses
 litros,todos los cortes,ensamble_ramses,2,7,1.911,1.754,100.0,0.735,1.752,True,ridge_var_ramses
 litros,todos los cortes,ensamble_ramses,3,6,2.097,1.116,100.0,0.735,1.752,True,ridge_var_ramses
+litros,todos los cortes,gbm_var_ramses,0,8,0.365,0.642,62.5,-0.276,0.684,False,ridge_var_ramses
+litros,todos los cortes,gbm_var_ramses,1,8,0.505,1.976,62.5,-0.276,0.684,False,ridge_var_ramses
+litros,todos los cortes,gbm_var_ramses,2,7,1.517,1.858,85.714,-0.276,0.684,False,ridge_var_ramses
+litros,todos los cortes,gbm_var_ramses,3,6,1.478,2.505,66.667,-0.276,0.684,False,ridge_var_ramses
+litros,todos los cortes,ridge_tendencia_ramses,0,8,-0.103,0.96,75.0,-0.373,2.093,False,ridge_var_ramses
+litros,todos los cortes,ridge_tendencia_ramses,1,8,-0.085,2.333,37.5,-0.373,2.093,False,ridge_var_ramses
+litros,todos los cortes,ridge_tendencia_ramses,2,7,1.996,2.912,85.714,-0.373,2.093,False,ridge_var_ramses
+litros,todos los cortes,ridge_tendencia_ramses,3,6,3.144,3.313,83.333,-0.373,2.093,False,ridge_var_ramses
 litros,todos los cortes,ridge_var_ramses,0,8,0.405,0.513,87.5,0.908,2.515,True,ridge_var_ramses
 litros,todos los cortes,ridge_var_ramses,1,8,1.101,1.108,87.5,0.908,2.515,True,ridge_var_ramses
 litros,todos los cortes,ridge_var_ramses,2,7,2.732,2.355,100.0,0.908,2.515,True,ridge_var_ramses
@@ -11,6 +19,14 @@ litros,cortes de 2020 en adelante,ensamble_ramses,0,5,0.433,0.439,80.0,0.735,1.7
 litros,cortes de 2020 en adelante,ensamble_ramses,1,5,0.735,0.776,100.0,0.735,1.752,True,ridge_var_ramses
 litros,cortes de 2020 en adelante,ensamble_ramses,2,4,2.459,2.243,100.0,0.735,1.752,True,ridge_var_ramses
 litros,cortes de 2020 en adelante,ensamble_ramses,3,3,2.421,1.57,100.0,0.735,1.752,True,ridge_var_ramses
+litros,cortes de 2020 en adelante,gbm_var_ramses,0,5,0.498,0.779,60.0,-0.276,0.684,False,ridge_var_ramses
+litros,cortes de 2020 en adelante,gbm_var_ramses,1,5,-0.099,2.196,40.0,-0.276,0.684,False,ridge_var_ramses
+litros,cortes de 2020 en adelante,gbm_var_ramses,2,4,0.977,2.419,75.0,-0.276,0.684,False,ridge_var_ramses
+litros,cortes de 2020 en adelante,gbm_var_ramses,3,3,-0.276,2.316,33.333,-0.276,0.684,False,ridge_var_ramses
+litros,cortes de 2020 en adelante,ridge_tendencia_ramses,0,5,-0.392,1.127,60.0,-0.373,2.093,False,ridge_var_ramses
+litros,cortes de 2020 en adelante,ridge_tendencia_ramses,1,5,-0.373,2.965,40.0,-0.373,2.093,False,ridge_var_ramses
+litros,cortes de 2020 en adelante,ridge_tendencia_ramses,2,4,3.016,3.677,75.0,-0.373,2.093,False,ridge_var_ramses
+litros,cortes de 2020 en adelante,ridge_tendencia_ramses,3,3,4.861,3.766,100.0,-0.373,2.093,False,ridge_var_ramses
 litros,cortes de 2020 en adelante,ridge_var_ramses,0,5,0.58,0.597,80.0,0.908,2.515,True,ridge_var_ramses
 litros,cortes de 2020 en adelante,ridge_var_ramses,1,5,0.908,1.078,80.0,0.908,2.515,True,ridge_var_ramses
 litros,cortes de 2020 en adelante,ridge_var_ramses,2,4,3.519,2.941,100.0,0.908,2.515,True,ridge_var_ramses
@@ -19,6 +35,14 @@ venta_usd,todos los cortes,ensamble_ramses,0,8,0.247,0.358,87.5,0.146,1.003,True
 venta_usd,todos los cortes,ensamble_ramses,1,8,0.473,0.938,75.0,0.146,1.003,True,ensamble_ramses
 venta_usd,todos los cortes,ensamble_ramses,2,7,1.394,1.816,85.714,0.146,1.003,True,ensamble_ramses
 venta_usd,todos los cortes,ensamble_ramses,3,6,1.815,1.695,83.333,0.146,1.003,True,ensamble_ramses
+venta_usd,todos los cortes,gbm_var_ramses,0,8,0.203,0.459,62.5,-1.695,-0.361,False,ensamble_ramses
+venta_usd,todos los cortes,gbm_var_ramses,1,8,-0.423,2.425,50.0,-1.695,-0.361,False,ensamble_ramses
+venta_usd,todos los cortes,gbm_var_ramses,2,7,0.177,2.229,57.143,-1.695,-0.361,False,ensamble_ramses
+venta_usd,todos los cortes,gbm_var_ramses,3,6,0.967,3.885,66.667,-1.695,-0.361,False,ensamble_ramses
+venta_usd,todos los cortes,ridge_tendencia_ramses,0,8,-0.113,0.88,50.0,-0.649,1.16,False,ensamble_ramses
+venta_usd,todos los cortes,ridge_tendencia_ramses,1,8,-0.341,2.151,50.0,-0.649,1.16,False,ensamble_ramses
+venta_usd,todos los cortes,ridge_tendencia_ramses,2,7,1.03,1.786,71.429,-0.649,1.16,False,ensamble_ramses
+venta_usd,todos los cortes,ridge_tendencia_ramses,3,6,2.528,2.665,83.333,-0.649,1.16,False,ensamble_ramses
 venta_usd,todos los cortes,ridge_var_ramses,0,8,0.329,0.507,75.0,-0.397,0.704,False,ensamble_ramses
 venta_usd,todos los cortes,ridge_var_ramses,1,8,0.134,1.51,50.0,-0.397,0.704,False,ensamble_ramses
 venta_usd,todos los cortes,ridge_var_ramses,2,7,1.274,2.877,57.143,-0.397,0.704,False,ensamble_ramses
@@ -27,6 +51,14 @@ venta_usd,cortes de 2020 en adelante,ensamble_ramses,0,5,0.35,0.433,80.0,0.146,1
 venta_usd,cortes de 2020 en adelante,ensamble_ramses,1,5,0.146,0.973,60.0,0.146,1.003,True,ensamble_ramses
 venta_usd,cortes de 2020 en adelante,ensamble_ramses,2,4,1.208,2.541,75.0,0.146,1.003,True,ensamble_ramses
 venta_usd,cortes de 2020 en adelante,ensamble_ramses,3,3,0.983,2.244,66.667,0.146,1.003,True,ensamble_ramses
+venta_usd,cortes de 2020 en adelante,gbm_var_ramses,0,5,0.286,0.535,60.0,-1.695,-0.361,False,ensamble_ramses
+venta_usd,cortes de 2020 en adelante,gbm_var_ramses,1,5,-0.585,2.749,60.0,-1.695,-0.361,False,ensamble_ramses
+venta_usd,cortes de 2020 en adelante,gbm_var_ramses,2,4,-0.606,1.498,50.0,-1.695,-0.361,False,ensamble_ramses
+venta_usd,cortes de 2020 en adelante,gbm_var_ramses,3,3,-1.695,3.988,33.333,-1.695,-0.361,False,ensamble_ramses
+venta_usd,cortes de 2020 en adelante,ridge_tendencia_ramses,0,5,-0.442,0.977,20.0,-0.649,1.16,False,ensamble_ramses
+venta_usd,cortes de 2020 en adelante,ridge_tendencia_ramses,1,5,-0.649,2.517,60.0,-0.649,1.16,False,ensamble_ramses
+venta_usd,cortes de 2020 en adelante,ridge_tendencia_ramses,2,4,1.179,2.211,75.0,-0.649,1.16,False,ensamble_ramses
+venta_usd,cortes de 2020 en adelante,ridge_tendencia_ramses,3,3,3.214,4.017,66.667,-0.649,1.16,False,ensamble_ramses
 venta_usd,cortes de 2020 en adelante,ridge_var_ramses,0,5,0.482,0.608,80.0,-0.397,0.704,False,ensamble_ramses
 venta_usd,cortes de 2020 en adelante,ridge_var_ramses,1,5,-0.397,1.156,40.0,-0.397,0.704,False,ensamble_ramses
 venta_usd,cortes de 2020 en adelante,ridge_var_ramses,2,4,0.817,3.758,50.0,-0.397,0.704,False,ensamble_ramses

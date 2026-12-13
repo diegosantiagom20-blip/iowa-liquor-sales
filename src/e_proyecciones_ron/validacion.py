@@ -89,6 +89,8 @@ def evaluar_origen(panel, variable, origen, modelos=None):
                 pred, obs = totales.loc[anio, serie], real_anual.loc[anio, serie]
                 if serie == SERIE_MINIS and origen < PRIMER_ORIGEN_MINIS:
                     continue
+                if not np.isfinite(pred):  # minis sin meses suficientes (ridge_var, ensamble)
+                    continue
                 filas.append({"variable": variable, "modelo": modelo, "serie": serie,
                               "grupo": GRUPO_DE[serie], "origen": origen, "anio": anio,
                               "horizonte": h, "real": obs, "proyectado": pred,

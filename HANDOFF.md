@@ -270,6 +270,39 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13 (Miranda, 5): la central del ron pasa a los modelos de Ramsés
+
+**Decisión de Miranda: se adoptan `ridge_var` como central en litros y `ensamble` como central en dólares**, porque son los que mejor predicen el ron según la regla.
+
+- **`modelos.py`:** `ridge_var` y `ensamble` están en `MODELOS` (función `modelo_ramses`). Llaman al `proyectar` de Ramsés sin cambiar su código, con el escenario larga.
+  - El sistema son las 12 series sin minis.
+  - Los minis se proyectan solos, con los meses desde agosto de 2019, y necesitan 48 meses. Con estos modelos se validan solo con los cortes de 2023 y 2024. `validacion.py` salta las filas de minis sin proyección.
+- **La regla los elige sola:** en litros `ridge_var` (cumplen también el `ensamble` y la Ridge de 5 años) y en dólares el `ensamble` (es el único que cumple).
+- **Escenarios:** siguen siendo la Ridge con tendencia, desde 2012 y con quiebre en 2022.
+- **Los 5 modelos de Ramsés** (`modelos_ramses.py`): su `ridge_tendencia` y su `gbm_var` no cumplen la regla con el ron.
+- **2029 contra 2025, central:**
+
+  | Serie | Litros (`ridge_var`) | Dólares (`ensamble`) |
+  |---|---|---|
+  | Ron | −7.1% (IC 80%: 1,834 a 2,338 mil L) | −2.6% |
+  | Bacardi | −11.7% (253 a 333 mil L) | −6.7% (4.0 a 5.3 millones) |
+  | Ron blanco | −15.3% | |
+
+  Escenarios del ron en litros: larga −0.8%, reciente −19.0%.
+- **MAPE a 1 y 3 años en litros:** `ridge_var` 5.7% y 10.0%, contra 6.8% y 13.1% del baseline.
+- **Cobertura del intervalo al 80%:** 76% a 81% según el horizonte; por serie, 72% a 90%.
+- **Ojo para el reporte:**
+  - `ridge_var` deja los rezagos casi en cero y crece al ritmo interanual promedio desde 2014 (−1.6% al año en el ron). Es más lento que la caída de 2021–2025: si esa caída sigue, la central se queda corta, y el escenario reciente (−19%) es el riesgo.
+  - A 3 años, en 2023–2025, `ridge_var` sobreestimó 12.1%.
+- **Actualizado:** `graficas.py`, `informe.py` (resumen, modelos, validación, investigación y limitaciones), `METODO.md` (§3.5 nueva y tablas) y `TAREAS.md`.
+- **Pruebas: pasan 67 de 67.** Nueva: `test_modelos_de_ramses`. La de fuga ya cubre los dos modelos.
+
+**Pendiente**
+- PR de `rama_miranda` a `main` (Miranda pidió esperar).
+- Avisar a Ramsés:
+  - su `ridge_var` y su `ensamble` son la central del ron;
+  - en el ron, en litros, `ridge_var` sí cumple su regla.
+
 ### 2026-12-13 (Miranda, 4): los modelos de Ramsés, probados con el ron
 
 `src/e_proyecciones_ron/modelos_ramses.py` corre el `ingenuo`, el `ridge_var` y el `ensamble` de Ramsés con su propio código (`proyectar`, escenario larga). Usa las 12 series del ron sin minis como sistema, los mismos cortes y la misma regla. Salidas: `reports/e_ron_modelos_ramses*.csv`. Tarda unos 25 segundos. **No cambia la salida oficial.**
@@ -298,11 +331,7 @@ En dólares el `ensamble` cumple la regla por poco, igual que en la parte de Ram
 - Para el ron, sus modelos son una prueba fuera de muestra: se definieron con otras series.
 
 **Pendiente**
-- Decidir si se adoptan como central. Si sí:
-  - integrarlos a `modelos.py` y a `validacion.py`, con intervalos y minis;
-  - rehacer el contrato y el informe.
-
-  Esto cambia el titular del ron.
+- ~~Decidir si se adoptan como central~~: se adoptaron (entrada de arriba).
 
 ### 2026-12-13 (Miranda, 3): el ron, en dólares y con el contrato de Ramsés
 

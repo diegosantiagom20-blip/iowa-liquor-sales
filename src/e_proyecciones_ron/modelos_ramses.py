@@ -1,4 +1,4 @@
-"""Parte 3 (ron). Prueba los modelos de Ramsés (ensamble y ridge_var) con las series del ron.
+"""Parte 3 (ron). Prueba los 5 modelos de Ramsés con las series del ron.
 
 Pregunta: ¿alguno de los modelos de la parte de Ramsés predice el ron mejor que la central
 actual? Cada parte usa el modelo que mejor predice sus series, así que sus modelos se prueban
@@ -9,7 +9,8 @@ como candidatos más.
 - Sistema del ridge_var: las 12 series del ron sin minis (en Ramsés son sus 4 series). Cada
   ecuación usa el crecimiento de hace 12 meses de las 12. Los minis quedan fuera, como en la
   regla de la central: su cambio de registro de agosto de 2019 contaminaría los rezagos.
-- ensamble = promedio mes a mes de ingenuo y ridge_var, igual que en Ramsés.
+- Sus 5 modelos: ingenuo, ridge_tendencia, ridge_var, gbm_var (mismas variables que ridge_var,
+  un solo GBM para el panel de series) y ensamble (promedio mes a mes de ingenuo y ridge_var).
 - ingenuo de Ramsés: se corre también para comprobar que es idéntico a nuestro baseline.
 - Misma validación que validacion.py: cortes en octubre de 2017 a 2024, totales anuales de
   0 a 3 años adelante, y la misma regla (elegir_central) con todos los modelos del ron.
@@ -20,42 +21,22 @@ Salidas (no cambian la salida oficial ni reports/e_ron_validacion_detalle.csv):
   cada modelo cumple la regla.
 Uso: python src/e_proyecciones_ron/modelos_ramses.py  (antes: validacion.py)
 """
-import importlib.util
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from modelos import ramses  # el código de Ramsés, cargado sin cambios
 from series import GRUPO_DE, SERIE_MINIS, SERIES, VARIABLES, cargar_panel
 from validacion import (HORIZONTES, ORIGENES, ULTIMO_ANIO_REAL, comparar_con_baseline,
                         elegir_central, totales_anuales)
 
 RAIZ = Path(__file__).resolve().parents[2]
-CARPETA_RAMSES = RAIZ / "src" / "e_proyecciones"
 RUTA_DETALLE = RAIZ / "reports" / "e_ron_validacion_detalle.csv"
-MODELOS_RAMSES = ["ingenuo", "ridge_var", "ensamble"]
+MODELOS_RAMSES = ["ingenuo", "ridge_tendencia", "ridge_var", "gbm_var", "ensamble"]
 SISTEMA = [s for s in SERIES if s != SERIE_MINIS]
 
 
-def _cargar_modelos_ramses():
-    """Carga modelos_proyeccion.py de Ramsés. Su `from series import pandemia` debe ver SU
-    series.py, no el del ron: se pone el suyo en sys.modules mientras se carga."""
-    def cargar(nombre, archivo):
-        spec = importlib.util.spec_from_file_location(nombre, CARPETA_RAMSES / archivo)
-        modulo = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(modulo)
-        return modulo
-
-    del_ron = sys.modules.get("series")
-    sys.modules["series"] = cargar("series_ramses", "series.py")
-    try:
-        return cargar("modelos_proyeccion_ramses", "modelos_proyeccion.py")
-    finally:
-        sys.modules["series"] = del_ron
-
-
-ramses = _cargar_modelos_ramses()
 
 
 def evaluar_origen(panel, variable, origen):
@@ -63,10 +44,10 @@ def evaluar_origen(panel, variable, origen):
     datos = panel[variable][SISTEMA]
     corte = pd.Timestamp(f"{origen}-10-01")
     hasta = pd.Timestamp(f"{min(origen + max(HORIZONTES), ULTIMO_ANIO_REAL)}-12-01")
-    ingenuo = ramses.proyectar("ingenuo", datos, corte, hasta)
-    ridge_var = ramses.proyectar("ridge_var", datos, corte, hasta)
-    proyecciones = {"ingenuo": ingenuo, "ridge_var": ridge_var,
-                    "ensamble": (ingenuo + ridge_var) / 2}  # como su "ensamble"
+    proyecciones = {m: ramses.proyectar(m, datos, corte, hasta)
+                    for m in MODELOS_RAMSES if m != "ensamble"}
+    # Como su "ensamble" (se arma aquí para no ajustar el ridge_var dos veces).
+    proyecciones["ensamble"] = (proyecciones["ingenuo"] + proyecciones["ridge_var"]) / 2
     real_anual = datos.groupby(datos.index.year).sum()
     filas = []
     for modelo, proyectado in proyecciones.items():
@@ -110,6 +91,9 @@ if __name__ == "__main__":
     print(f"Ingenuo de Ramsés contra nuestro baseline: diferencia máxima {dif_max:.4f}% "
           f"({len(par)} filas)")
 
+    # Del detalle oficial se quitan ridge_var y ensamble (ya integrados): aquí se comparan las
+    # versiones de esta prueba, con el sufijo _ramses.
+    nuestro = nuestro[~nuestro["modelo"].isin(["ridge_var", "ensamble"])]
     todos = pd.concat([nuestro, nuevo[nuevo["modelo"] != "ingenuo_ramses"]], ignore_index=True)
     comparacion = comparar_con_baseline(todos)
     filas = []
@@ -120,7 +104,7 @@ if __name__ == "__main__":
         print(f"Central con los modelos del ron: {central_antes}; "
               f"agregando los de Ramsés: {central_con_ramses}")
         c = comparacion[(comparacion["variable"] == variable) & (comparacion["horizonte"] >= 1)]
-        c = c[c["modelo"].isin(["ridge_var_ramses", "ensamble_ramses", central_antes])]
+        c = c[c["modelo"].isin([f"{m}_ramses" for m in MODELOS_RAMSES[1:]] + [central_antes])]
         c = c.assign(txt=c["mejora_pts"].map("{:+.1f}".format) + " ± "
                      + c["mejora_de"].map("{:.1f}".format)
                      + " (gana " + c["cortes_que_gana_pct"].map("{:.0f}".format) + "%)")
@@ -133,7 +117,7 @@ if __name__ == "__main__":
             regla.reset_index(), on="modelo").assign(central_con_ramses=central_con_ramses))
 
     salida = pd.concat(filas, ignore_index=True)
-    salida = salida[salida["modelo"].isin(["ridge_var_ramses", "ensamble_ramses"])]
+    salida = salida[salida["modelo"].str.endswith("_ramses")]
     nuevo.round(4).to_csv(RAIZ / "reports" / "e_ron_modelos_ramses_detalle.csv", index=False)
     salida.round(3).to_csv(RAIZ / "reports" / "e_ron_modelos_ramses.csv", index=False)
     print("\nEscrito reports/e_ron_modelos_ramses.csv y reports/e_ron_modelos_ramses_detalle.csv")

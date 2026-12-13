@@ -15,11 +15,13 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
 from graficas import (ANIO_FINAL, AZUL, NOMBRE_CENTRAL, REJILLA, TEXTO, TEXTO_2, central_de, figura,
                       lineas, tabla_final, tabla_html)
+from modelos import ramses
 from series import GRUPOS, SERIE_MINIS, SERIES, anual, cargar_panel
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -32,6 +34,8 @@ NOMBRES_MODELO = {
     "ventana_reciente": "Ridge, últimos 5 años",
     "ridge_boosting": "Ridge + Gradient Boosting",
     "tendencia_reciente": "Ridge con quiebre en 2022",
+    "ridge_var": "Ridge sobre crecimientos (ridge_var, de Ramsés)",
+    "ensamble": "Ensamble de Ramsés (baseline + ridge_var)",
 }
 NOMBRES_CLASE = {
     "baseline": ("Baseline (repetir el último año)", "Notebook 01"),
@@ -57,7 +61,7 @@ NOMBRES_CLASE = {
 }
 COLORES_MODELO = {"baseline": "#999999", "lineal": "#257de0", "tendencia_larga": "#f47230",
                   "ventana_reciente": "#191919", "tendencia_reciente": "#8a3ffc",
-                  "ridge_boosting": "#1a9e77"}
+                  "ridge_boosting": "#1a9e77", "ridge_var": "#d62728", "ensamble": "#e7a600"}
 PRUEBAS = {  # qué revisa cada prueba automática de tests/test_e_proyecciones_ron.py
     "test_series_completas_y_cordura": (
         "Datos completos y cifras de control",
@@ -73,7 +77,12 @@ PRUEBAS = {  # qué revisa cada prueba automática de tests/test_e_proyecciones_
         "Se multiplican por 10 todos los datos posteriores al corte (octubre de 2019; octubre de "
         "2023 para la Ridge con quiebre en 2022) y se vuelve a proyectar desde ese corte. Si el "
         "modelo usara algo del futuro, la proyección cambiaría; debe quedar idéntica. Se corre "
-        "una vez por modelo."),
+        "una vez por modelo, incluidos ridge_var y ensamble de Ramsés."),
+    "test_modelos_de_ramses": (
+        "Modelos de Ramsés integrados",
+        "ridge_var y ensamble corren con el código de Ramsés: el ensamble es el promedio de su "
+        "ingenuo (idéntico a nuestro baseline) y su ridge_var, el sistema son las 12 series sin "
+        "minis y los minis solo se proyectan con 48 meses o más desde su cambio de registro."),
     "test_validacion_como_ramses": (
         "Validación igual a la de la parte de Ramsés",
         "Cortes en octubre de 2017 a 2024, horizontes 0 a 3 (2029 = 3) y la Ridge con quiebre en "
@@ -83,8 +92,8 @@ PRUEBAS = {  # qué revisa cada prueba automática de tests/test_e_proyecciones_
         "tendencia_post vale 0 hasta diciembre de 2021 y crece 1 por año desde enero de 2022 "
         "(el t_post de Ramsés), y solo entra al modelo cuando se pide el quiebre."),
     "test_solo_variables_temporales": (
-        "Solo variables temporales",
-        "Las variables de los modelos son tendencia, días hábiles, festivos, pandemia y mes del "
+        "Solo variables temporales en los modelos propios",
+        "Las variables de los seis modelos propios son tendencia, días hábiles, festivos, pandemia y mes del "
         "año (más registro_minis en minis y tendencia_post con el quiebre): ni rezagos ni "
         "valores de la propia serie, en las 13 series. El boosting no recibe la tendencia, así "
         "que no tiene que extrapolarla."),
@@ -182,6 +191,14 @@ def figura_minis(panel):
     return _estilo(fig, "Ron mini (≤100 ml): litros por mes. La línea marca agosto de 2019", 330)
 
 
+def cumplen_regla(vs_base, variable):
+    """Modelos que cumplen la regla de la central: mejora > 0 en los horizontes 1 a 3, con
+    todos los cortes y desde 2020 (6 casilleros)."""
+    c = vs_base[(vs_base["variable"] == variable) & (vs_base["horizonte"] >= 1)]
+    n, minimo = c.groupby("modelo").size(), c.groupby("modelo")["mejora_pts"].min()
+    return [m for m in NOMBRES_MODELO if m in minimo.index and minimo[m] > 0 and n[m] == 6]
+
+
 def figura_horizonte(horizonte):
     h = horizonte[horizonte["variable"] == "litros"]
     fig = go.Figure()
@@ -191,7 +208,7 @@ def figura_horizonte(horizonte):
         d = h[h["modelo"] == modelo].sort_values("horizonte")
         fig.add_trace(go.Scatter(
             x=d["horizonte"], y=d["mape"], mode="lines+markers", name=nombre,
-            line=dict(color=COLORES_MODELO[modelo], width=2.5 if modelo == "ventana_reciente" else 2,
+            line=dict(color=COLORES_MODELO[modelo], width=2.5 if modelo == "ridge_var" else 2,
                       dash="dot" if modelo == "baseline" else None),
             hovertemplate=nombre + ": %{y:.1f}%<extra></extra>"))
     fig = _estilo(fig, "Error del total anual (MAPE) según qué tan lejos se proyecta", 400, "%")
@@ -203,7 +220,7 @@ def figura_sesgo(reciente):
     r = reciente[(reciente["variable"] == "litros") & (reciente["horizonte"] >= 1)]
     fig = go.Figure()
     for periodo, trazo in [("2017-2022", "dot"), ("2023-2025", "solid")]:
-        for modelo in ["baseline", "tendencia_larga", "ventana_reciente"]:
+        for modelo in ["baseline", "tendencia_larga", "ventana_reciente", "ridge_var"]:
             d = r[(r["periodo"] == periodo) & (r["modelo"] == modelo)].sort_values("horizonte")
             fig.add_trace(go.Scatter(
                 x=d["horizonte"], y=d["sesgo_pct"], mode="lines+markers",
@@ -294,7 +311,8 @@ if __name__ == "__main__":
     propias = pruebas[pruebas["archivo"] == "test_e_proyecciones_ron"]
     cumple = otros.reset_index()
     cumplen_clase = sorted(cumple.loc[cumple["cumple_regla"] == True, "modelo"].unique())  # noqa: E712
-    otros_cumplen = [NOMBRES_CLASE[m][0] for m in cumplen_clase if m != central]
+    # Solo los 15 de comparación (los modelos principales ya se discuten aparte).
+    otros_cumplen = [NOMBRES_CLASE[m][0] for m in cumplen_clase if m not in NOMBRES_MODELO]
 
     # Tablas.
     principales = [m for m in NOMBRES_MODELO if m != "tendencia_reciente"]
@@ -388,6 +406,15 @@ if __name__ == "__main__":
            for _, n, c, t in lineas(proy).values()]
         + ['<span style="color:#bbb">██</span> Intervalo al 80% de la central'])
     m1 = mej(D2020, central, 1)
+    vb_usd = vs_base[vs_base["variable"] == "venta_usd"].set_index(["periodo", "modelo", "horizonte"])
+    m1_usd = vb_usd.loc[(D2020, central_usd, 1)]
+    cumplen_l = [NOMBRES_MODELO[m] for m in cumplen_regla(vs_base, "litros")]
+    cumplen_u = [NOMBRES_MODELO[m] for m in cumplen_regla(vs_base, "venta_usd")]
+    # ridge_var: Ridge deja los rezagos casi en cero; su intercepto es el crecimiento promedio.
+    sistema = [s for s in SERIES if s != SERIE_MINIS]
+    coef_rv = ramses.coeficientes_ridge_var(panel["litros"][sistema], panel.index.max())
+    crec_rv = (np.exp(coef_rv["intercepto"]) - 1) * 100
+    rezago_max = coef_rv[[c for c in coef_rv.columns if c.startswith("g12_")]].abs().max().max()
     A = ANIO_FINAL
 
     html_doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
@@ -435,34 +462,39 @@ a 3 años, con todos los cortes y con los de 2020 en adelante. En litros, en el 
 vodka ninguno la cumple; en el ron, sí. Con ella el ron cae {abs(cambio('Ron', central)):.0f}% de 2025 a {A} y Bacardi
 {abs(cambio('Bacardi', central)):.0f}%; con el baseline caerían {abs(cambio('Ron', 'baseline')):.1f}% y
 {abs(cambio('Bacardi', 'baseline')):.1f}%.</li>
-<li><b>Su ventaja a 1 año es mínima:</b> con cortes desde 2020 mejora al baseline {m1['mejora_pts']:+.1f} ±
-{m1['mejora_de']:.1f} puntos de MAPE ({int(m1['n_cortes'])} cortes; gana en {m1['cortes_que_gana_pct']:.0f}% de ellos). A
-2 y 3 años la ventaja es más clara ({mej(D2020, central, 2)['mejora_pts']:+.1f} y
-{mej(D2020, central, 3)['mejora_pts']:+.1f}). La regla se aplicó tal cual, sin excepciones.</li>
-<li><b>En dólares</b> (la variable principal de la tabla de salida, como en la parte de Ramsés) ningún modelo del
-ron cumple la regla y <b>la central es el {nombre_central_usd}</b>: el ron cambia {cambio_usd('Ron', central_usd):+.1f}% de
-2025 a {A} y Bacardi {cambio_usd('Bacardi', central_usd):+.1f}%.</li>
-<li><b>Por qué dólares y litros dan cifras tan distintas.</b> Casi toda la diferencia sale de que en cada variable
-ganó un modelo distinto, no del precio. Con el mismo modelo las dos variables dicen casi lo mismo:
+<li><b>Su ventaja sobre el baseline:</b> con cortes desde 2020 mejora {m1['mejora_pts']:+.1f} ±
+{m1['mejora_de']:.1f} puntos de MAPE a 1 año ({int(m1['n_cortes'])} cortes; gana en {m1['cortes_que_gana_pct']:.0f}% de
+ellos), y {mej(D2020, central, 2)['mejora_pts']:+.1f} y {mej(D2020, central, 3)['mejora_pts']:+.1f} a 2 y 3 años. En
+litros cumplen la regla: {', '.join(cumplen_l)}; la central es la de mayor mejora promedio.</li>
+<li><b>Qué hace la {nombre_central}.</b> Modela el crecimiento interanual de cada serie con el crecimiento de hace
+12 meses de las 12 series (la idea de un VAR), más pandemia y calendario. Ridge deja esos rezagos casi en cero
+(coeficiente máximo {rezago_max:.2f}, estandarizado), así que en la práctica la proyección <b>crece al ritmo
+interanual promedio desde 2014</b>: {crec_rv['Ron']:+.1f}% al año en el ron y {crec_rv['Bacardi']:+.1f}% en Bacardi.
+No sigue la caída acelerada de 2021–2025 (ver §4.4 y §5.4).</li>
+<li><b>En dólares</b> (la variable principal de la tabla de salida, como en la parte de Ramsés) la regla elige el
+<b>{nombre_central_usd}</b>, el mismo modelo que la central en dólares de Ramsés; lo cumple por poco (a 1 año, desde
+2020: {m1_usd['mejora_pts']:+.1f} ± {m1_usd['mejora_de']:.1f} puntos). Con él el ron cambia
+{cambio_usd('Ron', central_usd):+.1f}% de 2025 a {A} y Bacardi {cambio_usd('Bacardi', central_usd):+.1f}%.</li>
+<li><b>Por qué dólares y litros dan cifras distintas.</b> Por dos razones:
 <ul>
-<li>con el baseline, el ron cambia {cambio_usd('Ron', 'baseline'):+.1f}% en dólares y {cambio('Ron', 'baseline'):+.1f}% en litros;</li>
-<li>con la {nombre_central}, {cambio_usd('Ron', central):+.1f}% en dólares y {cambio('Ron', central):+.1f}% en litros.</li>
-</ul>
-Los pocos puntos de diferencia sí son precio: el precio por litro del ron subió {precio_19_25:.1f}% de 2019 a 2025
-(de {num(precio.loc[2019], 2)} a {num(precio.loc[2025], 2)} dólares por litro). La lectura es que, si el ron sigue
-la tendencia de los últimos 5 años, cae cerca de {abs(cambio('Ron', central)):.0f}% en volumen y algo menos en
-dinero; si repite 2025, se queda casi igual.</li>
+<li><b>Precio:</b> con el mismo modelo, los dólares caen menos que los litros. Con el baseline, el ron cambia
+{cambio_usd('Ron', 'baseline'):+.1f}% en dólares y {cambio('Ron', 'baseline'):+.1f}% en litros; con la {nombre_central},
+{cambio_usd('Ron', central):+.1f}% y {cambio('Ron', central):+.1f}%. El precio por litro del ron subió {precio_19_25:.1f}% de
+2019 a 2025 (de {num(precio.loc[2019], 2)} a {num(precio.loc[2025], 2)} dólares por litro).</li>
+<li><b>Modelo:</b> en dólares la central es el ensamble, que crece a la mitad del ritmo del ridge_var.</li>
+</ul></li>
 <li><b>Criterio de la central: el modelo que mejor predice cada serie, no el mismo modelo en todas las partes</b>
-(decisión de Miranda, 13 de diciembre). Las dos partes aplican la misma regla, pero a sus propias series; por eso
-la parte de Ramsés tiene como central su <code>ensamble</code> (promedio del baseline y una Ridge sobre
-crecimientos) en dólares y el baseline en litros, y el ron, el baseline en dólares y la {nombre_central} en
-litros. Sus modelos (<code>ensamble</code> y <code>ridge_var</code>) no están entre los candidatos del ron.</li>
+(decisión de Miranda, 13 de diciembre). Por eso se probaron como candidatos los 5 modelos de la parte de Ramsés,
+con su código (<code>modelos_ramses.py</code>); se definieron con otras series, así que para el ron son una prueba
+fuera de muestra. La regla eligió su <code>ridge_var</code> en litros y su <code>ensamble</code> en dólares; su
+<code>ridge_tendencia</code> y su <code>gbm_var</code> no la cumplen. En la parte de Ramsés la central en litros es
+el baseline; en el ron, el <code>ridge_var</code>: las dos aplican la misma regla a sus propias series.</li>
 <li><b>Bacardi cae porque su línea principal, el ron blanco, cae</b> ({cambio('Ron blanco', central):+.0f}% en la
 central).</li>
 <li><b>Escenarios</b> (sin intervalo, como en Ramsés): si el ron regresa a su tendencia de 2012–2026, cambia
 {cambio('Ron', 'tendencia_larga'):+.0f}% (larga); si sigue la pendiente de después de 2022, cambia
 {cambio('Ron', 'tendencia_reciente'):+.0f}% (reciente).</li>
-<li><b>Se probaron los modelos de regresión del curso</b> (§5.3). Además de la central, la regla la cumple:
+<li><b>Se probaron los modelos de regresión del curso</b> (§5.3). De esos 15, la regla la cumple:
 {', '.join(otros_cumplen) or 'ninguno'}. No se usa como central porque salió de comparar 15 modelos más, y
 entre tantos alguno gana por suerte (Ramsés tampoco elige la central entre los de comparación).</li>
 <li><b>Hay que leerlos con cautela:</b> en 2023–2025 todos los modelos se pasaron. El riesgo está hacia abajo.</li>
@@ -489,8 +521,10 @@ li_80, ls_80</code>) más <code>grupo, li_95, ls_95</code>, con <code>variable</
 principal, como en Ramsés) y <code>litros</code>. Las dos tablas se pueden juntar.</p>
 
 <h2 id="modelos">3. Modelos</h2>
-<p>Decisión del equipo: <b>solo variables temporales</b>. Cada mes se predice con su calendario, sin rezagos de
-la propia serie ni modelos de series de tiempo. Las variables son:</p>
+<p>Los seis modelos propios usan <b>solo variables temporales</b>: cada mes se predice con su calendario, sin
+rezagos de la propia serie ni modelos de series de tiempo. Además se prueban los dos modelos de la parte de
+Ramsés que ganan la regla (al final de la tabla), que sí usan el crecimiento de hace 12 meses. Las variables de
+los modelos propios son:</p>
 <table class="tabla texto"><thead><tr><th>Variable</th><th>Qué capta</th></tr></thead><tbody>
 <tr><td>Tendencia (años desde 2012)</td><td>El cambio de largo plazo; en logaritmo, su coeficiente es un % por año.</td></tr>
 <tr><td>Quiebre: años desde enero de 2022 (0 antes)</td><td>Solo en el escenario reciente: la pendiente de después de la pandemia (el <code>t_post</code> de Ramsés).</td></tr>
@@ -499,18 +533,19 @@ la propia serie ni modelos de series de tiempo. Las variables son:</p>
 <tr><td>Pandemia (mar 2020 – dic 2021)</td><td>El salto de 2020–2021; vale 0 en el futuro. Misma definición que Ramsés y el bloque B.</td></tr>
 <tr><td>Registro de minis (desde ago 2019)</td><td>Solo en minis: el cambio en cómo se registraban (ver §5.1).</td></tr></tbody></table>
 <p>Todos los modelos predicen el <b>logaritmo de los litros</b>, así la tendencia es un % constante y la
-proyección nunca es negativa. Se comparan seis (No Free Lunch: se elige comparando):</p>
+proyección nunca es negativa. Se comparan ocho (No Free Lunch: se elige comparando):</p>
 <table class="tabla texto"><thead><tr><th>Modelo</th><th>Cómo funciona</th><th>Papel</th><th>Del curso</th></tr></thead><tbody>
 <tr><td>Baseline</td><td>Cada mes futuro vale lo mismo que en los últimos 12 meses. Idéntico al <code>ingenuo</code> de Ramsés (se comprobó con su código).</td><td>Vara mínima</td><td>Notebook 01</td></tr>
 <tr><td>Regresión lineal</td><td>Mínimos cuadrados con las variables de arriba.</td><td>Comparación</td><td>Notebook 02</td></tr>
 <tr><td>Ridge desde 2012</td><td>Regresión con penalización α·Σβ², escalamiento dentro de un Pipeline y α elegido con validación cruzada temporal. Entrena con todo desde 2012.</td><td>Escenario larga</td><td>Notebooks 04, 05, 09</td></tr>
-<tr><td>Ridge, últimos 5 años</td><td>La misma Ridge, entrenada solo con los últimos 60 meses (en la proyección final: nov 2021 – oct 2026).</td><td><b>Central</b> (por la regla)</td><td>Notebooks 04, 05, 09</td></tr>
+<tr><td>Ridge, últimos 5 años</td><td>La misma Ridge, entrenada solo con los últimos 60 meses (en la proyección final: nov 2021 – oct 2026).</td><td>Comparación (era la central antes de probar los modelos de Ramsés)</td><td>Notebooks 04, 05, 09</td></tr>
 <tr><td>Ridge con quiebre en 2022</td><td>La Ridge desde 2012 con una segunda pendiente desde enero de 2022. Es la definición del escenario reciente de Ramsés. Solo se valida con cortes de 2023 y 2024.</td><td>Escenario reciente</td><td>Notebooks 04, 05, 09</td></tr>
 <tr><td>Ridge + Gradient Boosting</td><td>La Ridge da la tendencia; el boosting aprende lo que queda en los residuos solo con calendario.</td><td>Comparación</td><td>Notebooks 06, 08, 16</td></tr>
+<tr><td>Ridge sobre crecimientos (<code>ridge_var</code>, de Ramsés)</td><td>Ridge sobre el crecimiento interanual de cada serie con los crecimientos de hace 12 meses de las 12 series, la pandemia y el cambio en días hábiles; se proyecta año por año. Código de Ramsés sin cambios. Los minis se proyectan solos, con los meses desde su cambio de registro.</td><td><b>Central en litros</b> (por la regla)</td><td>Notebooks 04, 05, 09</td></tr>
+<tr><td>Ensamble (de Ramsés)</td><td>El promedio mes a mes del baseline y el <code>ridge_var</code>.</td><td><b>Central en dólares</b> (por la regla)</td><td>Notebook 16 (ensambles)</td></tr>
 </tbody></table>
-<p class="nota">Diferencia con Ramsés: sus escenarios usan una Ridge sobre crecimientos interanuales con rezagos
-(<code>ridge_var</code>); aquí se usa la Ridge con tendencia, porque esta parte no usa rezagos. Ridge dejó sus
-rezagos casi en cero, así que en la práctica los dos son "crecer al ritmo promedio". El método completo está en
+<p class="nota">Diferencia con Ramsés: sus escenarios usan el <code>ridge_var</code> (sin y con régimen posterior a
+2022); aquí siguen siendo la Ridge con tendencia, desde 2012 y con quiebre en 2022. El método completo está en
 <code>src/e_proyecciones_ron/METODO.md</code>.</p>
 
 <h2 id="resultados">4. Resultados</h2>
@@ -564,10 +599,10 @@ los cocteles listos para tomar (RTD) con destilado crecieron 16.4%, y el tequila
 categorías.</td></tr>
 </tbody></table>
 <div class="caja"><b>Qué significa para las proyecciones.</b> Que Iowa caiga lo mismo que todo el país después
-de 2021 sugiere que la caída reciente es un cambio del mercado de EE. UU. y no un accidente de Iowa. Es
-consistente con la central que eligió la validación (la Ridge de los últimos 5 años, que sigue la caída) y con
-el escenario reciente; el escenario largo, que supone que el ron regresa a su tendencia de 2012–2026, es el
-menos respaldado.</div>
+de 2021 sugiere que la caída reciente es un cambio del mercado de EE. UU. y no un accidente de Iowa. Lo
+respalda mejor el escenario reciente. La central (la {nombre_central}, que crece al ritmo promedio desde 2014)
+cae menos: si la caída de 2021–2025 sigue, la central se queda corta. El escenario largo, que supone que el ron
+regresa a su tendencia de 2012–2026, es el menos respaldado.</div>
 
 <h2 id="pruebas">5. Pruebas realizadas</h2>
 
@@ -602,18 +637,18 @@ La regla, fijada de antemano en su parte, pide que el modelo mejore en promedio 
 todos los cortes y con los de 2020 en adelante.</p>
 {tabla_html(t_vb)}
 <p class="nota">Puntos de MAPE (positivo = menos error que el baseline), promedio ± desviación entre cortes.</p>
-<div class="aviso"><b>Qué dice la tabla.</b> Entre los modelos principales, solo la {nombre_central} mejora en los
-seis casilleros: es la central. La Ridge desde 2012 y la regresión lineal tienen más ventaja a 2 y 3 años, pero a
-1 año empatan o pierden ({mej(D2020, 'tendencia_larga', 1)['mejora_pts']:+.1f} con cortes desde 2020). La ventaja de la
-central a 1 año ({m1['mejora_pts']:+.1f} ± {m1['mejora_de']:.1f}) es mucho menor que su dispersión. A diferencia del
-mercado, en el ron los cortes de 2020 y 2021 castigan al baseline, que repite años de la pandemia; parte de la
-ventaja de los modelos a 2–3 años viene de ahí.</div>
+<div class="aviso"><b>Qué dice la tabla.</b> Mejoran en los seis casilleros: {', '.join(cumplen_l)}. La de mayor
+mejora promedio es la {nombre_central}: es la central. La Ridge desde 2012 y la regresión lineal tienen ventaja a 2 y
+3 años, pero a 1 año empatan o pierden ({mej(D2020, 'tendencia_larga', 1)['mejora_pts']:+.1f} con cortes desde 2020).
+La ventaja de la central a 1 año ({m1['mejora_pts']:+.1f} ± {m1['mejora_de']:.1f}) es chica frente a su dispersión. A
+diferencia del mercado, en el ron los cortes de 2020 y 2021 castigan al baseline, que repite años de la pandemia;
+parte de la ventaja de los modelos a 2–3 años viene de ahí.</div>
 
 <h3>5.3 Los demás modelos del curso</h3>
 <p>Se probaron los modelos de regresión del temario, los mismos que compara Ramsés salvo LightGBM (no está
 instalado en esta máquina; HistGradientBoosting y GBM cubren el boosting), con la misma validación, las mismas
 variables temporales y el logaritmo de los litros (<code>modelos_clase.py</code> y <code>otros_modelos.py</code>).
-Ramsés los corre sobre crecimientos con rezagos; aquí, por la decisión de no usar rezagos, sobre niveles:
+Ramsés los corre sobre crecimientos con rezagos; aquí, sobre niveles con variables temporales:
 <b>directos</b> (reciben también la tendencia) y <b>sobre los residuos</b> de la Ridge. La red neuronal es
 <code>MLPRegressor</code> de scikit-learn, porque TensorFlow no está en el entorno del equipo. Los hiperparámetros
 se eligieron con validación cruzada temporal, solo con los meses de entrenamiento.</p>
@@ -699,10 +734,11 @@ corrió al generarse: <b>{int((propias['estado'] == 'Pasa').sum())} de {len(prop
 
 <h2 id="descartado">7. Lo que se probó y se descartó</h2>
 <ul>
-<li><b>VAR y la Ridge sobre crecimientos de Ramsés.</b> Se probó un VAR por grupo de series y se quitó por
-decisión del equipo: esta parte usa solo variables temporales, sin rezagos. Por la misma razón los escenarios no
-usan el <code>ridge_var</code> de Ramsés. Con su código, sobre el ron, la proyección a 3 años difiere de la Ridge
-con quiebre en 6% o menos en el ron, Bacardi y el ron blanco.</li>
+<li><b>VAR propio.</b> Se probó un VAR por grupo de series y se quitó. En su lugar se probaron los modelos de
+Ramsés con su código; su <code>ridge_var</code> (la idea del VAR con Ridge) ganó la regla en litros y es la central.
+Los escenarios siguen siendo la Ridge con tendencia.</li>
+<li><b>Los otros modelos de Ramsés.</b> Su <code>ridge_tendencia</code> y su <code>gbm_var</code> no cumplen la
+regla con el ron (<code>reports/e_ron_modelos_ramses.csv</code>).</li>
 <li><b>Horizonte a 2030.</b> Se recortó a {A} para igualar la parte de Ramsés: a 4 años solo había 6 cortes.</li>
 <li><b>Árboles, Random Forest, Extra Trees, Gradient Boosting, SVR, KNN y red neuronal.</b> Se probaron (§5.3) y
 ninguno mejora a la Ridge.</li>
@@ -714,9 +750,11 @@ cambio fue en agosto de 2019 y se corrigió.</li>
 <h2 id="limites">8. Limitaciones</h2>
 <ul>
 <li>Son ventas del estado a las tiendas (<i>sell-in</i>), no al consumidor, y solo de Iowa.</li>
-<li>Los modelos solo saben de calendario: no de precios, lanzamientos ni campañas.</li>
-<li>La ventaja de la central sobre el baseline a 1 año es mínima: la central es la proyección con menos error en
-la validación, no una certeza.</li>
+<li>Los modelos solo saben de calendario y, el <code>ridge_var</code>, del crecimiento de hace 12 meses: no de
+precios, lanzamientos ni campañas.</li>
+<li>La ventaja de la central sobre el baseline a 1 año es chica frente a su dispersión: la central es la proyección
+con menos error en la validación, no una certeza. Y crece al ritmo promedio desde 2014, más lento que la caída de
+2021–2025.</li>
 <li>El escenario largo supone que la caída desde 2022 es pasajera: por eso proyecta un rebote de Malibu, de
 {num(malibu.loc[2026] / 1e3, 0)} mil L en 2026 a {num(malibu.loc[2027] / 1e3, 0)} mil L en 2027, que los años
 recientes no muestran.</li>
@@ -737,7 +775,7 @@ Datos de Impact Databank y Southern Glazer's.
 <li>Material del curso: notebooks 01–09, 11, 13, 16, 17 y 18, y notas 2.10, 4.5, 4.7 y 4.8 (<code>clase/</code>).</li>
 </ol>
 <p class="nota">Para reproducir: <code>python src/e_proyecciones_ron/validacion.py</code> →
-<code>proyeccion.py</code> → <code>otros_modelos.py</code> → <code>graficas.py</code> → <code>informe.py</code>, desde la raíz del repo.</p>
+<code>proyeccion.py</code> → <code>otros_modelos.py</code> → <code>modelos_ramses.py</code> → <code>graficas.py</code> → <code>informe.py</code>, desde la raíz del repo.</p>
 </body></html>"""
     SALIDA.write_text(html_doc, encoding="utf-8")
     print(f"Escrito {SALIDA.relative_to(RAIZ)}  ({pasan} de {total} pruebas pasan)")

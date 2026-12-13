@@ -21,6 +21,8 @@ NOMBRE_CENTRAL = {
     "tendencia_larga": "Central: Ridge desde 2012",
     "lineal": "Central: regresión lineal",
     "ridge_boosting": "Central: Ridge + boosting",
+    "ridge_var": "Central: Ridge sobre crecimientos (ridge_var, de Ramsés)",
+    "ensamble": "Central: promedio de baseline y ridge_var (ensamble, de Ramsés)",
 }
 ESCENARIOS = {  # nombre en el reporte, color, trazo (la central se agrega con central_de)
     "tendencia_larga": ("Escenario larga: Ridge con tendencia desde 2012", "#f47230", "solid"),
@@ -184,9 +186,10 @@ if __name__ == "__main__":
                    "Diferencia %"]
     comp = proy[(proy["variable"] == "litros") & (proy["anio"] == ANIO_FINAL)].pivot_table(
         index="serie", columns="escenario", values="cambio_vs_2025_pct").loc[SERIES]
-    comp = comp[["baseline", "ventana_reciente", "lineal", "tendencia_larga", "ridge_boosting",
-                 "tendencia_reciente"]]
-    comp.columns = ["Baseline", "Ridge últimos 5 años", "Regresión lineal", "Ridge desde 2012",
+    comp = comp[["baseline", "ridge_var", "ensamble", "ventana_reciente", "lineal",
+                 "tendencia_larga", "ridge_boosting", "tendencia_reciente"]]
+    comp.columns = ["Baseline", "Ridge sobre crecimientos (Ramsés)", "Ensamble (Ramsés)",
+                    "Ridge últimos 5 años", "Regresión lineal", "Ridge desde 2012",
                     "Ridge + boosting", "Ridge con quiebre en 2022"]
     comp = comp.reset_index().rename(columns={"serie": "Serie"})
     central_usd = central_de(proy, "venta_usd")
@@ -203,16 +206,18 @@ code{{background:#f3f3f3;padding:0 3px}}</style></head><body>
 <h1>Parte 3: proyecciones del ron a {ANIO_FINAL}</h1>
 <p>El ron y sus cuatro líneas, sus formatos, y Bacardi, Captain Morgan y Malibu, en litros por año, del
 cierre de 2026 a {ANIO_FINAL}. Mismo horizonte, validación, regla para la central y columnas de salida que la
-parte del mercado, el tequila, el whisky y el vodka (<code>src/e_proyecciones/</code>). Solo variables
-temporales (tendencia, mes del año, días hábiles, festivos y pandemia), sin modelos de series de tiempo
-ni rezagos. El método completo está en <code>src/e_proyecciones_ron/METODO.md</code>.</p>
+parte del mercado, el tequila, el whisky y el vodka (<code>src/e_proyecciones/</code>). Se comparan seis modelos
+propios con variables temporales (tendencia, mes del año, días hábiles, festivos y pandemia) y dos de la parte de
+Ramsés que usan el crecimiento de hace 12 meses (<code>ridge_var</code> y <code>ensamble</code>). El método completo
+está en <code>src/e_proyecciones_ron/METODO.md</code>.</p>
 
 <div class="aviso"><b>Cómo leer la central y los escenarios.</b> La central sale de la regla común con la
 parte de Ramsés: un modelo reemplaza al baseline (repetir los últimos 12 meses) solo si le gana en
-promedio en todos los horizontes de 1 a 3 años, con todos los cortes y con los de 2020 en adelante. En
-litros la cumple la <b>{nombre_central}</b>, que es la central (en dólares, la central es
-<b>{central_usd}</b>). Su ventaja a 1 año es chica (tabla 3.2): la central es la proyección con menos error
-en la validación, no una certeza.
+promedio en todos los horizontes de 1 a 3 años, con todos los cortes y con los de 2020 en adelante; entre los
+que la cumplen, gana el de mayor mejora. En litros es la <b>{nombre_central}</b> (en dólares, la central es
+<b>{central_usd}</b>). En la práctica crece al ritmo interanual promedio desde 2014, más lento que la caída de
+2021–2025. Su ventaja a 1 año es chica (tabla 3.2): la central es la proyección con menos error en la
+validación, no una certeza.
 Los <b>escenarios</b> no llevan intervalo: dicen "qué pasa si". <b>Larga</b>: la Ridge con tendencia desde
 2012 (el ron regresa a su ritmo de 2012–2026). <b>Reciente</b>: la misma Ridge con un quiebre de pendiente
 en enero de 2022, como el escenario reciente de Ramsés. En los años 2023–2025 todos los modelos

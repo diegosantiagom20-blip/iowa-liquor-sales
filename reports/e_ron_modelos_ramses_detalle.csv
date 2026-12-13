@@ -47,6 +47,54 @@ litros,ingenuo_ramses,Ron 1.75 L o más,formato,2017,2020,3,1314880.0,1100792.0,
 litros,ingenuo_ramses,Bacardi,marca,2017,2020,3,436932.325,445535.525,1.969,0.0195
 litros,ingenuo_ramses,Captain Morgan,marca,2017,2020,3,1054220.6,1077501.275,2.2083,0.0218
 litros,ingenuo_ramses,Malibu,marca,2017,2020,3,285515.575,230546.5,-19.2526,0.2138
+litros,ridge_tendencia_ramses,Ron,ron,2017,2017,0,2657823.875,2646192.5315,-0.4376,0.0044
+litros,ridge_tendencia_ramses,Ron blanco,linea,2017,2017,0,624238.525,623986.8225,-0.0403,0.0004
+litros,ridge_tendencia_ramses,Ron especiado,linea,2017,2017,0,1461347.725,1445457.8244,-1.0873,0.0109
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2017,2017,0,429068.125,429634.5473,0.132,0.0013
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2017,2017,0,143169.5,143302.6636,0.093,0.0009
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2017,2017,0,93883.525,93378.2847,-0.5382,0.0054
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2017,2017,0,716862.75,717328.5914,0.065,0.0006
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2017,2017,0,708145.0,713055.2239,0.6934,0.0069
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2017,2017,0,1099910.0,1086015.8227,-1.2632,0.0127
+litros,ridge_tendencia_ramses,Bacardi,marca,2017,2017,0,434475.275,431088.7204,-0.7795,0.0078
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2017,2017,0,1079066.25,1066793.2055,-1.1374,0.0114
+litros,ridge_tendencia_ramses,Malibu,marca,2017,2017,0,227162.25,228556.9718,0.614,0.0061
+litros,ridge_tendencia_ramses,Ron,ron,2017,2018,1,2688720.7,2625269.0559,-2.3599,0.0239
+litros,ridge_tendencia_ramses,Ron blanco,linea,2017,2018,1,620312.125,601529.3504,-3.028,0.0307
+litros,ridge_tendencia_ramses,Ron especiado,linea,2017,2018,1,1475147.775,1465768.9532,-0.6358,0.0064
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2017,2018,1,450341.65,419497.4609,-6.8491,0.0709
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2017,2018,1,142919.15,132746.9603,-7.1174,0.0738
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2017,2018,1,99832.35,99059.1685,-0.7745,0.0078
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2017,2018,1,718650.75,708753.6121,-1.3772,0.0139
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2017,2018,1,709349.0,705947.5758,-0.4795,0.0048
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2017,2018,1,1119737.5,1109508.06,-0.9136,0.0092
+litros,ridge_tendencia_ramses,Bacardi,marca,2017,2018,1,425884.1,413017.5741,-3.0211,0.0307
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2017,2018,1,1066001.9,1076481.1313,0.983,0.0098
+litros,ridge_tendencia_ramses,Malibu,marca,2017,2018,1,250891.375,226439.3168,-9.7461,0.1025
+litros,ridge_tendencia_ramses,Ron,ron,2017,2019,2,2619543.95,2620740.2464,0.0457,0.0005
+litros,ridge_tendencia_ramses,Ron blanco,linea,2017,2019,2,608622.05,577803.4353,-5.0637,0.052
+litros,ridge_tendencia_ramses,Ron especiado,linea,2017,2019,2,1417288.425,1484117.7099,4.7153,0.0461
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2017,2019,2,452628.275,426316.208,-5.8132,0.0599
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2017,2019,2,141005.2,129958.094,-7.8345,0.0816
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2017,2019,2,103815.25,104453.4094,0.6147,0.0061
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2017,2019,2,706850.25,700615.2956,-0.8821,0.0089
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2017,2019,2,698962.0,687607.1504,-1.6245,0.0164
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2017,2019,2,1080717.75,1141157.4107,5.5925,0.0544
+litros,ridge_tendencia_ramses,Bacardi,marca,2017,2019,2,413203.15,399247.5499,-3.3774,0.0344
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2017,2019,2,998270.35,1090927.6164,9.2818,0.0888
+litros,ridge_tendencia_ramses,Malibu,marca,2017,2019,2,265026.875,233248.5213,-11.9906,0.1277
+litros,ridge_tendencia_ramses,Ron,ron,2017,2020,3,2746917.925,2628156.6174,-4.3234,0.0442
+litros,ridge_tendencia_ramses,Ron blanco,linea,2017,2020,3,584668.1,558349.4225,-4.5015,0.0461
+litros,ridge_tendencia_ramses,Ron especiado,linea,2017,2020,3,1511070.825,1508033.7482,-0.201,0.002
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2017,2020,3,501612.1,434930.1518,-13.2935,0.1426
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2017,2020,3,149566.9,127831.1908,-14.5324,0.157
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2017,2020,3,112029.125,110666.7694,-1.2161,0.0122
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2017,2020,3,792732.0,695540.5567,-12.2603,0.1308
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2017,2020,3,522626.0,671480.1843,28.482,0.2506
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2017,2020,3,1314880.0,1178988.9929,-10.3349,0.1091
+litros,ridge_tendencia_ramses,Bacardi,marca,2017,2020,3,436932.325,387931.1531,-11.2148,0.119
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2017,2020,3,1054220.6,1109338.6851,5.2283,0.051
+litros,ridge_tendencia_ramses,Malibu,marca,2017,2020,3,285515.575,241083.7777,-15.562,0.1692
 litros,ridge_var_ramses,Ron,ron,2017,2017,0,2657823.875,2683715.4944,0.9742,0.0097
 litros,ridge_var_ramses,Ron blanco,linea,2017,2017,0,624238.525,626691.5785,0.393,0.0039
 litros,ridge_var_ramses,Ron especiado,linea,2017,2017,0,1461347.725,1464702.199,0.2295,0.0023
@@ -95,6 +143,54 @@ litros,ridge_var_ramses,Ron 1.75 L o más,formato,2017,2020,3,1314880.0,1207108.
 litros,ridge_var_ramses,Bacardi,marca,2017,2020,3,436932.325,410617.1955,-6.0227,0.0621
 litros,ridge_var_ramses,Captain Morgan,marca,2017,2020,3,1054220.6,1141125.3497,8.2435,0.0792
 litros,ridge_var_ramses,Malibu,marca,2017,2020,3,285515.575,264680.605,-7.2973,0.0758
+litros,gbm_var_ramses,Ron,ron,2017,2017,0,2657823.875,2652284.0804,-0.2084,0.0021
+litros,gbm_var_ramses,Ron blanco,linea,2017,2017,0,624238.525,626916.298,0.429,0.0043
+litros,gbm_var_ramses,Ron especiado,linea,2017,2017,0,1461347.725,1442637.5641,-1.2803,0.0129
+litros,gbm_var_ramses,Ron saborizado,linea,2017,2017,0,429068.125,432451.1854,0.7885,0.0079
+litros,gbm_var_ramses,Ron oro / añejo,linea,2017,2017,0,143169.5,145794.9712,1.8338,0.0182
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2017,2017,0,93883.525,93258.9337,-0.6653,0.0067
+litros,gbm_var_ramses,Ron 750 ml,formato,2017,2017,0,716862.75,714376.5352,-0.3468,0.0035
+litros,gbm_var_ramses,Ron 1 L,formato,2017,2017,0,708145.0,712583.8051,0.6268,0.0062
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2017,2017,0,1099910.0,1090584.9587,-0.8478,0.0085
+litros,gbm_var_ramses,Bacardi,marca,2017,2017,0,434475.275,437869.0916,0.7811,0.0078
+litros,gbm_var_ramses,Captain Morgan,marca,2017,2017,0,1079066.25,1063481.8227,-1.4443,0.0145
+litros,gbm_var_ramses,Malibu,marca,2017,2017,0,227162.25,229656.3852,1.098,0.0109
+litros,gbm_var_ramses,Ron,ron,2017,2018,1,2688720.7,2675999.7113,-0.4731,0.0047
+litros,gbm_var_ramses,Ron blanco,linea,2017,2018,1,620312.125,607766.7611,-2.0224,0.0204
+litros,gbm_var_ramses,Ron especiado,linea,2017,2018,1,1475147.775,1465294.2835,-0.668,0.0067
+litros,gbm_var_ramses,Ron saborizado,linea,2017,2018,1,450341.65,449942.025,-0.0887,0.0009
+litros,gbm_var_ramses,Ron oro / añejo,linea,2017,2018,1,142919.15,145295.916,1.663,0.0165
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2017,2018,1,99832.35,98881.969,-0.952,0.0096
+litros,gbm_var_ramses,Ron 750 ml,formato,2017,2018,1,718650.75,707143.2956,-1.6013,0.0161
+litros,gbm_var_ramses,Ron 1 L,formato,2017,2018,1,709349.0,696160.6755,-1.8592,0.0188
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2017,2018,1,1119737.5,1121012.3326,0.1139,0.0011
+litros,gbm_var_ramses,Bacardi,marca,2017,2018,1,425884.1,425517.8038,-0.086,0.0009
+litros,gbm_var_ramses,Captain Morgan,marca,2017,2018,1,1066001.9,1084230.9502,1.71,0.017
+litros,gbm_var_ramses,Malibu,marca,2017,2018,1,250891.375,241376.6753,-3.7924,0.0387
+litros,gbm_var_ramses,Ron,ron,2017,2019,2,2619543.95,2683203.4586,2.4302,0.024
+litros,gbm_var_ramses,Ron blanco,linea,2017,2019,2,608622.05,589674.1069,-3.1133,0.0316
+litros,gbm_var_ramses,Ron especiado,linea,2017,2019,2,1417288.425,1476903.3354,4.2063,0.0412
+litros,gbm_var_ramses,Ron saborizado,linea,2017,2019,2,452628.275,458299.9268,1.253,0.0125
+litros,gbm_var_ramses,Ron oro / añejo,linea,2017,2019,2,141005.2,144335.3473,2.3617,0.0233
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2017,2019,2,103815.25,103562.6522,-0.2433,0.0024
+litros,gbm_var_ramses,Ron 750 ml,formato,2017,2019,2,706850.25,693668.7114,-1.8648,0.0188
+litros,gbm_var_ramses,Ron 1 L,formato,2017,2019,2,698962.0,675037.9945,-3.4228,0.0348
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2017,2019,2,1080717.75,1148086.9355,6.2337,0.0605
+litros,gbm_var_ramses,Bacardi,marca,2017,2019,2,413203.15,415339.306,0.517,0.0052
+litros,gbm_var_ramses,Captain Morgan,marca,2017,2019,2,998270.35,1094048.0226,9.5944,0.0916
+litros,gbm_var_ramses,Malibu,marca,2017,2019,2,265026.875,247338.31,-6.6743,0.0691
+litros,gbm_var_ramses,Ron,ron,2017,2020,3,2746917.925,2707864.0472,-1.4217,0.0143
+litros,gbm_var_ramses,Ron blanco,linea,2017,2020,3,584668.1,573425.1335,-1.923,0.0194
+litros,gbm_var_ramses,Ron especiado,linea,2017,2020,3,1511070.825,1492933.6044,-1.2003,0.0121
+litros,gbm_var_ramses,Ron saborizado,linea,2017,2020,3,501612.1,472537.2324,-5.7963,0.0597
+litros,gbm_var_ramses,Ron oro / añejo,linea,2017,2020,3,149566.9,144460.6672,-3.414,0.0347
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2017,2020,3,112029.125,109544.4932,-2.2178,0.0224
+litros,gbm_var_ramses,Ron 750 ml,formato,2017,2020,3,792732.0,686426.0701,-13.4101,0.144
+litros,gbm_var_ramses,Ron 1 L,formato,2017,2020,3,522626.0,659937.8499,26.2734,0.2333
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2017,2020,3,1314880.0,1181874.8829,-10.1154,0.1066
+litros,gbm_var_ramses,Bacardi,marca,2017,2020,3,436932.325,408035.7719,-6.6135,0.0684
+litros,gbm_var_ramses,Captain Morgan,marca,2017,2020,3,1054220.6,1108449.7545,5.144,0.0502
+litros,gbm_var_ramses,Malibu,marca,2017,2020,3,285515.575,257189.6703,-9.921,0.1045
 litros,ensamble_ramses,Ron,ron,2017,2017,0,2657823.875,2683007.4722,0.9475,0.0094
 litros,ensamble_ramses,Ron blanco,linea,2017,2017,0,624238.525,633108.6393,1.4209,0.0141
 litros,ensamble_ramses,Ron especiado,linea,2017,2017,0,1461347.725,1462871.5995,0.1043,0.001
@@ -191,6 +287,54 @@ litros,ingenuo_ramses,Ron 1.75 L o más,formato,2018,2021,3,1250133.5,1120140.0,
 litros,ingenuo_ramses,Bacardi,marca,2018,2021,3,437244.825,422450.1,-3.3836,0.0344
 litros,ingenuo_ramses,Captain Morgan,marca,2018,2021,3,1103794.625,1077076.775,-2.4205,0.0245
 litros,ingenuo_ramses,Malibu,marca,2018,2021,3,337570.3,245691.875,-27.2176,0.3177
+litros,ridge_tendencia_ramses,Ron,ron,2018,2018,0,2688720.7,2675202.4127,-0.5028,0.005
+litros,ridge_tendencia_ramses,Ron blanco,linea,2018,2018,0,620312.125,614098.4524,-1.0017,0.0101
+litros,ridge_tendencia_ramses,Ron especiado,linea,2018,2018,0,1475147.775,1470499.1352,-0.3151,0.0032
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2018,2018,0,450341.65,448116.0025,-0.4942,0.005
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2018,2018,0,142919.15,142203.2248,-0.5009,0.005
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2018,2018,0,99832.35,99550.0925,-0.2827,0.0028
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2018,2018,0,718650.75,714849.7757,-0.5289,0.0053
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2018,2018,0,709349.0,710680.7007,0.1877,0.0019
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2018,2018,0,1119737.5,1112297.9976,-0.6644,0.0067
+litros,ridge_tendencia_ramses,Bacardi,marca,2018,2018,0,425884.1,417824.6182,-1.8924,0.0191
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2018,2018,0,1066001.9,1069165.6514,0.2968,0.003
+litros,ridge_tendencia_ramses,Malibu,marca,2018,2018,0,250891.375,248997.4769,-0.7549,0.0076
+litros,ridge_tendencia_ramses,Ron,ron,2018,2019,1,2619543.95,2643921.6912,0.9306,0.0093
+litros,ridge_tendencia_ramses,Ron blanco,linea,2018,2019,1,608622.05,584643.3287,-3.9398,0.0402
+litros,ridge_tendencia_ramses,Ron especiado,linea,2018,2019,1,1417288.425,1483022.6963,4.638,0.0453
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2018,2019,1,452628.275,440866.4273,-2.5986,0.0263
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2018,2019,1,141005.2,135446.4459,-3.9422,0.0402
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2018,2019,1,103815.25,104716.2879,0.8679,0.0086
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2018,2019,1,706850.25,701367.3681,-0.7757,0.0078
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2018,2019,1,698962.0,692878.3272,-0.8704,0.0087
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2018,2019,1,1080717.75,1137972.581,5.2979,0.0516
+litros,ridge_tendencia_ramses,Bacardi,marca,2018,2019,1,413203.15,403322.7311,-2.3912,0.0242
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2018,2019,1,998270.35,1077548.8951,7.9416,0.0764
+litros,ridge_tendencia_ramses,Malibu,marca,2018,2019,1,265026.875,245653.0581,-7.3101,0.0759
+litros,ridge_tendencia_ramses,Ron,ron,2018,2020,2,2746917.925,2656847.4534,-3.279,0.0333
+litros,ridge_tendencia_ramses,Ron blanco,linea,2018,2020,2,584668.1,566397.4444,-3.125,0.0317
+litros,ridge_tendencia_ramses,Ron especiado,linea,2018,2020,2,1511070.825,1508832.9733,-0.1481,0.0015
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2018,2020,2,501612.1,452581.8988,-9.7745,0.1029
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2018,2020,2,149566.9,134289.8614,-10.2142,0.1077
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2018,2020,2,112029.125,110995.7405,-0.9224,0.0093
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2018,2020,2,792732.0,696781.3265,-12.1038,0.129
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2018,2020,2,522626.0,678054.0919,29.7398,0.2604
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2018,2020,2,1314880.0,1175683.1594,-10.5863,0.1119
+litros,ridge_tendencia_ramses,Bacardi,marca,2018,2020,2,436932.325,393280.2467,-9.9906,0.1053
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2018,2020,2,1054220.6,1095229.8349,3.89,0.0382
+litros,ridge_tendencia_ramses,Malibu,marca,2018,2020,2,285515.575,256266.1374,-10.2444,0.1081
+litros,ridge_tendencia_ramses,Ron,ron,2018,2021,3,2820460.725,2602071.6602,-7.743,0.0806
+litros,ridge_tendencia_ramses,Ron blanco,linea,2018,2021,3,607040.475,534264.8916,-11.9886,0.1277
+litros,ridge_tendencia_ramses,Ron especiado,linea,2018,2021,3,1502666.725,1494201.6581,-0.5633,0.0056
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2018,2021,3,566142.125,455308.4368,-19.577,0.2179
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2018,2021,3,144611.4,130412.5989,-9.8186,0.1033
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2018,2021,3,121311.525,114906.3014,-5.28,0.0542
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2018,2021,3,798279.0,671781.8129,-15.8462,0.1725
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2018,2021,3,645741.1,656887.9684,1.7262,0.0171
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2018,2021,3,1250133.5,1174469.2096,-6.0525,0.0624
+litros,ridge_tendencia_ramses,Bacardi,marca,2018,2021,3,437244.825,371169.4585,-15.1118,0.1638
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2018,2021,3,1103794.625,1081196.0333,-2.0474,0.0207
+litros,ridge_tendencia_ramses,Malibu,marca,2018,2021,3,337570.3,263268.6915,-22.0107,0.2486
 litros,ridge_var_ramses,Ron,ron,2018,2018,0,2688720.7,2683453.5303,-0.1959,0.002
 litros,ridge_var_ramses,Ron blanco,linea,2018,2018,0,620312.125,616830.75,-0.5612,0.0056
 litros,ridge_var_ramses,Ron especiado,linea,2018,2018,0,1475147.775,1481281.2994,0.4158,0.0041
@@ -239,6 +383,54 @@ litros,ridge_var_ramses,Ron 1.75 L o más,formato,2018,2021,3,1250133.5,1209414.
 litros,ridge_var_ramses,Bacardi,marca,2018,2021,3,437244.825,381329.3502,-12.7881,0.1368
 litros,ridge_var_ramses,Captain Morgan,marca,2018,2021,3,1103794.625,1112522.7518,0.7907,0.0079
 litros,ridge_var_ramses,Malibu,marca,2018,2021,3,337570.3,277657.0574,-17.7484,0.1954
+litros,gbm_var_ramses,Ron,ron,2018,2018,0,2688720.7,2714328.4502,0.9524,0.0095
+litros,gbm_var_ramses,Ron blanco,linea,2018,2018,0,620312.125,622705.4954,0.3858,0.0039
+litros,gbm_var_ramses,Ron especiado,linea,2018,2018,0,1475147.775,1496965.1834,1.479,0.0147
+litros,gbm_var_ramses,Ron saborizado,linea,2018,2018,0,450341.65,452286.5629,0.4319,0.0043
+litros,gbm_var_ramses,Ron oro / añejo,linea,2018,2018,0,142919.15,143602.396,0.4781,0.0048
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2018,2018,0,99832.35,101376.7589,1.547,0.0154
+litros,gbm_var_ramses,Ron 750 ml,formato,2018,2018,0,718650.75,722957.4127,0.5993,0.006
+litros,gbm_var_ramses,Ron 1 L,formato,2018,2018,0,709349.0,712839.0936,0.492,0.0049
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2018,2018,0,1119737.5,1132188.3264,1.1119,0.0111
+litros,gbm_var_ramses,Bacardi,marca,2018,2018,0,425884.1,426820.609,0.2199,0.0022
+litros,gbm_var_ramses,Captain Morgan,marca,2018,2018,0,1066001.9,1088644.842,2.1241,0.021
+litros,gbm_var_ramses,Malibu,marca,2018,2018,0,250891.375,249944.7771,-0.3773,0.0038
+litros,gbm_var_ramses,Ron,ron,2018,2019,1,2619543.95,2711663.2868,3.5166,0.0346
+litros,gbm_var_ramses,Ron blanco,linea,2018,2019,1,608622.05,601832.1169,-1.1156,0.0112
+litros,gbm_var_ramses,Ron especiado,linea,2018,2019,1,1417288.425,1510422.4363,6.5713,0.0636
+litros,gbm_var_ramses,Ron saborizado,linea,2018,2019,1,452628.275,463690.9505,2.4441,0.0241
+litros,gbm_var_ramses,Ron oro / añejo,linea,2018,2019,1,141005.2,141488.8321,0.343,0.0034
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2018,2019,1,103815.25,106627.1276,2.7085,0.0267
+litros,gbm_var_ramses,Ron 750 ml,formato,2018,2019,1,706850.25,714392.4845,1.067,0.0106
+litros,gbm_var_ramses,Ron 1 L,formato,2018,2019,1,698962.0,699222.1686,0.0372,0.0004
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2018,2019,1,1080717.75,1161527.8327,7.4774,0.0721
+litros,gbm_var_ramses,Bacardi,marca,2018,2019,1,413203.15,412053.9045,-0.2781,0.0028
+litros,gbm_var_ramses,Captain Morgan,marca,2018,2019,1,998270.35,1096851.2192,9.8752,0.0942
+litros,gbm_var_ramses,Malibu,marca,2018,2019,1,265026.875,260223.3922,-1.8125,0.0183
+litros,gbm_var_ramses,Ron,ron,2018,2020,2,2746917.925,2703621.3499,-1.5762,0.0159
+litros,gbm_var_ramses,Ron blanco,linea,2018,2020,2,584668.1,585156.7832,0.0836,0.0008
+litros,gbm_var_ramses,Ron especiado,linea,2018,2020,2,1511070.825,1519793.9484,0.5773,0.0058
+litros,gbm_var_ramses,Ron saborizado,linea,2018,2020,2,501612.1,476998.6266,-4.9069,0.0503
+litros,gbm_var_ramses,Ron oro / añejo,linea,2018,2020,2,149566.9,139751.4295,-6.5626,0.0679
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2018,2020,2,112029.125,112332.0449,0.2704,0.0027
+litros,gbm_var_ramses,Ron 750 ml,formato,2018,2020,2,792732.0,705853.1061,-10.9594,0.1161
+litros,gbm_var_ramses,Ron 1 L,formato,2018,2020,2,522626.0,687395.3293,31.5272,0.274
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2018,2020,2,1314880.0,1172949.4874,-10.7942,0.1142
+litros,gbm_var_ramses,Bacardi,marca,2018,2020,2,436932.325,400303.3525,-8.3832,0.0876
+litros,gbm_var_ramses,Captain Morgan,marca,2018,2020,2,1054220.6,1094266.6441,3.7986,0.0373
+litros,gbm_var_ramses,Malibu,marca,2018,2020,2,285515.575,272921.8536,-4.4109,0.0451
+litros,gbm_var_ramses,Ron,ron,2018,2021,3,2820460.725,2671778.5601,-5.2716,0.0542
+litros,gbm_var_ramses,Ron blanco,linea,2018,2021,3,607040.475,564509.2424,-7.0063,0.0726
+litros,gbm_var_ramses,Ron especiado,linea,2018,2021,3,1502666.725,1519431.3088,1.1157,0.0111
+litros,gbm_var_ramses,Ron saborizado,linea,2018,2021,3,566142.125,487660.9158,-13.8625,0.1492
+litros,gbm_var_ramses,Ron oro / añejo,linea,2018,2021,3,144611.4,136938.4581,-5.3059,0.0545
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2018,2021,3,121311.525,117300.7621,-3.3062,0.0336
+litros,gbm_var_ramses,Ron 750 ml,formato,2018,2021,3,798279.0,688212.5608,-13.788,0.1484
+litros,gbm_var_ramses,Ron 1 L,formato,2018,2021,3,645741.1,670575.2498,3.8458,0.0377
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2018,2021,3,1250133.5,1180187.0346,-5.5951,0.0576
+litros,gbm_var_ramses,Bacardi,marca,2018,2021,3,437244.825,386418.6131,-11.6242,0.1236
+litros,gbm_var_ramses,Captain Morgan,marca,2018,2021,3,1103794.625,1084492.3991,-1.7487,0.0176
+litros,gbm_var_ramses,Malibu,marca,2018,2021,3,337570.3,283185.8407,-16.1106,0.1757
 litros,ensamble_ramses,Ron,ron,2018,2018,0,2688720.7,2683747.4402,-0.185,0.0019
 litros,ensamble_ramses,Ron blanco,linea,2018,2018,0,620312.125,617107.6375,-0.5166,0.0052
 litros,ensamble_ramses,Ron especiado,linea,2018,2018,0,1475147.775,1480085.6622,0.3347,0.0033
@@ -335,6 +527,54 @@ litros,ingenuo_ramses,Ron 1.75 L o más,formato,2019,2022,3,1120336.0,1092864.5,
 litros,ingenuo_ramses,Bacardi,marca,2019,2022,3,401468.475,421528.425,4.9966,0.0488
 litros,ingenuo_ramses,Captain Morgan,marca,2019,2022,3,993253.475,1022633.375,2.9579,0.0292
 litros,ingenuo_ramses,Malibu,marca,2019,2022,3,306403.25,262159.7,-14.4396,0.1559
+litros,ridge_tendencia_ramses,Ron,ron,2019,2019,0,2619543.95,2641981.0922,0.8565,0.0085
+litros,ridge_tendencia_ramses,Ron blanco,linea,2019,2019,0,608622.05,608015.8723,-0.0996,0.001
+litros,ridge_tendencia_ramses,Ron especiado,linea,2019,2019,0,1417288.425,1441989.3151,1.7428,0.0173
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2019,2019,0,452628.275,449659.6493,-0.6559,0.0066
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2019,2019,0,141005.2,140655.2905,-0.2482,0.0025
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2019,2019,0,103815.25,103270.5461,-0.5247,0.0053
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2019,2019,0,706850.25,711805.7713,0.7011,0.007
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2019,2019,0,698962.0,702274.7965,0.474,0.0047
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2019,2019,0,1080717.75,1091636.5973,1.0103,0.0101
+litros,ridge_tendencia_ramses,Bacardi,marca,2019,2019,0,413203.15,413769.3468,0.137,0.0014
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2019,2019,0,998270.35,1025710.2403,2.7487,0.0271
+litros,ridge_tendencia_ramses,Malibu,marca,2019,2019,0,265026.875,262846.7673,-0.8226,0.0083
+litros,ridge_tendencia_ramses,Ron,ron,2019,2020,1,2746917.925,2659190.3346,-3.1937,0.0325
+litros,ridge_tendencia_ramses,Ron blanco,linea,2019,2020,1,584668.1,579580.4961,-0.8702,0.0087
+litros,ridge_tendencia_ramses,Ron especiado,linea,2019,2020,1,1511070.825,1484817.3656,-1.7374,0.0175
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2019,2020,1,501612.1,457313.9957,-8.8311,0.0925
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2019,2020,1,149566.9,137878.9981,-7.8145,0.0814
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2019,2020,1,112029.125,110140.6775,-1.6857,0.017
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2019,2020,1,792732.0,702697.9782,-11.3574,0.1206
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2019,2020,1,522626.0,684846.7269,31.0395,0.2703
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2019,2020,1,1314880.0,1151096.2572,-12.4562,0.133
+litros,ridge_tendencia_ramses,Bacardi,marca,2019,2020,1,436932.325,399270.2392,-8.6197,0.0901
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2019,2020,1,1054220.6,1059968.0682,0.5452,0.0054
+litros,ridge_tendencia_ramses,Malibu,marca,2019,2020,1,285515.575,264854.8991,-7.2363,0.0751
+litros,ridge_tendencia_ramses,Ron,ron,2019,2021,2,2820460.725,2607879.1664,-7.5371,0.0784
+litros,ridge_tendencia_ramses,Ron blanco,linea,2019,2021,2,607040.475,548682.8083,-9.6135,0.1011
+litros,ridge_tendencia_ramses,Ron especiado,linea,2019,2021,2,1502666.725,1469691.8967,-2.1944,0.0222
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2019,2021,2,566142.125,461035.4292,-18.5654,0.2054
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2019,2021,2,144611.4,135189.1982,-6.5155,0.0674
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2019,2021,2,121311.525,113876.541,-6.1288,0.0632
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2019,2021,2,798279.0,679422.2947,-14.8891,0.1612
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2019,2021,2,645741.1,664019.189,2.8306,0.0279
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2019,2021,2,1250133.5,1150614.7481,-7.9606,0.083
+litros,ridge_tendencia_ramses,Bacardi,marca,2019,2021,2,437244.825,377903.7952,-13.5716,0.1459
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2019,2021,2,1103794.625,1043978.8181,-5.4191,0.0557
+litros,ridge_tendencia_ramses,Malibu,marca,2019,2021,2,337570.3,273422.2962,-19.0029,0.2108
+litros,ridge_tendencia_ramses,Ron,ron,2019,2022,3,2548533.15,2618354.9653,2.7397,0.027
+litros,ridge_tendencia_ramses,Ron blanco,linea,2019,2022,3,550161.125,534006.0144,-2.9364,0.0298
+litros,ridge_tendencia_ramses,Ron especiado,linea,2019,2022,3,1370516.775,1488444.5112,8.6046,0.0825
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2019,2022,3,502910.175,473696.3168,-5.809,0.0598
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2019,2022,3,124945.075,134637.2525,7.7572,0.0747
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2019,2022,3,124599.55,120406.1492,-3.3655,0.0342
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2019,2022,3,672792.45,674813.1569,0.3003,0.003
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2019,2022,3,625922.0,651212.3525,4.0405,0.0396
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2019,2022,3,1120336.0,1183325.737,5.6224,0.0547
+litros,ridge_tendencia_ramses,Bacardi,marca,2019,2022,3,401468.475,369620.9651,-7.9328,0.0827
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2019,2022,3,993253.475,1052088.4576,5.9235,0.0575
+litros,ridge_tendencia_ramses,Malibu,marca,2019,2022,3,306403.25,286768.4831,-6.4081,0.0662
 litros,ridge_var_ramses,Ron,ron,2019,2019,0,2619543.95,2656466.707,1.4095,0.014
 litros,ridge_var_ramses,Ron blanco,linea,2019,2019,0,608622.05,610761.8487,0.3516,0.0035
 litros,ridge_var_ramses,Ron especiado,linea,2019,2019,0,1417288.425,1452124.9226,2.458,0.0243
@@ -383,6 +623,54 @@ litros,ridge_var_ramses,Ron 1.75 L o más,formato,2019,2022,3,1120336.0,1256541.
 litros,ridge_var_ramses,Bacardi,marca,2019,2022,3,401468.475,382673.7144,-4.6815,0.0479
 litros,ridge_var_ramses,Captain Morgan,marca,2019,2022,3,993253.475,1143794.5004,15.1564,0.1411
 litros,ridge_var_ramses,Malibu,marca,2019,2022,3,306403.25,301113.7535,-1.7263,0.0174
+litros,gbm_var_ramses,Ron,ron,2019,2019,0,2619543.95,2652527.3688,1.2591,0.0125
+litros,gbm_var_ramses,Ron blanco,linea,2019,2019,0,608622.05,612482.1205,0.6342,0.0063
+litros,gbm_var_ramses,Ron especiado,linea,2019,2019,0,1417288.425,1446637.784,2.0708,0.0205
+litros,gbm_var_ramses,Ron saborizado,linea,2019,2019,0,452628.275,451237.3981,-0.3073,0.0031
+litros,gbm_var_ramses,Ron oro / añejo,linea,2019,2019,0,141005.2,141429.1458,0.3007,0.003
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2019,2019,0,103815.25,103551.2938,-0.2543,0.0025
+litros,gbm_var_ramses,Ron 750 ml,formato,2019,2019,0,706850.25,714645.6958,1.1028,0.011
+litros,gbm_var_ramses,Ron 1 L,formato,2019,2019,0,698962.0,700938.27,0.2827,0.0028
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2019,2019,0,1080717.75,1096622.4784,1.4717,0.0146
+litros,gbm_var_ramses,Bacardi,marca,2019,2019,0,413203.15,419323.3695,1.4812,0.0147
+litros,gbm_var_ramses,Captain Morgan,marca,2019,2019,0,998270.35,1025158.3896,2.6935,0.0266
+litros,gbm_var_ramses,Malibu,marca,2019,2019,0,265026.875,264211.0978,-0.3078,0.0031
+litros,gbm_var_ramses,Ron,ron,2019,2020,1,2746917.925,2708477.3405,-1.3994,0.0141
+litros,gbm_var_ramses,Ron blanco,linea,2019,2020,1,584668.1,602437.3391,3.0392,0.0299
+litros,gbm_var_ramses,Ron especiado,linea,2019,2020,1,1511070.825,1484696.5836,-1.7454,0.0176
+litros,gbm_var_ramses,Ron saborizado,linea,2019,2020,1,501612.1,472195.2835,-5.8645,0.0604
+litros,gbm_var_ramses,Ron oro / añejo,linea,2019,2020,1,149566.9,142530.9974,-4.7042,0.0482
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2019,2020,1,112029.125,110873.7176,-1.0313,0.0104
+litros,gbm_var_ramses,Ron 750 ml,formato,2019,2020,1,792732.0,721652.1628,-8.9664,0.0939
+litros,gbm_var_ramses,Ron 1 L,formato,2019,2020,1,522626.0,701572.6114,34.2399,0.2945
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2019,2020,1,1314880.0,1137991.6339,-13.4528,0.1445
+litros,gbm_var_ramses,Bacardi,marca,2019,2020,1,436932.325,414775.3935,-5.071,0.052
+litros,gbm_var_ramses,Captain Morgan,marca,2019,2020,1,1054220.6,1046401.6948,-0.7417,0.0074
+litros,gbm_var_ramses,Malibu,marca,2019,2020,1,285515.575,281280.5239,-1.4833,0.0149
+litros,gbm_var_ramses,Ron,ron,2019,2021,2,2820460.725,2670702.8382,-5.3097,0.0546
+litros,gbm_var_ramses,Ron blanco,linea,2019,2021,2,607040.475,585002.0693,-3.6305,0.037
+litros,gbm_var_ramses,Ron especiado,linea,2019,2021,2,1502666.725,1466426.709,-2.4117,0.0244
+litros,gbm_var_ramses,Ron saborizado,linea,2019,2021,2,566142.125,478463.9246,-15.487,0.1683
+litros,gbm_var_ramses,Ron oro / añejo,linea,2019,2021,2,144611.4,139203.757,-3.7394,0.0381
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2019,2021,2,121311.525,113399.5998,-6.522,0.0674
+litros,gbm_var_ramses,Ron 750 ml,formato,2019,2021,2,798279.0,705726.239,-11.594,0.1232
+litros,gbm_var_ramses,Ron 1 L,formato,2019,2021,2,645741.1,678459.9884,5.0669,0.0494
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2019,2021,2,1250133.5,1128345.5309,-9.742,0.1025
+litros,gbm_var_ramses,Bacardi,marca,2019,2021,2,437244.825,401442.7809,-8.1881,0.0854
+litros,gbm_var_ramses,Captain Morgan,marca,2019,2021,2,1103794.625,1025993.068,-7.0486,0.0731
+litros,gbm_var_ramses,Malibu,marca,2019,2021,2,337570.3,293748.4768,-12.9815,0.139
+litros,gbm_var_ramses,Ron,ron,2019,2022,3,2548533.15,2705852.3614,6.1729,0.0599
+litros,gbm_var_ramses,Ron blanco,linea,2019,2022,3,550161.125,573615.8723,4.2633,0.0417
+litros,gbm_var_ramses,Ron especiado,linea,2019,2022,3,1370516.775,1494553.5898,9.0504,0.0866
+litros,gbm_var_ramses,Ron saborizado,linea,2019,2022,3,502910.175,496224.7302,-1.3294,0.0134
+litros,gbm_var_ramses,Ron oro / añejo,linea,2019,2022,3,124945.075,139154.0828,11.3722,0.1077
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2019,2022,3,124599.55,120204.1157,-3.5276,0.0359
+litros,gbm_var_ramses,Ron 750 ml,formato,2019,2022,3,672792.45,708558.4387,5.3161,0.0518
+litros,gbm_var_ramses,Ron 1 L,formato,2019,2022,3,625922.0,669760.5836,7.0038,0.0677
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2019,2022,3,1120336.0,1160071.3138,3.5467,0.0349
+litros,gbm_var_ramses,Bacardi,marca,2019,2022,3,401468.475,396921.1167,-1.1327,0.0114
+litros,gbm_var_ramses,Captain Morgan,marca,2019,2022,3,993253.475,1040455.979,4.7523,0.0464
+litros,gbm_var_ramses,Malibu,marca,2019,2022,3,306403.25,312127.3749,1.8682,0.0185
 litros,ensamble_ramses,Ron,ron,2019,2019,0,2619543.95,2652905.116,1.2735,0.0127
 litros,ensamble_ramses,Ron blanco,linea,2019,2019,0,608622.05,612942.0994,0.7098,0.0071
 litros,ensamble_ramses,Ron especiado,linea,2019,2019,0,1417288.425,1447656.7988,2.1427,0.0212
@@ -479,6 +767,54 @@ litros,ingenuo_ramses,Ron 1.75 L o más,formato,2020,2023,3,1212977.5,1277568.25
 litros,ingenuo_ramses,Bacardi,marca,2020,2023,3,384021.9,431930.5,12.4755,0.1176
 litros,ingenuo_ramses,Captain Morgan,marca,2020,2023,3,1072378.25,1036890.35,-3.3093,0.0337
 litros,ingenuo_ramses,Malibu,marca,2020,2023,3,301198.65,276168.625,-8.3101,0.0868
+litros,ridge_tendencia_ramses,Ron,ron,2020,2020,0,2746917.925,2778135.7642,1.1365,0.0113
+litros,ridge_tendencia_ramses,Ron blanco,linea,2020,2020,0,584668.1,591551.4246,1.1773,0.0117
+litros,ridge_tendencia_ramses,Ron especiado,linea,2020,2020,0,1511070.825,1537060.9564,1.72,0.0171
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2020,2020,0,501612.1,492959.2176,-1.725,0.0174
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2020,2020,0,149566.9,150839.696,0.851,0.0085
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2020,2020,0,112029.125,112659.664,0.5628,0.0056
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2020,2020,0,792732.0,798236.0711,0.6943,0.0069
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2020,2020,0,522626.0,518937.5491,-0.7058,0.0071
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2020,2020,0,1314880.0,1339836.9024,1.898,0.0188
+litros,ridge_tendencia_ramses,Bacardi,marca,2020,2020,0,436932.325,439287.7131,0.5391,0.0054
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2020,2020,0,1054220.6,1072735.4679,1.7563,0.0174
+litros,ridge_tendencia_ramses,Malibu,marca,2020,2020,0,285515.575,278375.4252,-2.5008,0.0253
+litros,ridge_tendencia_ramses,Ron,ron,2020,2021,1,2820460.725,2748949.5355,-2.5354,0.0257
+litros,ridge_tendencia_ramses,Ron blanco,linea,2020,2021,1,607040.475,565600.5418,-6.8266,0.0707
+litros,ridge_tendencia_ramses,Ron especiado,linea,2020,2021,1,1502666.725,1526295.7095,1.5725,0.0156
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2020,2021,1,566142.125,501369.1391,-11.4411,0.1215
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2020,2021,1,144611.4,149030.0169,3.0555,0.0301
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2020,2021,1,121311.525,116891.9544,-3.6432,0.0371
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2020,2021,1,798279.0,790109.0014,-1.0235,0.0103
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2020,2021,1,645741.1,452272.6754,-29.9607,0.3561
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2020,2021,1,1250133.5,1351710.6979,8.1253,0.0781
+litros,ridge_tendencia_ramses,Bacardi,marca,2020,2021,1,437244.825,427654.7249,-2.1933,0.0222
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2020,2021,1,1103794.625,1046566.2491,-5.1847,0.0532
+litros,ridge_tendencia_ramses,Malibu,marca,2020,2021,1,337570.3,283861.063,-15.9105,0.1733
+litros,ridge_tendencia_ramses,Ron,ron,2020,2022,2,2548533.15,2598722.1328,1.9693,0.0195
+litros,ridge_tendencia_ramses,Ron blanco,linea,2020,2022,2,550161.125,537574.9819,-2.2877,0.0231
+litros,ridge_tendencia_ramses,Ron especiado,linea,2020,2022,2,1370516.775,1465474.4591,6.9286,0.067
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2020,2022,2,502910.175,476641.7891,-5.2233,0.0536
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2020,2022,2,124945.075,135654.5888,8.5714,0.0822
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2020,2022,2,124599.55,120649.972,-3.1698,0.0322
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2020,2022,2,672792.45,671114.1083,-0.2495,0.0025
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2020,2022,2,625922.0,620818.0969,-0.8154,0.0082
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2020,2022,2,1120336.0,1172522.0622,4.6581,0.0455
+litros,ridge_tendencia_ramses,Bacardi,marca,2020,2022,2,401468.475,391104.1296,-2.5816,0.0262
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2020,2022,2,993253.475,1026544.7672,3.3517,0.033
+litros,ridge_tendencia_ramses,Malibu,marca,2020,2022,2,306403.25,291268.5832,-4.9395,0.0507
+litros,ridge_tendencia_ramses,Ron,ron,2020,2023,3,2585187.375,2580268.313,-0.1903,0.0019
+litros,ridge_tendencia_ramses,Ron blanco,linea,2020,2023,3,505003.4,518243.7896,2.6218,0.0259
+litros,ridge_tendencia_ramses,Ron especiado,linea,2020,2023,3,1475280.5,1465184.2246,-0.6844,0.0069
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2020,2023,3,483644.975,486852.7823,0.6633,0.0066
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2020,2023,3,121258.5,134308.7625,10.7623,0.1022
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2020,2023,3,131665.975,126255.063,-4.1096,0.042
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2020,2023,3,617064.6,659138.409,6.8184,0.066
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2020,2023,3,618065.0,601262.5824,-2.7186,0.0276
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2020,2023,3,1212977.5,1189037.2186,-1.9737,0.0199
+litros,ridge_tendencia_ramses,Bacardi,marca,2020,2023,3,384021.9,382251.2639,-0.4611,0.0046
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2020,2023,3,1072378.25,1019356.9285,-4.9443,0.0507
+litros,ridge_tendencia_ramses,Malibu,marca,2020,2023,3,301198.65,304440.111,1.0762,0.0107
 litros,ridge_var_ramses,Ron,ron,2020,2020,0,2746917.925,2756069.4037,0.3332,0.0033
 litros,ridge_var_ramses,Ron blanco,linea,2020,2020,0,584668.1,588944.6063,0.7314,0.0073
 litros,ridge_var_ramses,Ron especiado,linea,2020,2020,0,1511070.825,1520464.8083,0.6217,0.0062
@@ -527,6 +863,54 @@ litros,ridge_var_ramses,Ron 1.75 L o más,formato,2020,2023,3,1212977.5,1263755.
 litros,ridge_var_ramses,Bacardi,marca,2020,2023,3,384021.9,363713.2556,-5.2884,0.0543
 litros,ridge_var_ramses,Captain Morgan,marca,2020,2023,3,1072378.25,1032380.1014,-3.7299,0.038
 litros,ridge_var_ramses,Malibu,marca,2020,2023,3,301198.65,315493.1419,4.7459,0.0464
+litros,gbm_var_ramses,Ron,ron,2020,2020,0,2746917.925,2763846.0692,0.6163,0.0061
+litros,gbm_var_ramses,Ron blanco,linea,2020,2020,0,584668.1,594402.3028,1.6649,0.0165
+litros,gbm_var_ramses,Ron especiado,linea,2020,2020,0,1511070.825,1518726.9211,0.5067,0.0051
+litros,gbm_var_ramses,Ron saborizado,linea,2020,2020,0,501612.1,494353.9053,-1.447,0.0146
+litros,gbm_var_ramses,Ron oro / añejo,linea,2020,2020,0,149566.9,151133.9267,1.0477,0.0104
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2020,2020,0,112029.125,113835.3775,1.6123,0.016
+litros,gbm_var_ramses,Ron 750 ml,formato,2020,2020,0,792732.0,783085.0799,-1.2169,0.0122
+litros,gbm_var_ramses,Ron 1 L,formato,2020,2020,0,522626.0,550840.5682,5.3986,0.0526
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2020,2020,0,1314880.0,1304751.1165,-0.7703,0.0077
+litros,gbm_var_ramses,Bacardi,marca,2020,2020,0,436932.325,438312.9844,0.316,0.0032
+litros,gbm_var_ramses,Captain Morgan,marca,2020,2020,0,1054220.6,1055787.647,0.1486,0.0015
+litros,gbm_var_ramses,Malibu,marca,2020,2020,0,285515.575,281825.6868,-1.2924,0.013
+litros,gbm_var_ramses,Ron,ron,2020,2021,1,2820460.725,2701227.144,-4.2275,0.0432
+litros,gbm_var_ramses,Ron blanco,linea,2020,2021,1,607040.475,570738.3155,-5.9802,0.0617
+litros,gbm_var_ramses,Ron especiado,linea,2020,2021,1,1502666.725,1484565.8163,-1.2046,0.0121
+litros,gbm_var_ramses,Ron saborizado,linea,2020,2021,1,566142.125,494260.1541,-12.6968,0.1358
+litros,gbm_var_ramses,Ron oro / añejo,linea,2020,2021,1,144611.4,147652.3917,2.1029,0.0208
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2020,2021,1,121311.525,116693.51,-3.8067,0.0388
+litros,gbm_var_ramses,Ron 750 ml,formato,2020,2021,1,798279.0,764154.5232,-4.2748,0.0437
+litros,gbm_var_ramses,Ron 1 L,formato,2020,2021,1,645741.1,531280.7979,-17.7254,0.1951
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2020,2021,1,1250133.5,1308449.3507,4.6648,0.0456
+litros,gbm_var_ramses,Bacardi,marca,2020,2021,1,437244.825,420851.7173,-3.7492,0.0382
+litros,gbm_var_ramses,Captain Morgan,marca,2020,2021,1,1103794.625,1029422.4222,-6.7379,0.0698
+litros,gbm_var_ramses,Malibu,marca,2020,2021,1,337570.3,291058.2717,-13.7785,0.1483
+litros,gbm_var_ramses,Ron,ron,2020,2022,2,2548533.15,2712745.1868,6.4434,0.0624
+litros,gbm_var_ramses,Ron blanco,linea,2020,2022,2,550161.125,555569.2336,0.983,0.0098
+litros,gbm_var_ramses,Ron especiado,linea,2020,2022,2,1370516.775,1488423.7604,8.6031,0.0825
+litros,gbm_var_ramses,Ron saborizado,linea,2020,2022,2,502910.175,509712.1085,1.3525,0.0134
+litros,gbm_var_ramses,Ron oro / añejo,linea,2020,2022,2,124945.075,148521.8432,18.8697,0.1729
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2020,2022,2,124599.55,122568.2958,-1.6302,0.0164
+litros,gbm_var_ramses,Ron 750 ml,formato,2020,2022,2,672792.45,767073.4925,14.0134,0.1311
+litros,gbm_var_ramses,Ron 1 L,formato,2020,2022,2,625922.0,511353.4364,-18.304,0.2022
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2020,2022,2,1120336.0,1334066.5937,19.0774,0.1746
+litros,gbm_var_ramses,Bacardi,marca,2020,2022,2,401468.475,415447.8068,3.482,0.0342
+litros,gbm_var_ramses,Captain Morgan,marca,2020,2022,2,993253.475,1030139.2822,3.7136,0.0365
+litros,gbm_var_ramses,Malibu,marca,2020,2022,2,306403.25,305384.2521,-0.3326,0.0033
+litros,gbm_var_ramses,Ron,ron,2020,2023,3,2585187.375,2646457.1038,2.37,0.0234
+litros,gbm_var_ramses,Ron blanco,linea,2020,2023,3,505003.4,531307.2982,5.2087,0.0508
+litros,gbm_var_ramses,Ron especiado,linea,2020,2023,3,1475280.5,1448130.0779,-1.8404,0.0186
+litros,gbm_var_ramses,Ron saborizado,linea,2020,2023,3,483644.975,513371.2262,6.1463,0.0596
+litros,gbm_var_ramses,Ron oro / añejo,linea,2020,2023,3,121258.5,145064.0371,19.6321,0.1793
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2020,2023,3,131665.975,125708.0661,-4.525,0.0463
+litros,gbm_var_ramses,Ron 750 ml,formato,2020,2023,3,617064.6,747358.1813,21.1151,0.1916
+litros,gbm_var_ramses,Ron 1 L,formato,2020,2023,3,618065.0,501795.1363,-18.8119,0.2084
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2020,2023,3,1212977.5,1302215.5671,7.3569,0.071
+litros,gbm_var_ramses,Bacardi,marca,2020,2023,3,384021.9,399735.1207,4.0918,0.0401
+litros,gbm_var_ramses,Captain Morgan,marca,2020,2023,3,1072378.25,999626.467,-6.7842,0.0703
+litros,gbm_var_ramses,Malibu,marca,2020,2023,3,301198.65,313751.1364,4.1675,0.0408
 litros,ensamble_ramses,Ron,ron,2020,2020,0,2746917.925,2735043.2518,-0.4323,0.0043
 litros,ensamble_ramses,Ron blanco,linea,2020,2020,0,584668.1,588872.7532,0.7192,0.0072
 litros,ensamble_ramses,Ron especiado,linea,2020,2020,0,1511070.825,1505768.9667,-0.3509,0.0035
@@ -623,6 +1007,54 @@ litros,ingenuo_ramses,Ron 1.75 L o más,formato,2021,2024,3,1154263.25,1178700.2
 litros,ingenuo_ramses,Bacardi,marca,2021,2024,3,358200.5,434168.175,21.2081,0.1923
 litros,ingenuo_ramses,Captain Morgan,marca,2021,2024,3,978636.375,1010319.025,3.2374,0.0319
 litros,ingenuo_ramses,Malibu,marca,2021,2024,3,274328.125,340090.225,23.9721,0.2149
+litros,ridge_tendencia_ramses,Ron,ron,2021,2021,0,2820460.725,2744417.8001,-2.6961,0.0273
+litros,ridge_tendencia_ramses,Ron blanco,linea,2021,2021,0,607040.475,602586.9029,-0.7337,0.0074
+litros,ridge_tendencia_ramses,Ron especiado,linea,2021,2021,0,1502666.725,1406293.4942,-6.4135,0.0663
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2021,2021,0,566142.125,568264.6238,0.3749,0.0037
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2021,2021,0,144611.4,143579.035,-0.7139,0.0072
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2021,2021,0,121311.525,122596.0655,1.0589,0.0105
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2021,2021,0,798279.0,801014.2424,0.3426,0.0034
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2021,2021,0,645741.1,632621.848,-2.0317,0.0205
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2021,2021,0,1250133.5,1159447.9839,-7.2541,0.0753
+litros,ridge_tendencia_ramses,Bacardi,marca,2021,2021,0,437244.825,435501.214,-0.3988,0.004
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2021,2021,0,1103794.625,1018446.5083,-7.7322,0.0805
+litros,ridge_tendencia_ramses,Malibu,marca,2021,2021,0,337570.3,340259.2964,0.7966,0.0079
+litros,ridge_tendencia_ramses,Ron,ron,2021,2022,1,2548533.15,2602181.0816,2.1051,0.0208
+litros,ridge_tendencia_ramses,Ron blanco,linea,2021,2022,1,550161.125,551588.239,0.2594,0.0026
+litros,ridge_tendencia_ramses,Ron especiado,linea,2021,2022,1,1370516.775,1436043.6187,4.7812,0.0467
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2021,2022,1,502910.175,479222.6423,-4.7101,0.0482
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2021,2022,1,124945.075,139507.6167,11.6552,0.1102
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2021,2022,1,124599.55,120655.0797,-3.1657,0.0322
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2021,2022,1,672792.45,705350.9907,4.8393,0.0473
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2021,2022,1,625922.0,659502.0293,5.3649,0.0523
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2021,2022,1,1120336.0,1112355.7395,-0.7123,0.0071
+litros,ridge_tendencia_ramses,Bacardi,marca,2021,2022,1,401468.475,380869.2098,-5.131,0.0527
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2021,2022,1,993253.475,1024553.8008,3.1513,0.031
+litros,ridge_tendencia_ramses,Malibu,marca,2021,2022,1,306403.25,293630.8077,-4.1685,0.0426
+litros,ridge_tendencia_ramses,Ron,ron,2021,2023,2,2585187.375,2585375.3332,0.0073,0.0001
+litros,ridge_tendencia_ramses,Ron blanco,linea,2021,2023,2,505003.4,534164.2446,5.7744,0.0561
+litros,ridge_tendencia_ramses,Ron especiado,linea,2021,2023,2,1475280.5,1436752.9161,-2.6115,0.0265
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2021,2023,2,483644.975,490117.2811,1.3382,0.0133
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2021,2023,2,121258.5,138840.1847,14.4993,0.1354
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2021,2023,2,131665.975,126328.3332,-4.0539,0.0414
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2021,2023,2,617064.6,699016.9389,13.281,0.1247
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2021,2023,2,618065.0,647243.8007,4.721,0.0461
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2021,2023,2,1212977.5,1122287.3621,-7.4767,0.0777
+litros,ridge_tendencia_ramses,Bacardi,marca,2021,2023,2,384021.9,370558.2085,-3.506,0.0357
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2021,2023,2,1072378.25,1017523.7157,-5.1152,0.0525
+litros,ridge_tendencia_ramses,Malibu,marca,2021,2023,2,301198.65,307441.9035,2.0728,0.0205
+litros,ridge_tendencia_ramses,Ron,ron,2021,2024,3,2387186.425,2610158.9578,9.3404,0.0893
+litros,ridge_tendencia_ramses,Ron blanco,linea,2021,2024,3,469499.15,524432.3037,11.7004,0.1106
+litros,ridge_tendencia_ramses,Ron especiado,linea,2021,2024,3,1381981.05,1448668.7369,4.8255,0.0471
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2021,2024,3,422159.9,506412.8866,19.9576,0.182
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2021,2024,3,113546.325,139066.1857,22.4753,0.2027
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2021,2024,3,129264.225,134231.0874,3.8424,0.0377
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2021,2024,3,550102.5,701128.6064,27.4542,0.2426
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2021,2024,3,548080.0,638255.5148,16.453,0.1523
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2021,2024,3,1154263.25,1143495.2974,-0.9329,0.0094
+litros,ridge_tendencia_ramses,Bacardi,marca,2021,2024,3,358200.5,366223.8222,2.2399,0.0222
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2021,2024,3,978636.375,1031955.7403,5.4483,0.0531
+litros,ridge_tendencia_ramses,Malibu,marca,2021,2024,3,274328.125,324497.635,18.2881,0.168
 litros,ridge_var_ramses,Ron,ron,2021,2021,0,2820460.725,2719886.4255,-3.5659,0.0363
 litros,ridge_var_ramses,Ron blanco,linea,2021,2021,0,607040.475,600245.0544,-1.1194,0.0113
 litros,ridge_var_ramses,Ron especiado,linea,2021,2021,0,1502666.725,1399362.4215,-6.8747,0.0712
@@ -671,6 +1103,54 @@ litros,ridge_var_ramses,Ron 1.75 L o más,formato,2021,2024,3,1154263.25,1200602
 litros,ridge_var_ramses,Bacardi,marca,2021,2024,3,358200.5,365778.8818,2.1157,0.0209
 litros,ridge_var_ramses,Captain Morgan,marca,2021,2024,3,978636.375,1041619.9852,6.4359,0.0624
 litros,ridge_var_ramses,Malibu,marca,2021,2024,3,274328.125,360673.7507,31.4753,0.2736
+litros,gbm_var_ramses,Ron,ron,2021,2021,0,2820460.725,2729601.204,-3.2214,0.0327
+litros,gbm_var_ramses,Ron blanco,linea,2021,2021,0,607040.475,600711.8557,-1.0425,0.0105
+litros,gbm_var_ramses,Ron especiado,linea,2021,2021,0,1502666.725,1415066.3477,-5.8297,0.0601
+litros,gbm_var_ramses,Ron saborizado,linea,2021,2021,0,566142.125,575487.772,1.6508,0.0164
+litros,gbm_var_ramses,Ron oro / añejo,linea,2021,2021,0,144611.4,144552.8398,-0.0405,0.0004
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2021,2021,0,121311.525,122209.8521,0.7405,0.0074
+litros,gbm_var_ramses,Ron 750 ml,formato,2021,2021,0,798279.0,806168.9059,0.9884,0.0098
+litros,gbm_var_ramses,Ron 1 L,formato,2021,2021,0,645741.1,624897.9486,-3.2278,0.0328
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2021,2021,0,1250133.5,1181186.4801,-5.5152,0.0567
+litros,gbm_var_ramses,Bacardi,marca,2021,2021,0,437244.825,433427.534,-0.873,0.0088
+litros,gbm_var_ramses,Captain Morgan,marca,2021,2021,0,1103794.625,1007171.0923,-8.7538,0.0916
+litros,gbm_var_ramses,Malibu,marca,2021,2021,0,337570.3,343242.2214,1.6802,0.0167
+litros,gbm_var_ramses,Ron,ron,2021,2022,1,2548533.15,2831183.2405,11.0907,0.1052
+litros,gbm_var_ramses,Ron blanco,linea,2021,2022,1,550161.125,587502.021,6.7873,0.0657
+litros,gbm_var_ramses,Ron especiado,linea,2021,2022,1,1370516.775,1468661.4175,7.1611,0.0692
+litros,gbm_var_ramses,Ron saborizado,linea,2021,2022,1,502910.175,604501.6338,20.2007,0.184
+litros,gbm_var_ramses,Ron oro / añejo,linea,2021,2022,1,124945.075,148711.7091,19.0217,0.1741
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2021,2022,1,124599.55,129224.4557,3.7118,0.0364
+litros,gbm_var_ramses,Ron 750 ml,formato,2021,2022,1,672792.45,835784.0311,24.2261,0.2169
+litros,gbm_var_ramses,Ron 1 L,formato,2021,2022,1,625922.0,588578.1272,-5.9662,0.0615
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2021,2022,1,1120336.0,1247247.7406,11.328,0.1073
+litros,gbm_var_ramses,Bacardi,marca,2021,2022,1,401468.475,440640.7789,9.7573,0.0931
+litros,gbm_var_ramses,Captain Morgan,marca,2021,2022,1,993253.475,1043695.5065,5.0785,0.0495
+litros,gbm_var_ramses,Malibu,marca,2021,2022,1,306403.25,359595.4608,17.3602,0.1601
+litros,gbm_var_ramses,Ron,ron,2021,2023,2,2585187.375,2802761.8724,8.4162,0.0808
+litros,gbm_var_ramses,Ron blanco,linea,2021,2023,2,505003.4,578290.6193,14.5122,0.1355
+litros,gbm_var_ramses,Ron especiado,linea,2021,2023,2,1475280.5,1447033.2952,-1.9147,0.0193
+litros,gbm_var_ramses,Ron saborizado,linea,2021,2023,2,483644.975,625143.1894,29.2566,0.2566
+litros,gbm_var_ramses,Ron oro / añejo,linea,2021,2023,2,121258.5,146174.565,20.5479,0.1869
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2021,2023,2,131665.975,134797.3257,2.3783,0.0235
+litros,gbm_var_ramses,Ron 750 ml,formato,2021,2023,2,617064.6,827759.5794,34.1447,0.2937
+litros,gbm_var_ramses,Ron 1 L,formato,2021,2023,2,618065.0,570103.7639,-7.7599,0.0808
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2021,2023,2,1212977.5,1246668.7829,2.7776,0.0274
+litros,gbm_var_ramses,Bacardi,marca,2021,2023,2,384021.9,431640.5314,12.4,0.1169
+litros,gbm_var_ramses,Captain Morgan,marca,2021,2023,2,1072378.25,1017714.2379,-5.0975,0.0523
+litros,gbm_var_ramses,Malibu,marca,2021,2023,2,301198.65,385752.5127,28.0725,0.2474
+litros,gbm_var_ramses,Ron,ron,2021,2024,3,2387186.425,2783308.8086,16.5937,0.1535
+litros,gbm_var_ramses,Ron blanco,linea,2021,2024,3,469499.15,546855.6181,16.4764,0.1525
+litros,gbm_var_ramses,Ron especiado,linea,2021,2024,3,1381981.05,1431621.884,3.592,0.0353
+litros,gbm_var_ramses,Ron saborizado,linea,2021,2024,3,422159.9,651489.1232,54.3228,0.4339
+litros,gbm_var_ramses,Ron oro / añejo,linea,2021,2024,3,113546.325,144189.6779,26.9875,0.2389
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2021,2024,3,129264.225,140015.6904,8.3174,0.0799
+litros,gbm_var_ramses,Ron 750 ml,formato,2021,2024,3,550102.5,822696.6755,49.5533,0.4025
+litros,gbm_var_ramses,Ron 1 L,formato,2021,2024,3,548080.0,541064.9358,-1.2799,0.0129
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2021,2024,3,1154263.25,1251336.611,8.41,0.0808
+litros,gbm_var_ramses,Bacardi,marca,2021,2024,3,358200.5,419094.0067,16.9998,0.157
+litros,gbm_var_ramses,Captain Morgan,marca,2021,2024,3,978636.375,1002231.7535,2.411,0.0238
+litros,gbm_var_ramses,Malibu,marca,2021,2024,3,274328.125,409461.4767,49.2598,0.4005
 litros,ensamble_ramses,Ron,ron,2021,2021,0,2820460.725,2723606.2253,-3.434,0.0349
 litros,ensamble_ramses,Ron blanco,linea,2021,2021,0,607040.475,599363.6647,-1.2646,0.0127
 litros,ensamble_ramses,Ron especiado,linea,2021,2021,0,1502666.725,1407333.1983,-6.3443,0.0655
@@ -767,6 +1247,54 @@ litros,ingenuo_ramses,Ron 1.75 L o más,formato,2022,2025,3,1110012.75,1145789.7
 litros,ingenuo_ramses,Bacardi,marca,2022,2025,3,329085.375,408948.65,24.2683,0.2173
 litros,ingenuo_ramses,Captain Morgan,marca,2022,2025,3,901122.2,1029244.125,14.218,0.1329
 litros,ingenuo_ramses,Malibu,marca,2022,2025,3,250309.65,310084.325,23.8803,0.2141
+litros,ridge_tendencia_ramses,Ron,ron,2022,2022,0,2548533.15,2503714.4066,-1.7586,0.0177
+litros,ridge_tendencia_ramses,Ron blanco,linea,2022,2022,0,550161.125,553864.9917,0.6732,0.0067
+litros,ridge_tendencia_ramses,Ron especiado,linea,2022,2022,0,1370516.775,1316818.3871,-3.9181,0.04
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2022,2022,0,502910.175,504065.9346,0.2298,0.0023
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2022,2022,0,124945.075,127004.2816,1.6481,0.0163
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2022,2022,0,124599.55,126145.7438,1.2409,0.0123
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2022,2022,0,672792.45,675285.1626,0.3705,0.0037
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2022,2022,0,625922.0,639989.8978,2.2475,0.0222
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2022,2022,0,1120336.0,1054531.683,-5.8736,0.0605
+litros,ridge_tendencia_ramses,Bacardi,marca,2022,2022,0,401468.475,400933.5266,-0.1332,0.0013
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2022,2022,0,993253.475,942005.1667,-5.1596,0.053
+litros,ridge_tendencia_ramses,Malibu,marca,2022,2022,0,306403.25,309362.675,0.9659,0.0096
+litros,ridge_tendencia_ramses,Ron,ron,2022,2023,1,2585187.375,2524775.1182,-2.3369,0.0236
+litros,ridge_tendencia_ramses,Ron blanco,linea,2022,2023,1,505003.4,535844.2098,6.107,0.0593
+litros,ridge_tendencia_ramses,Ron especiado,linea,2022,2023,1,1475280.5,1370400.9723,-7.1091,0.0737
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2022,2023,1,483644.975,501453.2579,3.6821,0.0362
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2022,2023,1,121258.5,131044.3986,8.0703,0.0776
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2022,2023,1,131665.975,130000.499,-1.2649,0.0127
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2022,2023,1,617064.6,663647.658,7.5491,0.0728
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2022,2023,1,618065.0,647654.9039,4.7875,0.0468
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2022,2023,1,1212977.5,1104888.6407,-8.911,0.0933
+litros,ridge_tendencia_ramses,Bacardi,marca,2022,2023,1,384021.9,391293.43,1.8935,0.0188
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2022,2023,1,1072378.25,962600.1862,-10.2369,0.108
+litros,ridge_tendencia_ramses,Malibu,marca,2022,2023,1,301198.65,314193.0815,4.3142,0.0422
+litros,ridge_tendencia_ramses,Ron,ron,2022,2024,2,2387186.425,2543773.4554,6.5595,0.0635
+litros,ridge_tendencia_ramses,Ron blanco,linea,2022,2024,2,469499.15,526368.7237,12.1128,0.1143
+litros,ridge_tendencia_ramses,Ron especiado,linea,2022,2024,2,1381981.05,1386651.0886,0.3379,0.0034
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2022,2024,2,422159.9,519418.2028,23.0383,0.2073
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2022,2024,2,113546.325,130735.7845,15.1387,0.141
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2022,2024,2,129264.225,138579.7655,7.2066,0.0696
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2022,2024,2,550102.5,662795.0598,20.4857,0.1864
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2022,2024,2,548080.0,639190.2825,16.6235,0.1538
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2022,2024,2,1154263.25,1135308.0024,-1.6422,0.0166
+litros,ridge_tendencia_ramses,Bacardi,marca,2022,2024,2,358200.5,388865.2823,8.5608,0.0821
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2022,2024,2,978636.375,971733.6306,-0.7053,0.0071
+litros,ridge_tendencia_ramses,Malibu,marca,2022,2024,2,274328.125,332481.5683,21.1985,0.1923
+litros,ridge_tendencia_ramses,Ron,ron,2022,2025,3,2227885.1,2522419.115,13.2203,0.1242
+litros,ridge_tendencia_ramses,Ron blanco,linea,2022,2025,3,446203.8,509290.7777,14.1386,0.1322
+litros,ridge_tendencia_ramses,Ron especiado,linea,2022,2025,3,1289026.7,1379848.3229,7.0458,0.0681
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2022,2025,3,390543.575,532195.505,36.2705,0.3095
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2022,2025,3,102111.025,129133.6701,26.464,0.2348
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2022,2025,3,124648.85,145874.1236,17.0281,0.1572
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2022,2025,3,489411.15,652987.5533,33.4231,0.2884
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2022,2025,3,498744.0,627570.2936,25.8301,0.2298
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2022,2025,3,1110012.75,1143919.6695,3.0546,0.0301
+litros,ridge_tendencia_ramses,Bacardi,marca,2022,2025,3,329085.375,380735.7662,15.6951,0.1458
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2022,2025,3,901122.2,963067.6227,6.8743,0.0665
+litros,ridge_tendencia_ramses,Malibu,marca,2022,2025,3,250309.65,348642.5883,39.2845,0.3313
 litros,ridge_var_ramses,Ron,ron,2022,2022,0,2548533.15,2545985.7422,-0.1,0.001
 litros,ridge_var_ramses,Ron blanco,linea,2022,2022,0,550161.125,557019.8757,1.2467,0.0124
 litros,ridge_var_ramses,Ron especiado,linea,2022,2022,0,1370516.775,1392735.0138,1.6212,0.0161
@@ -815,6 +1343,54 @@ litros,ridge_var_ramses,Ron 1.75 L o más,formato,2022,2025,3,1110012.75,1157173
 litros,ridge_var_ramses,Bacardi,marca,2022,2025,3,329085.375,366178.7536,11.2717,0.1068
 litros,ridge_var_ramses,Captain Morgan,marca,2022,2025,3,901122.2,1018785.3099,13.0574,0.1227
 litros,ridge_var_ramses,Malibu,marca,2022,2025,3,250309.65,361078.3981,44.2527,0.3664
+litros,gbm_var_ramses,Ron,ron,2022,2022,0,2548533.15,2539884.0584,-0.3394,0.0034
+litros,gbm_var_ramses,Ron blanco,linea,2022,2022,0,550161.125,551779.1151,0.2941,0.0029
+litros,gbm_var_ramses,Ron especiado,linea,2022,2022,0,1370516.775,1361144.665,-0.6838,0.0069
+litros,gbm_var_ramses,Ron saborizado,linea,2022,2022,0,502910.175,504279.9393,0.2724,0.0027
+litros,gbm_var_ramses,Ron oro / añejo,linea,2022,2022,0,124945.075,125859.2732,0.7317,0.0073
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2022,2022,0,124599.55,123714.7003,-0.7102,0.0071
+litros,gbm_var_ramses,Ron 750 ml,formato,2022,2022,0,672792.45,674153.3431,0.2023,0.002
+litros,gbm_var_ramses,Ron 1 L,formato,2022,2022,0,625922.0,625396.3273,-0.084,0.0008
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2022,2022,0,1120336.0,1114957.2811,-0.4801,0.0048
+litros,gbm_var_ramses,Bacardi,marca,2022,2022,0,401468.475,399807.3608,-0.4138,0.0041
+litros,gbm_var_ramses,Captain Morgan,marca,2022,2022,0,993253.475,996019.726,0.2785,0.0028
+litros,gbm_var_ramses,Malibu,marca,2022,2022,0,306403.25,308880.3836,0.8085,0.0081
+litros,gbm_var_ramses,Ron,ron,2022,2023,1,2585187.375,2600082.6486,0.5762,0.0057
+litros,gbm_var_ramses,Ron blanco,linea,2022,2023,1,505003.4,549828.5812,8.8762,0.085
+litros,gbm_var_ramses,Ron especiado,linea,2022,2023,1,1475280.5,1388972.6066,-5.8503,0.0603
+litros,gbm_var_ramses,Ron saborizado,linea,2022,2023,1,483644.975,536288.1243,10.8847,0.1033
+litros,gbm_var_ramses,Ron oro / añejo,linea,2022,2023,1,121258.5,127473.4102,5.1253,0.05
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2022,2023,1,131665.975,132412.9602,0.5673,0.0057
+litros,gbm_var_ramses,Ron 750 ml,formato,2022,2023,1,617064.6,687425.155,11.4025,0.108
+litros,gbm_var_ramses,Ron 1 L,formato,2022,2023,1,618065.0,621341.2783,0.5301,0.0053
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2022,2023,1,1212977.5,1158023.2661,-4.5305,0.0464
+litros,gbm_var_ramses,Bacardi,marca,2022,2023,1,384021.9,402303.4465,4.7605,0.0465
+litros,gbm_var_ramses,Captain Morgan,marca,2022,2023,1,1072378.25,1013812.3204,-5.4613,0.0562
+litros,gbm_var_ramses,Malibu,marca,2022,2023,1,301198.65,340686.5535,13.1103,0.1232
+litros,gbm_var_ramses,Ron,ron,2022,2024,2,2387186.425,2543885.6087,6.5642,0.0636
+litros,gbm_var_ramses,Ron blanco,linea,2022,2024,2,469499.15,523934.0091,11.5942,0.1097
+litros,gbm_var_ramses,Ron especiado,linea,2022,2024,2,1381981.05,1356888.4858,-1.8157,0.0183
+litros,gbm_var_ramses,Ron saborizado,linea,2022,2024,2,422159.9,543391.3559,28.717,0.2524
+litros,gbm_var_ramses,Ron oro / añejo,linea,2022,2024,2,113546.325,123749.1881,8.9856,0.086
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2022,2024,2,129264.225,137545.361,6.4064,0.0621
+litros,gbm_var_ramses,Ron 750 ml,formato,2022,2024,2,550102.5,676817.8663,23.0349,0.2073
+litros,gbm_var_ramses,Ron 1 L,formato,2022,2024,2,548080.0,580232.48,5.8664,0.057
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2022,2024,2,1154263.25,1142813.134,-0.992,0.01
+litros,gbm_var_ramses,Bacardi,marca,2022,2024,2,358200.5,388033.8852,8.3287,0.08
+litros,gbm_var_ramses,Captain Morgan,marca,2022,2024,2,978636.375,986700.6326,0.824,0.0082
+litros,gbm_var_ramses,Malibu,marca,2022,2024,2,274328.125,348062.9778,26.8783,0.2381
+litros,gbm_var_ramses,Ron,ron,2022,2025,3,2227885.1,2553269.1141,14.6051,0.1363
+litros,gbm_var_ramses,Ron blanco,linea,2022,2025,3,446203.8,508160.3929,13.8853,0.13
+litros,gbm_var_ramses,Ron especiado,linea,2022,2025,3,1289026.7,1362763.8559,5.7204,0.0556
+litros,gbm_var_ramses,Ron saborizado,linea,2022,2025,3,390543.575,568711.9787,45.6206,0.3758
+litros,gbm_var_ramses,Ron oro / añejo,linea,2022,2025,3,102111.025,122152.5078,19.6271,0.1792
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2022,2025,3,124648.85,145550.2593,16.7682,0.155
+litros,gbm_var_ramses,Ron 750 ml,formato,2022,2025,3,489411.15,682372.1729,39.4272,0.3324
+litros,gbm_var_ramses,Ron 1 L,formato,2022,2025,3,498744.0,557515.7954,11.784,0.1114
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2022,2025,3,1110012.75,1160609.2861,4.5582,0.0446
+litros,gbm_var_ramses,Bacardi,marca,2022,2025,3,329085.375,382091.6021,16.1071,0.1493
+litros,gbm_var_ramses,Captain Morgan,marca,2022,2025,3,901122.2,989858.4297,9.8473,0.0939
+litros,gbm_var_ramses,Malibu,marca,2022,2025,3,250309.65,373121.9498,49.0641,0.3992
 litros,ensamble_ramses,Ron,ron,2022,2022,0,2548533.15,2576136.4211,1.0831,0.0108
 litros,ensamble_ramses,Ron blanco,linea,2022,2022,0,550161.125,560312.1879,1.8451,0.0183
 litros,ensamble_ramses,Ron especiado,linea,2022,2022,0,1370516.775,1397665.4069,1.9809,0.0196
@@ -899,6 +1475,42 @@ litros,ingenuo_ramses,Ron 1.75 L o más,formato,2023,2025,2,1110012.75,1210487.2
 litros,ingenuo_ramses,Bacardi,marca,2023,2025,2,329085.375,390345.775,18.6154,0.1707
 litros,ingenuo_ramses,Captain Morgan,marca,2023,2025,2,901122.2,1066033.575,18.3007,0.1681
 litros,ingenuo_ramses,Malibu,marca,2023,2025,2,250309.65,303367.55,21.1969,0.1922
+litros,ridge_tendencia_ramses,Ron,ron,2023,2023,0,2585187.375,2540765.6309,-1.7183,0.0173
+litros,ridge_tendencia_ramses,Ron blanco,linea,2023,2023,0,505003.4,510503.5536,1.0891,0.0108
+litros,ridge_tendencia_ramses,Ron especiado,linea,2023,2023,0,1475280.5,1413999.1558,-4.1539,0.0424
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2023,2023,0,483644.975,491929.7345,1.713,0.017
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2023,2023,0,121258.5,122328.8571,0.8827,0.0088
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2023,2023,0,131665.975,130958.743,-0.5371,0.0054
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2023,2023,0,617064.6,631585.983,2.3533,0.0233
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2023,2023,0,618065.0,633233.9491,2.4543,0.0242
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2023,2023,0,1212977.5,1143888.4011,-5.6958,0.0586
+litros,ridge_tendencia_ramses,Bacardi,marca,2023,2023,0,384021.9,386399.3271,0.6191,0.0062
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2023,2023,0,1072378.25,1009967.1957,-5.8199,0.06
+litros,ridge_tendencia_ramses,Malibu,marca,2023,2023,0,301198.65,306775.3159,1.8515,0.0183
+litros,ridge_tendencia_ramses,Ron,ron,2023,2024,1,2387186.425,2561403.1209,7.298,0.0704
+litros,ridge_tendencia_ramses,Ron blanco,linea,2023,2024,1,469499.15,509436.294,8.5063,0.0816
+litros,ridge_tendencia_ramses,Ron especiado,linea,2023,2024,1,1381981.05,1410826.2926,2.0872,0.0207
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2023,2024,1,422159.9,513568.2887,21.6526,0.196
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2023,2024,1,113546.325,123797.9983,9.0286,0.0864
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2023,2024,1,129264.225,137349.2637,6.2547,0.0607
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2023,2024,1,550102.5,645378.512,17.3197,0.1597
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2023,2024,1,548080.0,661572.0738,20.7072,0.1882
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2023,2024,1,1154263.25,1155615.0826,0.1171,0.0012
+litros,ridge_tendencia_ramses,Bacardi,marca,2023,2024,1,358200.5,388013.1618,8.3229,0.0799
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2023,2024,1,978636.375,991396.0291,1.3038,0.013
+litros,ridge_tendencia_ramses,Malibu,marca,2023,2024,1,274328.125,326847.3673,19.1447,0.1752
+litros,ridge_tendencia_ramses,Ron,ron,2023,2025,2,2227885.1,2541757.6521,14.0884,0.1318
+litros,ridge_tendencia_ramses,Ron blanco,linea,2023,2025,2,446203.8,490865.3348,10.0092,0.0954
+litros,ridge_tendencia_ramses,Ron especiado,linea,2023,2025,2,1289026.7,1406179.2077,9.0884,0.087
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2023,2025,2,390543.575,525612.5859,34.5849,0.297
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2023,2025,2,102111.025,121381.7175,18.8723,0.1729
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2023,2025,2,124648.85,144428.2702,15.8681,0.1473
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2023,2025,2,489411.15,634057.2581,29.5551,0.2589
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2023,2025,2,498744.0,654661.4195,31.262,0.272
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2023,2025,2,1110012.75,1166186.9772,5.0607,0.0494
+litros,ridge_tendencia_ramses,Bacardi,marca,2023,2025,2,329085.375,379898.4588,15.4407,0.1436
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2023,2025,2,901122.2,984597.4918,9.2635,0.0886
+litros,ridge_tendencia_ramses,Malibu,marca,2023,2025,2,250309.65,342131.2208,36.6832,0.3125
 litros,ridge_var_ramses,Ron,ron,2023,2023,0,2585187.375,2595746.9834,0.4085,0.0041
 litros,ridge_var_ramses,Ron blanco,linea,2023,2023,0,505003.4,509396.5925,0.8699,0.0087
 litros,ridge_var_ramses,Ron especiado,linea,2023,2023,0,1475280.5,1477201.5313,0.1302,0.0013
@@ -935,6 +1547,42 @@ litros,ridge_var_ramses,Ron 1.75 L o más,formato,2023,2025,2,1110012.75,1239683
 litros,ridge_var_ramses,Bacardi,marca,2023,2025,2,329085.375,372007.5601,13.0429,0.1226
 litros,ridge_var_ramses,Captain Morgan,marca,2023,2025,2,901122.2,1065424.9143,18.2331,0.1675
 litros,ridge_var_ramses,Malibu,marca,2023,2025,2,250309.65,333326.2278,33.1656,0.2864
+litros,gbm_var_ramses,Ron,ron,2023,2023,0,2585187.375,2598338.7129,0.5087,0.0051
+litros,gbm_var_ramses,Ron blanco,linea,2023,2023,0,505003.4,510550.9341,1.0985,0.0109
+litros,gbm_var_ramses,Ron especiado,linea,2023,2023,0,1475280.5,1472531.1092,-0.1864,0.0019
+litros,gbm_var_ramses,Ron saborizado,linea,2023,2023,0,483644.975,493278.6347,1.9919,0.0197
+litros,gbm_var_ramses,Ron oro / añejo,linea,2023,2023,0,121258.5,121108.2603,-0.1239,0.0012
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2023,2023,0,131665.975,129859.194,-1.3722,0.0138
+litros,gbm_var_ramses,Ron 750 ml,formato,2023,2023,0,617064.6,634107.052,2.7619,0.0272
+litros,gbm_var_ramses,Ron 1 L,formato,2023,2023,0,618065.0,616446.4152,-0.2619,0.0026
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2023,2023,0,1212977.5,1213641.869,0.0548,0.0005
+litros,gbm_var_ramses,Bacardi,marca,2023,2023,0,384021.9,388658.2641,1.2073,0.012
+litros,gbm_var_ramses,Captain Morgan,marca,2023,2023,0,1072378.25,1064921.12,-0.6954,0.007
+litros,gbm_var_ramses,Malibu,marca,2023,2023,0,301198.65,306257.4822,1.6796,0.0167
+litros,gbm_var_ramses,Ron,ron,2023,2024,1,2387186.425,2533898.1384,6.1458,0.0596
+litros,gbm_var_ramses,Ron blanco,linea,2023,2024,1,469499.15,491972.3649,4.7866,0.0468
+litros,gbm_var_ramses,Ron especiado,linea,2023,2024,1,1381981.05,1431269.4691,3.5665,0.035
+litros,gbm_var_ramses,Ron saborizado,linea,2023,2024,1,422159.9,496563.651,17.6245,0.1623
+litros,gbm_var_ramses,Ron oro / añejo,linea,2023,2024,1,113546.325,117297.1811,3.3034,0.0325
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2023,2024,1,129264.225,135077.3794,4.4971,0.044
+litros,gbm_var_ramses,Ron 750 ml,formato,2023,2024,1,550102.5,615382.1755,11.8668,0.1121
+litros,gbm_var_ramses,Ron 1 L,formato,2023,2024,1,548080.0,589883.6099,7.6273,0.0735
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2023,2024,1,1154263.25,1191007.4637,3.1833,0.0313
+litros,gbm_var_ramses,Bacardi,marca,2023,2024,1,358200.5,376978.4635,5.2423,0.0511
+litros,gbm_var_ramses,Captain Morgan,marca,2023,2024,1,978636.375,1029375.2332,5.1846,0.0505
+litros,gbm_var_ramses,Malibu,marca,2023,2024,1,274328.125,312634.6347,13.9638,0.1307
+litros,gbm_var_ramses,Ron,ron,2023,2025,2,2227885.1,2495624.2224,12.0176,0.1135
+litros,gbm_var_ramses,Ron blanco,linea,2023,2025,2,446203.8,464043.3019,3.9981,0.0392
+litros,gbm_var_ramses,Ron especiado,linea,2023,2025,2,1289026.7,1414686.6069,9.7484,0.093
+litros,gbm_var_ramses,Ron saborizado,linea,2023,2025,2,390543.575,506149.6355,29.6013,0.2593
+litros,gbm_var_ramses,Ron oro / añejo,linea,2023,2025,2,102111.025,113214.205,10.8736,0.1032
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2023,2025,2,124648.85,139966.1523,12.2884,0.1159
+litros,gbm_var_ramses,Ron 750 ml,formato,2023,2025,2,489411.15,606863.9605,23.9988,0.2151
+litros,gbm_var_ramses,Ron 1 L,formato,2023,2025,2,498744.0,559244.1925,12.1305,0.1145
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2023,2025,2,1110012.75,1196774.4138,7.8163,0.0753
+litros,gbm_var_ramses,Bacardi,marca,2023,2025,2,329085.375,363112.6328,10.3399,0.0984
+litros,gbm_var_ramses,Captain Morgan,marca,2023,2025,2,901122.2,1020242.9272,13.2192,0.1242
+litros,gbm_var_ramses,Malibu,marca,2023,2025,2,250309.65,326177.8188,30.3097,0.2647
 litros,ensamble_ramses,Ron,ron,2023,2023,0,2585187.375,2598282.0792,0.5065,0.0051
 litros,ensamble_ramses,Ron blanco,linea,2023,2023,0,505003.4,512014.7837,1.3884,0.0138
 litros,ensamble_ramses,Ron especiado,linea,2023,2023,0,1475280.5,1475070.0781,-0.0143,0.0001
@@ -995,6 +1643,30 @@ litros,ingenuo_ramses,Ron 1.75 L o más,formato,2024,2025,1,1110012.75,1147389.2
 litros,ingenuo_ramses,Bacardi,marca,2024,2025,1,329085.375,361529.075,9.8587,0.094
 litros,ingenuo_ramses,Captain Morgan,marca,2024,2025,1,901122.2,974512.125,8.1443,0.0783
 litros,ingenuo_ramses,Malibu,marca,2024,2025,1,250309.65,276794.55,10.5809,0.1006
+litros,ridge_tendencia_ramses,Ron,ron,2024,2024,0,2387186.425,2353522.1841,-1.4102,0.0142
+litros,ridge_tendencia_ramses,Ron blanco,linea,2024,2024,0,469499.15,475991.2338,1.3828,0.0137
+litros,ridge_tendencia_ramses,Ron especiado,linea,2024,2024,0,1381981.05,1324494.6134,-4.1597,0.0425
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2024,2024,0,422159.9,434406.5027,2.9009,0.0286
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2024,2024,0,113546.325,115479.6606,1.7027,0.0169
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2024,2024,0,129264.225,131116.8369,1.4332,0.0142
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2024,2024,0,550102.5,567427.5206,3.1494,0.031
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2024,2024,0,548080.0,562064.3155,2.5515,0.0252
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2024,2024,0,1154263.25,1084381.9907,-6.0542,0.0625
+litros,ridge_tendencia_ramses,Bacardi,marca,2024,2024,0,358200.5,361207.1523,0.8394,0.0084
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2024,2024,0,978636.375,910862.4874,-6.9253,0.0718
+litros,ridge_tendencia_ramses,Malibu,marca,2024,2024,0,274328.125,281436.3911,2.5912,0.0256
+litros,ridge_tendencia_ramses,Ron,ron,2024,2025,1,2227885.1,2467470.5208,10.7539,0.1021
+litros,ridge_tendencia_ramses,Ron blanco,linea,2024,2025,1,446203.8,474694.6982,6.3852,0.0619
+litros,ridge_tendencia_ramses,Ron especiado,linea,2024,2025,1,1289026.7,1379065.2603,6.985,0.0675
+litros,ridge_tendencia_ramses,Ron saborizado,linea,2024,2025,1,390543.575,481721.6385,23.3465,0.2098
+litros,ridge_tendencia_ramses,Ron oro / añejo,linea,2024,2025,1,102111.025,117580.0617,15.1492,0.1411
+litros,ridge_tendencia_ramses,Ron 200–375 ml,formato,2024,2025,1,124648.85,141967.6617,13.8941,0.1301
+litros,ridge_tendencia_ramses,Ron 750 ml,formato,2024,2025,1,489411.15,598277.6817,22.2444,0.2009
+litros,ridge_tendencia_ramses,Ron 1 L,formato,2024,2025,1,498744.0,566702.3872,13.6259,0.1277
+litros,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2024,2025,1,1110012.75,1147075.4776,3.3389,0.0328
+litros,ridge_tendencia_ramses,Bacardi,marca,2024,2025,1,329085.375,364070.4853,10.631,0.101
+litros,ridge_tendencia_ramses,Captain Morgan,marca,2024,2025,1,901122.2,953859.3349,5.8524,0.0569
+litros,ridge_tendencia_ramses,Malibu,marca,2024,2025,1,250309.65,315898.3009,26.203,0.2327
 litros,ridge_var_ramses,Ron,ron,2024,2024,0,2387186.425,2391153.1686,0.1662,0.0017
 litros,ridge_var_ramses,Ron blanco,linea,2024,2024,0,469499.15,467964.8668,-0.3268,0.0033
 litros,ridge_var_ramses,Ron especiado,linea,2024,2024,0,1381981.05,1383204.5871,0.0885,0.0009
@@ -1019,6 +1691,30 @@ litros,ridge_var_ramses,Ron 1.75 L o más,formato,2024,2025,1,1110012.75,1171785
 litros,ridge_var_ramses,Bacardi,marca,2024,2025,1,329085.375,345364.7387,4.9469,0.0483
 litros,ridge_var_ramses,Captain Morgan,marca,2024,2025,1,901122.2,968204.7168,7.4443,0.0718
 litros,ridge_var_ramses,Malibu,marca,2024,2025,1,250309.65,290355.4197,15.9985,0.1484
+litros,gbm_var_ramses,Ron,ron,2024,2024,0,2387186.425,2371212.7888,-0.6691,0.0067
+litros,gbm_var_ramses,Ron blanco,linea,2024,2024,0,469499.15,470291.8313,0.1688,0.0017
+litros,gbm_var_ramses,Ron especiado,linea,2024,2024,0,1381981.05,1359914.8588,-1.5967,0.0161
+litros,gbm_var_ramses,Ron saborizado,linea,2024,2024,0,422159.9,427645.0555,1.2993,0.0129
+litros,gbm_var_ramses,Ron oro / añejo,linea,2024,2024,0,113546.325,114216.0246,0.5898,0.0059
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2024,2024,0,129264.225,131068.0294,1.3954,0.0139
+litros,gbm_var_ramses,Ron 750 ml,formato,2024,2024,0,550102.5,554502.4527,0.7998,0.008
+litros,gbm_var_ramses,Ron 1 L,formato,2024,2024,0,548080.0,553200.4477,0.9343,0.0093
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2024,2024,0,1154263.25,1129065.977,-2.183,0.0221
+litros,gbm_var_ramses,Bacardi,marca,2024,2024,0,358200.5,359059.8954,0.2399,0.0024
+litros,gbm_var_ramses,Captain Morgan,marca,2024,2024,0,978636.375,951682.3763,-2.7542,0.0279
+litros,gbm_var_ramses,Malibu,marca,2024,2024,0,274328.125,277592.3232,1.1899,0.0118
+litros,gbm_var_ramses,Ron,ron,2024,2025,1,2227885.1,2345357.4899,5.2728,0.0514
+litros,gbm_var_ramses,Ron blanco,linea,2024,2025,1,446203.8,451259.4005,1.133,0.0113
+litros,gbm_var_ramses,Ron especiado,linea,2024,2025,1,1289026.7,1350774.555,4.7903,0.0468
+litros,gbm_var_ramses,Ron saborizado,linea,2024,2025,1,390543.575,433629.8565,11.0324,0.1047
+litros,gbm_var_ramses,Ron oro / añejo,linea,2024,2025,1,102111.025,111586.1504,9.2792,0.0887
+litros,gbm_var_ramses,Ron 200–375 ml,formato,2024,2025,1,124648.85,137859.6012,10.5984,0.1007
+litros,gbm_var_ramses,Ron 750 ml,formato,2024,2025,1,489411.15,542806.1582,10.9101,0.1035
+litros,gbm_var_ramses,Ron 1 L,formato,2024,2025,1,498744.0,534010.0415,7.071,0.0683
+litros,gbm_var_ramses,Ron 1.75 L o más,formato,2024,2025,1,1110012.75,1140162.6459,2.7162,0.0268
+litros,gbm_var_ramses,Bacardi,marca,2024,2025,1,329085.375,350292.2523,6.4442,0.0625
+litros,gbm_var_ramses,Captain Morgan,marca,2024,2025,1,901122.2,942820.9724,4.6274,0.0452
+litros,gbm_var_ramses,Malibu,marca,2024,2025,1,250309.65,291125.5655,16.3062,0.1511
 litros,ensamble_ramses,Ron,ron,2024,2024,0,2387186.425,2397422.5718,0.4288,0.0043
 litros,ensamble_ramses,Ron blanco,linea,2024,2024,0,469499.15,471594.6959,0.4463,0.0045
 litros,ensamble_ramses,Ron especiado,linea,2024,2024,0,1381981.05,1383698.7185,0.1243,0.0012
@@ -1091,6 +1787,54 @@ venta_usd,ingenuo_ramses,Ron 1.75 L o más,formato,2017,2020,3,16095969.53,13335
 venta_usd,ingenuo_ramses,Bacardi,marca,2017,2020,3,6445515.9,6440214.37,-0.0823,0.0008
 venta_usd,ingenuo_ramses,Captain Morgan,marca,2017,2020,3,18130841.34,18325906.54,1.0759,0.0107
 venta_usd,ingenuo_ramses,Malibu,marca,2017,2020,3,4459729.15,3510960.92,-21.2741,0.2392
+venta_usd,ridge_tendencia_ramses,Ron,ron,2017,2017,0,37271727.49,37231521.9987,-0.1079,0.0011
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2017,2017,0,6516966.58,6534465.6907,0.2685,0.0027
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2017,2017,0,22546118.81,22367741.4514,-0.7912,0.0079
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2017,2017,0,6412828.27,6446688.6438,0.528,0.0053
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2017,2017,0,1795813.83,1794709.1224,-0.0615,0.0006
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2017,2017,0,1683690.02,1683681.2098,-0.0005,0.0
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2017,2017,0,11504737.69,11535997.2069,0.2717,0.0027
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2017,2017,0,10154334.4,10238743.6594,0.8313,0.0083
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2017,2017,0,13360848.27,13188313.2375,-1.2913,0.013
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2017,2017,0,6279357.29,6245393.5596,-0.5409,0.0054
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2017,2017,0,18335878.08,18194010.9065,-0.7737,0.0078
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2017,2017,0,3456241.9,3494833.1425,1.1166,0.0111
+venta_usd,ridge_tendencia_ramses,Ron,ron,2017,2018,1,37634131.88,37729651.322,0.2538,0.0025
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2017,2018,1,6449680.52,6484917.3091,0.5463,0.0054
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2017,2018,1,22558075.41,22934334.794,1.668,0.0165
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2017,2018,1,6748111.74,6407295.5343,-5.0505,0.0518
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2017,2018,1,1878264.21,1685666.0661,-10.254,0.1082
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2017,2018,1,1761979.82,1830461.5004,3.8866,0.0381
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2017,2018,1,11532416.54,11698835.8222,1.4431,0.0143
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2017,2018,1,10129598.29,10227493.7575,0.9664,0.0096
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2017,2018,1,13566595.24,13814271.4968,1.8256,0.0181
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2017,2018,1,6145256.95,6076711.281,-1.1154,0.0112
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2017,2018,1,18147527.0,18633128.7014,2.6759,0.0264
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2017,2018,1,3790647.44,3568265.3169,-5.8666,0.0605
+venta_usd,ridge_tendencia_ramses,Ron,ron,2017,2019,2,36973850.47,38145584.4474,3.1691,0.0312
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2017,2019,2,6378716.74,6287728.8957,-1.4264,0.0144
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2017,2019,2,21764166.36,23366695.6981,7.3632,0.071
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2017,2019,2,6910825.62,6548374.9557,-5.2447,0.0539
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2017,2019,2,1920141.75,1720123.5127,-10.4168,0.11
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2017,2019,2,1827949.0,1970632.8561,7.8057,0.0752
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2017,2019,2,11354427.64,11730191.7161,3.3094,0.0326
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2017,2019,2,10050407.38,10037213.6749,-0.1313,0.0013
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2017,2019,2,13043908.41,14477052.281,10.9871,0.1042
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2017,2019,2,6068589.07,5898381.0137,-2.8047,0.0284
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2017,2019,2,17146395.69,19025385.9894,10.9585,0.104
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2017,2019,2,4104190.91,3726050.2362,-9.2135,0.0967
+venta_usd,ridge_tendencia_ramses,Ron,ron,2017,2020,3,39348069.31,38737026.4163,-1.5529,0.0157
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2017,2020,3,6372440.88,6134999.6044,-3.7261,0.038
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2017,2020,3,23086636.1,23888478.9113,3.4732,0.0341
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2017,2020,3,7732733.82,6719551.0334,-13.1025,0.1404
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2017,2020,3,2156258.51,1764836.3442,-18.1528,0.2003
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2017,2020,3,1972754.02,2131820.57,8.0632,0.0775
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2017,2020,3,12964014.59,11811169.4696,-8.8927,0.0931
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2017,2020,3,7607617.02,9876006.4406,29.8173,0.261
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2017,2020,3,16095969.53,15232130.6395,-5.3668,0.0552
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2017,2020,3,6445515.9,5757249.3716,-10.6782,0.1129
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2017,2020,3,18130841.34,19493073.6386,7.5133,0.0724
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2017,2020,3,4459729.15,3903736.5518,-12.467,0.1332
 venta_usd,ridge_var_ramses,Ron,ron,2017,2017,0,37271727.49,37677491.2117,1.0887,0.0108
 venta_usd,ridge_var_ramses,Ron blanco,linea,2017,2017,0,6516966.58,6527045.0411,0.1546,0.0015
 venta_usd,ridge_var_ramses,Ron especiado,linea,2017,2017,0,22546118.81,22632341.3853,0.3824,0.0038
@@ -1139,6 +1883,54 @@ venta_usd,ridge_var_ramses,Ron 1.75 L o más,formato,2017,2020,3,16095969.53,153
 venta_usd,ridge_var_ramses,Bacardi,marca,2017,2020,3,6445515.9,5979984.445,-7.2226,0.075
 venta_usd,ridge_var_ramses,Captain Morgan,marca,2017,2020,3,18130841.34,19795543.1975,9.1816,0.0878
 venta_usd,ridge_var_ramses,Malibu,marca,2017,2020,3,4459729.15,4144898.7177,-7.0594,0.0732
+venta_usd,gbm_var_ramses,Ron,ron,2017,2017,0,37271727.49,37499804.8418,0.6119,0.0061
+venta_usd,gbm_var_ramses,Ron blanco,linea,2017,2017,0,6516966.58,6608786.5465,1.4089,0.014
+venta_usd,gbm_var_ramses,Ron especiado,linea,2017,2017,0,22546118.81,22494992.9544,-0.2268,0.0023
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2017,2017,0,6412828.27,6499041.7778,1.3444,0.0134
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2017,2017,0,1795813.83,1862803.029,3.7303,0.0366
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2017,2017,0,1683690.02,1695415.8474,0.6964,0.0069
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2017,2017,0,11504737.69,11576211.4628,0.6213,0.0062
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2017,2017,0,10154334.4,10302046.0785,1.4547,0.0144
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2017,2017,0,13360848.27,13361216.614,0.0028,0.0
+venta_usd,gbm_var_ramses,Bacardi,marca,2017,2017,0,6279357.29,6367301.186,1.4005,0.0139
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2017,2017,0,18335878.08,18285149.2818,-0.2767,0.0028
+venta_usd,gbm_var_ramses,Malibu,marca,2017,2017,0,3456241.9,3526231.3462,2.025,0.02
+venta_usd,gbm_var_ramses,Ron,ron,2017,2018,1,37634131.88,39198454.0014,4.1567,0.0407
+venta_usd,gbm_var_ramses,Ron blanco,linea,2017,2018,1,6449680.52,6580243.4744,2.0243,0.02
+venta_usd,gbm_var_ramses,Ron especiado,linea,2017,2018,1,22558075.41,23500648.0776,4.1784,0.0409
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2017,2018,1,6748111.74,6919085.7213,2.5337,0.025
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2017,2018,1,1878264.21,2001734.6691,6.5736,0.0637
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2017,2018,1,1761979.82,1875055.7702,6.4176,0.0622
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2017,2018,1,11532416.54,11882961.9697,3.0397,0.0299
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2017,2018,1,10129598.29,10573798.9068,4.3852,0.0429
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2017,2018,1,13566595.24,14252988.4775,5.0594,0.0494
+venta_usd,gbm_var_ramses,Bacardi,marca,2017,2018,1,6145256.95,6357309.833,3.4507,0.0339
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2017,2018,1,18147527.0,19166316.1848,5.6139,0.0546
+venta_usd,gbm_var_ramses,Malibu,marca,2017,2018,1,3790647.44,3809581.0885,0.4995,0.005
+venta_usd,gbm_var_ramses,Ron,ron,2017,2019,2,36973850.47,40040679.432,8.2946,0.0797
+venta_usd,gbm_var_ramses,Ron blanco,linea,2017,2019,2,6378716.74,6491092.5379,1.7617,0.0175
+venta_usd,gbm_var_ramses,Ron especiado,linea,2017,2019,2,21764166.36,24023131.2121,10.3793,0.0988
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2017,2019,2,6910825.62,7113455.4944,2.9321,0.0289
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2017,2019,2,1920141.75,2102736.0506,9.5094,0.0908
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2017,2019,2,1827949.0,2034767.1964,11.3142,0.1072
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2017,2019,2,11354427.64,11899510.3824,4.8006,0.0469
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2017,2019,2,10050407.38,10662842.01,6.0936,0.0592
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2017,2019,2,13043908.41,14705811.2257,12.7408,0.1199
+venta_usd,gbm_var_ramses,Bacardi,marca,2017,2019,2,6068589.07,6306944.4757,3.9277,0.0385
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2017,2019,2,17146395.69,19636607.445,14.5232,0.1356
+venta_usd,gbm_var_ramses,Malibu,marca,2017,2019,2,4104190.91,4001464.9203,-2.503,0.0253
+venta_usd,gbm_var_ramses,Ron,ron,2017,2020,3,39348069.31,41352295.083,5.0936,0.0497
+venta_usd,gbm_var_ramses,Ron blanco,linea,2017,2020,3,6372440.88,6454243.4929,1.2837,0.0128
+venta_usd,gbm_var_ramses,Ron especiado,linea,2017,2020,3,23086636.1,24789390.276,7.3755,0.0712
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2017,2020,3,7732733.82,7429537.5201,-3.9209,0.04
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2017,2020,3,2156258.51,2229283.9244,3.3867,0.0333
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2017,2020,3,1972754.02,2222191.5523,12.6441,0.1191
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2017,2020,3,12964014.59,12044796.8152,-7.0905,0.0735
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2017,2020,3,7607617.02,10825294.9186,42.2955,0.3527
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2017,2020,3,16095969.53,15459124.8673,-3.9565,0.0404
+venta_usd,gbm_var_ramses,Bacardi,marca,2017,2020,3,6445515.9,6294677.0718,-2.3402,0.0237
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2017,2020,3,18130841.34,20281552.2952,11.8622,0.1121
+venta_usd,gbm_var_ramses,Malibu,marca,2017,2020,3,4459729.15,4263180.8027,-4.4072,0.0451
 venta_usd,ensamble_ramses,Ron,ron,2017,2017,0,37271727.49,37631627.0659,0.9656,0.0096
 venta_usd,ensamble_ramses,Ron blanco,linea,2017,2017,0,6516966.58,6604560.7006,1.3441,0.0134
 venta_usd,ensamble_ramses,Ron especiado,linea,2017,2017,0,22546118.81,22593091.7627,0.2083,0.0021
@@ -1235,6 +2027,54 @@ venta_usd,ingenuo_ramses,Ron 1.75 L o más,formato,2018,2021,3,15538181.04,13614
 venta_usd,ingenuo_ramses,Bacardi,marca,2018,2021,3,6487660.72,6096126.56,-6.0351,0.0622
 venta_usd,ingenuo_ramses,Captain Morgan,marca,2018,2021,3,19103608.08,18318923.95,-4.1075,0.0419
 venta_usd,ingenuo_ramses,Malibu,marca,2018,2021,3,5400339.29,3713108.33,-31.2431,0.3746
+venta_usd,ridge_tendencia_ramses,Ron,ron,2018,2018,0,37634131.88,37585206.9629,-0.13,0.0013
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2018,2018,0,6449680.52,6377433.8484,-1.1202,0.0113
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2018,2018,0,22558075.41,22591518.0331,0.1483,0.0015
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2018,2018,0,6748111.74,6735567.308,-0.1859,0.0019
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2018,2018,0,1878264.21,1870817.8461,-0.3964,0.004
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2018,2018,0,1761979.82,1770157.0612,0.4641,0.0046
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2018,2018,0,11532416.54,11504916.2358,-0.2385,0.0024
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2018,2018,0,10129598.29,10148972.6854,0.1913,0.0019
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2018,2018,0,13566595.24,13528915.0795,-0.2777,0.0028
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2018,2018,0,6145256.95,6038673.5409,-1.7344,0.0175
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2018,2018,0,18147527.0,18257880.6147,0.6081,0.0061
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2018,2018,0,3790647.44,3776228.5439,-0.3804,0.0038
+venta_usd,ridge_tendencia_ramses,Ron,ron,2018,2019,1,36973850.47,37929226.5741,2.5839,0.0255
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2018,2019,1,6378716.74,6215274.8827,-2.5623,0.026
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2018,2019,1,21764166.36,23107433.5853,6.1719,0.0599
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2018,2019,1,6910825.62,6720520.4386,-2.7537,0.0279
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2018,2019,1,1920141.75,1821279.888,-5.1487,0.0529
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2018,2019,1,1827949.0,1928214.3575,5.4851,0.0534
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2018,2019,1,11354427.64,11558454.5211,1.7969,0.0178
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2018,2019,1,10050407.38,10020084.8287,-0.3017,0.003
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2018,2019,1,13043908.41,14184514.7729,8.7444,0.0838
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2018,2019,1,6068589.07,5883375.92,-3.052,0.031
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2018,2019,1,17146395.69,18693505.2271,9.0229,0.0864
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2018,2019,1,4104190.91,3810799.6024,-7.1486,0.0742
+venta_usd,ridge_tendencia_ramses,Ron,ron,2018,2020,2,39348069.31,38499303.8567,-2.1571,0.0218
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2018,2020,2,6372440.88,6054949.38,-4.9823,0.0511
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2018,2020,2,23086636.1,23609462.512,2.2646,0.0224
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2018,2020,2,7732733.82,6929299.5145,-10.39,0.1097
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2018,2020,2,2156258.51,1889792.5546,-12.3578,0.1319
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2018,2020,2,1972754.02,2077487.9009,5.309,0.0517
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2018,2020,2,12964014.59,11613535.0693,-10.4171,0.11
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2018,2020,2,7607617.02,9862912.4789,29.6452,0.2596
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2018,2020,2,16095969.53,14876915.0895,-7.5737,0.0788
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2018,2020,2,6445515.9,5747010.5235,-10.8371,0.1147
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2018,2020,2,18130841.34,19126259.1816,5.4902,0.0534
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2018,2020,2,4459729.15,4008906.4745,-10.1087,0.1066
+venta_usd,ridge_tendencia_ramses,Ron,ron,2018,2021,3,41092021.45,38074348.5501,-7.3437,0.0763
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2018,2021,3,6617664.53,5727081.3278,-13.4577,0.1445
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2018,2021,3,23357473.63,23496701.5569,0.5961,0.0059
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2018,2021,3,8846721.13,7006771.7516,-20.7981,0.2332
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2018,2021,3,2270162.16,1905209.5758,-16.0761,0.1753
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2018,2021,3,2116190.78,2185630.6918,3.2814,0.0323
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2018,2021,3,13464475.78,11318320.8993,-15.9394,0.1736
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2018,2021,3,9224156.85,9611724.353,4.2017,0.0412
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2018,2021,3,15538181.04,15040966.7753,-3.2,0.0325
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2018,2021,3,6487660.72,5432582.9131,-16.2628,0.1775
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2018,2021,3,19103608.08,19025688.8732,-0.4079,0.0041
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2018,2021,3,5400339.29,4153477.3018,-23.0886,0.2625
 venta_usd,ridge_var_ramses,Ron,ron,2018,2018,0,37634131.88,37663103.0266,0.077,0.0008
 venta_usd,ridge_var_ramses,Ron blanco,linea,2018,2018,0,6449680.52,6416363.5837,-0.5166,0.0052
 venta_usd,ridge_var_ramses,Ron especiado,linea,2018,2018,0,22558075.41,22717644.0525,0.7074,0.007
@@ -1283,6 +2123,54 @@ venta_usd,ridge_var_ramses,Ron 1.75 L o más,formato,2018,2021,3,15538181.04,152
 venta_usd,ridge_var_ramses,Bacardi,marca,2018,2021,3,6487660.72,5515245.7252,-14.9887,0.1624
 venta_usd,ridge_var_ramses,Captain Morgan,marca,2018,2021,3,19103608.08,19207911.5922,0.546,0.0054
 venta_usd,ridge_var_ramses,Malibu,marca,2018,2021,3,5400339.29,4301585.1527,-20.346,0.2275
+venta_usd,gbm_var_ramses,Ron,ron,2018,2018,0,37634131.88,38097351.9884,1.2309,0.0122
+venta_usd,gbm_var_ramses,Ron blanco,linea,2018,2018,0,6449680.52,6461635.8302,0.1854,0.0019
+venta_usd,gbm_var_ramses,Ron especiado,linea,2018,2018,0,22558075.41,22990998.1967,1.9191,0.019
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2018,2018,0,6748111.74,6779078.1299,0.4589,0.0046
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2018,2018,0,1878264.21,1900757.7565,1.1976,0.0119
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2018,2018,0,1761979.82,1796299.7937,1.9478,0.0193
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2018,2018,0,11532416.54,11626017.0646,0.8116,0.0081
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2018,2018,0,10129598.29,10140258.0908,0.1052,0.0011
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2018,2018,0,13566595.24,13892749.9391,2.4041,0.0238
+venta_usd,gbm_var_ramses,Bacardi,marca,2018,2018,0,6145256.95,6143593.2645,-0.0271,0.0003
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2018,2018,0,18147527.0,18588062.3375,2.4275,0.024
+venta_usd,gbm_var_ramses,Malibu,marca,2018,2018,0,3790647.44,3784254.8063,-0.1686,0.0017
+venta_usd,gbm_var_ramses,Ron,ron,2018,2019,1,36973850.47,39037608.0463,5.5817,0.0543
+venta_usd,gbm_var_ramses,Ron blanco,linea,2018,2019,1,6378716.74,6292721.6598,-1.3482,0.0136
+venta_usd,gbm_var_ramses,Ron especiado,linea,2018,2019,1,21764166.36,23577072.086,8.3298,0.08
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2018,2019,1,6910825.62,7102421.754,2.7724,0.0273
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2018,2019,1,1920141.75,1984293.0972,3.341,0.0329
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2018,2019,1,1827949.0,1951897.4588,6.7807,0.0656
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2018,2019,1,11354427.64,11750121.5457,3.4849,0.0343
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2018,2019,1,10050407.38,10167519.8241,1.1653,0.0116
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2018,2019,1,13043908.41,14636884.8854,12.2124,0.1152
+venta_usd,gbm_var_ramses,Bacardi,marca,2018,2019,1,6068589.07,5977544.7648,-1.5003,0.0151
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2018,2019,1,17146395.69,19121654.0839,11.52,0.109
+venta_usd,gbm_var_ramses,Malibu,marca,2018,2019,1,4104190.91,4053777.6736,-1.2283,0.0124
+venta_usd,gbm_var_ramses,Ron,ron,2018,2020,2,39348069.31,39275120.9701,-0.1854,0.0019
+venta_usd,gbm_var_ramses,Ron blanco,linea,2018,2020,2,6372440.88,6124767.971,-3.8866,0.0396
+venta_usd,gbm_var_ramses,Ron especiado,linea,2018,2020,2,23086636.1,23688779.6226,2.6082,0.0257
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2018,2020,2,7732733.82,7312757.3399,-5.4312,0.0558
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2018,2020,2,2156258.51,2050344.3819,-4.9119,0.0504
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2018,2020,2,1972754.02,2096497.2817,6.2726,0.0608
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2018,2020,2,12964014.59,11728466.8812,-9.5306,0.1002
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2018,2020,2,7607617.02,9972951.0436,31.0917,0.2707
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2018,2020,2,16095969.53,15139190.451,-5.9442,0.0613
+venta_usd,gbm_var_ramses,Bacardi,marca,2018,2020,2,6445515.9,5843722.5163,-9.3366,0.098
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2018,2020,2,18130841.34,19242838.2062,6.1332,0.0595
+venta_usd,gbm_var_ramses,Malibu,marca,2018,2020,2,4459729.15,4259226.464,-4.4958,0.046
+venta_usd,gbm_var_ramses,Ron,ron,2018,2021,3,41092021.45,39169282.125,-4.6791,0.0479
+venta_usd,gbm_var_ramses,Ron blanco,linea,2018,2021,3,6617664.53,5873501.4199,-11.2451,0.1193
+venta_usd,gbm_var_ramses,Ron especiado,linea,2018,2021,3,23357473.63,23634765.8806,1.1872,0.0118
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2018,2021,3,8846721.13,7396677.0014,-16.3908,0.179
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2018,2021,3,2270162.16,2095417.7762,-7.6974,0.0801
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2018,2021,3,2116190.78,2212831.8081,4.5667,0.0447
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2018,2021,3,13464475.78,11542985.29,-14.2708,0.154
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2018,2021,3,9224156.85,9773324.1293,5.9536,0.0578
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2018,2021,3,15538181.04,15581657.4348,0.2798,0.0028
+venta_usd,gbm_var_ramses,Bacardi,marca,2018,2021,3,6487660.72,5614598.4754,-13.4573,0.1445
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2018,2021,3,19103608.08,19257618.4606,0.8062,0.008
+venta_usd,gbm_var_ramses,Malibu,marca,2018,2021,3,5400339.29,4390593.3513,-18.6978,0.207
 venta_usd,ensamble_ramses,Ron,ron,2018,2018,0,37634131.88,37628188.8283,-0.0158,0.0002
 venta_usd,ensamble_ramses,Ron blanco,linea,2018,2018,0,6449680.52,6408576.9368,-0.6373,0.0064
 venta_usd,ensamble_ramses,Ron especiado,linea,2018,2018,0,22558075.41,22692025.9462,0.5938,0.0059
@@ -1379,6 +2267,54 @@ venta_usd,ingenuo_ramses,Ron 1.75 L o más,formato,2019,2022,3,13998790.35,13221
 venta_usd,ingenuo_ramses,Bacardi,marca,2019,2022,3,6090841.65,6156557.05,1.0789,0.0107
 venta_usd,ingenuo_ramses,Captain Morgan,marca,2019,2022,3,17430245.18,17488296.83,0.3331,0.0033
 venta_usd,ingenuo_ramses,Malibu,marca,2019,2022,3,5185947.43,4036845.52,-22.158,0.2505
+venta_usd,ridge_tendencia_ramses,Ron,ron,2019,2019,0,36973850.47,37344821.8603,1.0033,0.01
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2019,2019,0,6378716.74,6371083.0732,-0.1197,0.0012
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2019,2019,0,21764166.36,22157741.3024,1.8084,0.0179
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2019,2019,0,6910825.62,6855174.3826,-0.8053,0.0081
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2019,2019,0,1920141.75,1923043.1472,0.1511,0.0015
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2019,2019,0,1827949.0,1821617.5557,-0.3464,0.0035
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2019,2019,0,11354427.64,11467860.9265,0.999,0.0099
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2019,2019,0,10050407.38,10101787.512,0.5112,0.0051
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2019,2019,0,13043908.41,13269068.0291,1.7262,0.0171
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2019,2019,0,6068589.07,6054348.9858,-0.2347,0.0023
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2019,2019,0,17146395.69,17599390.5768,2.6419,0.0261
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2019,2019,0,4104190.91,4064154.9911,-0.9755,0.0098
+venta_usd,ridge_tendencia_ramses,Ron,ron,2019,2020,1,39348069.31,38185814.1756,-2.9538,0.03
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2019,2020,1,6372440.88,6144866.3036,-3.5712,0.0364
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2019,2020,1,23086636.1,23012748.1206,-0.32,0.0032
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2019,2020,1,7732733.82,6985209.7501,-9.667,0.1017
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2019,2020,1,2156258.51,1939743.6089,-10.0412,0.1058
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2019,2020,1,1972754.02,1975013.2998,0.1145,0.0011
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2019,2020,1,12964014.59,11562146.9305,-10.8135,0.1144
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2019,2020,1,7607617.02,9924356.0145,30.4529,0.2658
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2019,2020,1,16095969.53,14325188.074,-11.0014,0.1165
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2019,2020,1,6445515.9,5843531.7762,-9.3396,0.098
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2019,2020,1,18130841.34,18404920.2939,1.5117,0.015
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2019,2020,1,4459729.15,4131226.2899,-7.366,0.0765
+venta_usd,ridge_tendencia_ramses,Ron,ron,2019,2021,2,41092021.45,37766090.6973,-8.0939,0.0844
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2019,2021,2,6617664.53,5826555.2495,-11.9545,0.1273
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2019,2021,2,23357473.63,22862623.7198,-2.1186,0.0214
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2019,2021,2,8846721.13,7071325.2534,-20.0684,0.224
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2019,2021,2,2270162.16,1964662.1978,-13.4572,0.1445
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2019,2021,2,2116190.78,2064409.4515,-2.4469,0.0248
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2019,2021,2,13464475.78,11277785.3644,-16.2404,0.1772
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2019,2021,2,9224156.85,9673151.2078,4.8676,0.0475
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2019,2021,2,15538181.04,14470531.9426,-6.8711,0.0712
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2019,2021,2,6487660.72,5540557.6643,-14.5985,0.1578
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2019,2021,2,19103608.08,18241639.8551,-4.5121,0.0462
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2019,2021,2,5400339.29,4299015.036,-20.3936,0.2281
+venta_usd,ridge_tendencia_ramses,Ron,ron,2019,2022,3,37830026.95,38236231.1965,1.0738,0.0107
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2019,2022,3,6166466.74,5693687.5276,-7.6669,0.0798
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2019,2022,3,21436496.36,23220885.5089,8.3241,0.08
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2019,2022,3,8188128.0,7296069.5298,-10.8945,0.1153
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2019,2022,3,2038935.85,2045996.5096,0.3463,0.0035
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2019,2022,3,2225484.12,2200180.3957,-1.137,0.0114
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2019,2022,3,11649436.54,11304314.1773,-2.9626,0.0301
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2019,2022,3,9223430.01,9534680.5818,3.3746,0.0332
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2019,2022,3,13998790.35,15057893.1376,7.5657,0.0729
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2019,2022,3,6090841.65,5428718.254,-10.8708,0.1151
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2019,2022,3,17430245.18,18493130.0824,6.0979,0.0592
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2019,2022,3,5185947.43,4544840.7395,-12.3624,0.132
 venta_usd,ridge_var_ramses,Ron,ron,2019,2019,0,36973850.47,37534086.2315,1.5152,0.015
 venta_usd,ridge_var_ramses,Ron blanco,linea,2019,2019,0,6378716.74,6402170.9343,0.3677,0.0037
 venta_usd,ridge_var_ramses,Ron especiado,linea,2019,2019,0,21764166.36,22355151.7602,2.7154,0.0268
@@ -1427,6 +2363,54 @@ venta_usd,ridge_var_ramses,Ron 1.75 L o más,formato,2019,2022,3,13998790.35,149
 venta_usd,ridge_var_ramses,Bacardi,marca,2019,2022,3,6090841.65,5612367.85,-7.8556,0.0818
 venta_usd,ridge_var_ramses,Captain Morgan,marca,2019,2022,3,17430245.18,18405669.7903,5.5962,0.0545
 venta_usd,ridge_var_ramses,Malibu,marca,2019,2022,3,5185947.43,4787705.0309,-7.6793,0.0799
+venta_usd,gbm_var_ramses,Ron,ron,2019,2019,0,36973850.47,37220270.1248,0.6665,0.0066
+venta_usd,gbm_var_ramses,Ron blanco,linea,2019,2019,0,6378716.74,6361773.9629,-0.2656,0.0027
+venta_usd,gbm_var_ramses,Ron especiado,linea,2019,2019,0,21764166.36,22074255.0291,1.4248,0.0141
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2019,2019,0,6910825.62,6831531.5188,-1.1474,0.0115
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2019,2019,0,1920141.75,1919350.8918,-0.0412,0.0004
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2019,2019,0,1827949.0,1813920.4335,-0.7674,0.0077
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2019,2019,0,11354427.64,11443967.6312,0.7886,0.0079
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2019,2019,0,10050407.38,10049622.0665,-0.0078,0.0001
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2019,2019,0,13043908.41,13307171.6642,2.0183,0.02
+venta_usd,gbm_var_ramses,Bacardi,marca,2019,2019,0,6068589.07,6085226.3982,0.2742,0.0027
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2019,2019,0,17146395.69,17439957.7535,1.7121,0.017
+venta_usd,gbm_var_ramses,Malibu,marca,2019,2019,0,4104190.91,4049484.9853,-1.3329,0.0134
+venta_usd,gbm_var_ramses,Ron,ron,2019,2020,1,39348069.31,38094636.768,-3.1855,0.0324
+venta_usd,gbm_var_ramses,Ron blanco,linea,2019,2020,1,6372440.88,6294600.5681,-1.2215,0.0123
+venta_usd,gbm_var_ramses,Ron especiado,linea,2019,2020,1,23086636.1,22543081.6585,-2.3544,0.0238
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2019,2020,1,7732733.82,7161618.6435,-7.3857,0.0767
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2019,2020,1,2156258.51,1986187.8433,-7.8873,0.0822
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2019,2020,1,1972754.02,1946445.1688,-1.3336,0.0134
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2019,2020,1,12964014.59,11596707.9735,-10.5469,0.1115
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2019,2020,1,7607617.02,10074257.4525,32.4233,0.2808
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2019,2020,1,16095969.53,13820032.3753,-14.1398,0.1524
+venta_usd,gbm_var_ramses,Bacardi,marca,2019,2020,1,6445515.9,5981433.9474,-7.2001,0.0747
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2019,2020,1,18130841.34,17826723.0715,-1.6774,0.0169
+venta_usd,gbm_var_ramses,Malibu,marca,2019,2020,1,4459729.15,4341965.6048,-2.6406,0.0268
+venta_usd,gbm_var_ramses,Ron,ron,2019,2021,2,41092021.45,37728238.828,-8.186,0.0854
+venta_usd,gbm_var_ramses,Ron blanco,linea,2019,2021,2,6617664.53,6085077.829,-8.048,0.0839
+venta_usd,gbm_var_ramses,Ron especiado,linea,2019,2021,2,23357473.63,22316941.9666,-4.4548,0.0456
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2019,2021,2,8846721.13,7254050.0319,-18.003,0.1985
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2019,2021,2,2270162.16,2029277.8503,-10.6109,0.1122
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2019,2021,2,2116190.78,2036937.5306,-3.7451,0.0382
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2019,2021,2,13464475.78,11368567.6311,-15.5662,0.1692
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2019,2021,2,9224156.85,9681538.2767,4.9585,0.0484
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2019,2021,2,15538181.04,14167660.2805,-8.8203,0.0923
+venta_usd,gbm_var_ramses,Bacardi,marca,2019,2021,2,6487660.72,5770531.0342,-11.0537,0.1171
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2019,2021,2,19103608.08,17611502.1244,-7.8106,0.0813
+venta_usd,gbm_var_ramses,Malibu,marca,2019,2021,2,5400339.29,4530239.71,-16.1119,0.1757
+venta_usd,gbm_var_ramses,Ron,ron,2019,2022,3,37830026.95,38680684.4219,2.2486,0.0222
+venta_usd,gbm_var_ramses,Ron blanco,linea,2019,2022,3,6166466.74,6057052.8235,-1.7743,0.0179
+venta_usd,gbm_var_ramses,Ron especiado,linea,2019,2022,3,21436496.36,22880771.0432,6.7375,0.0652
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2019,2022,3,8188128.0,7622060.6768,-6.9133,0.0716
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2019,2022,3,2038935.85,2124097.0021,4.1767,0.0409
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2019,2022,3,2225484.12,2199525.6546,-1.1664,0.0117
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2019,2022,3,11649436.54,11564330.2792,-0.7306,0.0073
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2019,2022,3,9223430.01,9708115.0668,5.2549,0.0512
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2019,2022,3,13998790.35,14920572.7146,6.5847,0.0638
+venta_usd,gbm_var_ramses,Bacardi,marca,2019,2022,3,6090841.65,5743002.237,-5.7109,0.0588
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2019,2022,3,17430245.18,18007770.5233,3.3134,0.0326
+venta_usd,gbm_var_ramses,Malibu,marca,2019,2022,3,5185947.43,4862650.1436,-6.2341,0.0644
 venta_usd,ensamble_ramses,Ron,ron,2019,2019,0,36973850.47,37415832.5407,1.1954,0.0119
 venta_usd,ensamble_ramses,Ron blanco,linea,2019,2019,0,6378716.74,6426153.2871,0.7437,0.0074
 venta_usd,ensamble_ramses,Ron especiado,linea,2019,2019,0,21764166.36,22231061.0801,2.1452,0.0212
@@ -1523,6 +2507,54 @@ venta_usd,ingenuo_ramses,Ron 1.75 L o más,formato,2020,2023,3,15607747.51,15578
 venta_usd,ingenuo_ramses,Bacardi,marca,2020,2023,3,5892818.63,6385026.45,8.3527,0.0802
 venta_usd,ingenuo_ramses,Captain Morgan,marca,2020,2023,3,19115295.58,17862646.56,-6.5531,0.0678
 venta_usd,ingenuo_ramses,Malibu,marca,2020,2023,3,5373938.29,4322812.31,-19.5597,0.2177
+venta_usd,ridge_tendencia_ramses,Ron,ron,2020,2020,0,39348069.31,39805185.2935,1.1617,0.0116
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2020,2020,0,6372440.88,6447469.1546,1.1774,0.0117
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2020,2020,0,23086636.1,23515203.3785,1.8563,0.0184
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2020,2020,0,7732733.82,7591285.5327,-1.8292,0.0185
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2020,2020,0,2156258.51,2206184.9459,2.3154,0.0229
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2020,2020,0,1972754.02,1989612.2969,0.8546,0.0085
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2020,2020,0,12964014.59,13043225.9478,0.611,0.0061
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2020,2020,0,7607617.02,7553517.7485,-0.7111,0.0071
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2020,2020,0,16095969.53,16415268.0759,1.9837,0.0196
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2020,2020,0,6445515.9,6530437.9698,1.3175,0.0131
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2020,2020,0,18130841.34,18270438.1665,0.7699,0.0077
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2020,2020,0,4459729.15,4358901.2246,-2.2609,0.0229
+venta_usd,ridge_tendencia_ramses,Ron,ron,2020,2021,1,41092021.45,39652920.3997,-3.5021,0.0356
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2020,2021,1,6617664.53,6168328.7648,-6.7899,0.0703
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2020,2021,1,23357473.63,23388617.8344,0.1333,0.0013
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2020,2021,1,8846721.13,7748774.7716,-12.4108,0.1325
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2020,2021,1,2270162.16,2289972.5136,0.8726,0.0087
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2020,2021,1,2116190.78,2082236.284,-1.6045,0.0162
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2020,2021,1,13464475.78,13023892.7649,-3.2722,0.0333
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2020,2021,1,9224156.85,6612302.1012,-28.3154,0.3329
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2020,2021,1,15538181.04,16625771.8711,6.9995,0.0677
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2020,2021,1,6487660.72,6291996.3095,-3.0159,0.0306
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2020,2021,1,19103608.08,18143018.2431,-5.0283,0.0516
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2020,2021,1,5400339.29,4477047.5893,-17.0969,0.1875
+venta_usd,ridge_tendencia_ramses,Ron,ron,2020,2022,2,37830026.95,37915753.0735,0.2266,0.0023
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2020,2022,2,6166466.74,5701165.6104,-7.5457,0.0785
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2020,2022,2,21436496.36,22846028.9071,6.5754,0.0637
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2020,2022,2,8188128.0,7360360.4825,-10.1094,0.1066
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2020,2022,2,2038935.85,2043574.5524,0.2275,0.0023
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2020,2022,2,2225484.12,2185099.8687,-1.8146,0.0183
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2020,2022,2,11649436.54,11205204.8998,-3.8133,0.0389
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2020,2022,2,9223430.01,9183375.8761,-0.4343,0.0044
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2020,2022,2,13998790.35,14813370.6552,5.8189,0.0566
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2020,2022,2,6090841.65,5449010.0017,-10.5377,0.1114
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2020,2022,2,17430245.18,17897958.2528,2.6833,0.0265
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2020,2022,2,5185947.43,4626160.3698,-10.7943,0.1142
+venta_usd,ridge_tendencia_ramses,Ron,ron,2020,2023,3,39448284.09,37955334.9931,-3.7846,0.0386
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2020,2023,3,5870935.2,5509588.457,-6.1548,0.0635
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2020,2023,3,23345548.57,22908682.9021,-1.8713,0.0189
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2020,2023,3,8184045.18,7550402.5339,-7.7424,0.0806
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2020,2023,3,2047755.14,2103239.6759,2.7095,0.0267
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2020,2023,3,2388737.43,2304769.7246,-3.5152,0.0358
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2020,2023,3,11033040.73,11098478.8557,0.5931,0.0059
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2020,2023,3,9601483.09,8954068.2321,-6.7429,0.0698
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2020,2023,3,15607747.51,15178012.1902,-2.7533,0.0279
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2020,2023,3,5892818.63,5283816.8482,-10.3346,0.1091
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2020,2023,3,19115295.58,17915810.5502,-6.275,0.0648
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2020,2023,3,5373938.29,4874584.9999,-9.2921,0.0975
 venta_usd,ridge_var_ramses,Ron,ron,2020,2020,0,39348069.31,39454048.4752,0.2693,0.0027
 venta_usd,ridge_var_ramses,Ron blanco,linea,2020,2020,0,6372440.88,6401375.4766,0.4541,0.0045
 venta_usd,ridge_var_ramses,Ron especiado,linea,2020,2020,0,23086636.1,23258897.2852,0.7462,0.0074
@@ -1571,6 +2603,54 @@ venta_usd,ridge_var_ramses,Ron 1.75 L o más,formato,2020,2023,3,15607747.51,158
 venta_usd,ridge_var_ramses,Bacardi,marca,2020,2023,3,5892818.63,5529585.6963,-6.164,0.0636
 venta_usd,ridge_var_ramses,Captain Morgan,marca,2020,2023,3,19115295.58,18067524.1879,-5.4813,0.0564
 venta_usd,ridge_var_ramses,Malibu,marca,2020,2023,3,5373938.29,5060199.8799,-5.8381,0.0602
+venta_usd,gbm_var_ramses,Ron,ron,2020,2020,0,39348069.31,39525360.311,0.4506,0.0045
+venta_usd,gbm_var_ramses,Ron blanco,linea,2020,2020,0,6372440.88,6433400.7673,0.9566,0.0095
+venta_usd,gbm_var_ramses,Ron especiado,linea,2020,2020,0,23086636.1,23272697.0137,0.8059,0.008
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2020,2020,0,7732733.82,7617028.3338,-1.4963,0.0151
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2020,2020,0,2156258.51,2148596.4869,-0.3553,0.0036
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2020,2020,0,1972754.02,2013568.71,2.0689,0.0205
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2020,2020,0,12964014.59,12761642.6246,-1.561,0.0157
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2020,2020,0,7607617.02,7896958.7693,3.8033,0.0373
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2020,2020,0,16095969.53,15977500.4904,-0.736,0.0074
+venta_usd,gbm_var_ramses,Bacardi,marca,2020,2020,0,6445515.9,6475010.0679,0.4576,0.0046
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2020,2020,0,18130841.34,18204132.4799,0.4042,0.004
+venta_usd,gbm_var_ramses,Malibu,marca,2020,2020,0,4459729.15,4409605.1711,-1.1239,0.0113
+venta_usd,gbm_var_ramses,Ron,ron,2020,2021,1,41092021.45,38850575.756,-5.4547,0.0561
+venta_usd,gbm_var_ramses,Ron blanco,linea,2020,2021,1,6617664.53,6174076.9194,-6.7031,0.0694
+venta_usd,gbm_var_ramses,Ron especiado,linea,2020,2021,1,23357473.63,22864505.569,-2.1105,0.0213
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2020,2021,1,8846721.13,7645807.8164,-13.5747,0.1459
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2020,2021,1,2270162.16,2148651.0591,-5.3525,0.055
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2020,2021,1,2116190.78,2082883.0077,-1.5739,0.0159
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2020,2021,1,13464475.78,12523822.9775,-6.9862,0.0724
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2020,2021,1,9224156.85,7621890.1455,-17.3703,0.1908
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2020,2021,1,15538181.04,15979154.0898,2.838,0.028
+venta_usd,gbm_var_ramses,Bacardi,marca,2020,2021,1,6487660.72,6221341.7787,-4.105,0.0419
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2020,2021,1,19103608.08,17844797.1956,-6.5894,0.0682
+venta_usd,gbm_var_ramses,Malibu,marca,2020,2021,1,5400339.29,4578833.0727,-15.2121,0.165
+venta_usd,gbm_var_ramses,Ron,ron,2020,2022,2,37830026.95,39572711.4002,4.6066,0.045
+venta_usd,gbm_var_ramses,Ron blanco,linea,2020,2022,2,6166466.74,6133614.3192,-0.5328,0.0053
+venta_usd,gbm_var_ramses,Ron especiado,linea,2020,2022,2,21436496.36,23289102.3172,8.6423,0.0829
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2020,2022,2,8188128.0,7966149.5065,-2.711,0.0275
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2020,2022,2,2038935.85,2261788.8497,10.9299,0.1037
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2020,2022,2,2225484.12,2217784.8352,-0.346,0.0035
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2020,2022,2,11649436.54,12722680.7282,9.2128,0.0881
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2020,2022,2,9223430.01,7501070.0967,-18.6737,0.2067
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2020,2022,2,13998790.35,16668494.8908,19.071,0.1745
+venta_usd,gbm_var_ramses,Bacardi,marca,2020,2022,2,6090841.65,6201214.737,1.8121,0.018
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2020,2022,2,17430245.18,18150626.3574,4.1329,0.0405
+venta_usd,gbm_var_ramses,Malibu,marca,2020,2022,2,5185947.43,4905999.8929,-5.3982,0.0555
+venta_usd,gbm_var_ramses,Ron,ron,2020,2023,3,39448284.09,40218813.2079,1.9533,0.0193
+venta_usd,gbm_var_ramses,Ron blanco,linea,2020,2023,3,5870935.2,6065194.1258,3.3088,0.0326
+venta_usd,gbm_var_ramses,Ron especiado,linea,2020,2023,3,23345548.57,23615230.7002,1.1552,0.0115
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2020,2023,3,8184045.18,8331022.5924,1.7959,0.0178
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2020,2023,3,2047755.14,2372291.7484,15.8484,0.1471
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2020,2023,3,2388737.43,2384659.1776,-0.1707,0.0017
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2020,2023,3,11033040.73,12903320.2347,16.9516,0.1566
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2020,2023,3,9601483.09,7445783.3757,-22.4517,0.2543
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2020,2023,3,15607747.51,17220504.9465,10.3331,0.0983
+venta_usd,gbm_var_ramses,Bacardi,marca,2020,2023,3,5892818.63,6209835.8754,5.3797,0.0524
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2020,2023,3,19115295.58,18359785.6434,-3.9524,0.0403
+venta_usd,gbm_var_ramses,Malibu,marca,2020,2023,3,5373938.29,5268142.367,-1.9687,0.0199
 venta_usd,ensamble_ramses,Ron,ron,2020,2020,0,39348069.31,39123626.2576,-0.5704,0.0057
 venta_usd,ensamble_ramses,Ron blanco,linea,2020,2020,0,6372440.88,6388613.1033,0.2538,0.0025
 venta_usd,ensamble_ramses,Ron especiado,linea,2020,2020,0,23086636.1,23044142.8126,-0.1841,0.0018
@@ -1667,6 +2747,54 @@ venta_usd,ingenuo_ramses,Ron 1.75 L o más,formato,2021,2024,3,14964653.03,14377
 venta_usd,ingenuo_ramses,Bacardi,marca,2021,2024,3,5445532.21,6443109.46,18.3192,0.1682
 venta_usd,ingenuo_ramses,Captain Morgan,marca,2021,2024,3,17887617.55,17622531.9,-1.482,0.0149
 venta_usd,ingenuo_ramses,Malibu,marca,2021,2024,3,4789585.32,5408031.61,12.9123,0.1214
+venta_usd,ridge_tendencia_ramses,Ron,ron,2021,2021,0,41092021.45,39888565.9218,-2.9287,0.0297
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2021,2021,0,6617664.53,6562365.806,-0.8356,0.0084
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2021,2021,0,23357473.63,21833579.2791,-6.5242,0.0675
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2021,2021,0,8846721.13,8862553.2072,0.179,0.0018
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2021,2021,0,2270162.16,2300073.377,1.3176,0.0131
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2021,2021,0,2116190.78,2145003.9318,1.3616,0.0135
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2021,2021,0,13464475.78,13589756.6397,0.9305,0.0093
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2021,2021,0,9224156.85,9026707.7915,-2.1406,0.0216
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2021,2021,0,15538181.04,14123822.7661,-9.1025,0.0954
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2021,2021,0,6487660.72,6468586.5314,-0.294,0.0029
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2021,2021,0,19103608.08,17559879.549,-8.0808,0.0843
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2021,2021,0,5400339.29,5430618.235,0.5607,0.0056
+venta_usd,ridge_tendencia_ramses,Ron,ron,2021,2022,1,37830026.95,37899473.7712,0.1836,0.0018
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2021,2022,1,6166466.74,5883566.9452,-4.5877,0.047
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2021,2022,1,21436496.36,22161007.7139,3.3798,0.0332
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2021,2022,1,8188128.0,7403348.0198,-9.5844,0.1008
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2021,2022,1,2038935.85,2041139.1973,0.1081,0.0011
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2021,2022,1,2225484.12,2170987.7579,-2.4487,0.0248
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2021,2022,1,11649436.54,11230922.771,-3.5926,0.0366
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2021,2022,1,9223430.01,9510997.7225,3.1178,0.0307
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2021,2022,1,13998790.35,13480529.5924,-3.7022,0.0377
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2021,2022,1,6090841.65,5617547.8588,-7.7706,0.0809
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2021,2022,1,17430245.18,17642304.5845,1.2166,0.0121
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2021,2022,1,5185947.43,4668186.0474,-9.9839,0.1052
+venta_usd,ridge_tendencia_ramses,Ron,ron,2021,2023,2,39448284.09,37956994.0033,-3.7804,0.0385
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2021,2023,2,5870935.2,5718041.5187,-2.6042,0.0264
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2021,2023,2,23345548.57,22201451.8481,-4.9007,0.0502
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2021,2023,2,8184045.18,7605072.303,-7.0744,0.0734
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2021,2023,2,2047755.14,2100777.7347,2.5893,0.0256
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2021,2023,2,2388737.43,2288415.9079,-4.1998,0.0429
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2021,2023,2,11033040.73,11135526.4234,0.9289,0.0092
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2021,2023,2,9601483.09,9359591.3641,-2.5193,0.0255
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2021,2023,2,15607747.51,13661131.8612,-12.4721,0.1332
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2021,2023,2,5892818.63,5476299.6286,-7.0682,0.0733
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2021,2023,2,19115295.58,17650982.9285,-7.6604,0.0797
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2021,2023,2,5373938.29,4928275.6861,-8.293,0.0866
+venta_usd,ridge_tendencia_ramses,Ron,ron,2021,2024,3,36797823.17,38632824.8659,4.9867,0.0487
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2021,2024,3,5476430.06,5639497.9986,2.9776,0.0293
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2021,2024,3,22348276.78,22413508.3105,0.2919,0.0029
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2021,2024,3,6993099.69,7892297.3081,12.8584,0.121
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2021,2024,3,1980016.64,2199487.7985,11.0843,0.1051
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2021,2024,3,2378852.3,2443837.707,2.7318,0.027
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2021,2024,3,9962707.26,11219196.6712,12.6119,0.1188
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2021,2024,3,8644152.07,9254398.3763,7.0596,0.0682
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2021,2024,3,14964653.03,13991690.1086,-6.5017,0.0672
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2021,2024,3,5445532.21,5423819.8762,-0.3987,0.004
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2021,2024,3,17887617.55,17807435.131,-0.4483,0.0045
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2021,2024,3,4789585.32,5244286.0416,9.4935,0.0907
 venta_usd,ridge_var_ramses,Ron,ron,2021,2021,0,41092021.45,39539135.4103,-3.779,0.0385
 venta_usd,ridge_var_ramses,Ron blanco,linea,2021,2021,0,6617664.53,6543548.4616,-1.12,0.0113
 venta_usd,ridge_var_ramses,Ron especiado,linea,2021,2021,0,23357473.63,21731866.2509,-6.9597,0.0721
@@ -1715,6 +2843,54 @@ venta_usd,ridge_var_ramses,Ron 1.75 L o más,formato,2021,2024,3,14964653.03,151
 venta_usd,ridge_var_ramses,Bacardi,marca,2021,2024,3,5445532.21,5514797.379,1.272,0.0126
 venta_usd,ridge_var_ramses,Captain Morgan,marca,2021,2024,3,17887617.55,18357580.2549,2.6273,0.0259
 venta_usd,ridge_var_ramses,Malibu,marca,2021,2024,3,4789585.32,6097359.1355,27.3045,0.2414
+venta_usd,gbm_var_ramses,Ron,ron,2021,2021,0,41092021.45,39625450.5751,-3.569,0.0363
+venta_usd,gbm_var_ramses,Ron blanco,linea,2021,2021,0,6617664.53,6528355.248,-1.3496,0.0136
+venta_usd,gbm_var_ramses,Ron especiado,linea,2021,2021,0,23357473.63,21829419.6297,-6.542,0.0677
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2021,2021,0,8846721.13,8968401.6264,1.3754,0.0137
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2021,2021,0,2270162.16,2258890.4584,-0.4965,0.005
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2021,2021,0,2116190.78,2138899.5797,1.0731,0.0107
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2021,2021,0,13464475.78,13536884.517,0.5378,0.0054
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2021,2021,0,9224156.85,8937966.6615,-3.1026,0.0315
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2021,2021,0,15538181.04,14374348.6029,-7.4901,0.0779
+venta_usd,gbm_var_ramses,Bacardi,marca,2021,2021,0,6487660.72,6443354.018,-0.6829,0.0069
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2021,2021,0,19103608.08,17618483.4644,-7.7741,0.0809
+venta_usd,gbm_var_ramses,Malibu,marca,2021,2021,0,5400339.29,5468395.3397,1.2602,0.0125
+venta_usd,gbm_var_ramses,Ron,ron,2021,2022,1,37830026.95,41718075.2937,10.2777,0.0978
+venta_usd,gbm_var_ramses,Ron blanco,linea,2021,2022,1,6166466.74,6604962.0103,7.111,0.0687
+venta_usd,gbm_var_ramses,Ron especiado,linea,2021,2022,1,21436496.36,22957513.3159,7.0955,0.0686
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2021,2022,1,8188128.0,9547376.0745,16.6002,0.1536
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2021,2022,1,2038935.85,2474614.1391,21.3679,0.1937
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2021,2022,1,2225484.12,2291455.5535,2.9644,0.0292
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2021,2022,1,11649436.54,14260643.9902,22.4149,0.2022
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2021,2022,1,9223430.01,8535187.8683,-7.4619,0.0775
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2021,2022,1,13998790.35,15488107.1646,10.6389,0.1011
+venta_usd,gbm_var_ramses,Bacardi,marca,2021,2022,1,6090841.65,6597664.1765,8.3211,0.0799
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2021,2022,1,17430245.18,18412295.4546,5.6342,0.0548
+venta_usd,gbm_var_ramses,Malibu,marca,2021,2022,1,5185947.43,5803943.7697,11.9167,0.1126
+venta_usd,gbm_var_ramses,Ron,ron,2021,2023,2,39448284.09,41389352.9552,4.9205,0.048
+venta_usd,gbm_var_ramses,Ron blanco,linea,2021,2023,2,5870935.2,6422777.2915,9.3996,0.0898
+venta_usd,gbm_var_ramses,Ron especiado,linea,2021,2023,2,23345548.57,22572116.1327,-3.313,0.0337
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2021,2023,2,8184045.18,9925641.1654,21.2804,0.1929
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2021,2023,2,2047755.14,2523767.4257,23.2456,0.209
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2021,2023,2,2388737.43,2369252.0842,-0.8157,0.0082
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2021,2023,2,11033040.73,14144906.9988,28.205,0.2485
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2021,2023,2,9601483.09,8361780.226,-12.9116,0.1382
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2021,2023,2,15607747.51,15608820.0253,0.0069,0.0001
+venta_usd,gbm_var_ramses,Bacardi,marca,2021,2023,2,5892818.63,6468545.886,9.77,0.0932
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2021,2023,2,19115295.58,18071806.0897,-5.4589,0.0561
+venta_usd,gbm_var_ramses,Malibu,marca,2021,2023,2,5373938.29,6308959.9187,17.3992,0.1604
+venta_usd,gbm_var_ramses,Ron,ron,2021,2024,3,36797823.17,41104827.3581,11.7045,0.1107
+venta_usd,gbm_var_ramses,Ron blanco,linea,2021,2024,3,5476430.06,6244432.9073,14.0238,0.1312
+venta_usd,gbm_var_ramses,Ron especiado,linea,2021,2024,3,22348276.78,22240558.4462,-0.482,0.0048
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2021,2024,3,6993099.69,10437182.1401,49.2497,0.4005
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2021,2024,3,1980016.64,2653550.6377,34.0166,0.2928
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2021,2024,3,2378852.3,2462075.815,3.4985,0.0344
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2021,2024,3,9962707.26,14061616.75,41.1425,0.3446
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2021,2024,3,8644152.07,7837668.302,-9.3298,0.0979
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2021,2024,3,14964653.03,15918115.5058,6.3714,0.0618
+venta_usd,gbm_var_ramses,Bacardi,marca,2021,2024,3,5445532.21,6299808.5776,15.6877,0.1457
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2021,2024,3,17887617.55,17781873.9673,-0.5912,0.0059
+venta_usd,gbm_var_ramses,Malibu,marca,2021,2024,3,4789585.32,6761943.3524,41.1801,0.3449
 venta_usd,ensamble_ramses,Ron,ron,2021,2021,0,41092021.45,39553819.7452,-3.7433,0.0382
 venta_usd,ensamble_ramses,Ron blanco,linea,2021,2021,0,6617664.53,6533378.0258,-1.2737,0.0128
 venta_usd,ensamble_ramses,Ron especiado,linea,2021,2021,0,23357473.63,21830762.1005,-6.5363,0.0676
@@ -1811,6 +2987,54 @@ venta_usd,ingenuo_ramses,Ron 1.75 L o más,formato,2022,2025,3,14016294.86,14395
 venta_usd,ingenuo_ramses,Bacardi,marca,2022,2025,3,4981067.04,6152203.7,23.5118,0.2112
 venta_usd,ingenuo_ramses,Captain Morgan,marca,2022,2025,3,16389273.81,17979916.75,9.7054,0.0926
 venta_usd,ingenuo_ramses,Malibu,marca,2022,2025,3,4217031.8,5177242.77,22.7698,0.2051
+venta_usd,ridge_tendencia_ramses,Ron,ron,2022,2022,0,37830026.95,37071496.0781,-2.0051,0.0203
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2022,2022,0,6166466.74,6156610.4642,-0.1598,0.0016
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2022,2022,0,21436496.36,20707734.3138,-3.3996,0.0346
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2022,2022,0,8188128.0,8138262.2257,-0.609,0.0061
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2022,2022,0,2038935.85,2065847.6908,1.3199,0.0131
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2022,2022,0,2225484.12,2248153.1862,1.0186,0.0101
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2022,2022,0,11649436.54,11612091.4716,-0.3206,0.0032
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2022,2022,0,9223430.01,9340520.1712,1.2695,0.0126
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2022,2022,0,13998790.35,13054388.3035,-6.7463,0.0698
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2022,2022,0,6090841.65,6042201.7621,-0.7986,0.008
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2022,2022,0,17430245.18,16664643.8692,-4.3924,0.0449
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2022,2022,0,5185947.43,5173784.0402,-0.2345,0.0023
+venta_usd,ridge_tendencia_ramses,Ron,ron,2022,2023,1,39448284.09,37451780.0456,-5.0611,0.0519
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2022,2023,1,5870935.2,6013651.0397,2.4309,0.024
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2022,2023,1,23345548.57,21552467.1962,-7.6806,0.0799
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2022,2023,1,8184045.18,7980133.5008,-2.4916,0.0252
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2022,2023,1,2047755.14,2104051.0582,2.7492,0.0271
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2022,2023,1,2388737.43,2311970.0697,-3.2137,0.0327
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2022,2023,1,11033040.73,11413510.3303,3.4485,0.0339
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2022,2023,1,9601483.09,9388068.387,-2.2227,0.0225
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2022,2023,1,15607747.51,13789784.9221,-11.6478,0.1238
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2022,2023,1,5892818.63,5826925.0617,-1.1182,0.0112
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2022,2023,1,19115295.58,17156890.2681,-10.2452,0.1081
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2022,2023,1,5373938.29,5186081.8394,-3.4957,0.0356
+venta_usd,ridge_tendencia_ramses,Ron,ron,2022,2024,2,36797823.17,38085719.1648,3.4999,0.0344
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2022,2024,2,5476430.06,5961428.5605,8.8561,0.0849
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2022,2024,2,22348276.78,21881001.4394,-2.0909,0.0211
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2022,2024,2,6993099.69,8326331.1385,19.065,0.1745
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2022,2024,2,1980016.64,2201277.9691,11.1747,0.1059
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2022,2024,2,2378852.3,2469819.1889,3.824,0.0375
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2022,2024,2,9962707.26,11521415.0045,15.6454,0.1454
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2022,2024,2,8644152.07,9291754.5334,7.4918,0.0722
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2022,2024,2,14964653.03,14309953.926,-4.375,0.0447
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2022,2024,2,5445532.21,5806788.791,6.634,0.0642
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2022,2024,2,17887617.55,17416847.08,-2.6318,0.0267
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2022,2024,2,4789585.32,5551914.4697,15.9164,0.1477
+venta_usd,ridge_tendencia_ramses,Ron,ron,2022,2025,3,33851775.04,38134802.9227,12.6523,0.1191
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2022,2025,3,5151305.75,5830851.2887,13.1917,0.1239
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2022,2025,3,20681045.09,21854364.2001,5.6734,0.0552
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2022,2025,3,6236023.92,8595972.2534,37.8438,0.321
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2022,2025,3,1783400.28,2270110.5551,27.2911,0.2413
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2022,2025,3,2306929.61,2610301.458,13.1505,0.1235
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2022,2025,3,8939931.36,11480611.7565,28.4195,0.2501
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2022,2025,3,7802911.01,9149860.9962,17.2621,0.1592
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2022,2025,3,14016294.86,14541033.9804,3.7438,0.0368
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2022,2025,3,4981067.04,5702763.5037,14.4888,0.1353
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2022,2025,3,16389273.81,17380471.731,6.0478,0.0587
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2022,2025,3,4217031.8,5891305.6479,39.7027,0.3343
 venta_usd,ridge_var_ramses,Ron,ron,2022,2022,0,37830026.95,37730085.4848,-0.2642,0.0026
 venta_usd,ridge_var_ramses,Ron blanco,linea,2022,2022,0,6166466.74,6215163.9291,0.7897,0.0079
 venta_usd,ridge_var_ramses,Ron especiado,linea,2022,2022,0,21436496.36,21848778.8991,1.9233,0.0191
@@ -1859,6 +3083,54 @@ venta_usd,ridge_var_ramses,Ron 1.75 L o más,formato,2022,2025,3,14016294.86,153
 venta_usd,ridge_var_ramses,Bacardi,marca,2022,2025,3,4981067.04,5741489.8882,15.2663,0.1421
 venta_usd,ridge_var_ramses,Captain Morgan,marca,2022,2025,3,16389273.81,18224391.6501,11.1971,0.1061
 venta_usd,ridge_var_ramses,Malibu,marca,2022,2025,3,4217031.8,6336260.499,50.254,0.4072
+venta_usd,gbm_var_ramses,Ron,ron,2022,2022,0,37830026.95,37426799.6303,-1.0659,0.0107
+venta_usd,gbm_var_ramses,Ron blanco,linea,2022,2022,0,6166466.74,6075169.5668,-1.4805,0.0149
+venta_usd,gbm_var_ramses,Ron especiado,linea,2022,2022,0,21436496.36,21226814.6025,-0.9782,0.0098
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2022,2022,0,8188128.0,8134612.6455,-0.6536,0.0066
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2022,2022,0,2038935.85,2042904.4205,0.1946,0.0019
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2022,2022,0,2225484.12,2198156.6216,-1.2279,0.0124
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2022,2022,0,11649436.54,11553981.7148,-0.8194,0.0082
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2022,2022,0,9223430.01,9126159.3827,-1.0546,0.0106
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2022,2022,0,13998790.35,13841732.4074,-1.1219,0.0113
+venta_usd,gbm_var_ramses,Bacardi,marca,2022,2022,0,6090841.65,5983548.3048,-1.7616,0.0178
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2022,2022,0,17430245.18,17329325.3434,-0.579,0.0058
+venta_usd,gbm_var_ramses,Malibu,marca,2022,2022,0,5185947.43,5125932.6137,-1.1573,0.0116
+venta_usd,gbm_var_ramses,Ron,ron,2022,2023,1,39448284.09,38462424.401,-2.4991,0.0253
+venta_usd,gbm_var_ramses,Ron blanco,linea,2022,2023,1,5870935.2,6034113.907,2.7794,0.0274
+venta_usd,gbm_var_ramses,Ron especiado,linea,2022,2023,1,23345548.57,21725949.6523,-6.9375,0.0719
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2022,2023,1,8184045.18,8615931.2809,5.2772,0.0514
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2022,2023,1,2047755.14,2142958.7868,4.6492,0.0454
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2022,2023,1,2388737.43,2351304.9539,-1.567,0.0158
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2022,2023,1,11033040.73,11844315.5794,7.3531,0.071
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2022,2023,1,9601483.09,8978084.2442,-6.4927,0.0671
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2022,2023,1,15607747.51,14568754.1765,-6.6569,0.0689
+venta_usd,gbm_var_ramses,Bacardi,marca,2022,2023,1,5892818.63,5934835.3309,0.713,0.0071
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2022,2023,1,19115295.58,17807537.5986,-6.8414,0.0709
+venta_usd,gbm_var_ramses,Malibu,marca,2022,2023,1,5373938.29,5621408.8009,4.605,0.045
+venta_usd,gbm_var_ramses,Ron,ron,2022,2024,2,36797823.17,37778244.061,2.6643,0.0263
+venta_usd,gbm_var_ramses,Ron blanco,linea,2022,2024,2,5476430.06,5796331.6601,5.8414,0.0568
+venta_usd,gbm_var_ramses,Ron especiado,linea,2022,2024,2,22348276.78,21228452.0989,-5.0108,0.0514
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2022,2024,2,6993099.69,8803547.7405,25.8891,0.2302
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2022,2024,2,1980016.64,2166849.794,9.4359,0.0902
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2022,2024,2,2378852.3,2428532.8434,2.0884,0.0207
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2022,2024,2,9962707.26,11708492.6905,17.5232,0.1615
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2022,2024,2,8644152.07,8635940.1521,-0.095,0.001
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2022,2024,2,14964653.03,14494583.5472,-3.1412,0.0319
+venta_usd,gbm_var_ramses,Bacardi,marca,2022,2024,2,5445532.21,5699937.7221,4.6718,0.0457
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2022,2024,2,17887617.55,17417252.0504,-2.6296,0.0266
+venta_usd,gbm_var_ramses,Malibu,marca,2022,2024,2,4789585.32,5804155.6063,21.1828,0.1921
+venta_usd,gbm_var_ramses,Ron,ron,2022,2025,3,33851775.04,37885259.7867,11.9151,0.1126
+venta_usd,gbm_var_ramses,Ron blanco,linea,2022,2025,3,5151305.75,5577113.2388,8.266,0.0794
+venta_usd,gbm_var_ramses,Ron especiado,linea,2022,2025,3,20681045.09,21313785.5202,3.0595,0.0301
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2022,2025,3,6236023.92,9208133.2793,47.6603,0.3897
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2022,2025,3,1783400.28,2218217.2593,24.3813,0.2182
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2022,2025,3,2306929.61,2574702.589,11.6073,0.1098
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2022,2025,3,8939931.36,11713896.4309,31.0289,0.2702
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2022,2025,3,7802911.01,8313102.4983,6.5385,0.0633
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2022,2025,3,14016294.86,15007370.6617,7.0709,0.0683
+venta_usd,gbm_var_ramses,Bacardi,marca,2022,2025,3,4981067.04,5529847.554,11.0173,0.1045
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2022,2025,3,16389273.81,17551674.6096,7.0924,0.0685
+venta_usd,gbm_var_ramses,Malibu,marca,2022,2025,3,4217031.8,6208838.3412,47.2324,0.3868
 venta_usd,ensamble_ramses,Ron,ron,2022,2022,0,37830026.95,38158161.6924,0.8674,0.0086
 venta_usd,ensamble_ramses,Ron blanco,linea,2022,2022,0,6166466.74,6238935.3246,1.1752,0.0117
 venta_usd,ensamble_ramses,Ron especiado,linea,2022,2022,0,21436496.36,21918298.9246,2.2476,0.0222
@@ -1943,6 +3215,42 @@ venta_usd,ingenuo_ramses,Ron 1.75 L o más,formato,2023,2025,2,14016294.86,15326
 venta_usd,ingenuo_ramses,Bacardi,marca,2023,2025,2,4981067.04,5989877.21,20.2529,0.1844
 venta_usd,ingenuo_ramses,Captain Morgan,marca,2023,2025,2,16389273.81,18831831.85,14.9034,0.1389
 venta_usd,ingenuo_ramses,Malibu,marca,2023,2025,2,4217031.8,5404066.28,28.1486,0.248
+venta_usd,ridge_tendencia_ramses,Ron,ron,2023,2023,0,39448284.09,38505547.8966,-2.3898,0.0242
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2023,2023,0,5870935.2,5908111.9418,0.6332,0.0063
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2023,2023,0,23345548.57,22256343.702,-4.6656,0.0478
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2023,2023,0,8184045.18,8280707.6683,1.1811,0.0117
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2023,2023,0,2047755.14,2031120.2784,-0.8123,0.0082
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2023,2023,0,2388737.43,2365677.9242,-0.9653,0.0097
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2023,2023,0,11033040.73,11226423.3806,1.7528,0.0174
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2023,2023,0,9601483.09,9702737.5252,1.0546,0.0105
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2023,2023,0,15607747.51,14379554.2429,-7.8691,0.082
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2023,2023,0,5892818.63,5904758.2048,0.2026,0.002
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2023,2023,0,19115295.58,18012924.3231,-5.767,0.0594
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2023,2023,0,5373938.29,5439082.6842,1.2122,0.012
+venta_usd,ridge_tendencia_ramses,Ron,ron,2023,2024,1,36797823.17,38689570.5094,5.1409,0.0501
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2023,2024,1,5476430.06,5941984.9161,8.5011,0.0816
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2023,2024,1,22348276.78,22237251.2397,-0.4968,0.005
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2023,2024,1,6993099.69,8482044.8899,21.2916,0.193
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2023,2024,1,1980016.64,2089729.433,5.541,0.0539
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2023,2024,1,2378852.3,2470794.5215,3.865,0.0379
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2023,2024,1,9962707.26,11442264.9912,14.851,0.1385
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2023,2024,1,8644152.07,9629013.8583,11.3934,0.1079
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2023,2024,1,14964653.03,14534667.3043,-2.8733,0.0292
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2023,2024,1,5445532.21,5857701.5115,7.5689,0.073
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2023,2024,1,17887617.55,17803063.2971,-0.4727,0.0047
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2023,2024,1,4789585.32,5678668.0063,18.5628,0.1703
+venta_usd,ridge_tendencia_ramses,Ron,ron,2023,2025,2,33851775.04,38802787.3241,14.6256,0.1365
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2023,2025,2,5151305.75,5810854.6007,12.8035,0.1205
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2023,2025,2,20681045.09,22245147.4668,7.563,0.0729
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2023,2025,2,6236023.92,8776497.9835,40.7387,0.3417
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2023,2025,2,1783400.28,2142319.1527,20.1255,0.1834
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2023,2025,2,2306929.61,2611017.3446,13.1815,0.1238
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2023,2025,2,8939931.36,11395447.5044,27.4668,0.2427
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2023,2025,2,7802911.01,9549926.3015,22.3893,0.202
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2023,2025,2,14016294.86,14790276.6886,5.522,0.0537
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2023,2025,2,4981067.04,5759166.2192,15.6211,0.1451
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2023,2025,2,16389273.81,17806128.9152,8.645,0.0829
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2023,2025,2,4217031.8,6042212.9674,43.2812,0.3596
 venta_usd,ridge_var_ramses,Ron,ron,2023,2023,0,39448284.09,39415384.5392,-0.0834,0.0008
 venta_usd,ridge_var_ramses,Ron blanco,linea,2023,2023,0,5870935.2,5923469.9866,0.8948,0.0089
 venta_usd,ridge_var_ramses,Ron especiado,linea,2023,2023,0,23345548.57,23169361.1354,-0.7547,0.0076
@@ -1979,6 +3287,42 @@ venta_usd,ridge_var_ramses,Ron 1.75 L o más,formato,2023,2025,2,14016294.86,160
 venta_usd,ridge_var_ramses,Bacardi,marca,2023,2025,2,4981067.04,5798500.4595,16.4108,0.152
 venta_usd,ridge_var_ramses,Captain Morgan,marca,2023,2025,2,16389273.81,19130988.0886,16.7287,0.1547
 venta_usd,ridge_var_ramses,Malibu,marca,2023,2025,2,4217031.8,6167950.0394,46.2628,0.3802
+venta_usd,gbm_var_ramses,Ron,ron,2023,2023,0,39448284.09,39462791.6506,0.0368,0.0004
+venta_usd,gbm_var_ramses,Ron blanco,linea,2023,2023,0,5870935.2,5945746.1185,1.2743,0.0127
+venta_usd,gbm_var_ramses,Ron especiado,linea,2023,2023,0,23345548.57,23126734.7073,-0.9373,0.0094
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2023,2023,0,8184045.18,8353018.6894,2.0647,0.0204
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2023,2023,0,2047755.14,2039460.9886,-0.405,0.0041
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2023,2023,0,2388737.43,2347784.1767,-1.7144,0.0173
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2023,2023,0,11033040.73,11345824.5183,2.835,0.028
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2023,2023,0,9601483.09,9567209.4703,-0.357,0.0036
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2023,2023,0,15607747.51,15469393.7314,-0.8864,0.0089
+venta_usd,gbm_var_ramses,Bacardi,marca,2023,2023,0,5892818.63,5972491.8185,1.352,0.0134
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2023,2023,0,19115295.58,18894831.4316,-1.1533,0.0116
+venta_usd,gbm_var_ramses,Malibu,marca,2023,2023,0,5373938.29,5475570.0775,1.8912,0.0187
+venta_usd,gbm_var_ramses,Ron,ron,2023,2024,1,36797823.17,38323799.5189,4.1469,0.0406
+venta_usd,gbm_var_ramses,Ron blanco,linea,2023,2024,1,5476430.06,5613135.2324,2.4962,0.0247
+venta_usd,gbm_var_ramses,Ron especiado,linea,2023,2024,1,22348276.78,22414432.6508,0.296,0.003
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2023,2024,1,6993099.69,8308937.5038,18.8162,0.1724
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2023,2024,1,1980016.64,2024270.9142,2.235,0.0221
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2023,2024,1,2378852.3,2411669.4758,1.3795,0.0137
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2023,2024,1,9962707.26,10956740.7077,9.9775,0.0951
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2023,2024,1,8644152.07,9135556.7405,5.6848,0.0553
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2023,2024,1,14964653.03,15058813.4811,0.6292,0.0063
+venta_usd,gbm_var_ramses,Bacardi,marca,2023,2024,1,5445532.21,5679170.5353,4.2905,0.042
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2023,2024,1,17887617.55,18266378.9442,2.1175,0.021
+venta_usd,gbm_var_ramses,Malibu,marca,2023,2024,1,4789585.32,5573093.9896,16.3586,0.1515
+venta_usd,gbm_var_ramses,Ron,ron,2023,2025,2,33851775.04,38952651.4885,15.0683,0.1404
+venta_usd,gbm_var_ramses,Ron blanco,linea,2023,2025,2,5151305.75,5492236.199,6.6183,0.0641
+venta_usd,gbm_var_ramses,Ron especiado,linea,2023,2025,2,20681045.09,22773970.2535,10.12,0.0964
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2023,2025,2,6236023.92,8734049.2343,40.058,0.3369
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2023,2025,2,1783400.28,2091455.0513,17.2735,0.1593
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2023,2025,2,2306929.61,2550152.0273,10.5431,0.1002
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2023,2025,2,8939931.36,11134330.165,24.546,0.2195
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2023,2025,2,7802911.01,8968853.2455,14.9424,0.1393
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2023,2025,2,14016294.86,15620421.5366,11.4447,0.1084
+venta_usd,gbm_var_ramses,Bacardi,marca,2023,2025,2,4981067.04,5627893.3485,12.9857,0.1221
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2023,2025,2,16389273.81,18589846.3952,13.4269,0.126
+venta_usd,gbm_var_ramses,Malibu,marca,2023,2025,2,4217031.8,6052788.0106,43.532,0.3614
 venta_usd,ensamble_ramses,Ron,ron,2023,2023,0,39448284.09,39388311.0296,-0.152,0.0015
 venta_usd,ensamble_ramses,Ron blanco,linea,2023,2023,0,5870935.2,5945822.3833,1.2756,0.0127
 venta_usd,ensamble_ramses,Ron especiado,linea,2023,2023,0,23345548.57,23116131.2027,-0.9827,0.0099
@@ -2039,6 +3383,30 @@ venta_usd,ingenuo_ramses,Ron 1.75 L o más,formato,2024,2025,1,14016294.86,14917
 venta_usd,ingenuo_ramses,Bacardi,marca,2024,2025,1,4981067.04,5511863.66,10.6563,0.1013
 venta_usd,ingenuo_ramses,Captain Morgan,marca,2024,2025,1,16389273.81,17926468.75,9.3793,0.0897
 venta_usd,ingenuo_ramses,Malibu,marca,2024,2025,1,4217031.8,4870915.36,15.5058,0.1442
+venta_usd,ridge_tendencia_ramses,Ron,ron,2024,2024,0,36797823.17,36207839.0096,-1.6033,0.0162
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2024,2024,0,5476430.06,5531724.7657,1.0097,0.01
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2024,2024,0,22348276.78,21404868.5675,-4.2214,0.0431
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2024,2024,0,6993099.69,7227876.2753,3.3573,0.033
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2024,2024,0,1980016.64,1986623.3349,0.3337,0.0033
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2024,2024,0,2378852.3,2401750.1178,0.9626,0.0096
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2024,2024,0,9962707.26,10231455.8825,2.6975,0.0266
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2024,2024,0,8644152.07,8836410.5178,2.2241,0.022
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2024,2024,0,14964653.03,13778554.0572,-7.926,0.0826
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2024,2024,0,5445532.21,5503024.2674,1.0558,0.0105
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2024,2024,0,17887617.55,16864471.4252,-5.7199,0.0589
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2024,2024,0,4789585.32,4951133.5903,3.3729,0.0332
+venta_usd,ridge_tendencia_ramses,Ron,ron,2024,2025,1,33851775.04,38013950.8429,12.2953,0.116
+venta_usd,ridge_tendencia_ramses,Ron blanco,linea,2024,2025,1,5151305.75,5568251.4361,8.094,0.0778
+venta_usd,ridge_tendencia_ramses,Ron especiado,linea,2024,2025,1,20681045.09,22048705.4192,6.6131,0.064
+venta_usd,ridge_tendencia_ramses,Ron saborizado,linea,2024,2025,1,6236023.92,8194051.9925,31.3987,0.2731
+venta_usd,ridge_tendencia_ramses,Ron oro / añejo,linea,2024,2025,1,1783400.28,2100427.9278,17.7766,0.1636
+venta_usd,ridge_tendencia_ramses,Ron 200–375 ml,formato,2024,2025,1,2306929.61,2580518.3139,11.8594,0.1121
+venta_usd,ridge_tendencia_ramses,Ron 750 ml,formato,2024,2025,1,8939931.36,10835285.1309,21.201,0.1923
+venta_usd,ridge_tendencia_ramses,Ron 1 L,formato,2024,2025,1,7802911.01,8958545.3399,14.8103,0.1381
+venta_usd,ridge_tendencia_ramses,Ron 1.75 L o más,formato,2024,2025,1,14016294.86,14531953.3781,3.679,0.0361
+venta_usd,ridge_tendencia_ramses,Bacardi,marca,2024,2025,1,4981067.04,5656750.2363,13.565,0.1272
+venta_usd,ridge_tendencia_ramses,Captain Morgan,marca,2024,2025,1,16389273.81,17511027.7989,6.8444,0.0662
+venta_usd,ridge_tendencia_ramses,Malibu,marca,2024,2025,1,4217031.8,5710473.7689,35.4145,0.3032
 venta_usd,ridge_var_ramses,Ron,ron,2024,2024,0,36797823.17,37016676.4237,0.5947,0.0059
 venta_usd,ridge_var_ramses,Ron blanco,linea,2024,2024,0,5476430.06,5486722.4435,0.1879,0.0019
 venta_usd,ridge_var_ramses,Ron especiado,linea,2024,2024,0,22348276.78,22428486.018,0.3589,0.0036
@@ -2063,6 +3431,30 @@ venta_usd,ridge_var_ramses,Ron 1.75 L o más,formato,2024,2025,1,14016294.86,154
 venta_usd,ridge_var_ramses,Bacardi,marca,2024,2025,1,4981067.04,5341892.3911,7.2439,0.0699
 venta_usd,ridge_var_ramses,Captain Morgan,marca,2024,2025,1,16389273.81,18044841.4091,10.1015,0.0962
 venta_usd,ridge_var_ramses,Malibu,marca,2024,2025,1,4217031.8,5358153.9477,27.0598,0.2395
+venta_usd,gbm_var_ramses,Ron,ron,2024,2024,0,36797823.17,36642699.2542,-0.4216,0.0042
+venta_usd,gbm_var_ramses,Ron blanco,linea,2024,2024,0,5476430.06,5514428.0289,0.6938,0.0069
+venta_usd,gbm_var_ramses,Ron especiado,linea,2024,2024,0,22348276.78,22021366.1003,-1.4628,0.0147
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2024,2024,0,6993099.69,7132667.9117,1.9958,0.0198
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2024,2024,0,1980016.64,1993267.8671,0.6692,0.0067
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2024,2024,0,2378852.3,2418626.9544,1.672,0.0166
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2024,2024,0,9962707.26,10047066.7516,0.8468,0.0084
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2024,2024,0,8644152.07,8721527.0685,0.8951,0.0089
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2024,2024,0,14964653.03,14600482.096,-2.4335,0.0246
+venta_usd,gbm_var_ramses,Bacardi,marca,2024,2024,0,5445532.21,5474978.1208,0.5407,0.0054
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2024,2024,0,17887617.55,17512331.0226,-2.098,0.0212
+venta_usd,gbm_var_ramses,Malibu,marca,2024,2024,0,4789585.32,4907366.4565,2.4591,0.0243
+venta_usd,gbm_var_ramses,Ron,ron,2024,2025,1,33851775.04,36845463.1723,8.8435,0.0847
+venta_usd,gbm_var_ramses,Ron blanco,linea,2024,2025,1,5151305.75,5359490.5658,4.0414,0.0396
+venta_usd,gbm_var_ramses,Ron especiado,linea,2024,2025,1,20681045.09,22175706.4518,7.2272,0.0698
+venta_usd,gbm_var_ramses,Ron saborizado,linea,2024,2025,1,6236023.92,7321382.7542,17.4047,0.1605
+venta_usd,gbm_var_ramses,Ron oro / añejo,linea,2024,2025,1,1783400.28,2024705.434,13.5306,0.1269
+venta_usd,gbm_var_ramses,Ron 200–375 ml,formato,2024,2025,1,2306929.61,2532819.4588,9.7918,0.0934
+venta_usd,gbm_var_ramses,Ron 750 ml,formato,2024,2025,1,8939931.36,9980374.1818,11.6382,0.1101
+venta_usd,gbm_var_ramses,Ron 1 L,formato,2024,2025,1,7802911.01,8523341.6398,9.2328,0.0883
+venta_usd,gbm_var_ramses,Ron 1.75 L o más,formato,2024,2025,1,14016294.86,15063397.6104,7.4706,0.072
+venta_usd,gbm_var_ramses,Bacardi,marca,2024,2025,1,4981067.04,5356400.9149,7.5352,0.0726
+venta_usd,gbm_var_ramses,Captain Morgan,marca,2024,2025,1,16389273.81,17648910.4853,7.6857,0.074
+venta_usd,gbm_var_ramses,Malibu,marca,2024,2025,1,4217031.8,5307685.8887,25.8631,0.23
 venta_usd,ensamble_ramses,Ron,ron,2024,2024,0,36797823.17,37066241.3468,0.7294,0.0073
 venta_usd,ensamble_ramses,Ron blanco,linea,2024,2024,0,5476430.06,5513258.2468,0.6725,0.0067
 venta_usd,ensamble_ramses,Ron especiado,linea,2024,2024,0,22348276.78,22427099.644,0.3527,0.0035

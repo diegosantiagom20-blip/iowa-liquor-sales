@@ -9,7 +9,8 @@ regla para la central, mismas columnas de salida y escenarios sin intervalo.
    h = año − 2026 (0 a 3), igual que en validacion.py.
 2. Central: el modelo que dicta validacion.elegir_central (la regla de Ramsés: reemplaza al
    baseline solo si le gana en promedio en todos los horizontes de 1 a 3 años, con todos los
-   cortes y con los de 2020 en adelante). Se aplica por variable.
+   cortes y con los de 2020 en adelante). Se aplica por variable. Con los modelos de Ramsés
+   como candidatos, la regla elige ridge_var en litros y ensamble en dólares.
 3. Intervalo conformal de la central (Split Conformal, notebook 18), al 80% y al 95%, con un
    ancho propio para cada serie (conformal normalizado):
    - factor de la serie f_s: en cada horizonte, el score medio de la serie entre el score
@@ -62,7 +63,8 @@ ESCENARIOS = {"larga": "tendencia_larga", "reciente": "tendencia_reciente"}
 # Nombre de cada modelo en la columna `modelo` del contrato (los de Ramsés donde coinciden).
 NOMBRE_CONTRATO = {"baseline": "ingenuo", "tendencia_larga": "ridge_tendencia",
                    "tendencia_reciente": "ridge_tendencia", "ventana_reciente": "ridge_ventana_5a",
-                   "lineal": "regresion_lineal", "ridge_boosting": "ridge_boosting"}
+                   "lineal": "regresion_lineal", "ridge_boosting": "ridge_boosting",
+                   "ridge_var": "ridge_var", "ensamble": "ensamble"}
 COLUMNAS_CONTRATO = ["serie", "anio", "variable", "escenario", "modelo", "valor", "li_80", "ls_80",
                      "grupo", "li_95", "ls_95"]
 # Orden de las variables en el contrato: primero la principal, como en Ramsés.

@@ -166,6 +166,23 @@ def test_regla_de_la_central():
     assert validacion.elegir_central(_comparacion({"a": todo, "b": mejor})) == "b"
 
 
+def test_modelos_de_ramses(panel):
+    """ridge_var y ensamble usan el código de Ramsés: el ensamble es el promedio de su ingenuo
+    (idéntico a nuestro baseline) y su ridge_var; el sistema son las 12 series sin minis, y los
+    minis solo se proyectan con 48 meses o más desde su cambio de registro."""
+    litros = panel["litros"]
+    for origen, minis_con_dato in [(2021, False), (2024, True)]:
+        ent = litros[litros.index <= f"{origen}-10-01"]
+        meses = pd.date_range(f"{origen}-11-01", f"{origen + 1}-12-01", freq="MS")
+        rv = modelos.proyectar("ridge_var", ent, meses)
+        ens = modelos.proyectar("ensamble", ent, meses)
+        base = modelos.proyectar("baseline", ent, meses)
+        sistema = [s for s in series.SERIES if s != series.SERIE_MINIS]
+        assert list(rv.columns) == series.SERIES
+        assert np.allclose(ens[sistema], (base[sistema] + rv[sistema]) / 2)
+        assert rv[series.SERIE_MINIS].notna().all() == minis_con_dato
+
+
 def test_contrato_proyecciones():
     """Las columnas de data/proyecciones_2029.parquet de Ramsés (más grupo y el 95%), las dos
     variables, los años 2026–2029, la central que dicta la regla común en cada variable y los

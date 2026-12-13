@@ -1,7 +1,10 @@
 """Parte 3 (ron). Modelos de proyección: aprendizaje supervisado con variables temporales.
 
-Decisión del equipo: solo variables temporales. No hay modelos de series de tiempo ni
-autorregresivos (ni rezagos y_{t-1}, ni VAR): cada mes se predice solo con su calendario.
+Los modelos 1 a 6 usan solo variables temporales: cada mes se predice con su calendario, sin
+rezagos. Los modelos 7 y 8 son los de la parte de Ramsés (src/e_proyecciones), que modelan el
+crecimiento interanual con el rezago estacional de las series; se agregaron como candidatos
+porque el criterio de la central es el modelo que mejor predice cada serie (decisión de
+Miranda, 13 de diciembre), y la regla los eligió: ridge_var en litros y ensamble en dólares.
 
 Todos los modelos reciben el panel mensual de entrenamiento (índice = mes, columnas = series,
 en una sola variable: litros o dólares) y la lista de meses a proyectar, y devuelven una
@@ -42,9 +45,25 @@ Modelos (se comparan todos en la misma validación: No Free Lunch, notas 4.5):
    festivos, pandemia), por ejemplo interacciones entre el mes y los días hábiles que la
    Ridge, aditiva, no capta. Sus hiperparámetros se eligen con TimeSeriesSplit.
 
+7. ridge_var (de Ramsés): Ridge sobre el crecimiento interanual g_t = log y_t − log y_{t−12}
+   de cada serie, con los crecimientos de hace 12 meses de todas las series del sistema, la
+   pandemia y el cambio en días hábiles; se proyecta año por año de forma recursiva. Ridge
+   deja los rezagos casi en cero, así que en la práctica es "crecer al ritmo interanual
+   promedio del entrenamiento" más pandemia y calendario.
+8. ensamble (de Ramsés): el promedio mes a mes de baseline y ridge_var ("crecer a la mitad del
+   ritmo promedio").
+   Los dos usan el código de Ramsés tal cual (modelos_proyeccion.proyectar, escenario larga).
+   Sistema: las 12 series sin minis. Los minis se proyectan solos y solo con los meses desde
+   su cambio de registro (agosto de 2019); antes de tener 48 meses así (cortes de 2020 a
+   2022) no hay proyección de minis con estos modelos.
+
 Todos modelan log(y): la tendencia es un % anual constante, la proyección nunca es negativa y
 el error es relativo (notebook 05: log para variables que cambian en proporción).
 """
+import importlib.util
+import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
@@ -53,7 +72,7 @@ from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from series import SERIE_MINIS, calendario
+from series import INICIO_REGISTRO_MINIS, SERIE_MINIS, calendario
 
 SEMILLA = 42
 ALPHAS = np.logspace(-3, 3, 13)
@@ -63,7 +82,34 @@ VARIABLES_BOOSTING = ["mes_del_anio", "dias_habiles", "festivos", "pandemia"]
 VARIABLE_QUIEBRE = "tendencia_post"
 MALLA_BOOSTING = {"max_depth": [2, 3], "learning_rate": [0.03, 0.1], "max_iter": [100, 300]}
 MODELOS = ["baseline", "lineal", "tendencia_larga", "tendencia_reciente", "ventana_reciente",
-           "ridge_boosting"]
+           "ridge_boosting", "ridge_var", "ensamble"]
+MODELOS_RAMSES = ["ridge_var", "ensamble"]
+MESES_MINIMOS_MINIS = 48  # 24 se pierden al calcular g_t y g_{t-12}; quedan 24 para ajustar
+CARPETA_RAMSES = Path(__file__).resolve().parents[1] / "e_proyecciones"
+
+
+def _cargar_modelos_ramses():
+    """Carga src/e_proyecciones/modelos_proyeccion.py sin cambiarlo. Su `from series import
+    pandemia` debe ver SU series.py, no el del ron: se pone el suyo en sys.modules mientras se
+    carga y después se restaura."""
+    def cargar(nombre, archivo):
+        spec = importlib.util.spec_from_file_location(nombre, CARPETA_RAMSES / archivo)
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+        return modulo
+
+    del_ron = sys.modules.get("series")
+    sys.modules["series"] = cargar("series_ramses", "series.py")
+    try:
+        return cargar("modelos_proyeccion_ramses", "modelos_proyeccion.py")
+    finally:
+        if del_ron is None:
+            del sys.modules["series"]
+        else:
+            sys.modules["series"] = del_ron
+
+
+ramses = _cargar_modelos_ramses()
 
 
 def _indicadoras_mes(cal):
@@ -153,8 +199,27 @@ def ridge_boosting(ent, meses_fut):
     return pd.DataFrame(salida, index=meses_fut)
 
 
+# --- 7–8. Modelos de Ramsés -------------------------------------------------------------------
+
+def modelo_ramses(nombre, ent, meses_fut):
+    """ridge_var o ensamble con el código de Ramsés. Sistema: las series sin minis; los minis
+    aparte, solo con los meses desde su cambio de registro (NaN si aún no hay suficientes)."""
+    corte, hasta = ent.index.max(), meses_fut.max()
+    sistema = [s for s in ent.columns if s != SERIE_MINIS]
+    salida = ramses.proyectar(nombre, ent[sistema], corte, hasta).reindex(meses_fut)
+    if SERIE_MINIS in ent.columns:
+        minis = ent[[SERIE_MINIS]][ent.index >= INICIO_REGISTRO_MINIS]
+        if len(minis) >= MESES_MINIMOS_MINIS:
+            salida[SERIE_MINIS] = ramses.proyectar(nombre, minis, corte, hasta)[SERIE_MINIS]
+        else:
+            salida[SERIE_MINIS] = np.nan
+    return salida[list(ent.columns)]
+
+
 def proyectar(nombre, ent, meses_fut):
     """Interfaz común: devuelve la tabla mes × serie del modelo pedido."""
+    if nombre in MODELOS_RAMSES:
+        return modelo_ramses(nombre, ent, meses_fut)
     if nombre == "baseline":
         return baseline(ent, meses_fut)
     if nombre == "lineal":

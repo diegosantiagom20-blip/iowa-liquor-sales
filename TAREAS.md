@@ -140,8 +140,8 @@ Lo que sigue es lo de Ramsés. Se acordó usar modelos de ML con variables tempo
 - [x] `data/proyecciones_2029.parquet` (`serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`) y el reporte `reports/e_proyecciones.html` (dólares; litros en anexo).
 
 Lo de Miranda (el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morgan y Malibu):
-- [x] Proyecciones a 2026–2029 en `src/e_proyecciones_ron/` → `data/proyecciones_2029_ron.parquet`. Validación con cortes en octubre de 2017 a 2024 y la regla de Ramsés para la central. Solo variables temporales, sin rezagos. **Central en litros: la Ridge con los últimos 5 años** (la única que cumple la regla; su ventaja a 1 año es mínima). Escenarios: Ridge desde 2012 y Ridge con quiebre en 2022, sin intervalo. Informe en `reports/e_ron_informe.html`.
-- [x] Contrato de Ramsés: `data/proyecciones_2029_ron.parquet` con `variable` (`venta_usd`, la principal, y `litros`) y `valor`. **Central en dólares: el baseline** (ningún modelo del ron cumple la regla). Ron 2029 contra 2025, central: −1.8% en dólares y −19.2% en litros.
+- [x] Proyecciones a 2026–2029 en `src/e_proyecciones_ron/` → `data/proyecciones_2029_ron.parquet`. Validación con cortes en octubre de 2017 a 2024 y la regla de Ramsés para la central. Candidatos: 6 modelos propios con variables temporales y los 5 de Ramsés (con su código). **Central en litros: el `ridge_var` de Ramsés; en dólares, su `ensamble`.** Son los que mejor predicen el ron según la regla. Escenarios: Ridge desde 2012 y Ridge con quiebre en 2022, sin intervalo. Informe en `reports/e_ron_informe.html`.
+- [x] Contrato de Ramsés: `data/proyecciones_2029_ron.parquet` con `variable` (`venta_usd`, la principal, y `litros`) y `valor`. Ron 2029 contra 2025, central: −2.6% en dólares y −7.1% en litros. Bacardi: −6.7% y −11.7%.
 - **Decisión de Miranda (13 de diciembre): cada parte usa el modelo que mejor predice sus series, según la regla común; no tiene que ser el mismo modelo.** Por eso el ron y la parte de Ramsés tienen centrales distintas.
 
 **Parte 4. Qué movió las tendencias**

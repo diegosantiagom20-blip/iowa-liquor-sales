@@ -3,6 +3,10 @@ litros,2017-2022,baseline,0,1.697,0.041,72
 litros,2017-2022,baseline,1,6.09,-0.126,60
 litros,2017-2022,baseline,2,8.655,-1.404,48
 litros,2017-2022,baseline,3,9.77,-2.865,36
+litros,2017-2022,ensamble,0,1.374,0.056,72
+litros,2017-2022,ensamble,1,5.004,-0.211,60
+litros,2017-2022,ensamble,2,6.477,-1.483,48
+litros,2017-2022,ensamble,3,7.996,-1.902,36
 litros,2017-2022,lineal,0,1.37,-0.367,72
 litros,2017-2022,lineal,1,5.374,-2.678,60
 litros,2017-2022,lineal,2,7.018,-4.051,48
@@ -11,6 +15,10 @@ litros,2017-2022,ridge_boosting,0,1.355,-0.381,72
 litros,2017-2022,ridge_boosting,1,5.206,-2.411,60
 litros,2017-2022,ridge_boosting,2,7.038,-3.783,48
 litros,2017-2022,ridge_boosting,3,8.225,-4.919,36
+litros,2017-2022,ridge_var,0,1.294,0.071,72
+litros,2017-2022,ridge_var,1,4.768,-0.296,60
+litros,2017-2022,ridge_var,2,5.875,-1.562,48
+litros,2017-2022,ridge_var,3,7.131,-0.94,36
 litros,2017-2022,tendencia_larga,0,1.314,-0.496,72
 litros,2017-2022,tendencia_larga,1,5.231,-2.5,60
 litros,2017-2022,tendencia_larga,2,7.023,-3.776,48
@@ -23,6 +31,10 @@ litros,2023-2025,baseline,0,1.096,0.773,24
 litros,2023-2025,baseline,1,8.017,6.9,36
 litros,2023-2025,baseline,2,13.887,12.46,36
 litros,2023-2025,baseline,3,16.481,13.98,36
+litros,2023-2025,ensamble,0,0.861,0.592,24
+litros,2023-2025,ensamble,1,7.46,6.32,36
+litros,2023-2025,ensamble,2,12.332,11.447,36
+litros,2023-2025,ensamble,3,14.06,13.051,36
 litros,2023-2025,lineal,0,2.557,-0.437,24
 litros,2023-2025,lineal,1,9.217,7.417,36
 litros,2023-2025,lineal,2,10.326,8.986,36
@@ -31,6 +43,10 @@ litros,2023-2025,ridge_boosting,0,2.63,-0.306,24
 litros,2023-2025,ridge_boosting,1,9.267,7.371,36
 litros,2023-2025,ridge_boosting,2,10.427,8.926,36
 litros,2023-2025,ridge_boosting,3,10.499,9.1,36
+litros,2023-2025,ridge_var,0,0.686,0.41,24
+litros,2023-2025,ridge_var,1,7.285,5.74,36
+litros,2023-2025,ridge_var,2,11.218,10.433,36
+litros,2023-2025,ridge_var,3,12.807,12.121,36
 litros,2023-2025,tendencia_larga,0,2.606,-0.401,24
 litros,2023-2025,tendencia_larga,1,9.139,7.262,36
 litros,2023-2025,tendencia_larga,2,10.281,8.833,36
@@ -46,6 +62,10 @@ venta_usd,2017-2022,baseline,0,1.666,-0.192,72
 venta_usd,2017-2022,baseline,1,5.906,-1.647,60
 venta_usd,2017-2022,baseline,2,9.005,-4.137,48
 venta_usd,2017-2022,baseline,3,10.734,-6.822,36
+venta_usd,2017-2022,ensamble,0,1.38,-0.051,72
+venta_usd,2017-2022,ensamble,1,4.958,-1.166,60
+venta_usd,2017-2022,ensamble,2,6.824,-3.028,48
+venta_usd,2017-2022,ensamble,3,8.087,-4.67,36
 venta_usd,2017-2022,lineal,0,1.411,-0.302,72
 venta_usd,2017-2022,lineal,1,5.864,-2.351,60
 venta_usd,2017-2022,lineal,2,7.987,-3.564,48
@@ -54,6 +74,10 @@ venta_usd,2017-2022,ridge_boosting,0,1.376,-0.368,72
 venta_usd,2017-2022,ridge_boosting,1,5.742,-2.276,60
 venta_usd,2017-2022,ridge_boosting,2,7.982,-3.55,48
 venta_usd,2017-2022,ridge_boosting,3,9.213,-4.484,36
+venta_usd,2017-2022,ridge_var,0,1.311,0.09,72
+venta_usd,2017-2022,ridge_var,1,5.131,-0.684,60
+venta_usd,2017-2022,ridge_var,2,6.709,-1.919,48
+venta_usd,2017-2022,ridge_var,3,7.573,-2.518,36
 venta_usd,2017-2022,tendencia_larga,0,1.338,-0.498,72
 venta_usd,2017-2022,tendencia_larga,1,5.687,-2.388,60
 venta_usd,2017-2022,tendencia_larga,2,7.98,-3.565,48
@@ -66,6 +90,10 @@ venta_usd,2023-2025,baseline,0,1.222,0.532,24
 venta_usd,2023-2025,baseline,1,7.749,5.673,36
 venta_usd,2023-2025,baseline,2,11.726,8.712,36
 venta_usd,2023-2025,baseline,3,13.011,7.667,36
+venta_usd,2023-2025,ensamble,0,1.092,0.547,24
+venta_usd,2023-2025,ensamble,1,8.068,6.26,36
+venta_usd,2023-2025,ensamble,2,11.382,9.503,36
+venta_usd,2023-2025,ensamble,3,12.027,8.986,36
 venta_usd,2023-2025,lineal,0,2.522,-0.77,24
 venta_usd,2023-2025,lineal,1,9.534,6.591,36
 venta_usd,2023-2025,lineal,2,10.748,7.234,36
@@ -74,6 +102,10 @@ venta_usd,2023-2025,ridge_boosting,0,2.555,-0.714,24
 venta_usd,2023-2025,ridge_boosting,1,9.553,6.39,36
 venta_usd,2023-2025,ridge_boosting,2,10.931,6.925,36
 venta_usd,2023-2025,ridge_boosting,3,9.543,5.816,36
+venta_usd,2023-2025,ridge_var,0,0.97,0.561,24
+venta_usd,2023-2025,ridge_var,1,8.684,6.846,36
+venta_usd,2023-2025,ridge_var,2,11.814,10.293,36
+venta_usd,2023-2025,ridge_var,3,12.468,10.305,36
 venta_usd,2023-2025,tendencia_larga,0,2.506,-0.831,24
 venta_usd,2023-2025,tendencia_larga,1,9.412,6.251,36
 venta_usd,2023-2025,tendencia_larga,2,10.767,6.795,36
