@@ -270,6 +270,41 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13 (Miranda): Parte 3 del ron homologada con la de Ramsés
+
+Se revisó `origin/rama_ramses` (hasta `ec27787`) y se igualó la parte del ron a la suya.
+- **Horizonte 2026–2029** (antes 2030) y **validación igual a la suya:** cortes en octubre de 2017 a 2024, horizontes 0 a 3.
+- **Salida:** `data/proyecciones_2029_ron.parquet` (se borró `proyecciones_2030_ron.parquet`). Las 7 columnas de Ramsés en su orden, más `grupo, li_95, ls_95`. Como en su tabla, solo la central lleva intervalo.
+- **Regla de la central:** la suya (`elegir_central`), con el corte como unidad y todos los cortes y desde 2020. Nueva salida: `reports/e_ron_validacion_vs_baseline.csv`.
+- **Escenario reciente:** ahora es el quiebre de pendiente en enero de 2022 (`tendencia_post`, el `t_post` de Ramsés). La ventana de 5 años queda como modelo `ventana_reciente`.
+- **Decisión de Miranda: aplicar la regla tal cual.** En litros la cumple la Ridge con los últimos 5 años, que pasa a ser la central (`modelo` = `ridge_ventana_5a`). Su ventaja a 1 año es mínima: +0.2 ± 2.4 puntos de MAPE desde 2020, gana en 2 de 5 cortes. En dólares, la central sigue siendo el baseline.
+- **2029 contra 2025, central:**
+  - ron −19.2% (IC 80%: 1,600 a 2,028 mil L);
+  - Bacardi −16.8% (235 a 319 mil L);
+  - ron blanco −18.4%.
+  
+  Con el baseline serían −2.5% y −3.5%. Escenarios para el ron: larga −0.8%, reciente −19.0%.
+- **Intervalo:** se probó el método de Ramsés (cuantil con solo los 6 a 8 errores de cada serie) con las series del ron. Cobertura al 80% por serie:
+  - el de Ramsés: 86% a 93%; al 95% no existe;
+  - el normalizado: 72% a 86%.
+  
+  Se queda el normalizado, pero se adoptó su regla de que el ancho no baje con el horizonte.
+- **Modelos del curso:** se agregaron Elastic Net, PCR, SVR y Extra Trees. LightGBM no está instalado en esta máquina. PCR también cumple la regla; no se usa como central (comparación de 15 modelos más).
+- **Cruce con el código de Ramsés:**
+  - nuestro baseline es idéntico a su `ingenuo`;
+  - nuestras Ridges difieren de las suyas 0–3%, salvo Malibu con tendencia larga (18% en 2029, por la elección de α);
+  - su `ridge_var` difiere de nuestro quiebre 6% o menos en el ron, Bacardi y el ron blanco. No se adoptó porque usa rezagos.
+- **Pruebas: pasan 47 de 47** en el repo. Nuevas: validación como la de Ramsés, quiebre de 2022, regla de la central, cuantil monótono, cuantil de Ramsés y el contrato nuevo. La de fuga ya cubre los 6 modelos.
+
+**Pendiente**
+- Push de `rama_miranda` y PR a `main` (pedir autorización a Miranda).
+- Avisar a Ramsés:
+  - la central del ron no es el baseline: su regla la elige;
+  - su método de intervalo, con 6 a 8 errores por serie, da intervalos al 80% con cobertura de 86% a 93% en el ron.
+- Al juntar con `rama_ramses` habrá conflicto en `TAREAS.md` (Parte 3) y en `HANDOFF.md`.
+- Avisar a Diego de lo de los minis en el EDA.
+- `test_sin_fuga_temporal` del bloque B sigue sin poder fallar.
+
 ### 2026-12-12 (noche, Miranda, 3): Parte 3 del ron, central, intervalos por serie y modelos del curso
 
 Cambios tras revisar `rama_ramses` (mercado, tequila, whisky y vodka):

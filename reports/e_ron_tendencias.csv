@@ -1,27 +1,40 @@
 serie,escenario,tendencia_anual_pct,efecto_pandemia_pct,efecto_dia_habil_pct,alpha
 Ron,tendencia_larga,-1.304,12.8,6.13,0.001
-Ron,tendencia_reciente,-5.378,-6.976,3.159,0.001
+Ron,tendencia_reciente,-5.039,4.868,6.121,0.001
+Ron,ventana_reciente,-5.378,-6.976,3.159,0.001
 Ron blanco,tendencia_larga,-3.86,9.051,6.519,0.001
-Ron blanco,tendencia_reciente,-5.19,15.221,3.553,10.0
+Ron blanco,tendencia_reciente,-6.132,4.232,6.513,0.001
+Ron blanco,ventana_reciente,-5.19,15.221,3.553,10.0
 Ron especiado,tendencia_larga,-0.732,9.945,5.917,10.0
-Ron especiado,tendencia_reciente,-4.122,-9.339,3.156,0.001
+Ron especiado,tendencia_reciente,-3.702,4.398,5.914,10.0
+Ron especiado,ventana_reciente,-4.122,-9.339,3.156,0.001
 Ron saborizado,tendencia_larga,0.624,24.08,4.035,31.623
-Ron saborizado,tendencia_reciente,-6.622,9.449,3.541,10.0
+Ron saborizado,tendencia_reciente,-6.798,10.428,4.434,0.001
+Ron saborizado,ventana_reciente,-6.622,9.449,3.541,10.0
 Ron oro / añejo,tendencia_larga,-2.5,19.111,5.705,3.162
-Ron oro / añejo,tendencia_reciente,-4.88,13.272,3.029,10.0
+Ron oro / añejo,tendencia_reciente,-6.018,11.394,5.7,3.162
+Ron oro / añejo,ventana_reciente,-4.88,13.272,3.029,10.0
 Ron mini (≤100 ml),tendencia_larga,7.315,13.65,3.663,0.001
-Ron mini (≤100 ml),tendencia_reciente,1.115,6.14,-0.341,31.623
+Ron mini (≤100 ml),tendencia_reciente,-0.175,-0.84,3.646,0.001
+Ron mini (≤100 ml),ventana_reciente,1.115,6.14,-0.341,31.623
 Ron 200–375 ml,tendencia_larga,4.312,8.272,4.92,3.162
-Ron 200–375 ml,tendencia_reciente,-1.447,-7.895,2.725,10.0
+Ron 200–375 ml,tendencia_reciente,-0.579,-1.359,5.136,0.001
+Ron 200–375 ml,ventana_reciente,-1.447,-7.895,2.725,10.0
 Ron 750 ml,tendencia_larga,-3.144,28.495,5.169,0.001
-Ron 750 ml,tendencia_reciente,-7.766,12.101,2.647,10.0
+Ron 750 ml,tendencia_reciente,-9.013,14.175,5.153,0.001
+Ron 750 ml,ventana_reciente,-7.766,12.101,2.647,10.0
 Ron 1 L,tendencia_larga,-3.441,-10.225,4.395,10.0
-Ron 1 L,tendencia_reciente,-6.6,7.09,4.827,10.0
+Ron 1 L,tendencia_reciente,-6.667,-14.308,3.734,31.623
+Ron 1 L,ventana_reciente,-6.6,7.09,4.827,10.0
 Ron 1.75 L o más,tendencia_larga,0.76,19.204,8.146,0.001
-Ron 1.75 L o más,tendencia_reciente,-2.506,-5.873,2.769,0.001
+Ron 1.75 L o más,tendencia_reciente,-2.662,11.667,8.137,0.001
+Ron 1.75 L o más,ventana_reciente,-2.506,-5.873,2.769,0.001
 Bacardi,tendencia_larga,-2.581,12.308,6.836,10.0
-Bacardi,tendencia_reciente,-5.037,10.746,4.154,10.0
+Bacardi,tendencia_reciente,-4.88,6.601,5.713,31.623
+Bacardi,ventana_reciente,-5.037,10.746,4.154,10.0
 Captain Morgan,tendencia_larga,-1.396,10.982,6.731,3.162
-Captain Morgan,tendencia_reciente,-5.87,-10.091,2.471,0.001
+Captain Morgan,tendencia_reciente,-5.963,1.473,7.017,0.001
+Captain Morgan,ventana_reciente,-5.87,-10.091,2.471,0.001
 Malibu,tendencia_larga,2.823,24.282,4.064,10.0
-Malibu,tendencia_reciente,-3.47,4.548,3.466,31.623
+Malibu,tendencia_reciente,-4.451,8.387,4.048,0.001
+Malibu,ventana_reciente,-3.47,4.548,3.466,31.623

@@ -1,31 +1,40 @@
-"""Parte 3 (ron). Validación temporal al mismo horizonte que la proyección.
+"""Parte 3 (ron). Validación temporal en la misma posición que la proyección real (0 a 3 años).
 
-La proyección final parte de octubre de 2026 (el último mes con datos) y llega a diciembre de
-2030. La validación repite esa misma situación en el pasado:
+Misma validación que la parte de Ramsés (src/e_proyecciones/validacion.py), para que las dos
+tablas se lean igual. La proyección real parte de octubre de 2026 (el último mes con datos) y
+llega a 2029. La validación repite esa situación en el pasado:
 
-- Origen: octubre del año T, para T = 2016, …, 2024. Se entrena solo con los meses hasta
+- Corte: octubre del año T, para T = 2017, …, 2024. Se entrena solo con los meses hasta
   octubre de T (los modelos no ven nada posterior).
 - Se proyecta de noviembre de T a diciembre de 2025 y se arma el total de cada año:
   * año T (horizonte 0): enero–octubre reales + noviembre–diciembre proyectados, igual que
-    2026 en la proyección final;
-  * años T+1 … T+4 (horizontes 1 a 4): los 12 meses proyectados. El horizonte 4 es la
-    distancia de 2030 desde el origen de octubre de 2026.
-- Número de orígenes por horizonte: 9 (h = 0), 9 (h = 1), 8 (h = 2), 7 (h = 3) y 6 (h = 4).
-- Minis: su cambio de registro de agosto de 2019 no se puede anticipar desde un origen
-  anterior, así que solo se validan con orígenes desde 2020. Además, las métricas agregadas
-  por horizonte (y los intervalos conformales) no los incluyen: son 0.2% de los litros del
-  ron y su error, de otra escala, dominaría el promedio.
+    2026 en la proyección real;
+  * años T+1 … T+3 (horizontes 1 a 3): los 12 meses proyectados. 2029 es el horizonte 3.
+- Cortes por horizonte: 8 (h = 0 y 1), 7 (h = 2) y 6 (h = 3).
+- tendencia_reciente (quiebre en enero de 2022) solo se valida con cortes de 2023 y 2024, como
+  el escenario reciente de Ramsés: antes casi no hay meses después del quiebre.
+- Minis: su cambio de registro de agosto de 2019 no se puede anticipar desde un corte
+  anterior, así que solo se validan con cortes desde 2020. Además, las métricas agregadas
+  (y los intervalos conformales) no los incluyen: son 0.2% de los litros del ron y su error,
+  de otra escala, dominaría el promedio.
 
 Métricas, por variable, modelo, serie y horizonte, sobre el total anual:
 - error % = proyectado / real − 1 (con signo: positivo = sobreestimó);
 - MAPE = promedio del error % absoluto;
-- mejora contra el baseline = 1 − MAPE del modelo / MAPE del baseline (positivo = mejor).
-El score conformal es |log(proyectado) − log(real)| y se guarda para proyeccion.py.
+- score = |log(proyectado) − log(real)| (el error_log de Ramsés en valor absoluto), para los
+  intervalos conformales de proyeccion.py.
+
+La comparación contra el baseline usa el CORTE como unidad, igual que Ramsés: las 12 series no
+son independientes (el ron contiene a sus líneas, formatos y marcas), así que en cada corte se
+promedia el error de las 12 y la dispersión se mide entre cortes. Se reporta con todos los
+cortes y con los de 2020 en adelante. La regla para la central (elegir_central) es la misma.
 
 Salidas:
-- reports/e_ron_validacion_detalle.csv: una fila por variable, modelo, serie, origen y año;
+- reports/e_ron_validacion_detalle.csv: una fila por variable, modelo, serie, corte y año;
 - reports/e_ron_validacion_resumen.csv: MAPE y sesgo por variable, modelo, serie y horizonte;
-- reports/e_ron_validacion_horizonte.csv: MAPE y mejora contra el baseline por horizonte.
+- reports/e_ron_validacion_horizonte.csv: MAPE y mejora contra el baseline por horizonte;
+- reports/e_ron_validacion_vs_baseline.csv: mejora contra el baseline con el corte como
+  unidad (mismas columnas que reports/e_validacion_vs_baseline.csv de Ramsés, más variable).
 Uso: python src/e_proyecciones_ron/validacion.py  (≈1 min; usa todos los núcleos)
 """
 from pathlib import Path
@@ -39,10 +48,18 @@ from series import GRUPO_DE, SERIE_MINIS, SERIES, VARIABLES, cargar_panel
 
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = RAIZ / "reports"
-ORIGENES = list(range(2016, 2025))  # octubre de cada año
+ORIGENES = list(range(2017, 2025))  # octubre de cada año, como CORTES["larga"] de Ramsés
+ORIGENES_QUIEBRE = [2023, 2024]  # como CORTES["reciente"] de Ramsés
+MODELOS_QUIEBRE = ["tendencia_reciente"]
 ULTIMO_ANIO_REAL = 2025
-HORIZONTES = range(0, 5)
+HORIZONTES = range(0, 4)
 PRIMER_ORIGEN_MINIS = 2020
+DESDE_2020 = 2020
+
+
+def modelos_del_origen(origen, modelos=MODELOS):
+    """Los modelos que se validan desde ese corte (el quiebre de 2022 solo desde 2023)."""
+    return [m for m in modelos if m not in MODELOS_QUIEBRE or origen in ORIGENES_QUIEBRE]
 
 
 def totales_anuales(real, proyectado, origen):
@@ -53,15 +70,15 @@ def totales_anuales(real, proyectado, origen):
     return totales
 
 
-def evaluar_origen(panel, variable, origen):
+def evaluar_origen(panel, variable, origen, modelos=None):
     datos = panel[variable]
     corte = pd.Timestamp(f"{origen}-10-01")
     ent = datos[datos.index <= corte]
-    meses_fut = pd.date_range(corte + pd.offsets.MonthBegin(1), f"{ULTIMO_ANIO_REAL}-12-01",
-                              freq="MS")
+    ultimo = min(origen + max(HORIZONTES), ULTIMO_ANIO_REAL)
+    meses_fut = pd.date_range(corte + pd.offsets.MonthBegin(1), f"{ultimo}-12-01", freq="MS")
     real_anual = datos.groupby(datos.index.year).sum()
     filas = []
-    for modelo in MODELOS:
+    for modelo in modelos_del_origen(origen, MODELOS if modelos is None else modelos):
         proyectado = proyectar(modelo, ent, meses_fut)
         totales = totales_anuales(datos, proyectado, origen)
         for anio in totales.index:
@@ -97,30 +114,78 @@ def resumir(detalle):
     ].rename(columns={"error_abs": "error_abs_baseline"})
     pareado = detalle.merge(base, on=["variable", "serie", "origen", "anio"])
     pareado = pareado[pareado["serie"] != SERIE_MINIS]
+    pareado = pareado.assign(gana=pareado["error_abs"] < pareado["error_abs_baseline"])
     por_horizonte = (pareado.groupby(["variable", "modelo", "horizonte"])
                      .agg(mape=("error_abs", "mean"), mape_baseline=("error_abs_baseline", "mean"),
-                          sesgo_pct=("error_pct", "mean"), n=("error_abs", "size"))
+                          sesgo_pct=("error_pct", "mean"), n=("error_abs", "size"),
+                          gana_al_baseline_pct=("gana", "mean"))
                      .reset_index())
     por_horizonte["mejora_vs_baseline_pct"] = (1 - por_horizonte["mape"]
                                                / por_horizonte["mape_baseline"]) * 100
-    gana = pareado.assign(gana=pareado["error_abs"] < pareado["error_abs_baseline"])
-    por_horizonte["gana_al_baseline_pct"] = (gana.groupby(["variable", "modelo", "horizonte"])
-                                             ["gana"].mean().to_numpy() * 100)
+    por_horizonte["gana_al_baseline_pct"] *= 100
     return por_serie, por_horizonte
+
+
+def comparar_con_baseline(detalle):
+    """Mejora de cada modelo contra el baseline, por variable y horizonte, con el CORTE como
+    unidad (como validacion.comparar_con_baseline de Ramsés).
+
+    En cada corte se promedia el error absoluto de las 12 series sin minis, y mejora_pts =
+    APE del baseline − APE del modelo (positivo: el modelo se equivoca menos). Se reporta con
+    todos los cortes y con los de 2020 en adelante (los que ya ven el cambio de tendencia).
+    """
+    d = detalle[detalle["serie"] != SERIE_MINIS].assign(ape=detalle["error_pct"].abs())
+    por_corte = (d.groupby(["variable", "modelo", "horizonte", "origen"])["ape"].mean()
+                 .unstack("modelo"))
+    filas = []
+    for periodo, desde in [("todos los cortes", 0), ("cortes de 2020 en adelante", DESDE_2020)]:
+        sub = por_corte[por_corte.index.get_level_values("origen") >= desde]
+        for modelo in [m for m in sub.columns if m != "baseline"]:
+            dif = (sub["baseline"] - sub[modelo]).dropna()
+            for (variable, h), g in dif.groupby(level=["variable", "horizonte"]):
+                filas.append({"variable": variable, "periodo": periodo, "modelo": modelo,
+                              "horizonte": h, "n_cortes": len(g), "mejora_pts": g.mean(),
+                              "mejora_de": g.std(), "cortes_que_gana_pct": (g > 0).mean() * 100})
+    return pd.DataFrame(filas)
+
+
+def elegir_central(comparacion, variable="litros"):
+    """La regla de Ramsés (validacion.elegir_central), fijada de antemano: un modelo reemplaza
+    al baseline solo si mejora en promedio en TODOS los horizontes de 1 a 3 años, tanto con
+    todos los cortes como con los de 2020 en adelante. Entre los que cumplan, el de mayor
+    mejora promedio. Si ninguno cumple, el baseline. El horizonte 0 no cuenta (casi todo es
+    dato real). Los modelos que no tienen los 3 horizontes en los dos periodos (el quiebre de
+    2022, validado solo con 2 cortes) no pueden reemplazarlo."""
+    c = comparacion[(comparacion["variable"] == variable) & (comparacion["horizonte"] >= 1)]
+    completos = c.groupby("modelo").size() == 2 * (max(HORIZONTES))
+    c = c[c["modelo"].isin(completos[completos].index)]
+    ok = c.groupby("modelo")["mejora_pts"].min() > 0
+    candidatos = ok[ok].index
+    if len(candidatos) == 0:
+        return "baseline"
+    c = c[c["modelo"].isin(candidatos)]
+    return c.groupby("modelo")["mejora_pts"].mean().idxmax()
 
 
 if __name__ == "__main__":
     panel = cargar_panel()
     detalle = correr_validacion(panel)
     por_serie, por_horizonte = resumir(detalle)
+    comparacion = comparar_con_baseline(detalle)
     SALIDA.mkdir(exist_ok=True)
     detalle.round(4).to_csv(SALIDA / "e_ron_validacion_detalle.csv", index=False)
     por_serie.round(3).to_csv(SALIDA / "e_ron_validacion_resumen.csv", index=False)
     por_horizonte.round(3).to_csv(SALIDA / "e_ron_validacion_horizonte.csv", index=False)
+    comparacion.round(3).to_csv(SALIDA / "e_ron_validacion_vs_baseline.csv", index=False)
     pd.set_option("display.width", 220)
-    print("MAPE del total anual por horizonte (las 12 series del ron sin minis, litros):")
-    print(por_horizonte[por_horizonte["variable"] == "litros"].round(1).to_string(index=False))
-    tabla = por_serie[por_serie["variable"] == "litros"].pivot_table(
-        index="serie", columns=["horizonte", "modelo"], values="mape")
-    print("\nMAPE por serie (litros), horizontes 1 y 4:")
-    print(tabla.loc[SERIES, [1, 4]].round(1).to_string())
+    for variable in VARIABLES:
+        print(f"\nMAPE del total anual por horizonte (12 series sin minis, {variable}):")
+        print(por_horizonte[por_horizonte["variable"] == variable]
+              .pivot(index="horizonte", columns="modelo", values="mape").round(2).to_string())
+        c = comparacion[comparacion["variable"] == variable]
+        c = c.assign(txt=c["mejora_pts"].map("{:+.1f}".format) + " ± "
+                     + c["mejora_de"].map("{:.1f}".format))
+        print(f"\nMejora contra el baseline en puntos de MAPE, corte como unidad ({variable}):")
+        print(c.pivot_table(index=["periodo", "horizonte"], columns="modelo", values="txt",
+                            aggfunc="first").to_string())
+        print(f"Proyección central ({variable}): {elegir_central(comparacion, variable)}")

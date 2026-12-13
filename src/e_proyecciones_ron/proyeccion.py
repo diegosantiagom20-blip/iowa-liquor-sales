@@ -1,50 +1,46 @@
-"""Parte 3 (ron). Proyección anual 2026–2030 con intervalos conformales y revisión de coherencia.
+"""Parte 3 (ron). Proyección anual 2026–2029: una central con intervalo y dos escenarios.
 
-1. Ajusta los cinco modelos de modelos.py (baseline, lineal, tendencia_larga,
-   tendencia_reciente, ridge_boosting) con todos
-   los meses hasta octubre de 2026 y proyecta de noviembre de 2026 a diciembre de 2030.
-2. Totales anuales: 2026 = enero–octubre reales + noviembre–diciembre proyectados; 2027–2030
-   son 12 meses proyectados. El horizonte es h = año − 2026 (0 a 4), igual que en validacion.py.
-3. Intervalos conformales (Split Conformal, notebook 18 del curso) por modelo y horizonte,
-   con un ancho propio para cada serie (conformal normalizado). La calibración son los errores
-   fuera de muestra de validacion.py: score = |log(proyectado) − log(real)| del total anual.
-   - Factor de la serie f_s: en cada horizonte, el score medio de la serie entre el score
-     medio de las 12 series; f_s es el promedio de esas razones sobre los horizontes 0 a 4.
-     Malibu se equivoca ≈1.6 veces el promedio; el ron total, ≈0.65 veces.
-   - Score normalizado: score / f_s. Se juntan las 12 series sin minis (72 a 108 scores por
-     horizonte) y se toma el cuantil conforme q.
-   - Intervalo = proyección · exp(±q · f_s): se abre con el horizonte (q) y con la
-     volatilidad de la serie (f_s).
-   Con un ancho común para todas, la cobertura global era la nominal pero la de cada serie no:
-   al 80%, Malibu y el saborizado quedaban cubiertos en 64% a 66% de los casos y el ron total
-   en 94%. Es lo mismo que pasaba con el tequila en la parte de Ramsés (src/e_proyecciones).
-   Revisión: la cobertura, global y por serie, se mide dejando fuera un origen a la vez
-   (f_s y q se recalculan sin ese origen). Se guarda también la del ancho común.
-4. Coherencia:
-   - las cuatro líneas deben sumar el ron: se compara la suma de las líneas proyectadas con la
-     proyección directa del ron (en el baseline coinciden por construcción);
-   - Bacardi de abajo hacia arriba: litros proyectados de cada línea × la parte de Bacardi en
-     esa línea en los últimos 12 meses (nov 2025 – oct 2026, supuesto: se mantiene), contra
-     su proyección directa.
+Homologada con la parte de Ramsés (src/e_proyecciones/proyeccion.py): mismo horizonte, misma
+regla para la central, mismas columnas de salida y escenarios sin intervalo.
+
+1. Ajusta los modelos de modelos.py con todos los meses hasta octubre de 2026 y proyecta de
+   noviembre de 2026 a diciembre de 2029. Totales anuales: 2026 = enero–octubre reales +
+   noviembre–diciembre proyectados; 2027–2029 son 12 meses proyectados. El horizonte es
+   h = año − 2026 (0 a 3), igual que en validacion.py.
+2. Central: el modelo que dicta validacion.elegir_central (la regla de Ramsés: reemplaza al
+   baseline solo si le gana en promedio en todos los horizontes de 1 a 3 años, con todos los
+   cortes y con los de 2020 en adelante). Se aplica por variable.
+3. Intervalo conformal de la central (Split Conformal, notebook 18), al 80% y al 95%, con un
+   ancho propio para cada serie (conformal normalizado):
+   - factor de la serie f_s: en cada horizonte, el score medio de la serie entre el score
+     medio de las 12 series sin minis; f_s es el promedio sobre los horizontes;
+   - score normalizado = score / f_s; se juntan las 12 series (66 a 96 scores por
+     horizonte) y se toma el cuantil conforme q; como en Ramsés, q no baja con el horizonte;
+   - intervalo = proyección · exp(±q · f_s).
+   Ramsés usa, por serie y horizonte, solo los 6 a 8 errores de esa serie (con 6 a 8 errores
+   el cuantil al 80% es el máximo y el del 95% no existe). Aquí se calculan los dos y se
+   compara su cobertura dejando fuera un corte a la vez (q y f_s se recalculan sin él).
+4. Escenarios, sin intervalo (dicen "qué pasa si", no "qué es lo más probable"):
+   - larga: la Ridge con tendencia desde 2012 (pandemia aislada por su indicadora);
+   - reciente: la misma Ridge con un quiebre de pendiente en enero de 2022 (t_post de Ramsés).
+5. Coherencia: las cuatro líneas deben sumar el ron, y Bacardi de abajo hacia arriba (litros
+   de cada línea × la parte de Bacardi en esa línea en los últimos 12 meses, supuesto: se
+   mantiene) contra su proyección directa.
 
 Salidas:
-- data/proyecciones_2030_ron.parquet: mismas columnas que data/proyecciones_2030.parquet de
-  Ramsés (serie, anio, escenario, modelo, litros, li_80, ls_80) más grupo, li_95 y ls_95.
-  Mismo criterio que su parte: escenario central = baseline (modelo «ingenuo», repetir los
-  últimos 12 meses); larga y reciente = la Ridge con tendencia («ridge_tendencia») con la
-  ventana larga y la reciente. Aquí los tres llevan intervalo. La lineal y la Ridge +
-  boosting quedan solo en reports/e_ron_proyecciones.csv;
-- reports/e_ron_proyecciones.csv: lo mismo en litros y dólares, con el real de 2025 y el
-  cambio % de 2030 contra 2025;
-- reports/e_ron_conformal.csv: cuantiles conformes (normalizados) por modelo y horizonte, y
-  su cobertura, con la del ancho común para comparar;
-- reports/e_ron_conformal_series.csv: factor f_s y cobertura de cada serie, por modelo;
-- reports/e_ron_coherencia.csv: las dos revisiones de coherencia;
-- reports/e_ron_tendencias.csv: la tendencia anual (%) que estimó cada Ridge, en litros;
-- reports/e_ron_validacion_reciente.csv: el error por horizonte separado en años objetivo
-  2017–2022 y 2023–2025 (todos los modelos sobreestimaron los años recientes).
+- data/proyecciones_2029_ron.parquet: las columnas de data/proyecciones_2029.parquet de Ramsés
+  (serie, anio, escenario, modelo, litros, li_80, ls_80) más grupo, li_95 y ls_95. Los límites
+  solo vienen en la central, como en su tabla;
+- reports/e_ron_proyecciones.csv: todos los modelos, en litros y dólares, con el real de 2025,
+  el cambio contra 2025 y el intervalo conformal de cada modelo (con su propia calibración);
+- reports/e_ron_conformal.csv: cuantiles conformes por modelo y horizonte y su cobertura;
+- reports/e_ron_conformal_series.csv: factor f_s y cobertura de cada serie, por modelo, con el
+  método normalizado, con un ancho común y con el de Ramsés (solo los errores de la serie);
+- reports/e_ron_coherencia.csv, reports/e_ron_tendencias.csv y
+  reports/e_ron_validacion_reciente.csv (error en años objetivo 2017–2022 contra 2023–2025).
 Uso: python src/e_proyecciones_ron/proyeccion.py  (antes: validacion.py)
 """
+from math import ceil
 from pathlib import Path
 
 import numpy as np
@@ -53,16 +49,19 @@ import pandas as pd
 from modelos import MODELOS, VENTANA_RECIENTE, coeficientes_ridge, proyectar
 from series import (GRUPO_DE, GRUPOS, LINEAS, RUTA_MARCA, SERIE_MINIS, SERIES, VARIABLES,
                     cargar_panel)
+from validacion import comparar_con_baseline, elegir_central
 
 RAIZ = Path(__file__).resolve().parents[2]
 RUTA_DETALLE = RAIZ / "reports" / "e_ron_validacion_detalle.csv"
-RUTA_SALIDA = RAIZ / "data" / "proyecciones_2030_ron.parquet"
-FIN = "2030-12-01"
+RUTA_SALIDA = RAIZ / "data" / "proyecciones_2029_ron.parquet"
+FIN = "2029-12-01"
+ANIO_CORTE = 2026
 NIVELES = [0.80, 0.95]
-# Contrato común con la parte de Ramsés: modelo de aquí → (escenario, modelo) de allá.
-CONTRATO = {"baseline": ("central", "ingenuo"),
-            "tendencia_larga": ("larga", "ridge_tendencia"),
-            "tendencia_reciente": ("reciente", "ridge_tendencia")}
+ESCENARIOS = {"larga": "tendencia_larga", "reciente": "tendencia_reciente"}
+# Nombre de cada modelo en la columna `modelo` del contrato (los de Ramsés donde coinciden).
+NOMBRE_CONTRATO = {"baseline": "ingenuo", "tendencia_larga": "ridge_tendencia",
+                   "tendencia_reciente": "ridge_tendencia", "ventana_reciente": "ridge_ventana_5a",
+                   "lineal": "regresion_lineal", "ridge_boosting": "ridge_boosting"}
 COLUMNAS_CONTRATO = ["serie", "anio", "escenario", "modelo", "litros", "li_80", "ls_80",
                      "grupo", "li_95", "ls_95"]
 
@@ -73,6 +72,14 @@ def cuantil_conforme(scores, nivel):
     n = len(scores)
     orden = min(np.ceil((n + 1) * nivel) / n, 1.0)
     return np.quantile(scores, orden, method="higher")
+
+
+def cuantil_ramses(scores, nivel):
+    """El cuantil de proyeccion.cuantiles_conformales de Ramsés: el k-ésimo score ordenado con
+    k = ⌈(n+1)·nivel⌉, o infinito si k > n (no hay suficientes errores para ese nivel)."""
+    scores = np.sort(np.asarray(scores))
+    k = ceil((len(scores) + 1) * nivel)
+    return scores[k - 1] if k <= len(scores) else np.inf
 
 
 def factores_serie(detalle):
@@ -87,46 +94,82 @@ def factores_serie(detalle):
 
 
 def _normalizado(g, factores):
-    """Score / f_s de las filas g (una variable y un modelo)."""
+    """Score / f_s de las filas g."""
     f = factores.reindex(pd.MultiIndex.from_frame(g[["variable", "modelo", "serie"]]))
     return g["score"].to_numpy() / f.to_numpy()
 
 
+def _monotono(tabla, columnas, por):
+    """Como Ramsés: el cuantil no baja con el horizonte (máximo acumulado)."""
+    tabla = tabla.sort_values(por + ["horizonte"])
+    for c in columnas:
+        tabla[c] = tabla.groupby(por)[c].cummax()
+    return tabla
+
+
+def _q_normalizado(calib, factores):
+    """q normalizado (monótono en h) por variable, modelo, horizonte y nivel."""
+    filas = [{"variable": v, "modelo": m, "horizonte": h, "nivel_pct": int(nivel * 100),
+              "n_scores": len(g), "q_log": cuantil_conforme(_normalizado(g, factores), nivel)}
+             for (v, m, h), g in calib.groupby(["variable", "modelo", "horizonte"])
+             for nivel in NIVELES]
+    return _monotono(pd.DataFrame(filas), ["q_log"], ["variable", "modelo", "nivel_pct"])
+
+
+def _q_comun(calib):
+    filas = [{"variable": v, "modelo": m, "horizonte": h, "nivel_pct": int(nivel * 100),
+              "q_comun": cuantil_conforme(g["score"], nivel)}
+             for (v, m, h), g in calib.groupby(["variable", "modelo", "horizonte"])
+             for nivel in NIVELES]
+    return _monotono(pd.DataFrame(filas), ["q_comun"], ["variable", "modelo", "nivel_pct"])
+
+
+def _q_ramses(detalle):
+    """q por serie y horizonte con solo los errores de esa serie (método de Ramsés)."""
+    filas = [{"variable": v, "modelo": m, "serie": s, "horizonte": h, "nivel_pct": int(nivel * 100),
+              "q_serie": cuantil_ramses(g["score"], nivel)}
+             for (v, m, s, h), g in detalle.groupby(["variable", "modelo", "serie", "horizonte"])
+             for nivel in NIVELES]
+    return _monotono(pd.DataFrame(filas), ["q_serie"], ["variable", "modelo", "serie", "nivel_pct"])
+
+
 def calibrar(detalle):
     """q normalizado por variable, modelo, horizonte y nivel; f_s por serie; y la cobertura
-    (global y por serie) dejando un origen fuera, con el ancho por serie y con el común."""
+    (global y por serie) dejando un corte fuera, con tres métodos: normalizado (el oficial),
+    ancho común y solo los errores de cada serie (Ramsés)."""
     factores = factores_serie(detalle)
     calib = detalle[detalle["serie"] != SERIE_MINIS]
-    f_sin_origen = {o: factores_serie(detalle[detalle["origen"] != o])
-                    for o in detalle["origen"].unique()}
-    filas, filas_serie = [], []
-    for (variable, modelo, h), g in calib.groupby(["variable", "modelo", "horizonte"]):
+    conformal = _q_normalizado(calib, factores)
+
+    llaves = ["variable", "modelo", "horizonte", "nivel_pct"]
+    cobertura = []
+    for origen in calib["origen"].unique():
+        resto, fuera = detalle[detalle["origen"] != origen], calib[calib["origen"] == origen]
+        f_sin = factores_serie(resto)
+        calib_resto = resto[resto["serie"] != SERIE_MINIS]
+        q_n = _q_normalizado(calib_resto, f_sin)
+        q_c = _q_comun(calib_resto)
+        q_r = _q_ramses(resto)
+        f_o = f_sin.reindex(pd.MultiIndex.from_frame(fuera[["variable", "modelo", "serie"]]))
+        fuera = fuera.assign(f=f_o.to_numpy())
         for nivel in NIVELES:
-            for origen in g["origen"].unique():
-                f_sin = f_sin_origen[origen]
-                g_sin, g_o = g[g["origen"] != origen], g[g["origen"] == origen]
-                q_sin = cuantil_conforme(_normalizado(g_sin, f_sin), nivel)
-                q_comun = cuantil_conforme(g_sin["score"], nivel)
-                f_o = f_sin.reindex(pd.MultiIndex.from_frame(g_o[["variable", "modelo", "serie"]]))
-                for serie, score, f in zip(g_o["serie"], g_o["score"], f_o.to_numpy()):
-                    filas_serie.append({"variable": variable, "modelo": modelo, "serie": serie,
-                                        "horizonte": h, "nivel_pct": int(nivel * 100),
-                                        "dentro": score <= q_sin * f,
-                                        "dentro_comun": score <= q_comun})
-            q = cuantil_conforme(_normalizado(g, factores), nivel)
-            filas.append({"variable": variable, "modelo": modelo, "horizonte": h,
-                          "nivel_pct": int(nivel * 100), "n_scores": len(g),
-                          "q_log": q, "q_relativo_pct": (np.exp(q) - 1) * 100})
-    conformal = pd.DataFrame(filas)
-    cob = pd.DataFrame(filas_serie)
-    glob = (cob.groupby(["variable", "modelo", "horizonte", "nivel_pct"])
-            [["dentro", "dentro_comun"]].mean().mul(100)
-            .rename(columns={"dentro": "cobertura_pct", "dentro_comun": "cobertura_comun_pct"}))
-    conformal = conformal.merge(glob.reset_index(), on=["variable", "modelo", "horizonte", "nivel_pct"])
-    por_serie = (cob.pivot_table(index=["variable", "modelo", "serie"], columns="nivel_pct",
-                                 values=["dentro", "dentro_comun"], aggfunc="mean") * 100)
-    por_serie.columns = [f"cobertura_{n}_pct" if c == "dentro" else f"cobertura_comun_{n}_pct"
-                         for c, n in por_serie.columns]
+            x = fuera.assign(nivel_pct=int(nivel * 100))
+            x = (x.merge(q_n[llaves + ["q_log"]], on=llaves, how="left")
+                 .merge(q_c, on=llaves, how="left")
+                 .merge(q_r, on=llaves + ["serie"], how="left"))
+            x = x.dropna(subset=["q_log", "q_comun", "q_serie", "f"])
+            cobertura.append(x.assign(dentro=x["score"] <= x["q_log"] * x["f"],
+                                      dentro_comun=x["score"] <= x["q_comun"],
+                                      dentro_serie=x["score"] <= x["q_serie"]))
+    cob = pd.concat(cobertura, ignore_index=True)
+    nombres = {"dentro": "cobertura_pct", "dentro_comun": "cobertura_comun_pct",
+               "dentro_serie": "cobertura_ramses_pct"}
+    glob = cob.groupby(llaves)[list(nombres)].mean().mul(100).rename(columns=nombres)
+    conformal = conformal.merge(glob.reset_index(), on=llaves, how="left")
+    conformal["q_relativo_pct"] = (np.exp(conformal["q_log"]) - 1) * 100
+    por_serie = cob.pivot_table(index=["variable", "modelo", "serie"], columns="nivel_pct",
+                                values=list(nombres), aggfunc="mean") * 100
+    por_serie.columns = [nombres[c].replace("_pct", f"_{n}_pct") for c, n in por_serie.columns]
     por_serie = factores.to_frame().join(por_serie).reset_index()
     return conformal, por_serie, factores
 
@@ -134,27 +177,27 @@ def calibrar(detalle):
 def proyectar_todo(panel):
     corte = panel.index.max()
     meses_fut = pd.date_range(corte + pd.offsets.MonthBegin(1), FIN, freq="MS")
-    anio_origen = corte.year
     filas = []
     for variable in VARIABLES:
         datos = panel[variable]
         real_anual = datos.groupby(datos.index.year).sum()
-        real_ene_oct = datos[datos.index.year == anio_origen].sum()
+        real_ene_oct = datos[datos.index.year == ANIO_CORTE].sum()
         for modelo in MODELOS:
             proyectado = proyectar(modelo, datos, meses_fut)
             totales = proyectado.groupby(proyectado.index.year).sum(min_count=1)
-            totales.loc[anio_origen] += real_ene_oct
+            totales.loc[ANIO_CORTE] += real_ene_oct
             for anio, fila in totales.iterrows():
                 for serie in SERIES:
                     filas.append({"variable": variable, "serie": serie, "grupo": GRUPO_DE[serie],
-                                  "anio": anio, "horizonte": anio - anio_origen,
+                                  "anio": anio, "horizonte": anio - ANIO_CORTE,
                                   "escenario": modelo, "valor": fila[serie],
                                   "real_2025": real_anual.loc[2025, serie]})
     return pd.DataFrame(filas)
 
 
 def agregar_intervalos(proy, conformal, factores):
-    """Intervalo = proyección · exp(±q · f_s): q del modelo y horizonte, f_s de la serie."""
+    """Intervalo = proyección · exp(±q · f_s): q del modelo y horizonte, f_s de la serie. Un
+    modelo sin calibración en un horizonte (el quiebre de 2022 a 3 años) queda sin intervalo."""
     tabla = conformal.pivot_table(index=["variable", "modelo", "horizonte"], columns="nivel_pct",
                                   values="q_log").add_prefix("q_").reset_index()
     proy = proy.merge(tabla.rename(columns={"modelo": "escenario"}),
@@ -165,21 +208,25 @@ def agregar_intervalos(proy, conformal, factores):
         ancho = proy[f"q_{nivel}"] * proy["factor"]
         proy[f"li_{nivel}"] = proy["valor"] * np.exp(-ancho)
         proy[f"ls_{nivel}"] = proy["valor"] * np.exp(ancho)
-        # En 2026 diez meses son reales: el intervalo solo abre los dos proyectados, y q_0
-        # ya viene de errores con esa misma estructura.
     proy["cambio_vs_2025_pct"] = (proy["valor"] / proy["real_2025"] - 1) * 100
     proy["intervalo_aproximado"] = proy["serie"] == SERIE_MINIS
     return proy.drop(columns=["q_80", "q_95"])
 
 
-def contrato(proy):
-    """Tabla con las columnas de la parte de Ramsés (más grupo, li_95 y ls_95)."""
-    c = proy[(proy["variable"] == "litros") & proy["escenario"].isin(CONTRATO)].copy()
-    c["modelo"] = c["escenario"].map(lambda e: CONTRATO[e][1])
-    c["escenario"] = c["escenario"].map(lambda e: CONTRATO[e][0])
+def contrato(proy, central):
+    """Central (con intervalo) y los dos escenarios (sin intervalo), en litros, con las columnas
+    de la tabla de Ramsés (más grupo, li_95 y ls_95)."""
+    litros = proy[proy["variable"] == "litros"]
+    partes = [litros[litros["escenario"] == central].assign(escenario="central",
+                                                            modelo=NOMBRE_CONTRATO[central])]
+    for escenario, modelo in ESCENARIOS.items():
+        e = litros[litros["escenario"] == modelo].assign(escenario=escenario,
+                                                         modelo=NOMBRE_CONTRATO[modelo])
+        partes.append(e.assign(li_80=np.nan, ls_80=np.nan, li_95=np.nan, ls_95=np.nan))
+    c = pd.concat(partes, ignore_index=True).rename(columns={"valor": "litros"})
     orden = {"central": 0, "larga": 1, "reciente": 2}
-    c = c.rename(columns={"valor": "litros"}).sort_values(
-        ["serie", "anio", "escenario"], key=lambda x: x.map(orden) if x.name == "escenario" else x)
+    c = c.sort_values(["serie", "anio", "escenario"],
+                      key=lambda x: x.map(orden) if x.name == "escenario" else x)
     return c[COLUMNAS_CONTRATO].reset_index(drop=True)
 
 
@@ -209,14 +256,17 @@ def coherencia(proy, panel):
 
 
 def interpretacion(panel):
-    """Tendencia anual de cada Ridge (exp(b_tendencia) − 1) y efectos de calendario, en litros."""
+    """Tendencia anual (exp(b) − 1) que estimó cada Ridge, en litros. En el quiebre de 2022 la
+    pendiente posterior es b_tendencia + b_tendencia_post."""
     litros = panel["litros"]
     filas = []
     for serie in SERIES:
-        for escenario, ventana in [("tendencia_larga", None), ("tendencia_reciente", VENTANA_RECIENTE)]:
-            coef = coeficientes_ridge(litros, serie, ventana)
-            filas.append({"serie": serie, "escenario": escenario,
-                          "tendencia_anual_pct": (np.exp(coef["tendencia"]) - 1) * 100,
+        for modelo, kw in [("tendencia_larga", {}), ("tendencia_reciente", {"quiebre": True}),
+                           ("ventana_reciente", {"ventana": VENTANA_RECIENTE})]:
+            coef = coeficientes_ridge(litros, serie, **kw)
+            b = coef["tendencia"] + coef.get("tendencia_post", 0.0)
+            filas.append({"serie": serie, "escenario": modelo,
+                          "tendencia_anual_pct": (np.exp(b) - 1) * 100,
                           "efecto_pandemia_pct": (np.exp(coef["pandemia"]) - 1) * 100,
                           "efecto_dia_habil_pct": (np.exp(coef["dias_habiles"]) - 1) * 100,
                           "alpha": coef["alpha"]})
@@ -235,11 +285,14 @@ def validacion_reciente(detalle):
 if __name__ == "__main__":
     panel = cargar_panel()
     detalle = pd.read_csv(RUTA_DETALLE)
+    comparacion = comparar_con_baseline(detalle)
+    centrales = {v: elegir_central(comparacion, v) for v in VARIABLES}
     conformal, conformal_series, factores = calibrar(detalle)
     proy = agregar_intervalos(proyectar_todo(panel), conformal, factores)
+    proy["es_central"] = proy["escenario"] == proy["variable"].map(centrales)
     tabla_coherencia, parte = coherencia(proy, panel)
 
-    tabla_contrato = contrato(proy)
+    tabla_contrato = contrato(proy, centrales["litros"])
     tabla_contrato.to_parquet(RUTA_SALIDA, index=False)
     proy.drop(columns="factor").round(2).to_csv(RAIZ / "reports" / "e_ron_proyecciones.csv",
                                                 index=False)
@@ -252,20 +305,23 @@ if __name__ == "__main__":
         RAIZ / "reports" / "e_ron_validacion_reciente.csv", index=False)
 
     pd.set_option("display.width", 220)
-    print("Cuantiles conformes (litros) y cobertura dejando un origen fuera:")
-    print(conformal[conformal["variable"] == "litros"].round(1).to_string(index=False))
-    print("\nFactor y cobertura por serie (litros), tendencia larga:")
+    print("Central por variable:", centrales)
+    central = centrales["litros"]
+    print(f"\nCuantiles conformes de la central ({central}, litros) y cobertura dejando un corte fuera:")
+    print(conformal[(conformal["variable"] == "litros") & (conformal["modelo"] == central)]
+          .round(1).to_string(index=False))
+    print(f"\nFactor y cobertura por serie (litros, {central}):")
     cs = conformal_series[(conformal_series["variable"] == "litros")
-                          & (conformal_series["modelo"] == "tendencia_larga")]
-    print(cs.round(2).to_string(index=False))
-    print("\nLitros de 2030 (miles) y cambio contra 2025:")
-    l30 = proy[(proy["variable"] == "litros") & (proy["anio"] == 2030)]
-    print(l30.pivot_table(index="serie", columns="escenario", values="cambio_vs_2025_pct")
+                          & (conformal_series["modelo"] == central)]
+    print(cs.round(1).to_string(index=False))
+    print("\nLitros de 2029: cambio % contra 2025:")
+    l29 = proy[(proy["variable"] == "litros") & (proy["anio"] == 2029)]
+    print(l29.pivot_table(index="serie", columns="escenario", values="cambio_vs_2025_pct")
           .loc[SERIES].round(1).to_string())
     print("\nParte de Bacardi en cada línea (últimos 12 meses):")
     print((parte * 100).round(1).to_string())
-    print("\nCoherencia en 2030:")
-    print(tabla_coherencia[tabla_coherencia["anio"] == 2030].round(1).to_string(index=False))
+    print("\nCoherencia en 2029:")
+    print(tabla_coherencia[tabla_coherencia["anio"] == 2029].round(1).to_string(index=False))
     print("\nTendencia anual estimada por la Ridge (% por año, litros):")
     print(tendencias.pivot(index="serie", columns="escenario", values="tendencia_anual_pct")
           .loc[SERIES].round(1).to_string())

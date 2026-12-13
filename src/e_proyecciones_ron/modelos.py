@@ -25,9 +25,17 @@ Modelos (se comparan todos en la misma validación: No Free Lunch, notas 4.5):
    StandardScaler + Ridge en un Pipeline (el escalador se ajusta solo con entrenamiento) y
    alpha elegido con GridSearchCV y TimeSeriesSplit (validación cruzada temporal: barajar
    meses metería el futuro en el entrenamiento, notas 2.10).
-4. tendencia_reciente: la misma Ridge, entrenada solo con los últimos 60 meses (ventana móvil
-   de 5 años). En la proyección final son nov 2021 – oct 2026, después de la pandemia.
-5. ridge_boosting: Ridge de tendencia larga + Gradient Boosting sobre sus residuos (notebook
+4. tendencia_reciente: la misma Ridge con todos los meses desde 2012 más un quiebre de
+   tendencia en enero de 2022 (tendencia_post = años desde enero de 2022, 0 antes). Es la
+   misma definición que el escenario "reciente" de la parte de Ramsés (t_post en
+   src/e_proyecciones/modelos_proyeccion.py): la proyección sigue la pendiente posterior a
+   2022, y la estacionalidad y el calendario se estiman con toda la historia. Solo se puede
+   validar con cortes desde 2023 (antes casi no hay meses después del quiebre).
+5. ventana_reciente: la Ridge de tendencia larga entrenada solo con los últimos 60 meses
+   (ventana móvil de 5 años). Era el escenario reciente antes de homologarlo con la parte de
+   Ramsés; se conserva como comparación porque, a diferencia del quiebre, se puede validar con
+   todos los cortes.
+6. ridge_boosting: Ridge de tendencia larga + Gradient Boosting sobre sus residuos (notebook
    16). Los árboles no extrapolan (notebooks 06 y 08): fuera del rango visto repiten la hoja
    extrema, así que no pueden proyectar una tendencia. Por eso la tendencia la pone la Ridge
    y el boosting solo aprende lo que queda en función del calendario (mes, días hábiles,
@@ -52,8 +60,10 @@ ALPHAS = np.logspace(-3, 3, 13)
 VENTANA_RECIENTE = 60  # meses
 VARIABLES_BASE = ["tendencia", "dias_habiles", "festivos", "pandemia"]
 VARIABLES_BOOSTING = ["mes_del_anio", "dias_habiles", "festivos", "pandemia"]
+VARIABLE_QUIEBRE = "tendencia_post"
 MALLA_BOOSTING = {"max_depth": [2, 3], "learning_rate": [0.03, 0.1], "max_iter": [100, 300]}
-MODELOS = ["baseline", "lineal", "tendencia_larga", "tendencia_reciente", "ridge_boosting"]
+MODELOS = ["baseline", "lineal", "tendencia_larga", "tendencia_reciente", "ventana_reciente",
+           "ridge_boosting"]
 
 
 def _indicadoras_mes(cal):
@@ -61,9 +71,11 @@ def _indicadoras_mes(cal):
     return pd.get_dummies(cal["mes_del_anio"]).reindex(columns=range(2, 13), fill_value=0)
 
 
-def matriz(cal, serie):
-    """Variables temporales de una serie. Solo los minis llevan registro_minis."""
-    columnas = VARIABLES_BASE + (["registro_minis"] if serie == SERIE_MINIS else [])
+def matriz(cal, serie, quiebre=False):
+    """Variables temporales de una serie. Solo los minis llevan registro_minis; con
+    quiebre=True se agrega tendencia_post (escenario de tendencia reciente)."""
+    columnas = (VARIABLES_BASE + ([VARIABLE_QUIEBRE] if quiebre else [])
+                + (["registro_minis"] if serie == SERIE_MINIS else []))
     X = pd.concat([cal[columnas], _indicadoras_mes(cal).add_prefix("mes_")], axis=1)
     return X.astype(float)
 
@@ -96,23 +108,24 @@ def ajustar_ridge(X, z):
     return busqueda.fit(X, z).best_estimator_
 
 
-def regresion(ent, meses_fut, ajustar, ventana=None):
-    """Una regresión por serie sobre log(y). ventana=None: desde 2012; si no, últimos n meses."""
+def regresion(ent, meses_fut, ajustar, ventana=None, quiebre=False):
+    """Una regresión por serie sobre log(y). ventana=None: desde 2012; si no, últimos n meses.
+    quiebre=True: agrega la pendiente posterior a enero de 2022."""
     if ventana is not None:
         ent = ent.iloc[-ventana:]
     cal, cal_fut = calendario(ent.index), calendario(meses_fut)
     salida = {}
     for serie in ent.columns:
-        modelo = ajustar(matriz(cal, serie), np.log(ent[serie]))
-        salida[serie] = np.exp(modelo.predict(matriz(cal_fut, serie)))
+        modelo = ajustar(matriz(cal, serie, quiebre), np.log(ent[serie]))
+        salida[serie] = np.exp(modelo.predict(matriz(cal_fut, serie, quiebre)))
     return pd.DataFrame(salida, index=meses_fut)
 
 
-def coeficientes_ridge(ent, serie, ventana=None):
+def coeficientes_ridge(ent, serie, ventana=None, quiebre=False):
     """Coeficientes en la escala original de las variables (para interpretar la tendencia)."""
     if ventana is not None:
         ent = ent.iloc[-ventana:]
-    X = matriz(calendario(ent.index), serie)
+    X = matriz(calendario(ent.index), serie, quiebre)
     modelo = ajustar_ridge(X, np.log(ent[serie]))
     escalador, reg = modelo.named_steps["escalador"], modelo.named_steps["ridge"]
     coef = pd.Series(reg.coef_ / escalador.scale_, index=X.columns)
@@ -149,6 +162,8 @@ def proyectar(nombre, ent, meses_fut):
     if nombre == "tendencia_larga":
         return regresion(ent, meses_fut, ajustar_ridge)
     if nombre == "tendencia_reciente":
+        return regresion(ent, meses_fut, ajustar_ridge, quiebre=True)
+    if nombre == "ventana_reciente":
         return regresion(ent, meses_fut, ajustar_ridge, ventana=VENTANA_RECIENTE)
     if nombre == "ridge_boosting":
         return ridge_boosting(ent, meses_fut)

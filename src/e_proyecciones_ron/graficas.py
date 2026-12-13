@@ -14,33 +14,53 @@ RAIZ = Path(__file__).resolve().parents[2]
 REPORTES = RAIZ / "reports"
 SALIDA = REPORTES / "e_ron_proyecciones.html"
 AZUL, TEXTO, TEXTO_2, REJILLA = "#257de0", "#191919", "#666666", "#e6e6e6"
-ESCENARIOS = {  # nombre en el reporte, color, trazo
-    "baseline": ("Central: repetir los últimos 12 meses (baseline)", "#191919", "dot"),
-    "tendencia_larga": ("Escenario larga: Ridge desde 2012", "#f47230", "solid"),
-    "tendencia_reciente": ("Escenario reciente: Ridge, últimos 5 años", "#8a3ffc", "solid"),
+ANIO_FINAL = 2029
+NOMBRE_CENTRAL = {
+    "baseline": "Central: repetir los últimos 12 meses (baseline)",
+    "ventana_reciente": "Central: Ridge con los últimos 5 años",
+    "tendencia_larga": "Central: Ridge desde 2012",
+    "lineal": "Central: regresión lineal",
+    "ridge_boosting": "Central: Ridge + boosting",
 }
+ESCENARIOS = {  # nombre en el reporte, color, trazo (la central se agrega con central_de)
+    "tendencia_larga": ("Escenario larga: Ridge con tendencia desde 2012", "#f47230", "solid"),
+    "tendencia_reciente": ("Escenario reciente: Ridge con quiebre en 2022", "#8a3ffc", "solid"),
+}
+
+
+def central_de(proy, variable="litros"):
+    """El modelo central que eligió la regla (columna es_central de proyeccion.py)."""
+    return proy.loc[(proy["variable"] == variable) & proy["es_central"], "escenario"].iloc[0]
+
+
+def lineas(proy):
+    """Central (negra, punteada) y los dos escenarios, en el orden de la leyenda."""
+    central = central_de(proy)
+    return {"central": (central, NOMBRE_CENTRAL.get(central, f"Central: {central}"), "#191919", "dot"),
+            **{e: (e, *v) for e, v in ESCENARIOS.items()}}
 TITULOS_GRUPO = {"ron": "El ron", "linea": "Las cuatro líneas del ron",
                  "formato": "Los formatos del ron", "marca": "Bacardi, Captain Morgan y Malibu"}
 
 
 def figura(serie, real, proy):
-    """Litros anuales reales (2012–2025) y proyectados (2026–2030) de una serie."""
+    """Litros anuales reales (2012–2025) y proyectados (2026–2029) de una serie. La banda es
+    el intervalo al 80% de la central; los escenarios no llevan intervalo (como en Ramsés)."""
     r = real[serie].loc[:2025] / 1e3
     p = proy[(proy["serie"] == serie) & (proy["variable"] == "litros")]
-    modelos = p[p["escenario"].isin(list(ESCENARIOS))]
-    rango = modelos.groupby("anio").agg(li=("li_80", "min"), ls=("ls_80", "max")) / 1e3
+    rango = (p[p["es_central"]].set_index("anio")[["li_80", "ls_80"]]
+             .rename(columns={"li_80": "li", "ls_80": "ls"}) / 1e3)
     x_rango = [2025] + list(rango.index)
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=x_rango, y=[r.loc[2025]] + list(rango["ls"]), mode="lines",
                              line=dict(width=0), hoverinfo="skip", showlegend=False))
     fig.add_trace(go.Scatter(x=x_rango, y=[r.loc[2025]] + list(rango["li"]), mode="lines",
                              line=dict(width=0), fill="tonexty", fillcolor="rgba(120,120,120,0.13)",
-                             name="Rango de la central y los 2 escenarios con su intervalo al 80%",
+                             name="Intervalo al 80% de la central",
                              hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=r.index, y=r, mode="lines+markers", name="Real",
                              line=dict(color=AZUL, width=2.5), marker=dict(size=5),
                              hovertemplate="Real: %{y:,.0f} mil L<extra></extra>"))
-    for escenario, (nombre, color, trazo) in ESCENARIOS.items():
+    for escenario, nombre, color, trazo in lineas(proy).values():
         e = p[p["escenario"] == escenario].sort_values("anio")
         if e.empty:
             continue
@@ -59,12 +79,12 @@ def figura(serie, real, proy):
     return fig
 
 
-def leyenda():
+def leyenda(proy):
     partes = [f'<span style="color:{AZUL}">━━</span> Real']
-    for nombre, color, trazo in ESCENARIOS.values():
+    for _, nombre, color, trazo in lineas(proy).values():
         linea = "┈┈" if trazo == "dot" else "━━"
         partes.append(f'<span style="color:{color}">{linea}</span> {nombre}')
-    partes.append('<span style="color:#bbb">██</span> Rango de la central y los 2 escenarios con su intervalo al 80%')
+    partes.append('<span style="color:#bbb">██</span> Intervalo al 80% de la central')
     return '<p class="leyenda">' + " &nbsp; ".join(partes) + "</p>"
 
 
@@ -73,19 +93,19 @@ def tabla_html(df, decimales=1):
                       float_format=lambda x: f"{x:,.{decimales}f}")
 
 
-def tabla_2030(proy):
-    p = proy[(proy["variable"] == "litros") & (proy["anio"] == 2030)
-             & (proy["escenario"].isin(list(ESCENARIOS)))].copy()
+def tabla_final(proy, anio=ANIO_FINAL):
+    """Central con su IC 80% y los dos escenarios (sin intervalo) en el último año."""
+    p = proy[(proy["variable"] == "litros") & (proy["anio"] == anio)].copy()
     p["texto"] = p.apply(lambda f: f"{f['valor'] / 1e3:,.0f} ({f['cambio_vs_2025_pct']:+.0f}%)", axis=1)
     p["ic80"] = p.apply(lambda f: f"{f['li_80'] / 1e3:,.0f}–{f['ls_80'] / 1e3:,.0f}", axis=1)
     t = p.pivot(index="serie", columns="escenario", values=["texto", "ic80"]).loc[SERIES]
     real = proy[proy["variable"] == "litros"].groupby("serie")["real_2025"].first().loc[SERIES] / 1e3
     salida = pd.DataFrame({"Serie": SERIES, "2025 real": real.map("{:,.0f}".format).to_numpy()})
-    for e in ESCENARIOS:
-        corto = {"baseline": "Central", "tendencia_larga": "T. larga",
-                 "tendencia_reciente": "T. reciente"}[e]
-        salida[f"{corto}: 2030 (cambio)"] = t[("texto", e)].fillna("—").to_numpy()
-        salida[f"{corto}: IC 80%"] = t[("ic80", e)].fillna("—").to_numpy()
+    central = central_de(proy)
+    salida[f"Central: {anio} (cambio)"] = t[("texto", central)].to_numpy()
+    salida["Central: IC 80%"] = t[("ic80", central)].to_numpy()
+    for e, corto in [("tendencia_larga", "Escenario larga"), ("tendencia_reciente", "Escenario reciente")]:
+        salida[f"{corto}: {anio} (cambio)"] = t[("texto", e)].to_numpy()
     return salida
 
 
@@ -100,6 +120,9 @@ if __name__ == "__main__":
     conformal_series = pd.read_csv(REPORTES / "e_ron_conformal_series.csv")
     coherencia = pd.read_csv(REPORTES / "e_ron_coherencia.csv")
     tendencias = pd.read_csv(REPORTES / "e_ron_tendencias.csv")
+    vs_base = pd.read_csv(REPORTES / "e_ron_validacion_vs_baseline.csv")
+    central = central_de(proy)
+    nombre_central = NOMBRE_CENTRAL.get(central, central).replace("Central: ", "")
 
     secciones, primera = [], True
     for grupo, series in GRUPOS.items():
@@ -116,44 +139,56 @@ if __name__ == "__main__":
          "gana_al_baseline_pct", "sesgo_pct", "n"]]
     h.columns = ["Modelo", "Horizonte (años)", "MAPE %", "MAPE baseline %",
                  "Mejora vs baseline %", "Gana al baseline (% de casos)", "Sesgo %", "Casos"]
+    vb = vs_base[(vs_base["variable"] == "litros") & (vs_base["horizonte"] >= 1)].copy()
+    vb["txt"] = (vb["mejora_pts"].map("{:+.1f}".format) + " ± " + vb["mejora_de"].map("{:.1f}".format)
+                 + " (" + vb["n_cortes"].astype(str) + ")")
+    vb = vb.pivot_table(index=["periodo", "horizonte"], columns="modelo", values="txt",
+                        aggfunc="first").reset_index()
+    vb = vb.rename(columns={"periodo": "Cortes", "horizonte": "Horizonte"})
     rec = reciente[reciente["variable"] == "litros"].pivot_table(
         index=["periodo", "horizonte"], columns="modelo", values=["mape", "sesgo_pct"]).round(1)
     rec.columns = [f"{'MAPE' if a == 'mape' else 'Sesgo'} {b}" for a, b in rec.columns]
     rec = rec.reset_index().rename(columns={"periodo": "Años objetivo", "horizonte": "Horizonte"})
-    ps = por_serie[(por_serie["variable"] == "litros") & (por_serie["horizonte"].isin([1, 4]))]
+    ps = por_serie[(por_serie["variable"] == "litros") & (por_serie["horizonte"].isin([1, 3]))
+                   & por_serie["modelo"].isin(["baseline", central, "tendencia_larga"])]
     ps = ps.pivot_table(index="serie", columns=["horizonte", "modelo"], values="mape").loc[SERIES]
     ps.columns = [f"h={a}: {b}" for a, b in ps.columns]
     ps = ps.reset_index().rename(columns={"serie": "Serie"})
-    conf = conformal[conformal["variable"] == "litros"].pivot_table(
-        index=["modelo", "horizonte"], columns="nivel_pct",
-        values=["q_relativo_pct", "cobertura_pct"]).reset_index()
-    conf.columns = ["Modelo", "Horizonte", "Cobertura 80 %", "Cobertura 95 %",
-                    "Ancho ± 80 %", "Ancho ± 95 %"]
+    conf = conformal[(conformal["variable"] == "litros") & (conformal["modelo"] == central)]
+    conf = conf.pivot_table(index="horizonte", columns="nivel_pct",
+                            values=["q_relativo_pct", "cobertura_pct", "cobertura_comun_pct",
+                                    "cobertura_ramses_pct"])
+    conf.columns = [{"q_relativo_pct": "Ancho ±", "cobertura_pct": "Cobertura",
+                     "cobertura_comun_pct": "Cobertura ancho común",
+                     "cobertura_ramses_pct": "Cobertura método Ramsés"}[a] + f" {b}%"
+                    for a, b in conf.columns]
+    conf = conf.reset_index().rename(columns={"horizonte": "Horizonte"})
     cs = conformal_series[(conformal_series["variable"] == "litros")
-                          & conformal_series["modelo"].isin(list(ESCENARIOS))]
-    cs = cs.pivot_table(index="serie", columns="modelo",
-                        values=["factor", "cobertura_80_pct", "cobertura_comun_80_pct"])
-    cs = cs.reindex(SERIES).round(2)
-    cs.columns = [{"factor": "Factor", "cobertura_80_pct": "Cobertura 80% por serie",
-                   "cobertura_comun_80_pct": "Cobertura 80% ancho común"}[a] + f" · {b}"
-                  for a, b in cs.columns]
-    cs = cs.reset_index().rename(columns={"serie": "Serie"})
+                          & (conformal_series["modelo"] == central)].set_index("serie")
+    cs = cs[["factor", "cobertura_80_pct", "cobertura_comun_80_pct", "cobertura_ramses_80_pct"]]
+    cs = cs.reindex(SERIES).round(2).reset_index()
+    cs.columns = ["Serie", "Factor f", "Cobertura 80%: normalizado (oficial)",
+                  "Cobertura 80%: ancho común", "Cobertura 80%: solo errores de la serie (Ramsés)"]
     tend = tendencias.pivot(index="serie", columns="escenario", values="tendencia_anual_pct").loc[SERIES]
-    tend = tend.reset_index()
-    tend.columns = ["Serie", "Tendencia larga (% anual)", "Tendencia reciente (% anual)"]
-    coh = coherencia[coherencia["anio"] == 2030][["revision", "escenario", "directo",
-                                                  "de_abajo_hacia_arriba", "diferencia_pct"]]
-    coh.columns = ["Revisión", "Escenario", "Proyección directa (L)", "De abajo hacia arriba (L)",
+    tend = tend[["tendencia_larga", "tendencia_reciente", "ventana_reciente"]].reset_index()
+    tend.columns = ["Serie", "Ridge desde 2012 (% anual)", "Ridge, pendiente desde 2022 (% anual)",
+                    "Ridge últimos 5 años (% anual)"]
+    coh = coherencia[(coherencia["anio"] == ANIO_FINAL)
+                     & coherencia["escenario"].isin([central, *ESCENARIOS])][
+        ["revision", "escenario", "directo", "de_abajo_hacia_arriba", "diferencia_pct"]]
+    coh.columns = ["Revisión", "Modelo", "Proyección directa (L)", "De abajo hacia arriba (L)",
                    "Diferencia %"]
-    comp = proy[(proy["variable"] == "litros") & (proy["anio"] == 2030)].pivot_table(
+    comp = proy[(proy["variable"] == "litros") & (proy["anio"] == ANIO_FINAL)].pivot_table(
         index="serie", columns="escenario", values="cambio_vs_2025_pct").loc[SERIES]
-    comp = comp[["baseline", "lineal", "tendencia_larga", "ridge_boosting", "tendencia_reciente"]]
-    comp.columns = ["Baseline", "Regresión lineal", "Ridge t. larga", "Ridge + boosting",
-                    "Ridge t. reciente"]
+    comp = comp[["baseline", "ventana_reciente", "lineal", "tendencia_larga", "ridge_boosting",
+                 "tendencia_reciente"]]
+    comp.columns = ["Baseline", "Ridge últimos 5 años", "Regresión lineal", "Ridge desde 2012",
+                    "Ridge + boosting", "Ridge con quiebre en 2022"]
     comp = comp.reset_index().rename(columns={"serie": "Serie"})
+    central_usd = central_de(proy, "venta_usd")
 
     html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
-<title>Parte 3: proyecciones del ron a 2030</title>
+<title>Parte 3: proyecciones del ron a {ANIO_FINAL}</title>
 <style>body{{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#191919;max-width:1200px;margin:2rem auto;padding:0 1rem;line-height:1.5}}
 .tabla{{border-collapse:collapse;font-size:0.82rem;margin:1rem 0}}.tabla th,.tabla td{{padding:4px 9px;border-bottom:1px solid #e6e6e6;text-align:right}}
 .tabla th{{color:#666}}.tabla td:first-child,.tabla th:first-child{{text-align:left}}
@@ -161,75 +196,74 @@ if __name__ == "__main__":
 .rejilla{{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:0.5rem}}
 .aviso{{background:#fff6ef;border-left:4px solid #f47230;padding:0.6rem 1rem;margin:1rem 0}}
 code{{background:#f3f3f3;padding:0 3px}}</style></head><body>
-<h1>Parte 3: proyecciones del ron a 2030</h1>
-<p>El ron y sus cuatro líneas, sus formatos, y Bacardi, Captain Morgan y Malibu, en litros por año.
-Solo variables temporales (tendencia, mes del año, días hábiles, festivos y pandemia), sin modelos de
-series de tiempo ni rezagos: regresión lineal, Ridge y Ridge + Gradient Boosting sobre los residuos,
-contra el baseline de repetir el último año. El método completo está en
-<code>src/e_proyecciones_ron/METODO.md</code>.</p>
+<h1>Parte 3: proyecciones del ron a {ANIO_FINAL}</h1>
+<p>El ron y sus cuatro líneas, sus formatos, y Bacardi, Captain Morgan y Malibu, en litros por año, del
+cierre de 2026 a {ANIO_FINAL}. Mismo horizonte, validación, regla para la central y columnas de salida que la
+parte del mercado, el tequila, el whisky y el vodka (<code>src/e_proyecciones/</code>). Solo variables
+temporales (tendencia, mes del año, días hábiles, festivos y pandemia), sin modelos de series de tiempo
+ni rezagos. El método completo está en <code>src/e_proyecciones_ron/METODO.md</code>.</p>
 
-<div class="aviso"><b>Cómo leer la central y los escenarios.</b> Con el mismo criterio que la parte del
-mercado, el tequila, el whisky y el vodka (<code>src/e_proyecciones/</code>), la <b>central es el
-baseline</b>: repetir los últimos 12 meses (noviembre de 2025 a octubre de 2026). Ningún modelo le gana
-en todos los horizontes: a 0 y 1 años empatan o pierden, y su ventaja a 2–4 años sale sobre todo de los
-cortes de 2019–2021, cuando el baseline repetía años de la pandemia. La central es plana a propósito:
-es el último año observado, no un pronóstico de que el ron se detiene.
-Los <b>escenarios</b> son la Ridge con <b>tendencia larga</b> (desde 2012: el ron regresa a su ritmo de
-2012–2026) y con <b>tendencia reciente</b> (últimos 5 años: sigue la caída de después de la pandemia).
-En los años 2023–2025 <b>todos los modelos sobreestimaron</b> (9% a 14% a 2–4 años).
-<br><b>Rebote:</b> en Malibu y el saborizado, que crecieron hasta 2021 y caen desde entonces, la
-tendencia larga regresa a la tendencia de 2012–2021 (Malibu pasa de 257 a 295 mil L entre 2026 y
-2027). Es un supuesto del modelo, no algo que muestren los años recientes.</div>
+<div class="aviso"><b>Cómo leer la central y los escenarios.</b> La central sale de la regla común con la
+parte de Ramsés: un modelo reemplaza al baseline (repetir los últimos 12 meses) solo si le gana en
+promedio en todos los horizontes de 1 a 3 años, con todos los cortes y con los de 2020 en adelante. En
+litros la cumple la <b>{nombre_central}</b>, que es la central (en dólares, la central es
+<b>{central_usd}</b>). Su ventaja a 1 año es chica (tabla 3.2): la central es la proyección con menos error
+en la validación, no una certeza.
+Los <b>escenarios</b> no llevan intervalo: dicen "qué pasa si". <b>Larga</b>: la Ridge con tendencia desde
+2012 (el ron regresa a su ritmo de 2012–2026). <b>Reciente</b>: la misma Ridge con un quiebre de pendiente
+en enero de 2022, como el escenario reciente de Ramsés. En los años 2023–2025 todos los modelos
+sobreestimaron (tabla 3.3).</div>
 
 <h2>1. Proyecciones</h2>
-{leyenda()}
+{leyenda(proy)}
 {''.join(secciones)}
-<h2>2. Tabla de 2030 (miles de litros, cambio contra 2025)</h2>
-<p class="nota">IC 80% conformal. 2026 = enero–octubre reales + noviembre–diciembre proyectados.
-El intervalo de los minis es aproximado (ver METODO.md).</p>
-<h3>Todos los modelos: cambio % de 2030 contra 2025</h3>
-<p class="nota">La regresión lineal y la Ridge + boosting usan la misma ventana que la tendencia larga y
-dan casi lo mismo: con estas variables, ni la regularización ni los árboles sobre los residuos cambian
-la proyección.</p>
+<h2>2. Tabla de {ANIO_FINAL} (miles de litros, cambio contra 2025)</h2>
+<p class="nota">IC 80% conformal, solo de la central. 2026 = enero–octubre reales + noviembre–diciembre
+proyectados. El intervalo de los minis es aproximado (ver METODO.md).</p>
+{tabla_html(tabla_final(proy))}
+<h3>Todos los modelos: cambio % de {ANIO_FINAL} contra 2025</h3>
+<p class="nota">La regresión lineal y la Ridge + boosting usan la misma ventana que la Ridge desde 2012 y
+dan casi lo mismo: con estas variables, ni la regularización ni los árboles sobre los residuos cambian la
+proyección.</p>
 {tabla_html(comp)}
-{tabla_html(tabla_2030(proy))}
 
-<h2>3. Validación al mismo horizonte</h2>
-<p class="nota">Origen en octubre de cada año de 2016 a 2024 (como octubre de 2026 en la proyección
-final), entrenando solo con datos hasta ese mes. Horizonte 0 = el año del origen (10 meses reales + 2
-proyectados), 1 a 4 = los años siguientes; 2030 es el horizonte 4. Error del total anual, en las 12
-series sin minis. Sesgo positivo = sobreestimó.</p>
+<h2>3. Validación en la misma posición que la proyección</h2>
+<p class="nota">Corte en octubre de cada año de 2017 a 2024 (como octubre de 2026 en la proyección real),
+entrenando solo con datos hasta ese mes. Horizonte 0 = el año del corte (10 meses reales + 2 proyectados),
+1 a 3 = los años siguientes; {ANIO_FINAL} es el horizonte 3. La Ridge con quiebre en 2022 solo se valida con
+cortes de 2023 y 2024. Error del total anual, en las 12 series sin minis. Sesgo positivo = sobreestimó.</p>
+<h3>3.1 MAPE por horizonte</h3>
 {tabla_html(h)}
-<h3>Años antiguos contra años recientes</h3>
-<p class="nota">El mismo error, separado por el año que se proyectaba. En 2023–2025 todos los modelos
-se quedaron arriba de lo real.</p>
+<h3>3.2 Mejora contra el baseline, con el corte como unidad</h3>
+<p class="nota">Puntos de MAPE (positivo = mejor que el baseline): promedio ± desviación entre cortes
+(número de cortes). En cada corte se promedia el error de las 12 series, porque no son independientes.</p>
+{tabla_html(vb)}
+<h3>3.3 Años antiguos contra años recientes</h3>
+<p class="nota">El mismo error, separado por el año que se proyectaba.</p>
 {tabla_html(rec)}
-<h3>Por serie (MAPE % del total anual, horizontes 1 y 4)</h3>
+<h3>3.4 Por serie (MAPE % del total anual, horizontes 1 y 3)</h3>
 {tabla_html(ps)}
 
-<h2>4. Intervalos conformales</h2>
+<h2>4. Intervalo conformal de la central</h2>
 <p class="nota">Split Conformal normalizado (notebook 18): el ancho sale de los errores de validación de
-cada modelo en cada horizonte (q) y se multiplica por el factor de volatilidad de cada serie (f): su
-error medio entre el error medio de las 12 series. Intervalo = proyección × exp(±q·f). El ancho de la
-tabla es el de una serie con f = 1. Cobertura medida dejando fuera un origen a la vez (q y f se
-recalculan sin él); la nominal es 80% y 95%.</p>
+la central en cada horizonte (q, que no baja con el horizonte, como en Ramsés) y se multiplica por el factor
+de volatilidad de cada serie (f): su error medio entre el error medio de las 12 series. Intervalo =
+proyección × exp(±q·f). El ancho de la tabla es el de una serie con f = 1. La cobertura se mide dejando
+fuera un corte a la vez. Se compara con dos alternativas: un ancho común para todas las series, y el método
+de Ramsés (por serie, solo con sus 6 a 8 errores: el cuantil al 80% es el máximo y el del 95% no existe).</p>
 {tabla_html(conf)}
 <h3>Por serie</h3>
-<p class="nota">Con un ancho común para las 12 series, la cobertura global era la nominal pero las series
-volátiles (Malibu, el saborizado, el 750 ml) quedaban cubiertas en mucho menos de 80% de los casos y
-las estables (el ron, el especiado) casi siempre. Con el factor por serie la cobertura de cada una se
-acerca a la nominal. Cobertura en todos los horizontes.</p>
 {tabla_html(cs)}
 
-<h2>5. Qué tendencia estimó cada modelo</h2>
-<p class="nota">Coeficiente de la tendencia de la Ridge en log(litros), convertido a % por año
-(exp(b) − 1), con mes del año, días hábiles y pandemia controlados.</p>
+<h2>5. Qué tendencia estimó cada Ridge</h2>
+<p class="nota">Coeficiente de la tendencia en log(litros), convertido a % por año (exp(b) − 1), con mes
+del año, días hábiles y pandemia controlados. En la Ridge con quiebre es la pendiente desde 2022.</p>
 {tabla_html(tend)}
 
 <h2>6. Coherencia</h2>
 <p class="nota">Las cuatro líneas deben sumar el ron. Y Bacardi de abajo hacia arriba = litros
 proyectados de cada línea × la parte de Bacardi en esa línea en los últimos 12 meses (supuesto: se
-mantiene). Año 2030.</p>
+mantiene). Año {ANIO_FINAL}.</p>
 {tabla_html(coh)}
 </body></html>"""
     SALIDA.write_text(html, encoding="utf-8")

@@ -15,6 +15,9 @@ Variables temporales por mes (las mismas para todas las series):
 - mes_del_anio: 1–12 (los modelos lo vuelven indicadoras);
 - dias_habiles: lunes a viernes menos festivos federales entre semana (de b_pronostico/serie.py);
 - pandemia: 1 de marzo de 2020 a diciembre de 2021;
+- tendencia_post: años desde enero de 2022 (0 antes). Es el quiebre de tendencia después de la
+  pandemia, igual que t_post en la parte de Ramsés (src/e_proyecciones); solo lo usa el
+  escenario de tendencia reciente;
 - registro_minis: 1 desde agosto de 2019. Solo la usa la serie de minis: antes los minis se
   registraban como paquetes (HANDOFF §4, trampa 3) y su serie cae de golpe de ~4,000 L en
   julio de 2019 a ~400 L en agosto. Es un cambio de registro, no venta real.
@@ -46,6 +49,7 @@ calendario_b = _calendario_del_bloque_b()
 RUTA_MARCA = RAIZ / "data" / "iowa_mensual_marca.parquet"
 INICIO = pd.Timestamp("2012-01-01")
 INICIO_REGISTRO_MINIS = pd.Timestamp("2019-08-01")
+INICIO_QUIEBRE = pd.Timestamp("2022-01-01")  # el mismo quiebre que src/e_proyecciones
 VARIABLES = ["litros", "venta_usd"]
 
 LINEAS = {"Blanco": "Ron blanco", "Especiado": "Ron especiado",
@@ -67,6 +71,7 @@ def calendario(meses) -> pd.DataFrame:
     meses = pd.DatetimeIndex(meses)
     cal = calendario_b(meses)
     cal["tendencia"] = (meses.year - INICIO.year) + (meses.month - 1) / 12
+    cal["tendencia_post"] = np.maximum(0.0, cal["tendencia"] - (INICIO_QUIEBRE.year - INICIO.year))
     cal["registro_minis"] = (meses >= INICIO_REGISTRO_MINIS).astype(int)
     return cal
 
