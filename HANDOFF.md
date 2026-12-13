@@ -2,7 +2,7 @@
 
 > **El reparto, las fechas, el alcance y las decisiones vigentes están en [`TAREAS.md`](TAREAS.md).** Si algo de este documento lo contradice, manda `TAREAS.md`.
 
-Para quien toma el proyecto. Léelo completo antes de escribir código. Complementa a `README.md` (datos y hallazgos), `PLAN.md` (los 4 bloques y el reparto) y `AGENTS.md` (reglas para cualquier IA).
+Para quien toma el proyecto. Léelo completo antes de escribir código. Complementa a `README.md` (datos y hallazgos), `PLAN.md` (el plan vigente, replanteado el 12 de diciembre) y `AGENTS.md` (reglas para cualquier IA).
 
 ---
 
@@ -36,7 +36,7 @@ Limitaciones que van en el reporte:
 - **Formatos:** los minis son el 21% de las botellas del mercado y solo el 4.7% de las de Bacardi.
 - **Canal:** en tiendas de conveniencia (que crecieron 162% en litros), Bacardi bajó de 17% a 11% del ron.
 
-**Estado:** el bloque A (datos y EDA) está hecho. Faltan B (pronóstico), C (tiendas en riesgo) y D (caso de negocio), más la integración del reporte final.
+**Estado:** los bloques A (datos y EDA), B (pronóstico) y C (tiendas en riesgo) están hechos. Faltan D (caso de negocio) y la integración del reporte final.
 
 ---
 
@@ -66,6 +66,8 @@ assert b.mes.nunique() == 178            # ene 2012 – oct 2026
 ---
 
 ## 3. Lo que falta (outline)
+
+> **Ojo:** este outline es del plan original. Los bloques B y C ya están hechos. El bloque D y lo que sigue se replantearon el 12 de diciembre: ver `PLAN.md` §3 (partes 2 a 5) y sus tareas en `TAREAS.md`. Las trampas de §4 siguen valiendo igual.
 
 Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las rutas de salida son el **contrato entre bloques**: no las cambies sin avisar al equipo.
 
@@ -267,6 +269,68 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 ## 8. Bitácora de avance (se actualiza en cada sesión)
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)
+
+- **Qué cambió:** `PLAN.md` se reescribió y `TAREAS.md` tiene una sección nueva, "Plan nuevo: partes 2 a 5". Es propuesta de Diego; **falta que el equipo la confirme y la reparta**. No se escribió código nuevo.
+- **Por qué:** el plan original suponía que Bacardi caía por ejecución en tienda. El EDA muestra que 88% de los litros perdidos se explican por la caída del ron y de sus líneas (sobre todo el blanco) y 12% por participación dentro de la línea.
+- **El plan nuevo:** Parte 1, EDA (Diego, hecha). Parte 2, efecto de la pandemia. Parte 3, proyecciones anuales a 2030 de unas 12 series en litros, con un modelo del temario, baseline y validación a 1, 3 y 5 años. Parte 4, qué movió las tendencias (Malibu, tequila). Parte 5, oportunidad y acciones para Bacardi, que toma el lugar del bloque D.
+- **Lo ya hecho se conserva:** el pronóstico mensual de 2027 (B) es el detalle de 2027 y la base del código de las partes 2 y 3; las tiendas en riesgo (C) entran en la parte 5.
+- **Reparto:** en `TAREAS.md` Diego queda con la Parte 1 (EDA). El bloque C sigue marcado como hecho.
+- **Para el equipo:** hay un resumen del EDA en PDF de dos páginas que Diego manda por fuera del repo.
+
+### 2026-12-12 (noche): ajustes al EDA (Diego)
+
+**Cambio de fecha:** la entrega del reporte y del repo pasó a **domingo 13 de diciembre, 11:59 PM** (antes 10:00 AM; aviso de Diego). `TAREAS.md` ya lo refleja; las horas intermedias del calendario quedan por decidir.
+
+**Qué cambió en `src/02_eda_html.py`** (no toca la limpieza ni las tablas de `data/`):
+- Gráfica nueva: litros vendidos por año y categoría, debajo de la de dólares.
+- Sección de proveedores corregida. El estado reescribió los nombres de proveedor en 2016 (y algunos después): la gráfica anterior partía a un mismo proveedor en dos y hacía parecer que Sazerac, Pernod Ricard o Brown-Forman "nacían" en 2016. Ahora se juntan por el inicio del nombre (lista `PROVEEDORES`), Bacardi siempre aparece y hay una segunda gráfica de participación de mercado. El texto de la sección se calcula con los datos.
+- Sección de ron Bacardi: se añadieron volumen en litros y precio por litro (con el precio de todo el ron de referencia). Son seis paneles.
+- Arreglos de formato: los títulos ya no se enciman con las leyendas y las gráficas en dos columnas ya no se salen de su tarjeta.
+
+**Reporte nuevo: `reports/eda_exploracion.html`** (`src/06_eda_exploracion.py`). Sale solo de `data/iowa_mensual_marca.parquet` y `data/iowa_mensual_tienda_ron.parquet`, así que se regenera en cualquier máquina. Trae un explorador interactivo (serie, comparación, desglose por canal / formato / marca, dólares, litros o precio por litro), el ron por marca y por línea, el ranking de marcas, una tabla de qué tan pronosticable es cada serie (contra repetir el año anterior, validado en 2023–2025), Bacardi dentro del ron por canal × formato, el cambio anual partido en tiendas que siguen, nuevas y perdidas, condados y estacionalidad. Todos los textos se calculan de los datos. Se hizo porque Diego quiere ver los datos antes de decidir si se cambia la pregunta del proyecto.
+
+**Hallazgo de la exploración (sección «Dentro del ron» del reporte nuevo):** el ron blanco es la línea que más cae (−42% en litros, 2012 → 2025) y Bacardi es 69% blanco, pero dentro del blanco Bacardi gana participación (43% → 51%). De los −186 mil L de Bacardi, 52% es que cayó todo el ron, 36% es que sus líneas cayeron más y 12% es participación perdida dentro de sus líneas (casi toda en saborizado, donde pasó de 31% a 17% mientras Malibu crecía). Desde 2019 ya no pierde participación dentro de sus líneas. Es una descomposición contable, no causal.
+
+**Trampa nueva para §4:** `vendor_name` cambia de nombre en 2016 igual que las categorías. No agrupar por el nombre crudo para comparar proveedores entre años. El filtro `ILIKE '%BACARDI%'` sí abarca los dos nombres de Bacardi.
+
+**Ojo con la definición:** la sección "Ron Bacardi" del EDA es todo el ron del proveedor Bacardi (marca Bacardi más Castillo y Havana Club); B y C usan solo la marca Bacardi, por eso sus totales son un poco menores.
+
+**EDA viejo retirado:** `reports/eda_iowa.html` se quitó del repo por decisión de Diego (12 de diciembre, noche). El EDA del proyecto es `reports/eda_exploracion.html`. El script `src/02_eda_html.py` se conserva porque genera las tablas `data/mensual_*.parquet`; si alguien lo corre vuelve a escribir ese HTML, que ya no se sube. Lo que traía solo el EDA viejo (diccionario de variables con nulos, calidad de datos, top de productos, concentración de tiendas) queda en el historial de git y, en lo esencial, en `data/DICCIONARIO.md`. En `reports/historia_bacardi.html` el enlace al EDA viejo se cambió por el del nuevo, con el mismo cambio en `src/03_historia_bacardi.py` (única edición directa a un HTML, porque ese reporte no se puede regenerar sin el dato completo).
+
+### 2026-12-12: bloque C terminado (Diego)
+
+**Hecho**
+- `src/c_riesgo/`: `panel.py` (C1), `modelos.py` (C2), `validacion.py` (C3), `riesgo.py` (C4) y `graficas.py`. Se corren en ese orden desde la raíz del repo. `validacion.py` tarda ~35 s y `riesgo.py` ~15 s. No correrlos al mismo tiempo: usan todos los núcleos.
+- Panel: una fila por tienda y periodo nov–oct (el periodo se nombra por el año en que termina), de 2015 a 2026: 20,422 filas y 3,142 tiendas. Universo: tiendas con compra de Bacardi mayor a $0 en el periodo. El objetivo (cae más de 20% o deja de comprar en t+1) pasó de 36% de las tiendas en 2015 a 46% en 2025.
+- Modelos: logística (baseline), Random Forest y `HistGradientBoostingClassifier`, con `random_state=42` y el preprocesamiento dentro de un `Pipeline`. Los hiperparámetros se eligen con el último periodo del entrenamiento como validación.
+- Validación: para probar en T se entrena con los periodos anteriores a T. Se probó en 2023, 2024 y 2025.
+- **Gana Gradient Boosting:** PR-AUC promedio 0.669 y AUC 0.688, contra 0.620 y 0.659 de la logística (al azar, el PR-AUC sería la prevalencia, 0.472). Le gana a la logística en los 3 cortes. Con Random Forest es un empate (PR-AUC 0.664).
+- De las 100 tiendas con mayor probabilidad, 86% cayó de verdad; de las 300, 74%.
+- **Lista final (nov 2025 – oct 2026): 1,946 tiendas y $4.83M de compra de Bacardi.** Venta en riesgo (probabilidad × venta): $1.51M (31%). **Pérdida esperada: $0.68M a $0.72M** (ver la primera advertencia).
+- Lo que más explica el riesgo (importancia por permutación): los meses sin compra al cierre del periodo, el share de Bacardi en el ron de la tienda, el cambio del ron total de la tienda y la parte de la venta que cayó en mayo–octubre. Por canal, la conveniencia tiene el mayor % de venta en riesgo (48%), pero el mayor monto está en supermercados ($554K).
+- Salidas: `data/tiendas_riesgo.parquet` (contrato C4), `reports/c_riesgo.html` y los `reports/c_*.csv` (validación, calibración, importancia, coeficientes, canal, top de tiendas, perfil y resumen de la lista).
+- `tests/test_c_riesgo.py`: 8 pruebas. La principal reconstruye todo el flujo como si el dato terminara en octubre de 2025 y comprueba que la predicción de 2025 no cambia. Pasan.
+- Revisión independiente (agente con contexto limpio): sin bloqueantes y sin fuga de información. Sus 4 observaciones importantes ya están atendidas y son las advertencias de abajo.
+
+**Advertencias para el reporte y para D**
+- **`venta_en_riesgo` no son dólares perdidos.** Es la venta de las tiendas que probablemente caen. En la validación fue 28% a 30% de la venta del periodo, pero los dólares que de verdad se perdieron en las tiendas que cayeron fueron 13.4% a 13.5%: una tienda que cae rara vez pierde toda su venta. Para el caso de negocio hay que usar la pérdida esperada ($0.68M a $0.72M), que es la venta en riesgo por la razón "dólares perdidos / venta en riesgo" de los 3 cortes (0.45 a 0.48). Supuesto: esa razón se mantiene. Si D aplica "recuperar una fracción" sobre los $1.51M, infla la palanca al doble.
+- **El orden por `venta_en_riesgo` es casi el orden por tamaño.** De las 100 tiendas con más venta en riesgo, 78 están entre las 100 más grandes. En la validación ese top 100 tuvo 27% de los dólares perdidos, contra 24% de las 100 más grandes sin modelo, y solo 32% de esas tiendas cayó. El modelo sirve para ordenar por probabilidad; para encontrar dólares ayuda poco.
+- **Las tiendas de mayor probabilidad son chicas** y casi todas ya habían dejado de comprar en los últimos meses del periodo.
+- El modelo **subestima cuántas tiendas caen**: en la validación predijo 40% y cayó 47%. Aprende de años en que caían menos tiendas. Es la misma señal que en B: la caída se ha acelerado.
+- Los coeficientes de la logística no se leen uno por uno: la venta y los litros de Bacardi son casi la misma variable (correlación de 0.99 en logaritmos) y sus coeficientes se compensan. Para "qué variables explican el riesgo" se usa la importancia por permutación. Ninguna de las dos es un efecto causal.
+- La tabla por tienda no trae formato. El mix de formatos se resume con el precio por litro relativo, que no pesa en el modelo.
+- El modelo se eligió con los mismos 3 cortes con los que se reportan las métricas, así que son algo optimistas.
+
+**Entorno**
+- `requirements.txt` ahora pide `statsmodels>=0.14,<0.15`. Con statsmodels 0.15.0 (lo que instala hoy `pip install -r requirements.txt` en un entorno nuevo), `src/b_pronostico/modelos.py` falla en `simulate(random_state=...)` y 2 pruebas de B no pasan. Con 0.14.6 pasan las 15 pruebas (B y C).
+- **Los números de B cambian un poco según el entorno.** Al correr `validacion.py` y `pronostico.py` de B en un entorno nuevo (statsmodels 0.14.6, numpy 2.5.5, pandas 3.1.2), el modelo elegido es el mismo (SARIMA en log) y el MASE casi no se mueve (0.5716 contra 0.5719 en dólares), pero el titular sale **−7.25% en dólares y −8.15% en litros**, contra −7.39% y −8.16% de los archivos publicados. Antes de congelar hay que regenerar B en el entorno final y usar esos números en el reporte, o fijar las versiones exactas con las que se generaron (`pip freeze` de Miranda).
+- Los números de C salen idénticos en dos entornos con scikit-learn 1.10.0 (pandas 3.0.5 y 3.1.2). Con otra versión de scikit-learn pueden variar un poco.
+
+**Pendiente**
+- La rama `rama_miranda` tiene un commit que no está en `main` (`24a0081`: Ridge con rezagos y conformal). Falta su pull request.
+- D puede sustituir su supuesto por `data/pronostico_2027.parquet` y `data/tiendas_riesgo.parquet`.
 
 ### 2026-12-12 (2): bloque B con técnicas del curso
 

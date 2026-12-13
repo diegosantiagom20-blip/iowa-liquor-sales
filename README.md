@@ -27,18 +27,21 @@ Limitaciones que van en el reporte: son ventas del estado a tiendas (*sell-in*),
 - **No es distribución, es rotación.** Bacardi está en más tiendas que nunca, pero cada una le vende menos de la mitad.
 - **Bacardi se encogió a su ron blanco.** El especiado es el 58% de los litros de ron y Bacardi tiene el 0.3% de ese segmento; Bacardi Spiced (2020) vendió 3 mil litros contra 901 mil de Captain Morgan. Malibu (sabores) subió de 8% a 12.5% del ron.
 - **Formatos y canal:** los minis ya son 21% de las botellas del mercado y solo 4.7% de las de Bacardi. La conveniencia (Casey's, Kum & Go) creció 162% en litros y ahí Bacardi bajó de 17% a 11% del ron.
+- **La línea de ron explica casi toda la caída** (hallazgo del EDA nuevo, `reports/eda_exploracion.html`). De los 186 mil litros que perdió Bacardi, 52% es que cayó todo el ron, 36% es que sus líneas cayeron más que el resto (el ron blanco perdió 42% y Bacardi es 69% blanco) y 12% es participación perdida dentro de sus líneas. Por eso se replanteó el plan.
 - **Bacardi USA como empresa** compensa con Patrón (1.26× el ron Bacardi), aunque Patrón también cae desde 2023.
 
 Los reportes completos están en `reports/` (abrir en el navegador):
 
 - `reports/historia_bacardi.html`: la historia de Bacardi, capítulo por capítulo.
 - `reports/vias_litros.html`: las vías de negocio vistas en litros.
-- `reports/eda_iowa.html`: el EDA técnico (variables, calidad de datos, series).
+- `reports/eda_exploracion.html`: explorador interactivo de series (por familia, marca, canal y formato), el ron por marca, ranking de marcas, qué series se dejan pronosticar, tiendas y condados. Sale solo de `data/`, sin el dato completo.
+- `reports/b_pronostico.html`: el pronóstico de 2027 y su validación (bloque B).
+- `reports/c_riesgo.html`: las tiendas en riesgo, la validación de los modelos y qué explica el riesgo (bloque C).
 
 ## Plan de trabajo
 
 - **[`TAREAS.md`](TAREAS.md): la fuente de verdad del equipo.** Reparto, calendario, requisitos del profesor, alcance, decisiones y pendientes.
-- `PLAN.md`: los 4 bloques (datos, pronóstico, tiendas en riesgo y caso de negocio) y su enfoque.
+- `PLAN.md`: el plan vigente. Se replanteó el 12 de diciembre, después del EDA: efecto de la pandemia, proyecciones a 2030, qué movió las tendencias, y oportunidad y acciones para Bacardi. Falta que el equipo lo confirme.
 
 ### Para agentes de código: `HANDOFF.md`
 
@@ -56,12 +59,15 @@ Si vas a escribir código con agentes de IA (Claude Code u otros), **empieza por
 src/
   00_descargar.py          baja los zips anuales del Iowa Data Hub (~9 GB, ~30 min)
   01_convertir_parquet.py  zips -> un Parquet por año, sin duplicados
-  02_eda_html.py           -> reports/eda_iowa.html
+  02_eda_html.py           -> tablas mensuales chicas en data/ (su reporte HTML ya no se versiona; el EDA es el de 06)
   03_historia_bacardi.py   -> reports/historia_bacardi.html
   04_vias_litros.py        -> reports/vias_litros.html
   05_exportar_dataset.py   -> dataset limpio consolidado + tablas mensuales en data/
+  06_eda_exploracion.py    -> reports/eda_exploracion.html (solo necesita data/)
   b_pronostico/            bloque B: serie.py -> validacion.py -> pronostico.py -> conformal.py -> graficas.py
                            (-> data/pronostico_2027.parquet, reports/b_pronostico.html)
+  c_riesgo/                bloque C: panel.py -> validacion.py -> riesgo.py -> graficas.py
+                           (-> data/tiendas_riesgo.parquet, reports/c_riesgo.html)
 data/
   DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
   iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal

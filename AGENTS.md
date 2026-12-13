@@ -1,12 +1,15 @@
 # Guía para agentes de IA (Claude, Codex, Gemini…)
 
-Proyecto escolar de Aprendizaje Estadístico. **Empieza por `TAREAS.md`** (la fuente de verdad: reparto, fechas, alcance y decisiones). Lee también `README.md` (propuesta, hallazgos, pendientes), `PLAN.md` (los 4 bloques y su enfoque), `HANDOFF.md` (obligatorio si vas a escribir código: tareas pendientes, contratos, trampas y el flujo programador → revisor) y `data/DICCIONARIO.md` (columnas y limpieza).
+Proyecto escolar de Aprendizaje Estadístico. **Empieza por `TAREAS.md`** (la fuente de verdad: reparto, fechas, alcance y decisiones). Lee también `README.md` (propuesta, hallazgos, pendientes), `PLAN.md` (el plan vigente, replanteado el 12 de diciembre después del EDA), `HANDOFF.md` (obligatorio si vas a escribir código: tareas pendientes, contratos, trampas y el flujo programador → revisor) y `data/DICCIONARIO.md` (columnas y limpieza).
 
 ## Qué es
 Pronosticar la venta de 2027 del ron Bacardi en Iowa con datos públicos (Iowa Liquor Sales, 2012–2026) y convertir el pronóstico en un caso de negocio: venta = tiendas que la venden × venta por tienda × precio por litro; cada tienda es una "cuenta"; las palancas comerciales (portafolio, formatos, canal, ejecución) son las acciones a cuantificar.
 
+**Replanteamiento (12 de diciembre, falta que el equipo lo confirme):** el EDA mostró que la caída de Bacardi se explica casi toda por el ron y por la línea de ron blanco. El plan nuevo proyecta a 2030 el mercado, los licores principales, el ron y sus líneas, ubica qué movió las tendencias y de ahí saca las acciones para Bacardi. Ver `PLAN.md`.
+
 ## Dónde está cada cosa
 - `src/00`–`05`: descarga → Parquet por año (sin duplicados) → reportes → dataset exportado. Se corren en orden.
+- `src/06_eda_exploracion.py`: reporte de exploración que sale solo de `data/` (no necesita el dato completo).
 - `data/`: tablas mensuales chicas, listas para modelar. **No subir archivos de más de ~20 MB** (el `.gitignore` ya excluye zips y CSV grandes).
 - Dato completo (no está en el repo): `~/Datos/iowa_liquor_sales/parquet/iowa_<año>.parquet`.
 - `reports/`: HTML generados por los scripts; se regeneran, no se editan a mano.
