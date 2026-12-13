@@ -225,7 +225,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 **Pendiente**
 - ~~Nombres completos en la portada~~ hechos (constante `INTEGRANTES`, por apellido).
 - Que el equipo lo revise; para el PDF, imprimir desde el navegador.
-- Decidir si se declara el uso de IA.
+- ~~Decidir si se declara el uso de IA~~: sí, en el Anexo H del reporte (decisión de Miranda).
 
 ### 2026-12-13 (Miranda): el titular va en dólares
 

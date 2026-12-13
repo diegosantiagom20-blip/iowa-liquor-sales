@@ -71,7 +71,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 - Confirmar el replanteamiento. Las partes 4 y 5 las hizo Carlos; faltan el reporte escrito y la presentación. (La parte 3 ya está repartida: Ramsés y Miranda.)
 - ~~La variable del titular: dólares, litros o ambos.~~ Decidido: dólares (ver "Decisiones tomadas").
 - ~~Si se usa toda la serie con una variable de pandemia o se corta en 2022.~~ Propuesta de B: toda la serie con la indicadora de pandemia. Cortar en 2022 no es viable: el primer corte de validación tendría solo 12 meses de entrenamiento y los modelos estacionales necesitan varios años. **Falta que el equipo lo confirme.** Lo que hizo Ramsés de la parte 3 ya lo hace así: toda la serie con la indicadora de marzo de 2020 a diciembre de 2021, y probó 4 variantes de la indicadora (`src/e_proyecciones/variantes_pandemia.py`).
-- Si hay que declarar el uso de IA. El PDF no lo pide; hay que preguntarle al profesor.
+- ~~Si hay que declarar el uso de IA.~~ Decidido (Miranda, 13 de diciembre): sí, en el Anexo H del reporte.
 
 ## Reparto (pendiente de que el equipo lo confirme; las partes 4 y 5 del plan nuevo las hizo Carlos)
 
