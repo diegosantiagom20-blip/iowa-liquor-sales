@@ -672,8 +672,7 @@ code{{font-size:12px}} ul{{margin:6px 0;padding-left:20px}} a{{color:var(--acc)}
 </style></head><body><main>
 <h1>Iowa Liquor Sales — exploración de los datos</h1>
 <p class="lead">Para ver los datos antes de decidir qué pregunta contestar. Sale solo de las tablas de <code>data/</code>
-(venta mensual por marca, formato y canal; y por tienda para el ron). Los otros reportes cuentan la historia ya armada:
-<a href="historia_bacardi.html">historia del ron Bacardi</a> y <a href="vias_litros.html">vías en litros</a>.
+(venta mensual por marca, formato y canal; y por tienda para el ron).
 Todo es venta del estado a las tiendas (sell-in), en dólares corrientes. {ULTIMO_MES.year} llega a {NOMBRE_MES[ULTIMO_MES.month - 1].lower()}, así que las comparaciones por año usan {ANIO_INI}–{ANIO_FIN}.</p>
 <nav><a href="#explorador">Explorador</a><a href="#ron">Dentro del ron</a><a href="#marcas">Marcas</a><a href="#pronosticable">¿Qué se deja pronosticar?</a><a href="#mapa">Bacardi dentro del ron</a><a href="#tiendas">Tiendas</a><a href="#condados">Condados</a><a href="#estacionalidad">Estacionalidad</a><a href="#alcance">Qué aguantan los datos</a></nav>
 <div class="tiles">{fichas}</div>

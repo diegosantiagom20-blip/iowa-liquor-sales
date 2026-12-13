@@ -60,7 +60,7 @@ SEMILLA = 42
 # ---------------------------------------------------------------- calendario
 
 def dias_habiles(meses: pd.DatetimeIndex) -> np.ndarray:
-    """Lunes a viernes menos festivos federales entre semana (igual que el bloque B)."""
+    """Lunes a viernes menos festivos federales entre semana."""
     meses = pd.DatetimeIndex(meses)
     inicio, fin = meses.min(), meses.max() + pd.offsets.MonthEnd(0)
     festivos = USFederalHolidayCalendar().holidays(start=inicio, end=fin)

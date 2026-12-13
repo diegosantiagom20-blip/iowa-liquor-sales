@@ -40,7 +40,7 @@ python src/e_proyecciones_ron/informe.py      # reports/e_ron_informe.html (≈2
 | formato | Ron mini (≤100 ml), 200–375 ml, 750 ml, 1 L, 1.75 L o más | `formato` |
 | marca | Bacardi, Captain Morgan, Malibu | `marca` |
 
-**Mismas definiciones que el EDA** (`src/06_eda_exploracion.py`) y que el bloque B. "Ron Bacardi" es `familia == "Ron"` y `marca == "Bacardi"`, y las líneas y los formatos son las mismas categorías.
+**Mismas definiciones que el EDA** (`src/06_eda_exploracion.py`). "Ron Bacardi" es `familia == "Ron"` y `marca == "Bacardi"`, y las líneas y los formatos son las mismas categorías.
 
 **Revisiones:**
 - No hay meses faltantes ni en cero. Si los hubiera, `cargar_panel()` falla: no se interpola (trampa 6 de `HANDOFF.md` §4).
@@ -64,7 +64,7 @@ Son las mismas para todas las series y se conocen de antemano para cualquier mes
 |---|---|
 | `tendencia` | Años desde enero de 2012 (0, 1/12, 2/12, …). En log, su coeficiente es el % de cambio anual. |
 | `mes_2` … `mes_12` | Indicadoras del mes del año (enero es la referencia): la estacionalidad. |
-| `dias_habiles` | Lunes a viernes menos los festivos federales entre semana. El estado surte en días hábiles. Se reusa el calendario del bloque B. |
+| `dias_habiles` | Lunes a viernes menos los festivos federales entre semana. El estado surte en días hábiles. El calendario está en `calendario_base.py`. |
 | `festivos` | Número de festivos federales entre semana en el mes. |
 | `pandemia` | 1 de marzo de 2020 a diciembre de 2021, 0 en otro caso; en el futuro vale 0. |
 | `registro_minis` | 1 desde agosto de 2019; solo en la serie de minis. |

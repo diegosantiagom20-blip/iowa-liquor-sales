@@ -3,12 +3,13 @@
 Proyecto escolar de Aprendizaje Estadístico. **Empieza por `TAREAS.md`** (la fuente de verdad: reparto, fechas, alcance y decisiones). Lee también `README.md` (propuesta, hallazgos, pendientes), `PLAN.md` (el plan vigente, replanteado el 12 de diciembre después del EDA), `HANDOFF.md` (obligatorio si vas a escribir código: tareas pendientes, contratos, trampas y el flujo programador → revisor) y `data/DICCIONARIO.md` (columnas y limpieza).
 
 ## Qué es
-Pronosticar la venta de 2027 del ron Bacardi en Iowa con datos públicos (Iowa Liquor Sales, 2012–2026) y convertir el pronóstico en un caso de negocio: venta = tiendas que la venden × venta por tienda × precio por litro; cada tienda es una "cuenta"; las palancas comerciales (portafolio, formatos, canal, ejecución) son las acciones a cuantificar.
+Proyectar a 2029 la venta del ron Bacardi en Iowa y de lo que la rodea, con datos públicos (Iowa Liquor Sales, 2012–2026), y de ahí sacar las acciones para la marca. En el EDA la venta se descompone en tiendas que la venden × venta por tienda × precio por litro. El plan original (pronóstico mensual de 2027 y tiendas en riesgo, bloques B y C) se quitó del repo el 12 de diciembre; sigue en el historial de git.
 
 **Replanteamiento (12 de diciembre, falta que el equipo lo confirme):** el EDA mostró que la caída de Bacardi se explica casi toda por el ron y por la línea de ron blanco. El plan nuevo proyecta a 2029 el mercado, los licores principales, el ron y sus líneas (parte 3, ya hecha), ubica qué movió las tendencias y de ahí saca las acciones para Bacardi. Ver `PLAN.md`.
 
 ## Dónde está cada cosa
-- `src/00`–`05`: descarga → Parquet por año (sin duplicados) → reportes → dataset exportado. Se corren en orden.
+- `src/00`, `01` y `05`: descarga → Parquet por año (sin duplicados) → dataset exportado. Se corren en orden. `src/marcas_curadas.py` es la lista de marcas que usa `05`.
+- `src/e_proyecciones/` y `src/e_proyecciones_ron/`: las proyecciones a 2029 (parte 3).
 - `src/06_eda_exploracion.py`: reporte de exploración que sale solo de `data/` (no necesita el dato completo).
 - `data/`: tablas mensuales chicas, listas para modelar. **No subir archivos de más de ~20 MB** (el `.gitignore` ya excluye zips y CSV grandes).
 - Dato completo (no está en el repo): `~/Datos/iowa_liquor_sales/parquet/iowa_<año>.parquet`.

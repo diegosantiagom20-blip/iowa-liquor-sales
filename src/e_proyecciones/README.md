@@ -50,7 +50,7 @@ python3 src/e_proyecciones/variantes_pandemia.py  # variantes de la indicadora d
 | `t` (meses desde enero de 2012) | tendencia | ridge_tendencia |
 | `t_post` = meses desde enero de 2022 (0 antes) | quiebre de tendencia después de la pandemia | ridge_tendencia, escenario reciente |
 | indicadoras de mes (enero = referencia) | estacionalidad | ridge_tendencia |
-| `pandemia` (marzo de 2020 a diciembre de 2021, como en el bloque B) | el brinco de la pandemia | ridge_tendencia |
+| `pandemia` (marzo de 2020 a diciembre de 2021) | el brinco de la pandemia | ridge_tendencia |
 | `g12_<serie>`: crecimiento interanual de hace 12 meses de cada una de las 4 series | rezagos propios y cruzados (la idea del VAR) | modelos de crecimiento |
 | `cambio_pandemia` = pandemia(t) − pandemia(t−12) | la pandemia como cambio de nivel temporal: +1 al entrar, −1 al salir | modelos de crecimiento |
 | `cambio_dias` = log(días hábiles de t / días hábiles de t−12) | calendario: el estado surte en días hábiles | modelos de crecimiento |
