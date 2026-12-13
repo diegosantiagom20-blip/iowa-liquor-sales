@@ -270,6 +270,40 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13 (Carlos): parte 4, qué movió las tendencias
+
+**Hecho:** `src/f_tendencias/` con `tendencias.py` (cálculo, unos 10 s) e `informe.py`. Salidas: `reports/f_tendencias.html` y `reports/f_*.csv`. Solo lee `data/`.
+
+**Método**
+- **Año de quiebre:** regresión lineal por tramos, continua, sobre el log de la serie anual de 2012 a 2025.
+  - Admite 0, 1 o 2 quiebres, con al menos 3 años por tramo, y se elige por BIC.
+  - Cada quiebre cuenta como 3 parámetros. Con 2, la simulación de `calibrar()` da quiebres falsos en 28% de las rectas con ruido de 2–3%; con 3, en 10%. Acierta los dos quiebres, a ±1 año, en 96–100% de los casos. Ver `reports/f_calibracion.csv`.
+- **Por dónde llegó el crecimiento:** factores que se multiplican, cuyos logaritmos suman exacto.
+  - Venta = litros × precio.
+  - Precio = precio dentro de la marca o formato × mezcla.
+  - Litros = tiendas que compran ron × cobertura × litros por tienda.
+  - Además, el cambio en litros se parte entre tiendas continuas, nuevas y las que salen, y se reparte por formato, canal y marca.
+- **Fuentes externas:** 11 hechos citados, cada uno cruzado con el dato (Tabla 4.8). Consultadas el 13 de diciembre.
+
+**Resultados**
+- **Malibu:** cambia de tendencia en 2014.
+  - De 2014 a 2021 crece 8.2% al año en litros; desde 2021 cae 5.4% al año.
+  - En las 912 tiendas que compraban ron en 2014 y en 2021 creció 69.9%, contra Bacardi −13.4%, Captain Morgan −2.4% y el ron −0.4%. Le ganó litros a otras marcas en las mismas tiendas.
+  - El crecimiento vino del 750 ml (44%) y del 1.75 L (42%), con el precio real a la baja (−7%).
+- **Tiendas nuevas:** son unas 4 veces más chicas (598 L de ron contra 2,423 L en 2021). Por eso la venta por tienda baja en todas las marcas.
+- **Bacardi:** de 2012 a 2025, en las tiendas que siguen, cae 41.8%; Malibu sube 11.2%.
+  - Alerta: su cobertura bajó de 95% a 85% de las tiendas de ron entre 2021 y 2025.
+- **Tequila:** crece 4.6% al año hasta 2019, acelera a 18.9% en 2019–2021 y baja a 2.2% después.
+  - De 2012 a 2025: dólares +226%, litros +94% y precio por litro +69% (la mezcla +41%, el precio dentro de cada marca +20%; el precio real +20%).
+  - De 2021 a 2025 crecen Don Julio y Teremana y caen Juárez y Patrón. Patrón es de Bacardi: en el dato aparece con su proveedor desde 2020.
+- **Bacardí Spiced:** se relanzó en 2020, pero su especiado en Iowa bajó de 6.7 mil L (2020) a 3.3 mil L (2025).
+
+**Para el reporte:** son cuentas contables, no causales. Los quiebres de 2021 coinciden con la pandemia. El tequila no tiene la cuenta por tiendas porque la tabla por tienda solo trae ron.
+
+**Pruebas:** `tests/test_f_tendencias.py`, 15 pruebas (quiebre conocido, recta sin quiebre, calibración, identidades de las descomposiciones y cuadre entre la tabla por tienda y la tabla por marca). En el repo pasan las 82.
+
+**Pendiente:** parte 5, que usa la sección 6 del informe como insumo.
+
 ### 2026-12-13 (Miranda, 5): la central del ron pasa a los modelos de Ramsés
 
 **Decisión de Miranda: se adoptan `ridge_var` como central en litros y `ensamble` como central en dólares**, porque son los que mejor predicen el ron según la regla.

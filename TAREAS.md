@@ -76,6 +76,7 @@ Resumen del PDF "Proyecto Final" (ITAM, ago–dic 2026).
 |---|---|---|
 | **1. Miranda** | Preparar el repo y el **B. Pronóstico 2027**. En la **parte 3**, el resto de las series: el ron, sus líneas, sus formatos y las marcas (hecho, en dólares y litros) | `src/b_pronostico/`, `data/pronostico_2027.parquet`; `src/e_proyecciones_ron/`, `data/proyecciones_2029_ron.parquet` |
 | **2. Diego** | **Parte 1. EDA** (hecha). El bloque **C. Tiendas en riesgo** también está hecho y entregado en su rama | `src/06_eda_exploracion.py`, `reports/eda_exploracion.html`; `src/c_riesgo/`, `data/tiendas_riesgo.parquet` |
+| **Carlos** | **Parte 4. Qué movió las tendencias** (hecha). Sigue con lo que falta (parte 5 y lo demás; por confirmar con el equipo) | `src/f_tendencias/`, `reports/f_tendencias.html` |
 | **Ramsés** | **Parte 3. Proyecciones**, su parte (hecha): mercado, tequila, whisky y vodka a 2029, en dólares, con el efecto de la pandemia dentro de los modelos | `src/e_proyecciones/`, `data/proyecciones_2029.parquet`, `reports/e_proyecciones.html` |
 | **3.** _(nombre)_ | **D. Caso de negocio** y la **presentación** | `src/d_negocio/`, las láminas |
 | **4.** _(nombre)_ | El **reporte escrito** y la **integración final** (README, revisar que todo corra) | `docs/reporte.pdf` |
@@ -144,9 +145,10 @@ Lo de Miranda (el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morg
 - [x] Contrato de Ramsés: `data/proyecciones_2029_ron.parquet` con `variable` (`venta_usd`, la principal, y `litros`) y `valor`. Ron 2029 contra 2025, central: −2.6% en dólares y −7.1% en litros. Bacardi: −6.7% y −11.7%.
 - **Decisión de Miranda (13 de diciembre): cada parte usa el modelo que mejor predice sus series, según la regla común; no tiene que ser el mismo modelo.** Por eso el ron y la parte de Ramsés tienen centrales distintas.
 
-**Parte 4. Qué movió las tendencias**
-- [ ] Malibu y tequila: en qué año cambia la tendencia y por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio).
-- [ ] Buscar fuera los lanzamientos y campañas, y citarlos como fuente externa.
+**Parte 4. Qué movió las tendencias** — **hecha (Carlos, 13 de diciembre)**: `src/f_tendencias/` → `reports/f_tendencias.html` y `reports/f_*.csv`.
+- [x] Malibu y tequila: en qué año cambia la tendencia y por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio). Año de quiebre con regresión lineal por tramos sobre el log de la serie anual (0 a 2 quiebres, elegidos por BIC; cada quiebre cuenta como 3 parámetros, calibrado con simulación). Bacardi, Captain Morgan y el ron van de comparación.
+- [x] Buscar fuera los lanzamientos y campañas, y citarlos como fuente externa (Tabla 4.8 del informe, cada hecho cruzado con lo que se ve en Iowa).
+- Resultado principal: Malibu crece 8.2% al año en litros de 2014 a 2021 y lo hace **en las mismas tiendas** (+70% en las 912 tiendas que compraban ron en 2014 y 2021, contra −13% de Bacardi y −0.4% del ron). El tequila acelera en 2019–2021 y sube de precio por mezcla de marcas caras. Las lecciones para la parte 5 están en la sección 6 del informe.
 
 **Parte 5. Oportunidad y acciones para Bacardi** (toma el lugar del bloque D)
 - [ ] Dimensionar cada acción con un comparable del dato: especiado, saborizado, conveniencia y 1.75 L.

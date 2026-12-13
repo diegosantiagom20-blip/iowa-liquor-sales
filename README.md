@@ -28,6 +28,7 @@ Limitaciones que van en el reporte: son ventas del estado a tiendas (*sell-in*),
 - **Bacardi se encogió a su ron blanco.** El especiado es el 58% de los litros de ron y Bacardi tiene el 0.3% de ese segmento; Bacardi Spiced (2020) vendió 3 mil litros contra 901 mil de Captain Morgan. Malibu (sabores) subió de 8% a 12.5% del ron.
 - **Formatos y canal:** los minis ya son 21% de las botellas del mercado y solo 4.7% de las de Bacardi. La conveniencia (Casey's, Kum & Go) creció 162% en litros y ahí Bacardi bajó de 17% a 11% del ron.
 - **La línea de ron explica casi toda la caída** (hallazgo del EDA nuevo, `reports/eda_exploracion.html`). De los 186 mil litros que perdió Bacardi, 52% es que cayó todo el ron, 36% es que sus líneas cayeron más que el resto (el ron blanco perdió 42% y Bacardi es 69% blanco) y 12% es participación perdida dentro de sus líneas. Por eso se replanteó el plan.
+- **Malibu le ganó litros a las demás marcas en las mismas tiendas** (parte 4, `reports/f_tendencias.html`). En las 912 tiendas que compraban ron en 2014 y en 2021, Malibu creció 70% en litros, Bacardi cayó 13% y el ron entero se quedó igual. Las tiendas nuevas compran ~4 veces menos ron que las de siempre, así que la venta por tienda baja para todas las marcas; lo que separa a Bacardi es que pierde litros en las tiendas de siempre (−42% de 2012 a 2025 en las que siguen).
 - **Bacardi USA como empresa** compensa con Patrón (1.26× el ron Bacardi), aunque Patrón también cae desde 2023.
 
 Los reportes completos están en `reports/` (abrir en el navegador):
@@ -38,6 +39,7 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 - `reports/b_pronostico.html`: el pronóstico de 2027 y su validación (bloque B).
 - `reports/c_riesgo.html`: las tiendas en riesgo, la validación de los modelos y qué explica el riesgo (bloque C).
 - `reports/e_proyecciones.html`: proyecciones a 2029 de la venta en dólares del mercado, tequila, whisky y vodka (litros en un anexo), con su validación a 0–3 años y la comparación de los modelos del temario (parte 3).
+- `reports/f_tendencias.html`: qué movió las tendencias de Malibu y del tequila: año de quiebre (regresión por tramos con BIC), por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio) y fuentes externas cruzadas con el dato (parte 4).
 
 ## Plan de trabajo
 
@@ -74,6 +76,8 @@ src/
                            (-> data/tiendas_riesgo.parquet, reports/c_riesgo.html)
   e_proyecciones/          parte 3: series.py -> validacion.py -> proyeccion.py -> graficas.py
                            (-> data/proyecciones_2029.parquet, reports/e_proyecciones.html; ver su README.md)
+  f_tendencias/            parte 4: tendencias.py -> informe.py (solo necesita data/; ~10 s)
+                           (-> reports/f_*.csv, reports/f_tendencias.html)
 data/
   DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
   iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal
