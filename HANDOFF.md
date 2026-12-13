@@ -225,7 +225,7 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
   - Los scripts de `src/e_proyecciones_ron/` fallaban en la consola de Windows al imprimir "≤" (`UnicodeEncodeError`). Ahora imprimen en UTF-8 (`sys.stdout.reconfigure`). Comprobado: `series.py` y `proyeccion.py` corren sin `PYTHONIOENCODING` y las salidas no cambian.
   - `TAREAS.md`, `PLAN.md` y la línea de estado de este archivo decían que lo del ron faltaba juntarlo a `main` y que las partes 4 y 5 estaban sin repartir o sin hacer.
 
-**Pendiente:** el reporte escrito (15 secciones) y la presentación; las personas 3 y 4 siguen sin nombre en `TAREAS.md`. Falta hacer push de `rama_miranda` (con autorización de Miranda) y abrir el PR a `main`.
+**Pendiente:** el reporte escrito (15 secciones) y la presentación; las personas 3 y 4 siguen sin nombre en `TAREAS.md`. ~~Push de `rama_miranda`~~ hecho con autorización de Miranda. Falta abrir el PR a `main` desde GitHub.
 
 ### 2026-12-13 (Carlos): parte 5, oportunidad y acciones para Bacardi
 
