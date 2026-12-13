@@ -1,4 +1,4 @@
-"""Pruebas de la Parte 3 (ron): series, ausencia de fuga temporal, VAR estable y contrato."""
+"""Pruebas de la Parte 3 (ron): series, ausencia de fuga temporal, solo calendario y contrato."""
 import sys
 from pathlib import Path
 
@@ -56,7 +56,8 @@ def test_corte_de_minis(panel):
     assert list(cal["registro_minis"]) == [0, 1]
 
 
-@pytest.mark.parametrize("modelo", ["baseline", "tendencia_larga", "tendencia_reciente", "var"])
+@pytest.mark.parametrize("modelo", ["baseline", "lineal", "tendencia_larga", "tendencia_reciente",
+                                    "ridge_boosting"])
 def test_sin_fuga_temporal(panel, modelo, monkeypatch):
     """Lo proyectado desde octubre de 2019 no cambia si se alteran los meses posteriores."""
     monkeypatch.setattr(validacion, "MODELOS", [modelo])
@@ -68,11 +69,14 @@ def test_sin_fuga_temporal(panel, modelo, monkeypatch):
     assert np.allclose(original["proyectado"], cambiado["proyectado"])
 
 
-def test_var_estable_y_sin_minis(panel):
-    for grupo in ["linea", "formato", "marca"]:
-        res, _ = modelos.ajustar_var(panel["litros"], grupo)
-        assert res.is_stable()
-    assert series.SERIE_MINIS not in modelos.SERIES_VAR["formato"]
+def test_solo_variables_temporales(panel):
+    """Las variables de los modelos son de calendario: ni rezagos ni valores de la serie."""
+    cal = series.calendario(panel.index)
+    X = modelos.matriz(cal, "Bacardi")
+    assert set(X.columns) == set(modelos.VARIABLES_BASE) | {f"mes_{m}" for m in range(2, 13)}
+    assert "registro_minis" in modelos.matriz(cal, series.SERIE_MINIS).columns
+    assert set(modelos.VARIABLES_BOOSTING) <= set(cal.columns)
+    assert "tendencia" not in modelos.VARIABLES_BOOSTING  # el boosting no extrapola tendencia
 
 
 def test_cuantil_conforme():
@@ -93,9 +97,8 @@ def test_contrato_proyecciones():
                                "li_80", "ls_80", "li_95", "ls_95"]
     assert set(p["anio"]) == set(range(2026, 2031))
     assert set(p["serie"]) == set(series.SERIES)
-    assert set(p["escenario"]) == {"baseline", "tendencia_larga", "tendencia_reciente", "var"}
+    assert set(p["escenario"]) == set(modelos.MODELOS)
     assert p[["litros", "li_80", "ls_80", "li_95", "ls_95"]].notna().all().all()
     assert (p["li_95"] <= p["li_80"]).all() and (p["li_80"] <= p["litros"]).all()
     assert (p["litros"] <= p["ls_80"]).all() and (p["ls_80"] <= p["ls_95"]).all()
-    # 13 series × 3 escenarios con todas las series + 12 en el VAR (sin minis), × 5 años
-    assert len(p) == (13 * 3 + 12) * 5
+    assert len(p) == 13 * len(modelos.MODELOS) * 5  # series × modelos × años

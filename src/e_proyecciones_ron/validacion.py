@@ -70,8 +70,6 @@ def evaluar_origen(panel, variable, origen):
                 continue
             for serie in SERIES:
                 pred, obs = totales.loc[anio, serie], real_anual.loc[anio, serie]
-                if np.isnan(pred):  # minis en el VAR
-                    continue
                 if serie == SERIE_MINIS and origen < PRIMER_ORIGEN_MINIS:
                     continue
                 filas.append({"variable": variable, "modelo": modelo, "serie": serie,

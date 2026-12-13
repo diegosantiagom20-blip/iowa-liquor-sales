@@ -17,7 +17,6 @@ AZUL, TEXTO, TEXTO_2, REJILLA = "#257de0", "#191919", "#666666", "#e6e6e6"
 ESCENARIOS = {  # nombre en el reporte, color, trazo
     "tendencia_larga": ("Ridge, tendencia larga (desde 2012)", "#f47230", "solid"),
     "tendencia_reciente": ("Ridge, tendencia reciente (últimos 5 años)", "#8a3ffc", "solid"),
-    "var": ("VAR por grupo", "#1a9e77", "solid"),
     "baseline": ("Baseline: repetir los últimos 12 meses", "#999999", "dot"),
 }
 TITULOS_GRUPO = {"ron": "El ron", "linea": "Las cuatro líneas del ron",
@@ -28,7 +27,7 @@ def figura(serie, real, proy):
     """Litros anuales reales (2012–2025) y proyectados (2026–2030) de una serie."""
     r = real[serie].loc[:2025] / 1e3
     p = proy[(proy["serie"] == serie) & (proy["variable"] == "litros")]
-    modelos = p[p["escenario"] != "baseline"]
+    modelos = p[p["escenario"].isin(["tendencia_larga", "tendencia_reciente"])]
     rango = modelos.groupby("anio").agg(li=("li_80", "min"), ls=("ls_80", "max")) / 1e3
     x_rango = [2025] + list(rango.index)
     fig = go.Figure()
@@ -36,7 +35,7 @@ def figura(serie, real, proy):
                              line=dict(width=0), hoverinfo="skip", showlegend=False))
     fig.add_trace(go.Scatter(x=x_rango, y=[r.loc[2025]] + list(rango["li"]), mode="lines",
                              line=dict(width=0), fill="tonexty", fillcolor="rgba(120,120,120,0.13)",
-                             name="Rango de los 3 modelos con su intervalo al 80%",
+                             name="Rango de los 2 escenarios con su intervalo al 80%",
                              hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=r.index, y=r, mode="lines+markers", name="Real",
                              line=dict(color=AZUL, width=2.5), marker=dict(size=5),
@@ -65,7 +64,7 @@ def leyenda():
     for nombre, color, trazo in ESCENARIOS.values():
         linea = "┈┈" if trazo == "dot" else "━━"
         partes.append(f'<span style="color:{color}">{linea}</span> {nombre}')
-    partes.append('<span style="color:#bbb">██</span> Rango de los 3 modelos con su intervalo al 80%')
+    partes.append('<span style="color:#bbb">██</span> Rango de los 2 escenarios con su intervalo al 80%')
     return '<p class="leyenda">' + " &nbsp; ".join(partes) + "</p>"
 
 
@@ -76,14 +75,14 @@ def tabla_html(df, decimales=1):
 
 def tabla_2030(proy):
     p = proy[(proy["variable"] == "litros") & (proy["anio"] == 2030)
-             & (proy["escenario"] != "baseline")].copy()
+             & (proy["escenario"].isin(["tendencia_larga", "tendencia_reciente"]))].copy()
     p["texto"] = p.apply(lambda f: f"{f['valor'] / 1e3:,.0f} ({f['cambio_vs_2025_pct']:+.0f}%)", axis=1)
     p["ic80"] = p.apply(lambda f: f"{f['li_80'] / 1e3:,.0f}–{f['ls_80'] / 1e3:,.0f}", axis=1)
     t = p.pivot(index="serie", columns="escenario", values=["texto", "ic80"]).loc[SERIES]
     real = proy[proy["variable"] == "litros"].groupby("serie")["real_2025"].first().loc[SERIES] / 1e3
     salida = pd.DataFrame({"Serie": SERIES, "2025 real": real.map("{:,.0f}".format).to_numpy()})
-    for e in ["tendencia_larga", "tendencia_reciente", "var"]:
-        corto = {"tendencia_larga": "T. larga", "tendencia_reciente": "T. reciente", "var": "VAR"}[e]
+    for e in ["tendencia_larga", "tendencia_reciente"]:
+        corto = {"tendencia_larga": "T. larga", "tendencia_reciente": "T. reciente"}[e]
         salida[f"{corto}: 2030 (cambio)"] = t[("texto", e)].fillna("—").to_numpy()
         salida[f"{corto}: IC 80%"] = t[("ic80", e)].fillna("—").to_numpy()
     return salida
@@ -99,7 +98,6 @@ if __name__ == "__main__":
     conformal = pd.read_csv(REPORTES / "e_ron_conformal.csv")
     coherencia = pd.read_csv(REPORTES / "e_ron_coherencia.csv")
     tendencias = pd.read_csv(REPORTES / "e_ron_tendencias.csv")
-    resumen_var = pd.read_csv(REPORTES / "e_ron_var.csv")
 
     secciones, primera = [], True
     for grupo, series in GRUPOS.items():
@@ -136,10 +134,12 @@ if __name__ == "__main__":
                                                   "de_abajo_hacia_arriba", "diferencia_pct"]]
     coh.columns = ["Revisión", "Escenario", "Proyección directa (L)", "De abajo hacia arriba (L)",
                    "Diferencia %"]
-    rv = resumen_var[["grupo", "series", "rezagos", "estable", "modulo_raiz_mayor", "n_meses",
-                      "parametros_por_ecuacion"]]
-    rv.columns = ["Grupo", "Series", "Rezagos (AIC)", "Estable", "Raíz mayor (módulo)", "Meses",
-                  "Parámetros por ecuación"]
+    comp = proy[(proy["variable"] == "litros") & (proy["anio"] == 2030)].pivot_table(
+        index="serie", columns="escenario", values="cambio_vs_2025_pct").loc[SERIES]
+    comp = comp[["baseline", "lineal", "tendencia_larga", "ridge_boosting", "tendencia_reciente"]]
+    comp.columns = ["Baseline", "Regresión lineal", "Ridge t. larga", "Ridge + boosting",
+                    "Ridge t. reciente"]
+    comp = comp.reset_index().rename(columns={"serie": "Serie"})
 
     html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <title>Parte 3: proyecciones del ron a 2030</title>
@@ -152,25 +152,32 @@ if __name__ == "__main__":
 code{{background:#f3f3f3;padding:0 3px}}</style></head><body>
 <h1>Parte 3: proyecciones del ron a 2030</h1>
 <p>El ron y sus cuatro líneas, sus formatos, y Bacardi, Captain Morgan y Malibu, en litros por año.
-Sin modelos de series de tiempo univariados: regresión Ridge con variables temporales (aprendizaje
-automático supervisado) y un VAR por grupo de series. El método completo está en
+Solo variables temporales (tendencia, mes del año, días hábiles, festivos y pandemia), sin modelos de
+series de tiempo ni rezagos: regresión lineal, Ridge y Ridge + Gradient Boosting sobre los residuos,
+contra el baseline de repetir el último año. El método completo está en
 <code>src/e_proyecciones_ron/METODO.md</code>.</p>
 
-<div class="aviso"><b>Cómo leer los escenarios.</b> La Ridge con <b>tendencia larga</b> y el <b>VAR</b>
-fueron los más precisos a 2–4 años en la validación (≈30% menos error que el baseline). Pero en los
-años 2023–2025 <b>todos los modelos sobreestimaron</b> entre 7% y 14%: la caída del ron se aceleró
-después de 2021. La <b>tendencia reciente</b> proyecta esa caída de después de la pandemia y es el
+<div class="aviso"><b>Cómo leer los escenarios.</b> Con la <b>tendencia larga</b> (desde 2012), la
+regresión lineal, la Ridge y la Ridge + boosting dan casi lo mismo y fueron los más precisos a 2–4 años
+en la validación (≈30% menos error que el baseline a 4 años). Pero en los años 2023–2025 <b>todos los
+modelos sobreestimaron</b> (9% a 14% a 2–4 años): la caída del ron se aceleró después de 2021. La
+<b>tendencia reciente</b> (últimos 5 años) proyecta esa caída de después de la pandemia y es el
 escenario bajo. Cuál es el escenario central lo decide la Parte 2 (efecto de la pandemia).
 <br><b>Rebote:</b> en Malibu y el saborizado, que crecieron hasta 2021 y caen desde entonces, la
-tendencia larga y el VAR regresan a la tendencia de 2012–2021 (Malibu pasa de 258 a 298 mil L entre
-2026 y 2027 con la tendencia larga). Es un supuesto del modelo, no algo que muestren los años recientes.</div>
+tendencia larga regresa a la tendencia de 2012–2021 (Malibu pasa de 257 a 295 mil L entre 2026 y
+2027). Es un supuesto del modelo, no algo que muestren los años recientes.</div>
 
 <h2>1. Proyecciones</h2>
 {leyenda()}
 {''.join(secciones)}
 <h2>2. Tabla de 2030 (miles de litros, cambio contra 2025)</h2>
 <p class="nota">IC 80% conformal. 2026 = enero–octubre reales + noviembre–diciembre proyectados.
-Los minis no entran al VAR y su intervalo es aproximado (ver METODO.md).</p>
+El intervalo de los minis es aproximado (ver METODO.md).</p>
+<h3>Todos los modelos: cambio % de 2030 contra 2025</h3>
+<p class="nota">La regresión lineal y la Ridge + boosting usan la misma ventana que la tendencia larga y
+dan casi lo mismo: con estas variables, ni la regularización ni los árboles sobre los residuos cambian
+la proyección.</p>
+{tabla_html(comp)}
 {tabla_html(tabla_2030(proy))}
 
 <h2>3. Validación al mismo horizonte</h2>
@@ -195,11 +202,6 @@ modelo en cada horizonte. Cobertura medida dejando fuera un origen a la vez; la 
 <p class="nota">Coeficiente de la tendencia de la Ridge en log(litros), convertido a % por año
 (exp(b) − 1), con mes del año, días hábiles y pandemia controlados.</p>
 {tabla_html(tend)}
-<h3>Los VAR ajustados con toda la serie</h3>
-<p class="nota">Estable: todas las raíces del polinomio característico están dentro del círculo
-unitario (la raíz mayor en módulo es menor a 1), así que la proyección converge a la tendencia más la
-estacionalidad en lugar de explotar.</p>
-{tabla_html(rv, decimales=3)}
 
 <h2>6. Coherencia</h2>
 <p class="nota">Las cuatro líneas deben sumar el ron. Y Bacardi de abajo hacia arriba = litros

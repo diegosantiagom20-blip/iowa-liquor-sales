@@ -55,7 +55,7 @@ FORMATOS = {"Mini (≤100 ml)": "Ron mini (≤100 ml)", "200–375 ml": "Ron 200
 MARCAS = {"Bacardi": "Bacardi", "Captain Morgan": "Captain Morgan", "Malibu": "Malibu"}
 SERIE_MINIS = "Ron mini (≤100 ml)"
 
-# Orden fijo de las series y su grupo (el VAR se ajusta por grupo).
+# Orden fijo de las series y su grupo.
 GRUPOS = {"ron": ["Ron"], "linea": list(LINEAS.values()),
           "formato": list(FORMATOS.values()), "marca": list(MARCAS.values())}
 SERIES = [s for lista in GRUPOS.values() for s in lista]

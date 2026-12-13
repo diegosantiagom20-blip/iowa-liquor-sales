@@ -1,6 +1,7 @@
 """Parte 3 (ron). Proyección anual 2026–2030 con intervalos conformales y revisión de coherencia.
 
-1. Ajusta los cuatro modelos (baseline, tendencia_larga, tendencia_reciente, var) con todos
+1. Ajusta los cinco modelos de modelos.py (baseline, lineal, tendencia_larga,
+   tendencia_reciente, ridge_boosting) con todos
    los meses hasta octubre de 2026 y proyecta de noviembre de 2026 a diciembre de 2030.
 2. Totales anuales: 2026 = enero–octubre reales + noviembre–diciembre proyectados; 2027–2030
    son 12 meses proyectados. El horizonte es h = año − 2026 (0 a 4), igual que en validacion.py.
@@ -13,7 +14,7 @@
    Revisión: la cobertura se mide dejando fuera un origen a la vez (se calibra con los demás).
 4. Coherencia:
    - las cuatro líneas deben sumar el ron: se compara la suma de las líneas proyectadas con la
-     proyección directa del ron (en el VAR coinciden por construcción);
+     proyección directa del ron (en el baseline coinciden por construcción);
    - Bacardi de abajo hacia arriba: litros proyectados de cada línea × la parte de Bacardi en
      esa línea en los últimos 12 meses (nov 2025 – oct 2026, supuesto: se mantiene), contra
      su proyección directa.
@@ -26,7 +27,6 @@ Salidas:
 - reports/e_ron_conformal.csv: cuantiles conformes por modelo y horizonte, y su cobertura;
 - reports/e_ron_coherencia.csv: las dos revisiones de coherencia;
 - reports/e_ron_tendencias.csv: la tendencia anual (%) que estimó cada Ridge, en litros;
-- reports/e_ron_var.csv: rezagos elegidos, estabilidad y raíz más grande de cada VAR;
 - reports/e_ron_validacion_reciente.csv: el error por horizonte separado en años objetivo
   2017–2022 y 2023–2025 (todos los modelos sobreestimaron los años recientes).
 Uso: python src/e_proyecciones_ron/proyeccion.py  (antes: validacion.py)
@@ -36,7 +36,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from modelos import MODELOS, SERIES_VAR, VENTANA_RECIENTE, ajustar_var, coeficientes_ridge, proyectar
+from modelos import MODELOS, VENTANA_RECIENTE, coeficientes_ridge, proyectar
 from series import (GRUPO_DE, GRUPOS, LINEAS, RUTA_MARCA, SERIE_MINIS, SERIES, VARIABLES,
                     cargar_panel)
 
@@ -88,8 +88,6 @@ def proyectar_todo(panel):
             totales.loc[anio_origen] += real_ene_oct
             for anio, fila in totales.iterrows():
                 for serie in SERIES:
-                    if np.isnan(fila[serie]):
-                        continue
                     filas.append({"variable": variable, "serie": serie, "grupo": GRUPO_DE[serie],
                                   "anio": anio, "horizonte": anio - anio_origen,
                                   "escenario": modelo, "valor": fila[serie],
@@ -138,7 +136,7 @@ def coherencia(proy, panel):
 
 
 def interpretacion(panel):
-    """Tendencia anual de cada Ridge (exp(b_tendencia) − 1) y resumen de cada VAR, en litros."""
+    """Tendencia anual de cada Ridge (exp(b_tendencia) − 1) y efectos de calendario, en litros."""
     litros = panel["litros"]
     filas = []
     for serie in SERIES:
@@ -149,16 +147,7 @@ def interpretacion(panel):
                           "efecto_pandemia_pct": (np.exp(coef["pandemia"]) - 1) * 100,
                           "efecto_dia_habil_pct": (np.exp(coef["dias_habiles"]) - 1) * 100,
                           "alpha": coef["alpha"]})
-    tendencias = pd.DataFrame(filas)
-    filas = []
-    for grupo in SERIES_VAR:
-        res, exogenas = ajustar_var(litros, grupo)
-        filas.append({"grupo": grupo, "series": ", ".join(SERIES_VAR[grupo]),
-                      "rezagos": res.k_ar, "estable": bool(res.is_stable()),
-                      "modulo_raiz_mayor": float(np.max(np.abs(1 / res.roots))),
-                      "n_meses": res.nobs, "exogenas": ", ".join(exogenas),
-                      "parametros_por_ecuacion": res.params.shape[0]})
-    return tendencias, pd.DataFrame(filas)
+    return pd.DataFrame(filas)
 
 
 def validacion_reciente(detalle):
@@ -185,9 +174,8 @@ if __name__ == "__main__":
     proy.round(2).to_csv(RAIZ / "reports" / "e_ron_proyecciones.csv", index=False)
     conformal.round(4).to_csv(RAIZ / "reports" / "e_ron_conformal.csv", index=False)
     tabla_coherencia.round(2).to_csv(RAIZ / "reports" / "e_ron_coherencia.csv", index=False)
-    tendencias, resumen_var = interpretacion(panel)
+    tendencias = interpretacion(panel)
     tendencias.round(3).to_csv(RAIZ / "reports" / "e_ron_tendencias.csv", index=False)
-    resumen_var.round(4).to_csv(RAIZ / "reports" / "e_ron_var.csv", index=False)
     validacion_reciente(detalle).round(3).to_csv(
         RAIZ / "reports" / "e_ron_validacion_reciente.csv", index=False)
 
@@ -205,6 +193,4 @@ if __name__ == "__main__":
     print("\nTendencia anual estimada por la Ridge (% por año, litros):")
     print(tendencias.pivot(index="serie", columns="escenario", values="tendencia_anual_pct")
           .loc[SERIES].round(1).to_string())
-    print("\nVAR con toda la serie:")
-    print(resumen_var.drop(columns=["series", "exogenas"]).round(3).to_string(index=False))
     print(f"\nEscrito {RUTA_SALIDA.relative_to(RAIZ)} ({len(contrato)} filas)")

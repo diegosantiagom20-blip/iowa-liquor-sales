@@ -130,7 +130,7 @@ El detalle de cada parte está en [`PLAN.md`](PLAN.md) §3.
 - [ ] Decir, por serie, si 2025 está arriba, abajo o dentro de la tendencia previa. De ahí sale el escenario central de la parte 3.
 
 **Parte 3. Proyecciones a 2030**
-> **Ron (Miranda, hecho en `rama_miranda`):** el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morgan y Malibu, en `src/e_proyecciones_ron/` → `data/proyecciones_2030_ron.parquet`. Por decisión del equipo, sin modelos de series de tiempo: Ridge con variables temporales (tendencia larga y reciente) y VAR por grupo, contra el baseline. Método en `src/e_proyecciones_ron/METODO.md`. **Falta:** mercado, tequila, whisky y vodka (compañero), con las mismas columnas de salida.
+> **Ron (Miranda, hecho en `rama_miranda`):** el ron y sus cuatro líneas, los formatos y Bacardi, Captain Morgan y Malibu, en `src/e_proyecciones_ron/` → `data/proyecciones_2030_ron.parquet`. Solo variables temporales, sin series de tiempo ni modelos autorregresivos: regresión lineal, Ridge (tendencia larga y reciente) y Ridge + boosting sobre los residuos, contra el baseline. Método en `src/e_proyecciones_ron/METODO.md`. **Falta:** mercado, tequila, whisky y vodka (compañero), con las mismas columnas de salida.
 - [ ] Series anuales en litros: mercado; tequila, whisky y vodka (compañero). ~~Ron y sus cuatro líneas; formatos del ron; Bacardi, Captain Morgan y Malibu~~ (hecho).
 - [ ] Modelo del temario (regresión lineal o Ridge) contra el baseline de repetir el último año, con dos escenarios: tendencia larga y tendencia reciente.
 - [ ] Validación temporal a 1, 3 y 5 años adelante, con el error por horizonte y la mejora contra el baseline.

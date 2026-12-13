@@ -1,4 +1,7 @@
-"""Parte 3 (ron). Modelos de proyección: aprendizaje automático con variables temporales y VAR.
+"""Parte 3 (ron). Modelos de proyección: aprendizaje supervisado con variables temporales.
+
+Decisión del equipo: solo variables temporales. No hay modelos de series de tiempo ni
+autorregresivos (ni rezagos y_{t-1}, ni VAR): cada mes se predice solo con su calendario.
 
 Todos los modelos reciben el panel mensual de entrenamiento (índice = mes, columnas = series,
 en una sola variable: litros o dólares) y la lista de meses a proyectar, y devuelven una
@@ -6,63 +9,51 @@ tabla mes × serie con la proyección mensual en la escala original. Los totales
 obtienen sumando meses (validacion.py y proyeccion.py).
 
 Ninguno usa información posterior al último mes de entrenamiento: las variables de los meses
-futuros son solo de calendario (tendencia, mes, días hábiles), que se conocen de antemano, y
-la pandemia vale 0 en el futuro.
+futuros son de calendario (tendencia, mes, días hábiles, festivos), que se conocen de
+antemano, y la pandemia vale 0 en el futuro.
 
-1. baseline ("repetir el último año"): cada mes futuro vale lo mismo que ese mes en los
-   últimos 12 meses observados. Es el baseline del plan.
+Variables temporales (notas 4.8.1 del curso), por mes t:
+    tendencia_t, indicadoras de mes (feb–dic), días hábiles_t, festivos_t, pandemia_t
+    (+ registro_minis_t, solo en la serie de minis).
 
-2. ridge (regresión Ridge con variables temporales; notebooks 02, 04, 05 y 09 del curso):
-   log(litros_t) = b0 + b1·tendencia_t + Σ_m c_m·[mes_t = m] + d·días_hábiles_t
-                   + e·pandemia_t (+ f·registro_minis_t, solo en minis) + error.
-   - Una regresión por serie, en logaritmo: la tendencia es un % de cambio anual constante y
-     la proyección nunca es negativa.
-   - Las variables se estandarizan dentro de un Pipeline (StandardScaler + Ridge), así que la
-     media y la desviación salen solo del entrenamiento.
-   - alpha se elige con GridSearchCV y TimeSeriesSplit(5): cada pliegue valida con meses
-     posteriores a los de su entrenamiento (barajar meses filtraría el futuro).
-   - Dos escenarios con el mismo modelo, que solo cambian la ventana de entrenamiento:
-     * tendencia_larga: todos los meses desde enero de 2012 (ventana creciente);
-     * tendencia_reciente: solo los últimos 60 meses (ventana móvil de 5 años). En la
-       proyección final son nov 2021 – oct 2026, la tendencia de después de la pandemia.
+Modelos (se comparan todos en la misma validación: No Free Lunch, notas 4.5):
+1. baseline: cada mes futuro vale lo mismo que ese mes en los últimos 12 meses observados
+   ("repetir el último año", el baseline del plan; notebook 01).
+2. lineal: regresión lineal por mínimos cuadrados sobre log(y) (notebook 02). Sin
+   regularización; sirve para ver qué aporta Ridge.
+3. tendencia_larga: Ridge sobre log(y) con todos los meses desde 2012 (notebooks 04, 05, 09):
+   StandardScaler + Ridge en un Pipeline (el escalador se ajusta solo con entrenamiento) y
+   alpha elegido con GridSearchCV y TimeSeriesSplit (validación cruzada temporal: barajar
+   meses metería el futuro en el entrenamiento, notas 2.10).
+4. tendencia_reciente: la misma Ridge, entrenada solo con los últimos 60 meses (ventana móvil
+   de 5 años). En la proyección final son nov 2021 – oct 2026, después de la pandemia.
+5. ridge_boosting: Ridge de tendencia larga + Gradient Boosting sobre sus residuos (notebook
+   16). Los árboles no extrapolan (notebooks 06 y 08): fuera del rango visto repiten la hoja
+   extrema, así que no pueden proyectar una tendencia. Por eso la tendencia la pone la Ridge
+   y el boosting solo aprende lo que queda en función del calendario (mes, días hábiles,
+   festivos, pandemia), por ejemplo interacciones entre el mes y los días hábiles que la
+   Ridge, aditiva, no capta. Sus hiperparámetros se eligen con TimeSeriesSplit.
 
-3. var (vector autorregresivo, uno por grupo de series):
-   y_t = c + δ·t + A_1·y_{t-1} + … + A_p·y_{t-p} + B·x_t + u_t
-   - y_t es el vector de log(litros) de todas las series del grupo en el mes t: las cuatro
-     líneas, los cinco formatos o las tres marcas. Cada serie depende de sus propios meses
-     anteriores y de los de las demás series de su grupo (por ejemplo, si el blanco que se
-     pierde se va al especiado o al saborizado).
-   - c + δ·t es la constante y la tendencia lineal (trend="ct").
-   - x_t son variables exógenas de calendario: indicadoras de mes (11), días hábiles,
-     pandemia y, en el grupo de formatos, registro_minis.
-   - p (el número de rezagos) se elige entre 1 y MAX_REZAGOS por AIC, solo con entrenamiento.
-   - Se ajusta por mínimos cuadrados, ecuación por ecuación (statsmodels VAR).
-   - Proyección recursiva: el mes t+1 usa lo proyectado para t, y así hasta 2030. A plazos
-     largos la parte autorregresiva se apaga y queda la tendencia más la estacionalidad.
-   - El total del ron en el VAR es la suma de las cuatro líneas proyectadas.
-   - Los minis no entran al VAR de formatos: su cambio de registro en agosto de 2019 vuelve
-     inestable al sistema (las proyecciones explotan). El VAR de formatos usa los otros cuatro
-     y la serie de minis queda solo con los modelos Ridge y el baseline.
-   - Si el VAR elegido no es estable (alguna raíz fuera del círculo unitario), se bajan los
-     rezagos hasta que lo sea; si ni con 1 rezago lo es, se avisa con un error.
+Todos modelan log(y): la tendencia es un % anual constante, la proyección nunca es negativa y
+el error es relativo (notebook 05: log para variables que cambian en proporción).
 """
-import warnings
-
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import Ridge
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from statsmodels.tsa.api import VAR
 
-from series import GRUPOS, SERIE_MINIS, calendario
+from series import SERIE_MINIS, calendario
 
+SEMILLA = 42
 ALPHAS = np.logspace(-3, 3, 13)
 VENTANA_RECIENTE = 60  # meses
-MAX_REZAGOS = 3
-VARIABLES_BASE = ["tendencia", "dias_habiles", "pandemia"]
-MODELOS = ["baseline", "tendencia_larga", "tendencia_reciente", "var"]
+VARIABLES_BASE = ["tendencia", "dias_habiles", "festivos", "pandemia"]
+VARIABLES_BOOSTING = ["mes_del_anio", "dias_habiles", "festivos", "pandemia"]
+MALLA_BOOSTING = {"max_depth": [2, 3], "learning_rate": [0.03, 0.1], "max_iter": [100, 300]}
+MODELOS = ["baseline", "lineal", "tendencia_larga", "tendencia_reciente", "ridge_boosting"]
 
 
 def _indicadoras_mes(cal):
@@ -77,6 +68,10 @@ def matriz(cal, serie):
     return X.astype(float)
 
 
+def _validacion_temporal():
+    return TimeSeriesSplit(n_splits=5)
+
+
 # --- 1. Baseline ---------------------------------------------------------------------------
 
 def baseline(ent, meses_fut):
@@ -87,24 +82,28 @@ def baseline(ent, meses_fut):
                         columns=ent.columns)
 
 
-# --- 2. Ridge con variables temporales ------------------------------------------------------
+# --- 2. Regresión lineal y 3–4. Ridge --------------------------------------------------------
+
+def ajustar_lineal(X, z):
+    return Pipeline([("escalador", StandardScaler()), ("lineal", LinearRegression())]).fit(X, z)
+
 
 def ajustar_ridge(X, z):
     """Pipeline StandardScaler + Ridge con alpha por validación cruzada temporal."""
     tuberia = Pipeline([("escalador", StandardScaler()), ("ridge", Ridge())])
-    busqueda = GridSearchCV(tuberia, {"ridge__alpha": ALPHAS}, cv=TimeSeriesSplit(n_splits=5),
+    busqueda = GridSearchCV(tuberia, {"ridge__alpha": ALPHAS}, cv=_validacion_temporal(),
                             scoring="neg_mean_absolute_error")
     return busqueda.fit(X, z).best_estimator_
 
 
-def ridge(ent, meses_fut, ventana=None):
-    """Una Ridge por serie sobre log(y). ventana=None: desde 2012; si no, últimos n meses."""
+def regresion(ent, meses_fut, ajustar, ventana=None):
+    """Una regresión por serie sobre log(y). ventana=None: desde 2012; si no, últimos n meses."""
     if ventana is not None:
         ent = ent.iloc[-ventana:]
     cal, cal_fut = calendario(ent.index), calendario(meses_fut)
     salida = {}
     for serie in ent.columns:
-        modelo = ajustar_ridge(matriz(cal, serie), np.log(ent[serie]))
+        modelo = ajustar(matriz(cal, serie), np.log(ent[serie]))
         salida[serie] = np.exp(modelo.predict(matriz(cal_fut, serie)))
     return pd.DataFrame(salida, index=meses_fut)
 
@@ -121,62 +120,36 @@ def coeficientes_ridge(ent, serie, ventana=None):
     return coef
 
 
-# --- 3. VAR --------------------------------------------------------------------------------
+# --- 5. Ridge + Gradient Boosting sobre los residuos -----------------------------------------
 
-SERIES_VAR = {"linea": GRUPOS["linea"], "marca": GRUPOS["marca"],
-              "formato": [s for s in GRUPOS["formato"] if s != SERIE_MINIS]}
-
-
-def _exogenas_var(cal, grupo):
-    columnas = ["dias_habiles", "pandemia"]
-    return pd.concat([cal[columnas], _indicadoras_mes(cal).add_prefix("mes_")], axis=1).astype(float)
-
-
-def ajustar_var(ent, grupo):
-    """VAR de un grupo sobre log(y), con rezagos elegidos por AIC (1 a MAX_REZAGOS)."""
-    z = np.log(ent[SERIES_VAR[grupo]])
-    exog = _exogenas_var(calendario(ent.index), grupo)
-    # Una exógena constante en la ventana (p. ej. pandemia = 0) se quita: haría singular la matriz.
-    exog = exog.loc[:, exog.std() > 0]
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        modelo = VAR(z, exog=exog)
-        orden = max(int(modelo.select_order(maxlags=MAX_REZAGOS, trend="ct").aic), 1)
-        res = modelo.fit(orden, trend="ct")
-        while not res.is_stable() and orden > 1:
-            orden -= 1
-            res = modelo.fit(orden, trend="ct")
-    if not res.is_stable():
-        raise RuntimeError(f"El VAR de {grupo} no es estable ni con 1 rezago")
-    return res, list(exog.columns)
-
-
-def var(ent, meses_fut):
-    """VAR por grupo (líneas, formatos, marcas). El ron total = suma de las líneas."""
-    cal_fut = calendario(meses_fut)
+def ridge_boosting(ent, meses_fut):
+    """log(y) = Ridge(calendario con tendencia) + GradientBoosting(calendario sin tendencia)."""
+    cal, cal_fut = calendario(ent.index), calendario(meses_fut)
     salida = {}
-    for grupo in ["linea", "formato", "marca"]:
-        res, columnas = ajustar_var(ent, grupo)
-        exog_fut = _exogenas_var(cal_fut, grupo)[columnas].to_numpy()
-        z_prev = res.endog[-res.k_ar:]
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            z_fut = res.forecast(z_prev, steps=len(meses_fut), exog_future=exog_fut)
-        for i, serie in enumerate(SERIES_VAR[grupo]):
-            salida[serie] = np.exp(z_fut[:, i])
-    salida["Ron"] = sum(salida[s] for s in GRUPOS["linea"])
-    salida[SERIE_MINIS] = np.full(len(meses_fut), np.nan)  # fuera del VAR (ver arriba)
-    return pd.DataFrame(salida, index=meses_fut)[list(ent.columns)]
+    for serie in ent.columns:
+        X, X_fut = matriz(cal, serie), matriz(cal_fut, serie)
+        z = np.log(ent[serie])
+        ridge = ajustar_ridge(X, z)
+        residuo = z - ridge.predict(X)
+        busqueda = GridSearchCV(
+            HistGradientBoostingRegressor(random_state=SEMILLA, min_samples_leaf=10),
+            MALLA_BOOSTING, cv=_validacion_temporal(), scoring="neg_mean_absolute_error",
+        ).fit(cal[VARIABLES_BOOSTING], residuo)
+        z_fut = ridge.predict(X_fut) + busqueda.best_estimator_.predict(cal_fut[VARIABLES_BOOSTING])
+        salida[serie] = np.exp(z_fut)
+    return pd.DataFrame(salida, index=meses_fut)
 
 
 def proyectar(nombre, ent, meses_fut):
     """Interfaz común: devuelve la tabla mes × serie del modelo pedido."""
     if nombre == "baseline":
         return baseline(ent, meses_fut)
+    if nombre == "lineal":
+        return regresion(ent, meses_fut, ajustar_lineal)
     if nombre == "tendencia_larga":
-        return ridge(ent, meses_fut)
+        return regresion(ent, meses_fut, ajustar_ridge)
     if nombre == "tendencia_reciente":
-        return ridge(ent, meses_fut, ventana=VENTANA_RECIENTE)
-    if nombre == "var":
-        return var(ent, meses_fut)
+        return regresion(ent, meses_fut, ajustar_ridge, ventana=VENTANA_RECIENTE)
+    if nombre == "ridge_boosting":
+        return ridge_boosting(ent, meses_fut)
     raise ValueError(nombre)
