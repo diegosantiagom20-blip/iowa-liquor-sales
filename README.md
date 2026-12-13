@@ -65,8 +65,11 @@ src/
   04_vias_litros.py        -> reports/vias_litros.html
   05_exportar_dataset.py   -> dataset limpio consolidado + tablas mensuales en data/
   06_eda_exploracion.py    -> reports/eda_exploracion.html (solo necesita data/)
-  b_pronostico/            bloque B: serie.py -> validacion.py -> pronostico.py -> graficas.py
+  b_pronostico/            bloque B: serie.py -> validacion.py -> pronostico.py -> conformal.py -> graficas.py
                            (-> data/pronostico_2027.parquet, reports/b_pronostico.html)
+  e_proyecciones_ron/      parte 3 (ron, líneas, formatos, Bacardi/Captain Morgan/Malibu):
+                           series.py -> validacion.py -> proyeccion.py -> otros_modelos.py -> graficas.py -> informe.py;
+                           método en METODO.md (-> data/proyecciones_2029_ron.parquet, reports/e_ron_proyecciones.html, reports/e_ron_informe.html)
   c_riesgo/                bloque C: panel.py -> validacion.py -> riesgo.py -> graficas.py
                            (-> data/tiendas_riesgo.parquet, reports/c_riesgo.html)
   e_proyecciones/          parte 3: series.py -> validacion.py -> proyeccion.py -> graficas.py

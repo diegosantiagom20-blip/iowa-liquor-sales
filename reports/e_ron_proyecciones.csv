@@ -1,0 +1,833 @@
+variable,serie,grupo,anio,horizonte,escenario,valor,real_2025,li_80,ls_80,li_95,ls_95,cambio_vs_2025_pct,intervalo_aproximado,es_central
+litros,Ron,ron,2026,0,baseline,2171786.0,2227885.1,2135585.98,2208599.64,2067105.08,2281768.1,-2.52,False,False
+litros,Ron blanco,linea,2026,0,baseline,423834.52,446203.8,413738.5,434176.91,394842.62,454955.21,-5.01,False,False
+litros,Ron especiado,linea,2026,0,baseline,1277034.18,1289026.7,1258385.51,1295959.2,1222998.49,1333457.32,-0.93,False,False
+litros,Ron saborizado,linea,2026,0,baseline,369559.65,390543.58,358028.35,381462.35,336684.55,405644.8,-5.37,False,False
+litros,Ron oro / añejo,linea,2026,0,baseline,101357.65,102111.02,98894.56,103882.09,94287.92,108957.47,-0.74,False,False
+litros,Ron mini (≤100 ml),formato,2026,0,baseline,5532.9,5068.35,5406.25,5662.52,5168.88,5922.55,9.17,True,False
+litros,Ron 200–375 ml,formato,2026,0,baseline,117222.95,124648.85,114793.02,119704.32,110224.01,124666.3,-5.96,False,False
+litros,Ron 750 ml,formato,2026,0,baseline,471942.9,489411.15,455701.36,488763.3,425784.75,523104.92,-3.57,False,False
+litros,Ron 1 L,formato,2026,0,baseline,465720.0,498744.0,450120.98,481859.61,421347.85,514764.98,-6.62,False,False
+litros,Ron 1.75 L o más,formato,2026,0,baseline,1111367.25,1110012.75,1089353.16,1133826.21,1047902.99,1178675.1,0.12,False,False
+litros,Bacardi,marca,2026,0,baseline,317454.75,329085.38,310687.89,324368.99,297975.32,338207.6,-3.53,False,False
+litros,Captain Morgan,marca,2026,0,baseline,919272.6,901122.2,900634.41,938296.5,865565.19,976312.5,2.01,False,False
+litros,Malibu,marca,2026,0,baseline,248361.45,250309.65,240059.76,256950.23,224745.31,274459.17,-0.78,False,False
+litros,Ron,ron,2027,1,baseline,2171786.0,2227885.1,2024631.45,2329636.05,1965057.78,2400262.47,-2.52,False,False
+litros,Ron blanco,linea,2027,1,baseline,423834.52,446203.8,383258.23,468706.72,367187.24,489220.99,-5.01,False,False
+litros,Ron especiado,linea,2027,1,baseline,1277034.18,1289026.7,1200977.2,1357907.78,1169992.46,1393869.06,-0.93,False,False
+litros,Ron saborizado,linea,2027,1,baseline,369559.65,390543.58,323756.63,421842.59,306025.13,446284.7,-5.37,False,False
+litros,Ron oro / añejo,linea,2027,1,baseline,101357.65,102111.02,91465.96,112319.09,87553.97,117337.61,-0.74,False,False
+litros,Ron mini (≤100 ml),formato,2027,1,baseline,5532.9,5068.35,5023.14,6094.39,4820.66,6350.37,9.17,True,False
+litros,Ron 200–375 ml,formato,2027,1,baseline,117222.95,124648.85,107408.79,127933.85,103484.64,132785.12,-5.96,False,False
+litros,Ron 750 ml,formato,2027,1,baseline,471942.9,489411.15,407759.9,546228.56,383160.54,581297.07,-3.57,False,False
+litros,Ron 1 L,formato,2027,1,baseline,465720.0,498744.0,403985.62,536888.21,380256.7,570391.31,-6.62,False,False
+litros,Ron 1.75 L o más,formato,2027,1,baseline,1111367.25,1110012.75,1022324.96,1208164.93,986621.2,1251885.9,0.12,False,False
+litros,Bacardi,marca,2027,1,baseline,317454.75,329085.38,290149.85,347329.21,279251.71,360884.16,-3.53,False,False
+litros,Captain Morgan,marca,2027,1,baseline,919272.6,901122.2,843941.1,1001328.31,813778.16,1038442.85,2.01,False,False
+litros,Malibu,marca,2027,1,baseline,248361.45,250309.65,215503.25,286229.61,202870.79,304052.69,-0.78,False,False
+litros,Ron,ron,2028,2,baseline,2171786.0,2227885.1,1929315.34,2444729.66,1868555.46,2524225.02,-2.52,False,False
+litros,Ron blanco,linea,2028,2,baseline,423834.52,446203.8,357645.8,502272.65,341601.87,525862.77,-5.01,False,False
+litros,Ron especiado,linea,2028,2,baseline,1277034.18,1289026.7,1151346.39,1416442.78,1119549.72,1456671.6,-0.93,False,False
+litros,Ron saborizado,linea,2028,2,baseline,369559.65,390543.58,295612.2,462005.06,278300.09,490744.85,-5.37,False,False
+litros,Ron oro / añejo,linea,2028,2,baseline,101357.65,102111.02,85233.03,120532.76,81333.25,126312.09,-0.74,False,False
+litros,Ron mini (≤100 ml),formato,2028,2,baseline,5532.9,5068.35,4700.28,6513.01,4497.58,6806.54,9.17,True,False
+litros,Ron 200–375 ml,formato,2028,2,baseline,117222.95,124648.85,101144.23,135857.68,97190.2,141384.83,-5.96,False,False
+litros,Ron 750 ml,formato,2028,2,baseline,471942.9,489411.15,368783.33,603959.24,344998.41,645597.47,-3.57,False,False
+litros,Ron 1 L,formato,2028,2,baseline,465720.0,498744.0,366369.19,592012.44,343361.76,631681.05,-6.62,False,False
+litros,Ron 1.75 L o más,formato,2028,2,baseline,1111367.25,1110012.75,965298.25,1279539.42,929223.4,1329214.45,0.12,False,False
+litros,Bacardi,marca,2028,2,baseline,317454.75,329085.38,272757.53,369476.57,261795.71,384947.18,-3.53,False,False
+litros,Captain Morgan,marca,2028,2,baseline,919272.6,901122.2,795776.63,1061933.82,765342.71,1104161.71,2.01,False,False
+litros,Malibu,marca,2028,2,baseline,248361.45,250309.65,195476.81,315553.59,183225.91,336652.22,-0.78,False,False
+litros,Ron,ron,2029,3,baseline,2171786.0,2227885.1,1858249.74,2538224.18,1833139.34,2572992.86,-2.52,False,False
+litros,Ron blanco,linea,2029,3,baseline,423834.52,446203.8,338902.8,530050.81,332353.61,540495.72,-5.01,False,False
+litros,Ron especiado,linea,2029,3,baseline,1277034.18,1289026.7,1114143.86,1463739.41,1100956.5,1481272.22,-0.93,False,False
+litros,Ron saborizado,linea,2029,3,baseline,369559.65,390543.58,275412.43,495890.23,268435.78,508778.43,-5.37,False,False
+litros,Ron oro / añejo,linea,2029,3,baseline,101357.65,102111.02,80677.56,127338.67,79086.98,129899.68,-0.74,False,False
+litros,Ron mini (≤100 ml),formato,2029,3,baseline,5532.9,5068.35,4463.44,6858.6,4380.57,6988.36,9.17,True,False
+litros,Ron 200–375 ml,formato,2029,3,baseline,117222.95,124648.85,96522.65,142362.65,94899.95,144796.92,-5.96,False,False
+litros,Ron 750 ml,formato,2029,3,baseline,471942.9,489411.15,341045.9,653079.55,331514.51,671856.26,-3.57,False,False
+litros,Ron 1 L,formato,2029,3,baseline,465720.0,498744.0,339534.35,638801.7,330299.65,656661.67,-6.62,False,False
+litros,Ron 1.75 L o más,formato,2029,3,baseline,1111367.25,1110012.75,923126.52,1337993.38,908298.13,1359836.74,0.12,False,False
+litros,Bacardi,marca,2029,3,baseline,317454.75,329085.38,259946.28,387685.93,255452.2,394506.37,-3.53,False,False
+litros,Captain Morgan,marca,2029,3,baseline,919272.6,901122.2,760201.93,1111628.48,747702.29,1130212.01,2.01,False,False
+litros,Malibu,marca,2029,3,baseline,248361.45,250309.65,181187.74,340439.2,176269.89,349937.3,-0.78,False,False
+litros,Ron,ron,2026,0,lineal,2149077.33,2227885.1,2113521.1,2185231.73,2053505.12,2249097.57,-3.54,False,False
+litros,Ron blanco,linea,2026,0,lineal,428066.83,446203.8,421143.46,435104.01,409451.38,447528.62,-4.06,False,False
+litros,Ron especiado,linea,2026,0,lineal,1232182.39,1289026.7,1208490.45,1256338.79,1168648.75,1299170.03,-4.41,False,False
+litros,Ron saborizado,linea,2026,0,lineal,381367.62,390543.58,368650.1,394523.86,347680.92,418318.21,-2.35,False,False
+litros,Ron oro / añejo,linea,2026,0,lineal,103372.04,102111.02,100713.61,106100.64,96283.22,110982.78,1.23,False,False
+litros,Ron mini (≤100 ml),formato,2026,0,lineal,5794.32,5068.35,5449.26,6161.23,4901.12,6850.3,14.32,True,False
+litros,Ron 200–375 ml,formato,2026,0,lineal,120476.7,124648.85,118799.14,122177.95,115957.28,125172.26,-3.35,False,False
+litros,Ron 750 ml,formato,2026,0,lineal,478194.32,489411.15,464030.65,492790.3,440554.6,519049.86,-2.29,False,False
+litros,Ron 1 L,formato,2026,0,lineal,478335.81,498744.0,465290.64,491746.73,443597.38,515794.63,-4.09,False,False
+litros,Ron 1.75 L o más,formato,2026,0,lineal,1064406.2,1110012.75,1036097.78,1093488.06,988978.27,1145586.9,-4.11,False,False
+litros,Bacardi,marca,2026,0,lineal,321083.27,329085.38,314150.97,328168.55,302531.39,340772.79,-2.43,False,False
+litros,Captain Morgan,marca,2026,0,lineal,863139.88,901122.2,840062.89,886850.8,801658.67,929336.23,-4.22,False,False
+litros,Malibu,marca,2026,0,lineal,257550.62,250309.65,247951.19,267521.69,232210.42,285656.09,2.89,False,False
+litros,Ron,ron,2027,1,lineal,2265504.12,2227885.1,2111919.62,2430257.71,1964710.43,2612348.8,1.69,False,False
+litros,Ron blanco,linea,2027,1,lineal,424144.12,446203.8,396018.8,454266.9,369017.51,487505.96,-4.94,False,False
+litros,Ron especiado,linea,2027,1,lineal,1282594.45,1289026.7,1181979.88,1391773.71,1086659.57,1513858.23,-0.5,False,False
+litros,Ron saborizado,linea,2027,1,lineal,440140.7,390543.58,381603.92,507656.84,329474.68,587977.92,12.7,False,False
+litros,Ron oro / añejo,linea,2027,1,lineal,104777.53,102111.02,93898.18,116917.4,83879.18,130882.67,2.61,False,False
+litros,Ron mini (≤100 ml),formato,2027,1,lineal,6688.03,5068.35,5165.33,8659.62,3959.29,11297.43,31.96,True,False
+litros,Ron 200–375 ml,formato,2027,1,lineal,142788.58,124648.85,134607.39,151467.01,126676.24,160950.3,14.55,False,False
+litros,Ron 750 ml,formato,2027,1,lineal,509520.33,489411.15,448969.73,578237.12,394154.24,658653.23,4.11,False,False
+litros,Ron 1 L,formato,2027,1,lineal,494535.57,498744.0,440217.94,555555.34,390535.58,626230.85,-0.84,False,False
+litros,Ron 1.75 L o más,formato,2027,1,lineal,1110092.62,1110012.75,991059.86,1243422.0,881861.46,1397391.41,0.01,False,False
+litros,Bacardi,marca,2027,1,lineal,324959.64,329085.38,296443.87,356218.43,269705.21,391534.03,-1.25,False,False
+litros,Captain Morgan,marca,2027,1,lineal,871982.52,901122.2,778008.78,977307.12,691852.18,1099011.54,-3.23,False,False
+litros,Malibu,marca,2027,1,lineal,300998.96,250309.65,256537.79,353165.8,217624.73,416314.69,20.25,False,False
+litros,Ron,ron,2028,2,lineal,2236181.54,2227885.1,2034876.78,2457400.83,1936192.44,2582650.25,0.37,False,False
+litros,Ron blanco,linea,2028,2,lineal,407571.07,446203.8,371673.33,446935.96,354046.5,469187.46,-8.66,False,False
+litros,Ron especiado,linea,2028,2,lineal,1274856.7,1289026.7,1142311.29,1422781.7,1078102.24,1507518.99,-1.1,False,False
+litros,Ron saborizado,linea,2028,2,lineal,440801.62,390543.58,363878.54,533986.06,328901.94,590772.03,12.87,False,False
+litros,Ron oro / añejo,linea,2028,2,lineal,102089.07,102111.02,88104.84,118292.91,81523.76,127842.21,-0.02,False,False
+litros,Ron mini (≤100 ml),formato,2028,2,lineal,7143.38,5068.35,5048.11,10108.3,4204.12,12137.59,40.94,True,False
+litros,Ron 200–375 ml,formato,2028,2,lineal,148391.42,124648.85,137080.16,160636.03,131470.61,167490.01,19.05,False,False
+litros,Ron 750 ml,formato,2028,2,lineal,489736.52,489411.15,413169.6,580492.51,377763.2,634900.02,0.07,False,False
+litros,Ron 1 L,formato,2028,2,lineal,470391.76,498744.0,402307.35,549998.41,370489.13,597233.19,-5.68,False,False
+litros,Ron 1.75 L o más,formato,2028,2,lineal,1127963.13,1110012.75,968501.76,1313679.41,893753.17,1423548.33,1.62,False,False
+litros,Bacardi,marca,2028,2,lineal,315226.9,329085.38,278627.09,356634.37,261082.36,380600.19,-4.21,False,False
+litros,Captain Morgan,marca,2028,2,lineal,856237.25,901122.2,734589.87,998029.33,677602.81,1081964.57,-4.98,False,False
+litros,Malibu,marca,2028,2,lineal,308238.81,250309.65,248662.06,382089.5,222051.9,427878.17,23.14,False,False
+litros,Ron,ron,2029,3,lineal,2209235.19,2227885.1,1987187.17,2456094.83,1885567.22,2588462.55,-0.84,False,False
+litros,Ron blanco,linea,2029,3,lineal,393009.74,446203.8,354357.02,435878.65,336635.64,458824.43,-11.92,False,False
+litros,Ron especiado,linea,2029,3,lineal,1263231.91,1289026.7,1116728.7,1428954.8,1050553.92,1518965.2,-2.0,False,False
+litros,Ron saborizado,linea,2029,3,lineal,445243.87,390543.58,358985.57,552228.61,322650.93,614416.64,14.01,False,False
+litros,Ron oro / añejo,linea,2029,3,lineal,99681.97,102111.02,84484.18,117613.67,77834.95,127661.09,-2.38,False,False
+litros,Ron mini (≤100 ml),formato,2029,3,lineal,7692.45,5068.35,5209.1,11359.68,4294.04,13780.43,51.77,True,False
+litros,Ron 200–375 ml,formato,2029,3,lineal,155469.94,124648.85,142226.65,169946.36,136088.19,177612.04,24.73,False,False
+litros,Ron 750 ml,formato,2029,3,lineal,476893.29,489411.15,394016.49,577202.27,358451.28,634471.74,-2.56,False,False
+litros,Ron 1 L,formato,2029,3,lineal,456080.67,498744.0,382645.15,543609.61,350762.36,593021.39,-8.55,False,False
+litros,Ron 1.75 L o más,formato,2029,3,lineal,1132046.32,1110012.75,953972.32,1343360.64,876400.3,1462264.3,1.98,False,False
+litros,Bacardi,marca,2029,3,lineal,307468.61,329085.38,267679.14,353172.63,249913.31,378278.96,-6.57,False,False
+litros,Captain Morgan,marca,2029,3,lineal,843435.93,901122.2,710109.62,1001794.86,652070.83,1090961.5,-6.4,False,False
+litros,Malibu,marca,2029,3,lineal,318565.75,250309.65,250299.16,405451.37,222103.76,456922.2,27.27,False,False
+litros,Ron,ron,2026,0,tendencia_larga,2149078.3,2227885.1,2112555.68,2186232.34,2053868.42,2248701.77,-3.54,False,False
+litros,Ron blanco,linea,2026,0,tendencia_larga,428067.2,446203.8,421226.12,435019.39,410218.41,446692.6,-4.06,False,False
+litros,Ron especiado,linea,2026,0,tendencia_larga,1229736.43,1289026.7,1205349.62,1254616.64,1166312.18,1296609.7,-4.6,False,False
+litros,Ron saborizado,linea,2026,0,tendencia_larga,381959.85,390543.58,369084.76,395284.07,348858.54,418201.97,-2.2,False,False
+litros,Ron oro / añejo,linea,2026,0,tendencia_larga,103414.55,102111.02,100650.03,106255.0,96265.73,111094.25,1.28,False,False
+litros,Ron mini (≤100 ml),formato,2026,0,tendencia_larga,5794.3,5068.35,5393.67,6224.69,4794.46,7002.65,14.32,True,False
+litros,Ron 200–375 ml,formato,2026,0,tendencia_larga,120317.68,124648.85,118630.79,122028.55,115909.35,124893.66,-3.47,False,False
+litros,Ron 750 ml,formato,2026,0,tendencia_larga,478194.76,489411.15,464090.29,492727.89,441805.42,517581.31,-2.29,False,False
+litros,Ron 1 L,formato,2026,0,tendencia_larga,479884.94,498744.0,466261.37,493906.57,444704.0,517849.07,-3.78,False,False
+litros,Ron 1.75 L o más,formato,2026,0,tendencia_larga,1064406.19,1110012.75,1035538.58,1094078.53,989781.06,1144657.73,-4.11,False,False
+litros,Bacardi,marca,2026,0,tendencia_larga,321699.22,329085.38,314915.44,328629.14,304074.59,340345.41,-2.24,False,False
+litros,Captain Morgan,marca,2026,0,tendencia_larga,863140.81,901122.2,839918.68,887005.0,803098.88,927671.65,-4.21,False,False
+litros,Malibu,marca,2026,0,tendencia_larga,257493.53,250309.65,247928.62,267427.44,232972.9,284594.97,2.87,False,False
+litros,Ron,ron,2027,1,tendencia_larga,2265497.87,2227885.1,2103924.89,2439479.01,1953455.05,2627386.08,1.69,False,False
+litros,Ron blanco,linea,2027,1,tendencia_larga,424142.9,446203.8,395649.03,454688.83,368994.81,487533.14,-4.94,False,False
+litros,Ron especiado,linea,2027,1,tendencia_larga,1282635.82,1289026.7,1176394.15,1398472.3,1078681.49,1525153.3,-0.5,False,False
+litros,Ron saborizado,linea,2027,1,tendencia_larga,434298.29,390543.58,374547.05,503581.61,322877.54,584168.87,11.2,False,False
+litros,Ron oro / añejo,linea,2027,1,tendencia_larga,104915.92,102111.02,93334.94,117933.86,83004.09,132612.14,2.75,False,False
+litros,Ron mini (≤100 ml),formato,2027,1,tendencia_larga,6687.86,5068.35,4908.72,9111.84,3599.64,12425.53,31.95,True,False
+litros,Ron 200–375 ml,formato,2027,1,tendencia_larga,141643.38,124648.85,133268.22,150544.87,125366.07,160034.12,13.63,False,False
+litros,Ron 750 ml,formato,2027,1,tendencia_larga,509518.61,489411.15,447747.96,579811.06,393318.22,660048.79,4.11,False,False
+litros,Ron 1 L,formato,2027,1,tendencia_larga,497293.8,498744.0,439159.04,563124.28,387680.28,637899.65,-0.29,False,False
+litros,Ron 1.75 L o más,formato,2027,1,tendencia_larga,1110089.35,1110012.75,985853.6,1249981.1,875219.77,1407987.34,0.01,False,False
+litros,Bacardi,marca,2027,1,tendencia_larga,325480.83,329085.38,296872.74,356845.73,270706.77,391337.72,-1.1,False,False
+litros,Captain Morgan,marca,2027,1,tendencia_larga,869166.54,901122.2,772635.89,977757.44,686591.1,1100291.69,-3.55,False,False
+litros,Malibu,marca,2027,1,tendencia_larga,294786.94,250309.65,250347.97,347114.22,212507.22,408924.18,17.77,False,False
+litros,Ron,ron,2028,2,tendencia_larga,2236189.22,2227885.1,2033292.29,2459332.7,1927462.97,2594364.88,0.37,False,False
+litros,Ron blanco,linea,2028,2,tendencia_larga,407573.32,446203.8,372717.53,445688.75,354455.14,468651.71,-8.66,False,False
+litros,Ron especiado,linea,2028,2,tendencia_larga,1283048.95,1289026.7,1148075.98,1433889.95,1078557.9,1526310.84,-0.46,False,False
+litros,Ron saborizado,linea,2028,2,tendencia_larga,442184.95,390543.58,365567.31,534860.55,328495.22,595221.84,13.22,False,False
+litros,Ron oro / añejo,linea,2028,2,tendencia_larga,102822.95,102111.02,88468.45,119506.55,81300.21,130043.45,0.7,False,False
+litros,Ron mini (≤100 ml),formato,2028,2,tendencia_larga,7143.16,5068.35,4799.75,10630.72,3838.7,13292.2,40.94,True,False
+litros,Ron 200–375 ml,formato,2028,2,tendencia_larga,147619.99,124648.85,136495.21,159651.48,130615.65,166838.06,18.43,False,False
+litros,Ron 750 ml,formato,2028,2,tendencia_larga,489739.13,489411.15,414774.59,578252.43,377802.99,634839.91,0.07,False,False
+litros,Ron 1 L,formato,2028,2,tendencia_larga,482175.99,498744.0,410958.38,565735.37,375658.84,618895.84,-3.32,False,False
+litros,Ron 1.75 L o más,formato,2028,2,tendencia_larga,1127965.03,1110012.75,968349.05,1313890.99,888780.51,1431517.78,1.62,False,False
+litros,Bacardi,marca,2028,2,tendencia_larga,322143.68,329085.38,286210.68,362587.97,267806.77,387505.32,-2.11,False,False
+litros,Captain Morgan,marca,2028,2,tendencia_larga,861431.03,901122.2,740445.97,1002184.42,680076.06,1091147.68,-4.4,False,False
+litros,Malibu,marca,2028,2,tendencia_larga,306092.31,250309.65,248099.16,377641.34,220475.08,424957.33,22.29,False,False
+litros,Ron,ron,2029,3,tendencia_larga,2209238.65,2227885.1,1973376.51,2473291.53,1873950.69,2604516.46,-0.84,False,False
+litros,Ron blanco,linea,2029,3,tendencia_larga,393010.98,446203.8,353442.73,437008.94,336679.52,458767.54,-11.92,False,False
+litros,Ron especiado,linea,2029,3,tendencia_larga,1269788.42,1289026.7,1112839.97,1448871.96,1047601.18,1539099.67,-1.49,False,False
+litros,Ron saborizado,linea,2029,3,tendencia_larga,443483.88,390543.58,353826.02,555860.62,319062.51,616424.51,13.56,False,False
+litros,Ron oro / añejo,linea,2029,3,tendencia_larga,100268.47,102111.02,83878.87,119860.52,77296.59,130067.38,-1.8,False,False
+litros,Ron mini (≤100 ml),formato,2029,3,tendencia_larga,7692.13,5068.35,4798.31,12331.19,3865.8,15305.73,51.77,True,False
+litros,Ron 200–375 ml,formato,2029,3,tendencia_larga,154342.23,124648.85,140635.34,169385.06,134772.09,176754.14,23.82,False,False
+litros,Ron 750 ml,formato,2029,3,tendencia_larga,476894.69,489411.15,391542.27,580853.1,357736.14,635743.82,-2.56,False,False
+litros,Ron 1 L,formato,2029,3,tendencia_larga,465509.39,498744.0,385072.74,562748.19,353035.87,613815.78,-6.66,False,False
+litros,Ron 1.75 L o más,formato,2029,3,tendencia_larga,1132046.6,1110012.75,944518.7,1356806.92,869351.57,1474121.12,1.99,False,False
+litros,Bacardi,marca,2029,3,tendencia_larga,312860.21,329085.38,271883.28,360012.97,254956.26,383914.92,-4.93,False,False
+litros,Captain Morgan,marca,2029,3,tendencia_larga,846565.13,901122.2,707364.93,1013158.12,651508.42,1100020.35,-6.05,False,False
+litros,Malibu,marca,2029,3,tendencia_larga,314140.97,250309.65,244815.97,403096.87,218402.05,451848.1,25.5,False,False
+litros,Ron,ron,2026,0,tendencia_reciente,2105969.13,2227885.1,2023925.41,2191338.64,2007105.78,2209702.14,-5.47,False,False
+litros,Ron blanco,linea,2026,0,tendencia_reciente,423273.64,446203.8,418447.57,428155.37,417441.06,429187.71,-5.14,False,False
+litros,Ron especiado,linea,2026,0,tendencia_reciente,1208406.87,1289026.7,1153733.1,1265671.56,1142569.2,1278038.27,-6.25,False,False
+litros,Ron saborizado,linea,2026,0,tendencia_reciente,368722.05,390543.58,327888.11,414641.3,319904.8,424988.79,-5.59,False,False
+litros,Ron oro / añejo,linea,2026,0,tendencia_reciente,101375.48,102111.02,99709.06,103069.75,99362.59,103429.14,-0.72,False,False
+litros,Ron mini (≤100 ml),formato,2026,0,tendencia_reciente,5590.52,5068.35,5395.81,5792.26,5355.79,5835.54,10.3,True,False
+litros,Ron 200–375 ml,formato,2026,0,tendencia_reciente,117318.06,124648.85,110452.81,124610.02,109062.89,126198.07,-5.88,False,False
+litros,Ron 750 ml,formato,2026,0,tendencia_reciente,463347.02,489411.15,439289.19,488722.4,434397.74,494225.55,-5.33,False,False
+litros,Ron 1 L,formato,2026,0,tendencia_reciente,472115.38,498744.0,445268.66,500580.77,439827.54,506773.47,-5.34,False,False
+litros,Ron 1.75 L o más,formato,2026,0,tendencia_reciente,1044433.63,1110012.75,983191.06,1109490.98,970793.04,1123660.31,-5.91,False,False
+litros,Bacardi,marca,2026,0,tendencia_reciente,317536.89,329085.38,302111.57,333749.81,298968.55,337258.48,-3.51,False,False
+litros,Captain Morgan,marca,2026,0,tendencia_reciente,841300.21,901122.2,782481.12,904540.72,770660.98,918414.27,-6.64,False,False
+litros,Malibu,marca,2026,0,tendencia_reciente,249282.66,250309.65,222074.8,279823.94,216749.61,286698.77,-0.41,False,False
+litros,Ron,ron,2027,1,tendencia_reciente,2001420.0,2227885.1,1865264.56,2147514.15,1724153.34,2323274.82,-10.17,False,False
+litros,Ron blanco,linea,2027,1,tendencia_reciente,392822.73,446203.8,384916.65,400891.21,376276.84,410096.2,-11.96,False,False
+litros,Ron especiado,linea,2027,1,tendencia_reciente,1157690.82,1289026.7,1066451.47,1256736.07,973046.86,1377372.55,-10.19,False,False
+litros,Ron saborizado,linea,2027,1,tendencia_reciente,344850.01,390543.58,280061.6,424626.34,221994.27,535696.39,-11.7,False,False
+litros,Ron oro / añejo,linea,2027,1,tendencia_reciente,92985.81,102111.02,90292.98,95758.95,87378.3,98953.19,-8.94,False,False
+litros,Ron mini (≤100 ml),formato,2027,1,tendencia_reciente,5300.46,5068.35,4977.56,5644.31,4640.21,6054.65,4.58,True,False
+litros,Ron 200–375 ml,formato,2027,1,tendencia_reciente,122143.87,124648.85,109758.91,135926.33,97408.17,153160.93,-2.01,False,False
+litros,Ron 750 ml,formato,2027,1,tendencia_reciente,416950.1,489411.15,379339.79,458289.36,341339.77,509308.92,-14.81,False,False
+litros,Ron 1 L,formato,2027,1,tendencia_reciente,446941.93,498744.0,402875.07,495828.86,358785.34,556759.33,-10.39,False,False
+litros,Ron 1.75 L o más,formato,2027,1,tendencia_reciente,993111.55,1110012.75,892213.8,1105419.53,791618.6,1245891.09,-10.53,False,False
+litros,Bacardi,marca,2027,1,tendencia_reciente,303331.31,329085.38,277697.86,331330.9,251627.46,365659.15,-7.83,False,False
+litros,Captain Morgan,marca,2027,1,tendencia_reciente,750135.39,901122.2,659675.33,853000.07,571498.62,984609.73,-16.76,False,False
+litros,Malibu,marca,2027,1,tendencia_reciente,237628.99,250309.65,193600.67,291670.15,154007.02,366655.58,-5.07,False,False
+litros,Ron,ron,2028,2,tendencia_reciente,1895468.61,2227885.1,1665690.31,2156944.31,1632879.92,2200285.03,-14.92,False,False
+litros,Ron blanco,linea,2028,2,tendencia_reciente,367950.59,446203.8,354481.61,381931.34,352452.32,384130.36,-17.54,False,False
+litros,Ron especiado,linea,2028,2,tendencia_reciente,1122999.05,1289026.7,966023.29,1305482.88,943888.19,1336097.72,-12.88,False,False
+litros,Ron saborizado,linea,2028,2,tendencia_reciente,318366.43,390543.58,217349.57,466332.57,204945.69,494556.3,-18.48,False,False
+litros,Ron oro / añejo,linea,2028,2,tendencia_reciente,87735.02,102111.02,83131.13,92593.87,82444.15,93365.42,-14.08,False,False
+litros,Ron mini (≤100 ml),formato,2028,2,tendencia_reciente,5237.66,5068.35,4667.34,5877.67,4585.23,5982.92,3.34,True,False
+litros,Ron 200–375 ml,formato,2028,2,tendencia_reciente,120451.75,124648.85,99002.91,146547.45,96058.73,151039.11,-3.37,False,False
+litros,Ron 750 ml,formato,2028,2,tendencia_reciente,374688.99,489411.15,315040.79,445630.68,306742.35,457686.53,-23.44,False,False
+litros,Ron 1 L,formato,2028,2,tendencia_reciente,419442.21,498744.0,346725.14,507409.91,336709.78,522502.71,-15.9,False,False
+litros,Ron 1.75 L o más,formato,2028,2,tendencia_reciente,972516.63,1110012.75,799012.52,1183696.84,775202.2,1220054.08,-12.39,False,False
+litros,Bacardi,marca,2028,2,tendencia_reciente,292721.63,329085.38,248956.31,344180.68,242826.23,352869.41,-11.05,False,False
+litros,Captain Morgan,marca,2028,2,tendencia_reciente,700580.49,901122.2,553468.21,886795.33,533744.69,919565.16,-22.25,False,False
+litros,Malibu,marca,2028,2,tendencia_reciente,224848.63,250309.65,154404.7,327431.13,145724.09,346935.81,-10.17,False,False
+litros,Ron,ron,2029,3,tendencia_reciente,1803878.67,2227885.1,,,,,-19.03,False,False
+litros,Ron blanco,linea,2029,3,tendencia_reciente,346665.64,446203.8,,,,,-22.31,False,False
+litros,Ron especiado,linea,2029,3,tendencia_reciente,1078320.46,1289026.7,,,,,-16.35,False,False
+litros,Ron saborizado,linea,2029,3,tendencia_reciente,298614.49,390543.58,,,,,-23.54,False,False
+litros,Ron oro / añejo,linea,2029,3,tendencia_reciente,82512.46,102111.02,,,,,-19.19,False,False
+litros,Ron mini (≤100 ml),formato,2029,3,tendencia_reciente,5259.38,5068.35,,,,,3.77,True,False
+litros,Ron 200–375 ml,formato,2029,3,tendencia_reciente,120415.16,124648.85,,,,,-3.4,False,False
+litros,Ron 750 ml,formato,2029,3,tendencia_reciente,343441.79,489411.15,,,,,-29.83,False,False
+litros,Ron 1 L,formato,2029,3,tendencia_reciente,391088.2,498744.0,,,,,-21.59,False,False
+litros,Ron 1.75 L o más,formato,2029,3,tendencia_reciente,943748.16,1110012.75,,,,,-14.98,False,False
+litros,Bacardi,marca,2029,3,tendencia_reciente,277566.71,329085.38,,,,,-15.66,False,False
+litros,Captain Morgan,marca,2029,3,tendencia_reciente,659479.57,901122.2,,,,,-26.82,False,False
+litros,Malibu,marca,2029,3,tendencia_reciente,216290.44,250309.65,,,,,-13.59,False,False
+litros,Ron,ron,2026,0,ventana_reciente,2141862.3,2227885.1,2112813.85,2171310.13,2058300.63,2228816.36,-3.86,False,False
+litros,Ron blanco,linea,2026,0,ventana_reciente,422496.16,446203.8,414467.24,430680.61,399520.58,446793.01,-5.31,False,False
+litros,Ron especiado,linea,2026,0,ventana_reciente,1254088.18,1289026.7,1229272.91,1279404.39,1183130.35,1329301.67,-2.71,False,False
+litros,Ron saborizado,linea,2026,0,ventana_reciente,369308.11,390543.58,358887.21,380031.6,339751.59,401435.89,-5.44,False,False
+litros,Ron oro / añejo,linea,2026,0,ventana_reciente,100951.06,102111.02,99240.63,102690.96,96046.77,106105.76,-1.14,False,False
+litros,Ron mini (≤100 ml),formato,2026,0,ventana_reciente,5551.4,5068.35,5344.83,5765.96,4970.59,6200.08,9.53,True,False
+litros,Ron 200–375 ml,formato,2026,0,ventana_reciente,116685.78,124648.85,115157.53,118234.31,112287.61,121256.23,-6.39,False,False
+litros,Ron 750 ml,formato,2026,0,ventana_reciente,464381.21,489411.15,452880.38,476174.11,431652.79,499591.15,-5.11,False,False
+litros,Ron 1 L,formato,2026,0,ventana_reciente,467758.33,498744.0,454751.8,481136.87,430853.6,507824.13,-6.21,False,False
+litros,Ron 1.75 L o más,formato,2026,0,ventana_reciente,1095623.55,1110012.75,1068813.66,1123105.93,1019307.68,1177653.21,-1.3,False,False
+litros,Bacardi,marca,2026,0,ventana_reciente,316429.49,329085.38,310952.68,322002.76,300731.41,332947.0,-3.85,False,False
+litros,Captain Morgan,marca,2026,0,ventana_reciente,888294.67,901122.2,861999.36,915392.13,813813.78,969592.12,-1.42,False,False
+litros,Malibu,marca,2026,0,ventana_reciente,250854.6,250309.65,242392.88,259611.7,226982.57,277237.28,0.22,False,False
+litros,Ron,ron,2027,1,ventana_reciente,2047065.84,2227885.1,1919582.04,2183016.14,1842495.76,2274349.1,-8.12,False,False
+litros,Ron blanco,linea,2027,1,ventana_reciente,402055.47,446203.8,367323.72,440071.24,346767.45,466158.52,-9.89,False,False
+litros,Ron especiado,linea,2027,1,ventana_reciente,1222071.31,1289026.7,1112306.77,1342667.61,1047542.78,1425677.6,-5.19,False,False
+litros,Ron saborizado,linea,2027,1,ventana_reciente,345487.81,390543.58,301923.73,395337.69,277067.3,430804.47,-11.54,False,False
+litros,Ron oro / añejo,linea,2027,1,ventana_reciente,96014.66,102111.02,88591.34,104060.0,84161.92,109536.65,-5.97,False,False
+litros,Ron mini (≤100 ml),formato,2027,1,ventana_reciente,5402.85,5068.35,4519.33,6459.1,4033.13,7237.75,6.6,True,False
+litros,Ron 200–375 ml,formato,2027,1,ventana_reciente,119453.27,124648.85,112263.07,127103.99,107907.4,132234.53,-4.17,False,False
+litros,Ron 750 ml,formato,2027,1,ventana_reciente,431266.72,489411.15,383231.23,485323.15,355443.45,523264.64,-11.88,False,False
+litros,Ron 1 L,formato,2027,1,ventana_reciente,443123.53,498744.0,388020.48,506051.79,356528.5,550751.09,-11.15,False,False
+litros,Ron 1.75 L o más,formato,2027,1,ventana_reciente,1079395.17,1110012.75,960541.03,1212955.92,891704.73,1306591.62,-2.76,False,False
+litros,Bacardi,marca,2027,1,ventana_reciente,301550.52,329085.38,277750.14,327390.35,263569.12,345005.2,-8.37,False,False
+litros,Captain Morgan,marca,2027,1,ventana_reciente,826505.64,901122.2,717454.53,952132.21,655576.99,1042000.53,-8.28,False,False
+litros,Malibu,marca,2027,1,ventana_reciente,242952.73,250309.65,206704.1,285558.09,186474.42,316536.87,-2.94,False,False
+litros,Ron,ron,2028,2,ventana_reciente,1879404.47,2227885.1,1712290.92,2062827.73,1642983.4,2149845.93,-15.64,False,False
+litros,Ron blanco,linea,2028,2,ventana_reciente,385305.66,446203.8,338049.44,439167.87,318982.58,465418.68,-13.65,False,False
+litros,Ron especiado,linea,2028,2,ventana_reciente,1123074.31,1289026.7,979976.1,1287068.03,922468.66,1367304.89,-12.87,False,False
+litros,Ron saborizado,linea,2028,2,ventana_reciente,326452.4,390543.58,268562.63,396820.54,246281.24,432721.41,-16.41,False,False
+litros,Ron oro / añejo,linea,2028,2,ventana_reciente,91705.93,102111.02,81618.06,103040.63,77505.09,108508.71,-10.19,False,False
+litros,Ron mini (≤100 ml),formato,2028,2,ventana_reciente,5455.3,5068.35,4212.19,7065.27,3755.57,7924.3,7.63,True,False
+litros,Ron 200–375 ml,formato,2028,2,ventana_reciente,117771.14,124648.85,107644.62,128850.31,103434.97,134094.32,-5.52,False,False
+litros,Ron 750 ml,formato,2028,2,ventana_reciente,399837.5,489411.15,336984.33,474413.83,312359.35,511814.45,-18.3,False,False
+litros,Ron 1 L,formato,2028,2,ventana_reciente,416464.36,498744.0,343602.86,504776.24,315499.43,549739.7,-16.5,False,False
+litros,Ron 1.75 L o más,formato,2028,2,ventana_reciente,1010110.7,1110012.75,853087.95,1196035.67,791475.25,1289141.53,-9.0,False,False
+litros,Bacardi,marca,2028,2,ventana_reciente,289324.27,329085.38,256846.58,325908.7,243629.37,343589.66,-12.08,False,False
+litros,Captain Morgan,marca,2028,2,ventana_reciente,740168.79,901122.2,603022.4,908506.61,550611.71,994983.99,-17.86,False,False
+litros,Malibu,marca,2028,2,ventana_reciente,236653.37,250309.65,187277.14,299047.79,168807.83,331766.69,-5.46,False,False
+litros,Ron,ron,2029,3,ventana_reciente,1801032.29,2227885.1,1599689.83,2027716.41,1518124.82,2136660.49,-19.16,False,False
+litros,Ron blanco,linea,2029,3,ventana_reciente,364067.03,446203.8,308205.15,430053.83,286355.05,462868.76,-18.41,False,False
+litros,Ron especiado,linea,2029,3,ventana_reciente,1094636.95,1289026.7,920267.85,1302044.9,852409.94,1405696.95,-15.08,False,False
+litros,Ron saborizado,linea,2029,3,ventana_reciente,303598.98,390543.58,236798.06,389244.51,212195.43,434374.78,-22.26,False,False
+litros,Ron oro / añejo,linea,2029,3,ventana_reciente,87158.59,102111.02,75141.45,101097.6,70377.97,107940.31,-14.64,False,False
+litros,Ron mini (≤100 ml),formato,2029,3,ventana_reciente,5519.22,5068.35,3971.0,7671.06,3433.86,8871.0,8.9,True,False
+litros,Ron 200–375 ml,formato,2029,3,ventana_reciente,116206.36,124648.85,103638.6,130298.15,98532.12,137050.92,-6.77,False,False
+litros,Ron 750 ml,formato,2029,3,ventana_reciente,368441.64,489411.15,296356.31,458060.92,269198.86,504271.25,-24.72,False,False
+litros,Ron 1 L,formato,2029,3,ventana_reciente,388630.0,498744.0,304235.27,496435.8,273068.59,553096.49,-22.08,False,False
+litros,Ron 1.75 L o más,formato,2029,3,ventana_reciente,999584.74,1110012.75,806137.51,1239453.13,733116.83,1362906.46,-9.95,False,False
+litros,Bacardi,marca,2029,3,ventana_reciente,273848.99,329085.38,235331.57,318670.68,220099.57,340724.29,-16.78,False,False
+litros,Captain Morgan,marca,2029,3,ventana_reciente,709784.51,901122.2,546799.59,921350.44,487318.37,1033808.86,-21.23,False,False
+litros,Malibu,marca,2029,3,ventana_reciente,227881.24,250309.65,169172.91,306963.2,148325.97,350106.32,-8.96,False,False
+litros,Ron,ron,2026,0,ridge_boosting,2148093.29,2227885.1,2113132.29,2183632.72,2052992.64,2247599.29,-3.58,False,False
+litros,Ron blanco,linea,2026,0,ridge_boosting,428121.17,446203.8,421397.51,434952.11,409822.28,447237.11,-4.05,False,False
+litros,Ron especiado,linea,2026,0,ridge_boosting,1232609.25,1289026.7,1209491.35,1256169.02,1169862.06,1298721.98,-4.38,False,False
+litros,Ron saborizado,linea,2026,0,ridge_boosting,380601.51,390543.58,368241.47,393376.42,347459.91,416904.25,-2.55,False,False
+litros,Ron oro / añejo,linea,2026,0,ridge_boosting,103332.58,102111.02,100593.59,106146.15,95949.29,111284.02,1.2,False,False
+litros,Ron mini (≤100 ml),formato,2026,0,ridge_boosting,5785.06,5068.35,5395.51,6202.73,4772.68,7012.18,14.14,True,False
+litros,Ron 200–375 ml,formato,2026,0,ridge_boosting,120202.37,124648.85,118602.44,121823.88,115838.83,124730.28,-3.57,False,False
+litros,Ron 750 ml,formato,2026,0,ridge_boosting,477918.2,489411.15,464189.68,492052.75,440984.21,517945.55,-2.35,False,False
+litros,Ron 1 L,formato,2026,0,ridge_boosting,478872.03,498744.0,465243.22,492900.07,442197.65,518588.05,-3.98,False,False
+litros,Ron 1.75 L o más,formato,2026,0,ridge_boosting,1064419.13,1110012.75,1036501.01,1093089.22,989143.83,1145422.99,-4.11,False,False
+litros,Bacardi,marca,2026,0,ridge_boosting,322316.39,329085.38,315489.51,329291.0,303826.5,341931.52,-2.06,False,False
+litros,Captain Morgan,marca,2026,0,ridge_boosting,863825.81,901122.2,841487.48,886757.13,803575.49,928593.56,-4.14,False,False
+litros,Malibu,marca,2026,0,ridge_boosting,255461.47,250309.65,246256.61,265010.41,230858.13,282686.88,2.06,False,False
+litros,Ron,ron,2027,1,ridge_boosting,2266895.9,2227885.1,2104242.5,2442122.06,1967318.37,2612092.24,1.75,False,False
+litros,Ron blanco,linea,2027,1,ridge_boosting,424707.27,446203.8,395271.99,456334.55,370430.75,486936.54,-4.82,False,False
+litros,Ron especiado,linea,2027,1,ridge_boosting,1284928.1,1289026.7,1179150.1,1400195.13,1091071.22,1513228.64,-0.32,False,False
+litros,Ron saborizado,linea,2027,1,ridge_boosting,438298.41,390543.58,377322.8,509127.73,329550.97,582931.06,12.23,False,False
+litros,Ron oro / añejo,linea,2027,1,ridge_boosting,105308.31,102111.02,93223.32,118959.95,83499.82,132812.75,3.13,False,False
+litros,Ron mini (≤100 ml),formato,2027,1,ridge_boosting,6688.69,5068.35,4874.95,9177.25,3662.95,12213.84,31.97,True,False
+litros,Ron 200–375 ml,formato,2027,1,ridge_boosting,141984.14,124648.85,133608.7,150884.61,126465.78,159406.73,13.91,False,False
+litros,Ron 750 ml,formato,2027,1,ridge_boosting,510233.92,489411.15,447027.37,582377.44,396671.66,656307.68,4.25,False,False
+litros,Ron 1 L,formato,2027,1,ridge_boosting,498340.55,498744.0,437149.01,568097.59,388340.94,639498.12,-0.08,False,False
+litros,Ron 1.75 L o más,formato,2027,1,ridge_boosting,1110001.97,1110012.75,983894.34,1252273.06,882303.62,1396463.01,-0.0,False,False
+litros,Bacardi,marca,2027,1,ridge_boosting,325843.63,329085.38,295680.47,359083.82,270831.72,392029.68,-0.99,False,False
+litros,Captain Morgan,marca,2027,1,ridge_boosting,872682.88,901122.2,774867.12,982846.48,695938.77,1094313.82,-3.16,False,False
+litros,Malibu,marca,2027,1,ridge_boosting,299645.27,250309.65,253683.41,353934.41,218243.98,411407.86,19.71,False,False
+litros,Ron,ron,2028,2,ridge_boosting,2242094.32,2227885.1,2033716.65,2471822.69,1933558.18,2599863.3,0.64,False,False
+litros,Ron blanco,linea,2028,2,ridge_boosting,406090.13,446203.8,369619.88,446158.88,352043.9,468433.6,-8.99,False,False
+litros,Ron especiado,linea,2028,2,ridge_boosting,1286871.53,1289026.7,1149887.47,1440174.26,1084796.66,1526588.71,-0.17,False,False
+litros,Ron saborizado,linea,2028,2,ridge_boosting,450084.03,390543.58,369880.97,547677.91,334144.45,606251.67,15.25,False,False
+litros,Ron oro / añejo,linea,2028,2,ridge_boosting,103193.09,102111.02,87962.16,121061.31,80981.95,131496.14,1.06,False,False
+litros,Ron mini (≤100 ml),formato,2028,2,ridge_boosting,7237.93,5068.35,4782.36,10954.33,3858.91,13575.75,42.81,True,False
+litros,Ron 200–375 ml,formato,2028,2,ridge_boosting,149397.04,124648.85,137958.48,161784.01,132384.75,168595.52,19.85,False,False
+litros,Ron 750 ml,formato,2028,2,ridge_boosting,492654.52,489411.15,414281.97,585853.34,378737.25,640836.03,0.66,False,False
+litros,Ron 1 L,formato,2028,2,ridge_boosting,485158.7,498744.0,408641.87,576003.05,373895.39,629531.6,-2.72,False,False
+litros,Ron 1.75 L o más,formato,2028,2,ridge_boosting,1129540.34,1110012.75,964460.32,1322875.97,888706.74,1435638.24,1.76,False,False
+litros,Bacardi,marca,2028,2,ridge_boosting,320669.18,329085.38,282350.23,364188.56,264346.27,388992.53,-2.56,False,False
+litros,Captain Morgan,marca,2028,2,ridge_boosting,867327.13,901122.2,742237.64,1013497.98,684735.96,1098607.93,-3.75,False,False
+litros,Malibu,marca,2028,2,ridge_boosting,316636.6,250309.65,254577.52,393824.0,227388.72,440913.41,26.5,False,False
+litros,Ron,ron,2029,3,ridge_boosting,2210612.63,2227885.1,1974892.86,2474467.5,1878246.59,2601792.66,-0.78,False,False
+litros,Ron blanco,linea,2029,3,ridge_boosting,392940.85,446203.8,352442.04,438093.33,335789.0,459820.03,-11.94,False,False
+litros,Ron especiado,linea,2029,3,ridge_boosting,1272120.0,1289026.7,1116931.3,1448870.93,1054104.36,1535226.82,-1.31,False,False
+litros,Ron saborizado,linea,2029,3,ridge_boosting,445998.77,390543.58,355477.4,559571.17,321344.22,619008.8,14.2,False,False
+litros,Ron oro / añejo,linea,2029,3,ridge_boosting,100419.69,102111.02,83492.94,120778.05,76908.62,131118.13,-1.66,False,False
+litros,Ron mini (≤100 ml),formato,2029,3,ridge_boosting,7711.08,5068.35,4776.18,12449.43,3859.29,15407.18,52.14,True,False
+litros,Ron 200–375 ml,formato,2029,3,ridge_boosting,154751.78,124648.85,141139.29,169677.15,135473.28,176773.69,24.15,False,False
+litros,Ron 750 ml,formato,2029,3,ridge_boosting,477832.03,489411.15,391107.14,583787.46,357758.89,638204.82,-2.37,False,False
+litros,Ron 1 L,formato,2029,3,ridge_boosting,465526.04,498744.0,381750.79,567685.76,349492.23,620083.86,-6.66,False,False
+litros,Ron 1.75 L o más,formato,2029,3,ridge_boosting,1133818.58,1110012.75,944553.96,1361007.02,870825.87,1476236.09,2.14,False,False
+litros,Bacardi,marca,2029,3,ridge_boosting,313384.52,329085.38,270514.42,363048.5,253373.43,387609.13,-4.77,False,False
+litros,Captain Morgan,marca,2029,3,ridge_boosting,847287.96,901122.2,707691.65,1014420.45,653207.84,1099032.87,-5.97,False,False
+litros,Malibu,marca,2029,3,ridge_boosting,319549.29,250309.65,248327.0,411198.72,221968.31,460028.49,27.66,False,False
+litros,Ron,ron,2026,0,ridge_var,2175164.91,2227885.1,2148360.15,2202304.1,2056345.0,2300850.48,-2.37,False,True
+litros,Ron blanco,linea,2026,0,ridge_var,423898.5,446203.8,419285.48,428562.27,403397.82,445441.01,-5.0,False,True
+litros,Ron especiado,linea,2026,0,ridge_var,1279486.16,1289026.7,1260795.52,1298453.89,1196968.22,1367692.82,-0.74,False,True
+litros,Ron saborizado,linea,2026,0,ridge_var,369792.3,390543.58,361294.37,378490.1,332825.63,410864.83,-5.31,False,True
+litros,Ron oro / añejo,linea,2026,0,ridge_var,101631.76,102111.02,100071.83,103216.01,94753.77,109009.01,-0.47,False,True
+litros,Ron mini (≤100 ml),formato,2026,0,ridge_var,5534.28,5068.35,5387.42,5685.14,4899.42,6251.4,9.19,True,True
+litros,Ron 200–375 ml,formato,2026,0,ridge_var,118399.29,124648.85,117086.01,119727.3,112565.12,124535.84,-5.01,False,True
+litros,Ron 750 ml,formato,2026,0,ridge_var,470483.14,489411.15,459452.77,481778.31,422539.56,523866.64,-3.87,False,True
+litros,Ron 1 L,formato,2026,0,ridge_var,465422.26,498744.0,455035.53,476046.07,420186.14,515528.37,-6.68,False,True
+litros,Ron 1.75 L o más,formato,2026,0,ridge_var,1116231.38,1110012.75,1097896.29,1134872.67,1035542.84,1203207.1,0.56,False,True
+litros,Bacardi,marca,2026,0,ridge_var,318476.64,329085.38,314051.99,322963.63,298917.42,339315.68,-3.22,False,True
+litros,Captain Morgan,marca,2026,0,ridge_var,919828.25,901122.2,900064.69,940025.79,833627.76,1014942.23,2.08,False,True
+litros,Malibu,marca,2026,0,ridge_var,249364.81,250309.65,242624.97,256291.87,220255.06,282321.81,-0.38,False,True
+litros,Ron,ron,2027,1,ridge_var,2135998.92,2227885.1,2007555.79,2272659.83,1885519.57,2419752.87,-4.12,False,True
+litros,Ron blanco,linea,2027,1,ridge_var,409054.39,446203.8,387269.95,432064.24,366419.86,456649.64,-8.33,False,True
+litros,Ron especiado,linea,2027,1,ridge_var,1260674.29,1289026.7,1171220.93,1356959.77,1087213.79,1461809.72,-2.2,False,True
+litros,Ron saborizado,linea,2027,1,ridge_var,369486.35,390543.58,328927.54,415046.31,292437.9,466834.72,-5.39,False,True
+litros,Ron oro / añejo,linea,2027,1,ridge_var,97625.92,102111.02,90358.12,105478.29,83558.58,114061.54,-4.39,False,True
+litros,Ron mini (≤100 ml),formato,2027,1,ridge_var,5422.85,5068.35,4740.33,6203.65,4137.44,7107.62,6.99,True,True
+litros,Ron 200–375 ml,formato,2027,1,ridge_var,123684.1,124648.85,116973.19,130780.03,110556.95,138369.93,-0.77,False,True
+litros,Ron 750 ml,formato,2027,1,ridge_var,455011.58,489411.15,404102.38,512334.37,358410.16,577649.75,-7.03,False,True
+litros,Ron 1 L,formato,2027,1,ridge_var,447296.32,498744.0,399550.56,500747.62,356448.13,561299.04,-10.32,False,True
+litros,Ron 1.75 L o más,formato,2027,1,ridge_var,1115902.79,1110012.75,1027191.12,1212275.91,944650.58,1318200.68,0.53,False,True
+litros,Bacardi,marca,2027,1,ridge_var,308757.51,329085.38,287891.24,331136.16,268223.79,355416.64,-6.18,False,True
+litros,Captain Morgan,marca,2027,1,ridge_var,897830.69,901122.2,805407.16,1000860.17,721614.86,1117077.82,-0.37,False,True
+litros,Malibu,marca,2027,1,ridge_var,254883.35,250309.65,222241.75,292319.16,193481.71,335770.88,1.83,False,True
+litros,Ron,ron,2028,2,ridge_var,2107959.96,2227885.1,1919088.31,2315419.86,1828910.87,2429585.42,-5.38,False,True
+litros,Ron blanco,linea,2028,2,ridge_var,393962.43,446203.8,362643.42,427986.25,347563.82,446555.11,-11.71,False,True
+litros,Ron especiado,linea,2028,2,ridge_var,1252447.74,1289026.7,1120411.64,1400043.78,1058207.91,1482341.35,-2.84,False,True
+litros,Ron saborizado,linea,2028,2,ridge_var,368776.61,390543.58,309262.66,439743.32,282577.12,481271.07,-5.57,False,True
+litros,Ron oro / añejo,linea,2028,2,ridge_var,95537.19,102111.02,84980.12,107405.76,80028.14,114051.81,-6.44,False,True
+litros,Ron mini (≤100 ml),formato,2028,2,ridge_var,5679.99,5068.35,4633.64,6962.64,4174.31,7728.79,12.07,True,True
+litros,Ron 200–375 ml,formato,2028,2,ridge_var,128255.39,124648.85,117870.16,139555.63,112875.95,145730.29,2.89,False,True
+litros,Ron 750 ml,formato,2028,2,ridge_var,440028.65,489411.15,367689.87,526599.26,335343.24,577394.1,-10.09,False,True
+litros,Ron 1 L,formato,2028,2,ridge_var,429509.47,498744.0,362050.25,509538.07,331682.64,556189.45,-13.88,False,True
+litros,Ron 1.75 L o más,formato,2028,2,ridge_var,1124956.01,1110012.75,992389.79,1275230.79,930599.47,1359904.08,1.35,False,True
+litros,Bacardi,marca,2028,2,ridge_var,300619.04,329085.38,270407.32,334206.21,256114.49,352857.06,-8.65,False,True
+litros,Captain Morgan,marca,2028,2,ridge_var,886551.49,901122.2,752128.69,1044998.77,691317.59,1136921.09,-1.62,False,True
+litros,Malibu,marca,2028,2,ridge_var,259766.55,250309.65,211104.69,319645.47,189805.58,355514.62,3.78,False,True
+litros,Ron,ron,2029,3,ridge_var,2070697.22,2227885.1,1834260.67,2337610.48,1733365.82,2473676.89,-7.06,False,True
+litros,Ron blanco,linea,2029,3,ridge_var,377974.74,446203.8,339623.02,420657.29,323083.45,442191.96,-15.29,False,True
+litros,Ron especiado,linea,2029,3,ridge_var,1235538.32,1289026.7,1069955.17,1426746.64,1000473.01,1525833.22,-4.15,False,True
+litros,Ron saborizado,linea,2029,3,ridge_var,368179.12,390543.58,293314.72,462151.57,263794.28,513869.6,-5.73,False,True
+litros,Ron oro / añejo,linea,2029,3,ridge_var,92424.06,102111.02,79451.13,107515.22,74037.09,115377.39,-9.49,False,True
+litros,Ron mini (≤100 ml),formato,2029,3,ridge_var,5731.66,5068.35,4406.25,7455.76,3897.39,8429.21,13.09,True,True
+litros,Ron 200–375 ml,formato,2029,3,ridge_var,132973.7,124648.85,119234.03,148296.64,113317.73,156039.18,6.68,False,True
+litros,Ron 750 ml,formato,2029,3,ridge_var,424346.84,489411.15,336493.26,535137.73,301971.25,596315.84,-13.29,False,True
+litros,Ron 1 L,formato,2029,3,ridge_var,411640.83,498744.0,330123.17,513287.72,297819.24,568963.14,-17.46,False,True
+litros,Ron 1.75 L o más,formato,2029,3,ridge_var,1125752.76,1110012.75,957438.08,1323656.65,887751.27,1427561.22,1.42,False,True
+litros,Bacardi,marca,2029,3,ridge_var,290567.53,329085.38,253416.91,333164.38,237745.46,355125.57,-11.7,False,True
+litros,Captain Morgan,marca,2029,3,ridge_var,868603.39,901122.2,702401.39,1074132.06,636128.59,1186036.7,-3.61,False,True
+litros,Malibu,marca,2029,3,ridge_var,264944.79,250309.65,202675.07,346346.21,178856.7,392469.19,5.85,False,True
+litros,Ron,ron,2026,0,ensamble,2173475.45,2227885.1,2144052.99,2203301.68,2051773.79,2302395.89,-2.44,False,False
+litros,Ron blanco,linea,2026,0,ensamble,423866.51,446203.8,417440.27,430391.68,397355.02,452146.84,-5.01,False,False
+litros,Ron especiado,linea,2026,0,ensamble,1278260.17,1289026.7,1261225.14,1295525.29,1207773.34,1352860.68,-0.84,False,False
+litros,Ron saborizado,linea,2026,0,ensamble,369675.97,390543.58,360314.45,379280.73,331684.77,412018.7,-5.34,False,False
+litros,Ron oro / añejo,linea,2026,0,ensamble,101494.7,102111.02,99643.44,103380.36,93895.23,109709.24,-0.6,False,False
+litros,Ron mini (≤100 ml),formato,2026,0,ensamble,5533.59,5068.35,5392.64,5678.22,4961.72,6171.38,9.18,True,False
+litros,Ron 200–375 ml,formato,2026,0,ensamble,117811.12,124648.85,116312.92,119328.61,111605.84,124361.41,-5.49,False,False
+litros,Ron 750 ml,formato,2026,0,ensamble,471213.02,489411.15,458467.64,484312.72,419633.54,529132.41,-3.72,False,False
+litros,Ron 1 L,formato,2026,0,ensamble,465571.13,498744.0,454303.23,477118.5,419760.35,516381.49,-6.65,False,False
+litros,Ron 1.75 L o más,formato,2026,0,ensamble,1113799.32,1110012.75,1096235.63,1131644.4,1041411.47,1191218.79,0.34,False,False
+litros,Bacardi,marca,2026,0,ensamble,317965.69,329085.38,313498.53,322496.52,299503.21,337566.28,-3.38,False,False
+litros,Captain Morgan,marca,2026,0,ensamble,919550.43,901122.2,901451.75,938012.47,845428.24,1000171.22,2.05,False,False
+litros,Malibu,marca,2026,0,ensamble,248863.13,250309.65,241861.09,256067.88,220576.36,280777.4,-0.58,False,False
+litros,Ron,ron,2027,1,ensamble,2153892.46,2227885.1,2016269.32,2300909.25,1934079.02,2398688.31,-3.32,False,False
+litros,Ron blanco,linea,2027,1,ensamble,416444.46,446203.8,386736.56,448434.43,369110.17,469848.84,-6.67,False,False
+litros,Ron especiado,linea,2027,1,ensamble,1268854.23,1289026.7,1189008.06,1354062.37,1141282.58,1410685.75,-1.56,False,False
+litros,Ron saborizado,linea,2027,1,ensamble,369523.0,390543.58,326344.53,418414.39,301760.08,452502.69,-5.38,False,False
+litros,Ron oro / añejo,linea,2027,1,ensamble,99491.78,102111.02,91003.33,108772.01,86029.14,115061.19,-2.57,False,False
+litros,Ron mini (≤100 ml),formato,2027,1,ensamble,5477.88,5068.35,4834.23,6207.22,4467.97,6716.05,8.08,True,False
+litros,Ron 200–375 ml,formato,2027,1,ensamble,120453.53,124648.85,113212.01,128158.23,108873.02,133265.82,-3.37,False,False
+litros,Ron 750 ml,formato,2027,1,ensamble,463477.24,489411.15,405823.92,529321.06,373228.5,575548.62,-5.3,False,False
+litros,Ron 1 L,formato,2027,1,ensamble,456508.16,498744.0,405417.42,514037.35,376194.6,553967.8,-8.47,False,False
+litros,Ron 1.75 L o más,formato,2027,1,ensamble,1113635.02,1110012.75,1031101.44,1202774.93,982252.22,1262591.15,0.33,False,False
+litros,Bacardi,marca,2027,1,ensamble,313106.13,329085.38,292363.72,335320.15,280001.57,350124.63,-4.86,False,False
+litros,Captain Morgan,marca,2027,1,ensamble,908551.65,901122.2,825138.9,1000396.53,776543.96,1062999.82,0.82,False,False
+litros,Malibu,marca,2027,1,ensamble,251622.4,250309.65,219131.27,288931.08,200843.44,315239.74,0.52,False,False
+litros,Ron,ron,2028,2,ensamble,2139872.98,2227885.1,1926575.32,2376785.54,1857512.65,2465154.87,-3.95,False,False
+litros,Ron blanco,linea,2028,2,ensamble,408898.48,446203.8,363497.12,459970.54,348923.53,479182.27,-8.36,False,False
+litros,Ron especiado,linea,2028,2,ensamble,1264740.96,1289026.7,1140546.2,1402459.35,1100288.72,1453772.69,-1.88,False,False
+litros,Ron saborizado,linea,2028,2,ensamble,369168.13,390543.58,302973.46,449825.24,282857.78,481814.96,-5.47,False,False
+litros,Ron oro / añejo,linea,2028,2,ensamble,98447.42,102111.02,85430.5,113447.7,81320.46,119181.5,-3.59,False,False
+litros,Ron mini (≤100 ml),formato,2028,2,ensamble,5606.45,5068.35,4595.78,6839.37,4288.9,7328.75,10.62,True,False
+litros,Ron 200–375 ml,formato,2028,2,ensamble,122739.17,124648.85,111214.58,135457.99,107466.78,140181.96,-1.53,False,False
+litros,Ron 750 ml,formato,2028,2,ensamble,455985.77,489411.15,369153.41,563242.87,343013.0,606166.6,-6.83,False,False
+litros,Ron 1 L,formato,2028,2,ensamble,447614.74,498744.0,370622.38,540601.33,347082.41,577266.22,-10.25,False,False
+litros,Ron 1.75 L o más,formato,2028,2,ensamble,1118161.63,1110012.75,989289.26,1263821.89,948056.09,1318788.46,0.73,False,False
+litros,Bacardi,marca,2028,2,ensamble,309036.89,329085.38,277121.85,344627.47,266816.37,357938.32,-6.09,False,False
+litros,Captain Morgan,marca,2028,2,ensamble,902912.05,901122.2,774704.21,1052337.34,734535.67,1109885.06,0.2,False,False
+litros,Malibu,marca,2028,2,ensamble,254064.0,250309.65,203917.69,316542.01,188910.9,341687.62,1.5,False,False
+litros,Ron,ron,2029,3,ensamble,2121241.61,2227885.1,1873341.6,2401946.32,1800587.45,2498998.84,-4.79,False,False
+litros,Ron blanco,linea,2029,3,ensamble,400904.63,446203.8,348773.48,460827.82,333626.99,481749.16,-10.15,False,False
+litros,Ron especiado,linea,2029,3,ensamble,1256286.25,1289026.7,1111628.54,1419768.46,1069118.92,1476220.38,-2.54,False,False
+litros,Ron saborizado,linea,2029,3,ensamble,368869.38,390543.58,291943.69,466064.61,270972.22,502134.95,-5.55,False,False
+litros,Ron oro / añejo,linea,2029,3,ensamble,96890.85,102111.02,81919.08,114598.91,77651.62,120896.86,-5.11,False,False
+litros,Ron mini (≤100 ml),formato,2029,3,ensamble,5632.28,5068.35,4451.52,7126.24,4129.92,7681.16,11.13,True,False
+litros,Ron 200–375 ml,formato,2029,3,ensamble,125098.33,124648.85,111319.01,140583.28,107254.5,145910.82,0.36,False,False
+litros,Ron 750 ml,formato,2029,3,ensamble,448144.87,489411.15,349005.68,575445.71,322272.41,623180.32,-8.43,False,False
+litros,Ron 1 L,formato,2029,3,ensamble,438680.41,498744.0,350855.09,548489.99,326741.76,588968.2,-12.04,False,False
+litros,Ron 1.75 L o más,formato,2029,3,ensamble,1118560.01,1110012.75,967643.78,1293013.52,923960.84,1354144.5,0.77,False,False
+litros,Bacardi,marca,2029,3,ensamble,304011.14,329085.38,267214.37,345875.01,256449.34,360393.88,-7.62,False,False
+litros,Captain Morgan,marca,2029,3,ensamble,893938.0,901122.2,745742.19,1071583.66,703880.38,1135313.84,-0.8,False,False
+litros,Malibu,marca,2029,3,ensamble,256653.12,250309.65,197847.04,332938.13,182099.13,361730.58,2.53,False,False
+venta_usd,Ron,ron,2026,0,baseline,33259016.94,33851775.04,32718263.61,33808707.6,31600120.58,35004999.59,-1.75,False,False
+venta_usd,Ron blanco,linea,2026,0,baseline,4938165.55,5151305.75,4842747.71,5035463.43,4646402.29,5248249.61,-4.14,False,False
+venta_usd,Ron especiado,linea,2026,0,baseline,20498493.23,20681045.09,20179732.81,20822288.81,19519877.09,21526171.65,-0.88,False,False
+venta_usd,Ron saborizado,linea,2026,0,baseline,6000656.41,6236023.92,5786208.56,6223052.1,5356343.77,6722473.18,-3.77,False,False
+venta_usd,Ron oro / añejo,linea,2026,0,baseline,1821701.75,1783400.28,1776190.84,1868378.78,1683379.72,1971389.59,2.15,False,False
+venta_usd,Ron mini (≤100 ml),formato,2026,0,baseline,876331.3,785708.2,854436.76,898786.88,809787.0,948343.89,11.53,True,False
+venta_usd,Ron 200–375 ml,formato,2026,0,baseline,2158910.28,2306929.61,2107983.67,2211067.22,2003897.56,2325914.1,-6.42,False,False
+venta_usd,Ron 750 ml,formato,2026,0,baseline,8709597.18,8939931.36,8427455.19,9001184.98,7858853.13,9652436.79,-2.58,False,False
+venta_usd,Ron 1 L,formato,2026,0,baseline,7206173.5,7802911.01,6967109.85,7453440.19,6485926.31,8006402.48,-7.65,False,False
+venta_usd,Ron 1.75 L o más,formato,2026,0,baseline,14308004.68,14016294.86,13956666.78,14668186.98,13239690.16,15462521.81,2.08,False,False
+venta_usd,Bacardi,marca,2026,0,baseline,4827099.18,4981067.04,4728353.79,4927906.74,4525526.31,5148768.32,-3.09,False,False
+venta_usd,Captain Morgan,marca,2026,0,baseline,16553796.2,16389273.81,16232555.31,16881394.42,15571611.42,17597932.62,1.0,False,False
+venta_usd,Malibu,marca,2026,0,baseline,4231876.32,4217031.8,4069430.05,4400807.23,3745188.54,4781809.24,0.35,False,False
+venta_usd,Ron,ron,2027,1,baseline,33259016.94,33851775.04,31222948.02,35427859.25,30298656.69,36508622.12,-1.75,False,False
+venta_usd,Ron blanco,linea,2027,1,baseline,4938165.55,5151305.75,4580466.3,5323798.37,4419528.04,5517665.86,-4.14,False,False
+venta_usd,Ron especiado,linea,2027,1,baseline,20498493.23,20681045.09,19297064.63,21774722.36,18750542.02,22409390.84,-0.88,False,False
+venta_usd,Ron saborizado,linea,2027,1,baseline,6000656.41,6236023.92,5215445.48,6904084.7,4878866.95,7380376.99,-3.77,False,False
+venta_usd,Ron oro / añejo,linea,2027,1,baseline,1821701.75,1783400.28,1652469.92,2008264.85,1577580.35,2103599.52,2.15,False,False
+venta_usd,Ron mini (≤100 ml),formato,2027,1,baseline,876331.3,785708.2,794916.88,966084.08,758889.02,1011948.42,11.53,True,False
+venta_usd,Ron 200–375 ml,formato,2027,1,baseline,2158910.28,2306929.61,1969161.62,2366943.15,1884848.25,2472821.67,-6.42,False,False
+venta_usd,Ron 750 ml,formato,2027,1,baseline,8709597.18,8939931.36,7671550.37,9888103.37,7222142.4,10503404.51,-2.58,False,False
+venta_usd,Ron 1 L,formato,2027,1,baseline,7206173.5,7802911.01,6327603.82,8206730.07,5948120.75,8730309.74,-7.65,False,False
+venta_usd,Ron 1.75 L o más,formato,2027,1,baseline,14308004.68,14016294.86,13000758.16,15746696.88,12421539.62,16480968.07,2.08,False,False
+venta_usd,Bacardi,marca,2027,1,baseline,4827099.18,4981067.04,4457526.4,5227313.18,4291795.74,5429169.49,-3.09,False,False
+venta_usd,Captain Morgan,marca,2027,1,baseline,16553796.2,16389273.81,15349682.72,17852366.96,14808052.32,18505348.49,1.0,False,False
+venta_usd,Malibu,marca,2027,1,baseline,4231876.32,4217031.8,3639330.74,4920898.5,3387341.75,5286970.88,0.35,False,False
+venta_usd,Ron,ron,2028,2,baseline,33259016.94,33851775.04,29978070.32,36899046.4,28966536.72,38187589.3,-1.75,False,False
+venta_usd,Ron blanco,linea,2028,2,baseline,4938165.55,5151305.75,4363923.74,5587970.93,4189223.36,5821002.35,-4.14,False,False
+venta_usd,Ron especiado,linea,2028,2,baseline,20498493.23,20681045.09,18560813.11,22638459.98,17961579.89,23393723.0,-0.88,False,False
+venta_usd,Ron saborizado,linea,2028,2,baseline,6000656.41,6236023.92,4765002.69,7556738.1,4415390.27,8155083.73,-3.77,False,False
+venta_usd,Ron oro / añejo,linea,2028,2,baseline,1821701.75,1783400.28,1551891.96,2138420.3,1471817.61,2254761.21,2.15,False,False
+venta_usd,Ron mini (≤100 ml),formato,2028,2,baseline,876331.3,785708.2,746530.88,1028700.31,708008.9,1084670.75,11.53,True,False
+venta_usd,Ron 200–375 ml,formato,2028,2,baseline,2158910.28,2306929.61,1855875.78,2511425.41,1765388.47,2640151.83,-6.42,False,False
+venta_usd,Ron 750 ml,formato,2028,2,baseline,8709597.18,8939931.36,7069449.13,10730267.9,6598402.99,11496279.19,-2.58,False,False
+venta_usd,Ron 1 L,formato,2028,2,baseline,7206173.5,7802911.01,5819315.44,8923547.28,5422397.65,9576748.12,-7.65,False,False
+venta_usd,Ron 1.75 L o más,formato,2028,2,baseline,14308004.68,14016294.86,12222749.29,16749013.92,11602721.43,17644050.08,2.08,False,False
+venta_usd,Bacardi,marca,2028,2,baseline,4827099.18,4981067.04,4234618.14,5502476.42,4055258.12,5745845.46,-3.09,False,False
+venta_usd,Captain Morgan,marca,2028,2,baseline,16553796.2,16389273.81,14620938.39,18742173.81,14033122.63,19527241.08,1.0,False,False
+venta_usd,Malibu,marca,2028,2,baseline,4231876.32,4217031.8,3302386.77,5422979.94,3042511.62,5886182.02,0.35,False,False
+venta_usd,Ron,ron,2029,3,baseline,33259016.94,33851775.04,29216903.64,37860350.35,28223726.29,39192635.18,-1.75,False,False
+venta_usd,Ron blanco,linea,2029,3,baseline,4938165.55,5151305.75,4232357.33,5761677.73,4061668.77,6003807.89,-4.14,False,False
+venta_usd,Ron especiado,linea,2029,3,baseline,20498493.23,20681045.09,18109981.8,23202023.58,17520954.63,23982039.42,-0.88,False,False
+venta_usd,Ron saborizado,linea,2029,3,baseline,6000656.41,6236023.92,4500561.22,8000752.71,4167948.49,8639232.8,-3.77,False,False
+venta_usd,Ron oro / añejo,linea,2029,3,baseline,1821701.75,1783400.28,1491497.73,2225009.93,1413972.99,2347001.87,2.15,False,False
+venta_usd,Ron mini (≤100 ml),formato,2029,3,baseline,876331.3,785708.2,717476.56,1070357.69,680181.24,1129046.94,11.53,True,False
+venta_usd,Ron 200–375 ml,formato,2029,3,baseline,2158910.28,2306929.61,1787653.01,2607269.73,1699849.35,2741945.1,-6.42,False,False
+venta_usd,Ron 750 ml,formato,2029,3,baseline,8709597.18,8939931.36,6713473.77,11299229.83,6262879.91,12112172.69,-2.58,False,False
+venta_usd,Ron 1 L,formato,2029,3,baseline,7206173.5,7802911.01,5519297.53,9408613.36,5140096.2,10102716.86,-7.65,False,False
+venta_usd,Ron 1.75 L o más,formato,2029,3,baseline,14308004.68,14016294.86,11755160.54,17415244.75,11154459.83,18353107.28,2.08,False,False
+venta_usd,Bacardi,marca,2029,3,baseline,4827099.18,4981067.04,4099502.05,5683833.36,3924580.24,5937166.54,-3.09,False,False
+venta_usd,Captain Morgan,marca,2029,3,baseline,16553796.2,16389273.81,14178246.1,19327367.2,13604005.89,20143196.85,1.0,False,False
+venta_usd,Malibu,marca,2029,3,baseline,4231876.32,4217031.8,3105682.47,5766454.67,2859513.6,6262875.34,0.35,False,False
+venta_usd,Ron,ron,2026,0,lineal,33017157.97,33851775.04,32476322.26,33567000.34,31534781.72,34569217.26,-2.47,False,False
+venta_usd,Ron blanco,linea,2026,0,lineal,4979902.64,5151305.75,4899662.75,5061456.59,4759920.42,5210051.46,-3.33,False,False
+venta_usd,Ron especiado,linea,2026,0,lineal,19844884.62,20681045.09,19452111.87,20245588.14,18771622.2,20979510.52,-4.04,False,False
+venta_usd,Ron saborizado,linea,2026,0,lineal,6233593.96,6236023.92,6006306.05,6469482.8,5621771.14,6912002.06,-0.04,False,False
+venta_usd,Ron oro / añejo,linea,2026,0,lineal,1895387.5,1783400.28,1845167.08,1946974.78,1758982.75,2042370.11,6.28,False,False
+venta_usd,Ron mini (≤100 ml),formato,2026,0,lineal,918887.33,785708.2,867609.8,973195.46,783254.03,1078007.75,16.95,True,False
+venta_usd,Ron 200–375 ml,formato,2026,0,lineal,2227407.22,2306929.61,2186141.74,2269451.63,2114520.04,2346321.07,-3.45,False,False
+venta_usd,Ron 750 ml,formato,2026,0,lineal,8850142.07,8939931.36,8619855.7,9086580.72,8224388.81,9523505.81,-1.0,False,False
+venta_usd,Ron 1 L,formato,2026,0,lineal,7430037.09,7802911.01,7251203.1,7613281.6,6943241.25,7950962.54,-4.78,False,False
+venta_usd,Ron 1.75 L o más,formato,2026,0,lineal,13508645.07,14016294.86,13095117.4,13935231.44,12389607.16,14728755.27,-3.62,False,False
+venta_usd,Bacardi,marca,2026,0,lineal,4873549.17,4981067.04,4758877.21,4990984.33,4561254.47,5207225.71,-2.16,False,False
+venta_usd,Captain Morgan,marca,2026,0,lineal,15793150.53,16389273.81,15387247.24,16209761.24,14689879.53,16979281.78,-3.64,False,False
+venta_usd,Malibu,marca,2026,0,lineal,4425206.88,4217031.8,4252338.61,4605102.68,3960965.59,4943859.14,4.94,False,False
+venta_usd,Ron,ron,2027,1,lineal,35470301.13,33851775.04,33063497.31,38052304.35,31253498.02,40256046.27,4.78,False,False
+venta_usd,Ron blanco,linea,2027,1,lineal,5016715.38,5151305.75,4681727.86,5375671.97,4429542.31,5681723.19,-2.61,False,False
+venta_usd,Ron especiado,linea,2027,1,lineal,20792702.85,20681045.09,19097437.41,22638455.74,17839442.65,24234865.42,0.54,False,False
+venta_usd,Ron saborizado,linea,2027,1,lineal,7369278.34,6236023.92,6292122.41,8630833.88,5543844.85,9795776.17,18.17,False,False
+venta_usd,Ron oro / añejo,linea,2027,1,lineal,2066258.18,1783400.28,1843183.38,2316331.04,1681957.77,2538365.08,15.86,False,False
+venta_usd,Ron mini (≤100 ml),formato,2027,1,lineal,1054950.6,785708.2,826298.42,1346875.1,679408.73,1638072.51,34.27,True,False
+venta_usd,Ron 200–375 ml,formato,2027,1,lineal,2680382.59,2306929.61,2475401.08,2902338.07,2322535.65,3093365.14,16.19,False,False
+venta_usd,Ron 750 ml,formato,2027,1,lineal,9541522.38,8939931.36,8529112.66,10674105.62,7796025.82,11677828.1,6.73,False,False
+venta_usd,Ron 1 L,formato,2027,1,lineal,7840724.16,7802911.01,7068721.03,8697040.82,6505393.49,9450151.7,0.48,False,False
+venta_usd,Ron 1.75 L o más,formato,2027,1,lineal,14127065.72,14016294.86,12376775.23,16124877.61,11132219.02,17927601.44,0.79,False,False
+venta_usd,Bacardi,marca,2027,1,lineal,4990771.67,4981067.04,4509970.17,5522830.72,4158384.93,5989777.82,0.19,False,False
+venta_usd,Captain Morgan,marca,2027,1,lineal,16342821.04,16389273.81,14629148.35,18257235.01,13386710.62,19951712.34,-0.28,False,False
+venta_usd,Malibu,marca,2027,1,lineal,5367256.51,4217031.8,4530300.16,6358837.49,3954911.0,7283967.33,27.28,False,False
+venta_usd,Ron,ron,2028,2,lineal,35288186.64,33851775.04,32304960.46,38546901.11,30369061.55,41004102.62,4.24,False,False
+venta_usd,Ron blanco,linea,2028,2,lineal,4861126.36,5151305.75,4456652.9,5302308.71,4193852.52,5634568.54,-5.63,False,False
+venta_usd,Ron especiado,linea,2028,2,lineal,20678999.64,20681045.09,18582299.53,23012277.1,17243112.14,24799527.05,-0.01,False,False
+venta_usd,Ron saborizado,linea,2028,2,lineal,7442012.22,6236023.92,6101295.67,9077341.74,5309654.94,10430724.14,19.34,False,False
+venta_usd,Ron oro / añejo,linea,2028,2,lineal,2114560.65,1783400.28,1831683.76,2441123.75,1656589.5,2699139.85,18.57,False,False
+venta_usd,Ron mini (≤100 ml),formato,2028,2,lineal,1139158.63,785708.2,837949.11,1548641.04,675943.8,1919808.12,44.98,True,False
+venta_usd,Ron 200–375 ml,formato,2028,2,lineal,2809361.94,2306929.61,2541998.14,3104846.69,2370219.86,3329865.99,21.78,False,False
+venta_usd,Ron 750 ml,formato,2028,2,lineal,9288872.87,8939931.36,8067286.8,10695437.17,7309461.37,11804311.53,3.9,False,False
+venta_usd,Ron 1 L,formato,2028,2,lineal,7509407.27,7802911.01,6592032.02,8554448.37,6017690.95,9370902.89,-3.76,False,False
+venta_usd,Ron 1.75 L o más,formato,2028,2,lineal,14426661.15,14016294.86,12216744.56,17036334.93,10875145.51,19138001.58,2.93,False,False
+venta_usd,Bacardi,marca,2028,2,lineal,4868130.62,4981067.04,4286074.3,5529231.18,3920743.83,6044438.69,-2.27,False,False
+venta_usd,Captain Morgan,marca,2028,2,lineal,16171687.03,16389273.81,14069587.88,18587855.14,12763567.27,20489840.81,-1.33,False,False
+venta_usd,Malibu,marca,2028,2,lineal,5565230.86,4217031.8,4497101.54,6887056.99,3874197.21,7994377.39,31.97,False,False
+venta_usd,Ron,ron,2029,3,lineal,35258637.07,33851775.04,31567351.32,39381558.35,30073483.15,41337795.23,4.16,False,False
+venta_usd,Ron blanco,linea,2029,3,lineal,4740227.18,5151305.75,4251704.64,5284881.15,4053737.03,5542972.71,-7.98,False,False
+venta_usd,Ron especiado,linea,2029,3,lineal,20617291.04,20681045.09,18034352.48,23570166.46,17006574.99,24994608.87,-0.31,False,False
+venta_usd,Ron saborizado,linea,2029,3,lineal,7587534.55,6236023.92,5916864.78,9729930.08,5305694.73,10850733.7,21.67,False,False
+venta_usd,Ron oro / añejo,linea,2029,3,lineal,2160760.71,1783400.28,1805173.98,2586391.63,1668348.36,2798508.37,21.16,False,False
+venta_usd,Ron mini (≤100 ml),formato,2029,3,lineal,1236625.02,785708.2,841901.66,1816413.37,711314.31,2149881.44,57.39,True,False
+venta_usd,Ron 200–375 ml,formato,2029,3,lineal,2964724.91,2306929.61,2615811.18,3360179.0,2476098.78,3549775.1,28.51,False,False
+venta_usd,Ron 750 ml,formato,2029,3,lineal,9181091.16,8939931.36,7695319.09,10953728.34,7122243.03,11835096.68,2.7,False,False
+venta_usd,Ron 1 L,formato,2029,3,lineal,7355882.6,7802911.01,6248675.13,8659277.01,5817412.43,9301215.87,-5.73,False,False
+venta_usd,Ron 1.75 L o más,formato,2029,3,lineal,14566016.66,14016294.86,11828577.62,17936969.96,10796898.57,19650906.22,3.92,False,False
+venta_usd,Bacardi,marca,2029,3,lineal,4769199.87,4981067.04,4066362.05,5593517.52,3791862.63,5998441.83,-4.25,False,False
+venta_usd,Captain Morgan,marca,2029,3,lineal,16087111.24,16389273.81,13513377.06,19151034.34,12519069.42,20672075.48,-1.84,False,False
+venta_usd,Malibu,marca,2029,3,lineal,5836196.56,4217031.8,4469464.54,7620865.99,3976106.96,8566467.31,38.4,False,False
+venta_usd,Ron,ron,2026,0,tendencia_larga,32985503.03,33851775.04,32420925.74,33559911.85,31345784.49,34710996.31,-2.56,False,False
+venta_usd,Ron blanco,linea,2026,0,tendencia_larga,4989940.29,5151305.75,4911411.56,5069724.62,4761557.95,5229276.71,-3.13,False,False
+venta_usd,Ron especiado,linea,2026,0,tendencia_larga,19802357.02,20681045.09,19400236.27,20212812.78,18638123.05,21039315.08,-4.25,False,False
+venta_usd,Ron saborizado,linea,2026,0,tendencia_larga,6238103.46,6236023.92,5999467.95,6486230.95,5559322.57,6999761.97,0.03,False,False
+venta_usd,Ron oro / añejo,linea,2026,0,tendencia_larga,1887134.75,1783400.28,1839016.16,1936512.38,1748530.26,2036726.3,5.82,False,False
+venta_usd,Ron mini (≤100 ml),formato,2026,0,tendencia_larga,910101.16,785708.2,865564.61,956929.28,784754.48,1055469.12,15.83,True,False
+venta_usd,Ron 200–375 ml,formato,2026,0,tendencia_larga,2215413.13,2306929.61,2180902.76,2250469.59,2115032.07,2320558.36,-3.97,False,False
+venta_usd,Ron 750 ml,formato,2026,0,tendencia_larga,8852247.99,8939931.36,8622929.96,9087664.51,8191967.39,9565747.86,-0.98,False,False
+venta_usd,Ron 1 L,formato,2026,0,tendencia_larga,7464681.7,7802911.01,7270504.08,7664045.33,6905641.08,8068979.0,-4.33,False,False
+venta_usd,Ron 1.75 L o más,formato,2026,0,tendencia_larga,13506152.79,14016294.86,13074199.93,13952376.76,12269853.81,14867020.11,-3.64,False,False
+venta_usd,Bacardi,marca,2026,0,tendencia_larga,4884527.95,4981067.04,4768077.36,5003822.6,4548546.65,5245326.72,-1.94,False,False
+venta_usd,Captain Morgan,marca,2026,0,tendencia_larga,15762860.78,16389273.81,15350251.07,16186561.3,14575141.54,17047366.52,-3.82,False,False
+venta_usd,Malibu,marca,2026,0,tendencia_larga,4426022.71,4217031.8,4243009.69,4616929.61,3907048.32,5013932.63,4.96,False,False
+venta_usd,Ron,ron,2027,1,tendencia_larga,35282460.84,33851775.04,32811041.34,37940034.57,31010692.19,40142671.92,4.23,False,False
+venta_usd,Ron blanco,linea,2027,1,tendencia_larga,5032768.92,5151305.75,4707914.05,5380039.38,4470021.66,5666362.48,-2.3,False,False
+venta_usd,Ron especiado,linea,2027,1,tendencia_larga,20708149.73,20681045.09,18996001.85,22574616.95,17763868.28,24140432.63,0.13,False,False
+venta_usd,Ron saborizado,linea,2027,1,tendencia_larga,7257115.05,6236023.92,6158955.84,8551079.15,5421681.41,9713908.82,16.37,False,False
+venta_usd,Ron oro / añejo,linea,2027,1,tendencia_larga,2045444.57,1783400.28,1834856.88,2280201.53,1686299.7,2481079.42,14.69,False,False
+venta_usd,Ron mini (≤100 ml),formato,2027,1,tendencia_larga,988826.98,785708.2,800682.94,1221181.0,679567.56,1438825.0,25.85,True,False
+venta_usd,Ron 200–375 ml,formato,2027,1,tendencia_larga,2615429.09,2306929.61,2448282.07,2793987.42,2325805.13,2941118.84,13.37,False,False
+venta_usd,Ron 750 ml,formato,2027,1,tendencia_larga,9529664.29,8939931.36,8533540.4,10642066.16,7831934.1,11595411.86,6.6,False,False
+venta_usd,Ron 1 L,formato,2027,1,tendencia_larga,7981938.05,7802911.01,7144269.81,8917823.19,6554514.56,9720221.74,2.29,False,False
+venta_usd,Ron 1.75 L o más,formato,2027,1,tendencia_larga,14084602.94,14016294.86,12284679.0,16148247.73,11046368.9,17958484.06,0.49,False,False
+venta_usd,Bacardi,marca,2027,1,tendencia_larga,5100517.45,4981067.04,4608221.52,5645405.32,4258714.18,6108716.67,2.4,False,False
+venta_usd,Captain Morgan,marca,2027,1,tendencia_larga,16256015.8,16389273.81,14539766.69,18174848.02,13332211.69,19821021.14,-0.81,False,False
+venta_usd,Malibu,marca,2027,1,tendencia_larga,5296980.2,4217031.8,4434894.58,6326644.01,3863087.92,7263101.39,25.61,False,False
+venta_usd,Ron,ron,2028,2,tendencia_larga,35534520.56,33851775.04,32194488.66,39221065.59,30305371.38,41665952.07,4.97,False,False
+venta_usd,Ron blanco,linea,2028,2,tendencia_larga,4967053.66,5151305.75,4536387.16,5438605.92,4291214.15,5749333.68,-3.58,False,False
+venta_usd,Ron especiado,linea,2028,2,tendencia_larga,20786916.13,20681045.09,18486168.78,23374009.36,17204364.95,25115479.91,0.51,False,False
+venta_usd,Ron saborizado,linea,2028,2,tendencia_larga,7448463.62,6236023.92,5959520.53,9309408.38,5198484.76,10672265.65,19.44,False,False
+venta_usd,Ron oro / añejo,linea,2028,2,tendencia_larga,2099441.0,1783400.28,1811203.07,2433549.6,1654537.01,2663979.4,17.72,False,False
+venta_usd,Ron mini (≤100 ml),formato,2028,2,tendencia_larga,1059118.21,785708.2,794980.9,1411016.77,666857.5,1682115.58,34.8,True,False
+venta_usd,Ron 200–375 ml,formato,2028,2,tendencia_larga,2745064.02,2306929.61,2509385.52,3002877.16,2375115.56,3172635.72,18.99,False,False
+venta_usd,Ron 750 ml,formato,2028,2,tendencia_larga,9301582.2,8939931.36,8005407.12,10807624.15,7302264.57,11848301.39,4.05,False,False
+venta_usd,Ron 1 L,formato,2028,2,tendencia_larga,7835139.18,7802911.01,6739047.81,9109507.42,6144751.85,9990542.75,0.41,False,False
+venta_usd,Ron 1.75 L o más,formato,2028,2,tendencia_larga,14439596.3,14016294.86,11990635.28,17388731.83,10700318.72,19485582.32,3.02,False,False
+venta_usd,Bacardi,marca,2028,2,tendencia_larga,5071198.2,4981067.04,4417677.38,5821396.39,4059649.27,6334796.3,1.81,False,False
+venta_usd,Captain Morgan,marca,2028,2,tendencia_larga,16289675.01,16389273.81,13997422.84,18957311.99,12755542.98,20802996.17,-0.61,False,False
+venta_usd,Malibu,marca,2028,2,tendencia_larga,5553361.66,4217031.8,4362115.73,7069923.77,3762354.22,8196949.0,31.69,False,False
+venta_usd,Ron,ron,2029,3,tendencia_larga,35371560.14,33851775.04,31462869.72,39765834.4,29846427.14,41919498.81,4.49,False,False
+venta_usd,Ron blanco,linea,2029,3,tendencia_larga,4823874.06,5151305.75,4331802.66,5371842.34,4126883.76,5638579.2,-6.36,False,False
+venta_usd,Ron especiado,linea,2029,3,tendencia_larga,20673713.71,20681045.09,17988049.58,23760354.71,16895219.09,25297241.57,-0.04,False,False
+venta_usd,Ron saborizado,linea,2029,3,tendencia_larga,7542531.47,6236023.92,5789172.92,9826927.22,5138829.12,11070572.63,20.95,False,False
+venta_usd,Ron oro / añejo,linea,2029,3,tendencia_larga,2140232.08,1783400.28,1796283.98,2550038.53,1659988.9,2759412.05,20.01,False,False
+venta_usd,Ron mini (≤100 ml),formato,2029,3,tendencia_larga,1126788.29,785708.2,801756.54,1583587.77,687815.64,1845918.85,43.41,True,False
+venta_usd,Ron 200–375 ml,formato,2029,3,tendencia_larga,2884302.85,2306929.61,2592939.7,3208405.87,2471506.02,3366046.01,25.03,False,False
+venta_usd,Ron 750 ml,formato,2029,3,tendencia_larga,9186929.33,8939931.36,7688727.07,10977066.78,7096277.69,11893512.94,2.76,False,False
+venta_usd,Ron 1 L,formato,2029,3,tendencia_larga,7648069.5,7802911.01,6396021.7,9145210.86,5901185.5,9912070.56,-1.98,False,False
+venta_usd,Ron 1.75 L o más,formato,2029,3,tendencia_larga,14561667.99,14016294.86,11680476.74,18153554.81,10576295.88,20048812.64,3.89,False,False
+venta_usd,Bacardi,marca,2029,3,tendencia_larga,4959493.97,4981067.04,4210732.54,5841401.76,3911493.99,6288282.82,-0.43,False,False
+venta_usd,Captain Morgan,marca,2029,3,tendencia_larga,16153742.04,16389273.81,13493901.99,19337874.4,12443556.53,20970160.84,-1.44,False,False
+venta_usd,Malibu,marca,2029,3,tendencia_larga,5795754.82,4217031.8,4352260.51,7718006.29,3825481.59,8780796.15,37.44,False,False
+venta_usd,Ron,ron,2026,0,tendencia_reciente,32327347.52,33851775.04,30743487.98,33992805.18,30597575.03,34154909.22,-4.5,False,False
+venta_usd,Ron blanco,linea,2026,0,tendencia_reciente,4938684.49,5151305.75,4748871.65,5136084.17,4731278.42,5155182.66,-4.13,False,False
+venta_usd,Ron especiado,linea,2026,0,tendencia_reciente,19494907.96,20681045.09,18522307.31,20518579.57,18432753.09,20618267.63,-5.74,False,False
+venta_usd,Ron saborizado,linea,2026,0,tendencia_reciente,6013955.56,6236023.92,5330174.18,6785455.84,5269594.28,6863462.26,-3.56,False,False
+venta_usd,Ron oro / añejo,linea,2026,0,tendencia_reciente,1841219.95,1783400.28,1778774.53,1905857.58,1772971.68,1912095.36,3.24,False,False
+venta_usd,Ron mini (≤100 ml),formato,2026,0,tendencia_reciente,894554.35,785708.2,857712.61,932978.58,854303.23,936701.94,13.85,True,False
+venta_usd,Ron 200–375 ml,formato,2026,0,tendencia_reciente,2163284.58,2306929.61,2082422.79,2247286.29,2074923.41,2255408.64,-6.23,False,False
+venta_usd,Ron 750 ml,formato,2026,0,tendencia_reciente,8601621.08,8939931.36,8047208.92,9194229.45,7996593.89,9252425.0,-3.78,False,False
+venta_usd,Ron 1 L,formato,2026,0,tendencia_reciente,7342104.35,7802911.01,6944449.1,7762530.27,6907925.07,7803572.82,-5.91,False,False
+venta_usd,Ron 1.75 L o más,formato,2026,0,tendencia_reciente,13167494.65,14016294.86,12024443.5,14419204.96,11921477.17,14543744.27,-6.06,False,False
+venta_usd,Bacardi,marca,2026,0,tendencia_reciente,4819582.13,4981067.04,4607685.62,5041223.26,4588107.83,5062734.53,-3.24,False,False
+venta_usd,Captain Morgan,marca,2026,0,tendencia_reciente,15471728.1,16389273.81,14537250.64,16466275.25,14451733.39,16563713.43,-5.6,False,False
+venta_usd,Malibu,marca,2026,0,tendencia_reciente,4271170.92,4217031.8,3730225.32,4890562.76,3682692.02,4953686.31,1.28,False,False
+venta_usd,Ron,ron,2027,1,tendencia_reciente,31241316.13,33851775.04,27939242.21,34933654.46,27031989.89,36106103.82,-7.71,False,False
+venta_usd,Ron blanco,linea,2027,1,tendencia_reciente,4693997.82,5151305.75,4302226.98,5121444.23,4192840.8,5255056.55,-8.88,False,False
+venta_usd,Ron especiado,linea,2027,1,tendencia_reciente,18905277.29,20681045.09,16871685.6,21183983.5,16313719.41,21908523.76,-8.59,False,False
+venta_usd,Ron saborizado,linea,2027,1,tendencia_reciente,5707917.09,6236023.92,4364284.13,7465214.57,4031502.5,8081433.03,-8.47,False,False
+venta_usd,Ron oro / añejo,linea,2027,1,tendencia_reciente,1755250.46,1783400.28,1625613.12,1895225.94,1589169.51,1938688.2,-1.58,False,False
+venta_usd,Ron mini (≤100 ml),formato,2027,1,tendencia_reciente,880526.35,785708.2,801911.21,966848.49,780052.45,993941.68,12.07,True,False
+venta_usd,Ron 200–375 ml,formato,2027,1,tendencia_reciente,2261549.62,2306929.61,2077855.19,2461483.71,2026484.07,2523882.02,-1.97,False,False
+venta_usd,Ron 750 ml,formato,2027,1,tendencia_reciente,7988683.38,8939931.36,6888614.35,9264426.61,6593526.19,9679048.85,-10.64,False,False
+venta_usd,Ron 1 L,formato,2027,1,tendencia_reciente,7163872.53,7802911.01,6329541.24,8108181.56,6102123.19,8410362.75,-8.19,False,False
+venta_usd,Ron 1.75 L o más,formato,2027,1,tendencia_reciente,12159152.22,14016294.86,9935825.48,14879989.9,9360259.14,15794966.85,-13.25,False,False
+venta_usd,Bacardi,marca,2027,1,tendencia_reciente,4670077.67,4981067.04,4225738.13,5161139.86,4102712.27,5315904.22,-6.24,False,False
+venta_usd,Captain Morgan,marca,2027,1,tendencia_reciente,14570109.72,16389273.81,12685182.05,16735124.22,12176345.99,17434466.59,-11.1,False,False
+venta_usd,Malibu,marca,2027,1,tendencia_reciente,4179412.29,4217031.8,3092674.34,5648020.18,2829352.22,6173670.06,-0.89,False,False
+venta_usd,Ron,ron,2028,2,tendencia_reciente,29791574.77,33851775.04,23894556.06,37143938.77,23894556.06,37143938.77,-11.99,False,False
+venta_usd,Ron blanco,linea,2028,2,tendencia_reciente,4536660.25,5151305.75,3819447.62,5388550.46,3819447.62,5388550.46,-11.93,False,False
+venta_usd,Ron especiado,linea,2028,2,tendencia_reciente,18465764.55,20681045.09,14749462.75,23118432.59,14749462.75,23118432.59,-10.71,False,False
+venta_usd,Ron saborizado,linea,2028,2,tendencia_reciente,5293306.19,6236023.92,3115765.75,8992681.96,3115765.75,8992681.96,-15.12,False,False
+venta_usd,Ron oro / añejo,linea,2028,2,tendencia_reciente,1700297.98,1783400.28,1461266.49,1978429.83,1461266.49,1978429.83,-4.66,False,False
+venta_usd,Ron mini (≤100 ml),formato,2028,2,tendencia_reciente,910374.08,785708.2,756870.52,1095010.22,756870.52,1095010.22,15.87,True,False
+venta_usd,Ron 200–375 ml,formato,2028,2,tendencia_reciente,2238934.33,2306929.61,1894070.53,2646589.36,1894070.53,2646589.36,-2.95,False,False
+venta_usd,Ron 750 ml,formato,2028,2,tendencia_reciente,7327334.57,8939931.36,5468864.42,9817363.85,5468864.42,9817363.85,-18.04,False,False
+venta_usd,Ron 1 L,formato,2028,2,tendencia_reciente,6820549.95,7802911.01,5341177.1,8709672.18,5341177.1,8709672.18,-12.59,False,False
+venta_usd,Ron 1.75 L o más,formato,2028,2,tendencia_reciente,11815719.03,14016294.86,7930376.22,17604614.51,7930376.22,17604614.51,-15.7,False,False
+venta_usd,Bacardi,marca,2028,2,tendencia_reciente,4529341.27,4981067.04,3717896.17,5517887.37,3717896.17,5517887.37,-9.07,False,False
+venta_usd,Captain Morgan,marca,2028,2,tendencia_reciente,14128706.62,16389273.81,10747356.42,18573902.54,10747356.42,18573902.54,-13.79,False,False
+venta_usd,Malibu,marca,2028,2,tendencia_reciente,3985912.17,4217031.8,2199351.29,7223719.06,2199351.29,7223719.06,-5.48,False,False
+venta_usd,Ron,ron,2029,3,tendencia_reciente,28647609.22,33851775.04,,,,,-15.37,False,False
+venta_usd,Ron blanco,linea,2029,3,tendencia_reciente,4316013.96,5151305.75,,,,,-16.22,False,False
+venta_usd,Ron especiado,linea,2029,3,tendencia_reciente,17878931.11,20681045.09,,,,,-13.55,False,False
+venta_usd,Ron saborizado,linea,2029,3,tendencia_reciente,4994075.91,6236023.92,,,,,-19.92,False,False
+venta_usd,Ron oro / añejo,linea,2029,3,tendencia_reciente,1654210.44,1783400.28,,,,,-7.24,False,False
+venta_usd,Ron mini (≤100 ml),formato,2029,3,tendencia_reciente,935471.17,785708.2,,,,,19.06,True,False
+venta_usd,Ron 200–375 ml,formato,2029,3,tendencia_reciente,2245215.02,2306929.61,,,,,-2.68,False,False
+venta_usd,Ron 750 ml,formato,2029,3,tendencia_reciente,6864364.36,8939931.36,,,,,-23.22,False,False
+venta_usd,Ron 1 L,formato,2029,3,tendencia_reciente,6458801.81,7802911.01,,,,,-17.23,False,False
+venta_usd,Ron 1.75 L o más,formato,2029,3,tendencia_reciente,11400743.7,14016294.86,,,,,-18.66,False,False
+venta_usd,Bacardi,marca,2029,3,tendencia_reciente,4321383.35,4981067.04,,,,,-13.24,False,False
+venta_usd,Captain Morgan,marca,2029,3,tendencia_reciente,13565914.27,16389273.81,,,,,-17.23,False,False
+venta_usd,Malibu,marca,2029,3,tendencia_reciente,3874345.2,4217031.8,,,,,-8.13,False,False
+venta_usd,Ron,ron,2026,0,ventana_reciente,32885459.43,33851775.04,32442286.78,33334685.96,31435135.8,34402696.67,-2.85,False,False
+venta_usd,Ron blanco,linea,2026,0,ventana_reciente,4921033.33,5151305.75,4841534.08,5001837.98,4661676.68,5194819.53,-4.47,False,False
+venta_usd,Ron especiado,linea,2026,0,ventana_reciente,20202674.44,20681045.09,19828399.37,20584014.21,18985023.55,21498422.33,-2.31,False,False
+venta_usd,Ron saborizado,linea,2026,0,ventana_reciente,6012380.64,6236023.92,5848124.15,6181250.61,5483463.3,6592315.66,-3.59,False,False
+venta_usd,Ron oro / añejo,linea,2026,0,ventana_reciente,1826122.77,1783400.28,1799784.59,1852846.39,1740023.78,1916482.07,2.4,False,False
+venta_usd,Ron mini (≤100 ml),formato,2026,0,ventana_reciente,882269.12,785708.2,861136.94,903919.88,813953.29,956318.76,12.29,True,False
+venta_usd,Ron 200–375 ml,formato,2026,0,ventana_reciente,2153324.77,2306929.61,2124448.12,2182593.92,2058815.99,2252171.91,-6.66,False,False
+venta_usd,Ron 750 ml,formato,2026,0,ventana_reciente,8599351.65,8939931.36,8429391.09,8772739.1,8047208.46,9189379.04,-3.81,False,False
+venta_usd,Ron 1 L,formato,2026,0,ventana_reciente,7270320.28,7802911.01,7133488.21,7409777.01,6825309.74,7744345.53,-6.83,False,False
+venta_usd,Ron 1.75 L o más,formato,2026,0,ventana_reciente,14011756.37,14016294.86,13627378.88,14406975.72,12774197.49,15369209.43,-0.03,False,False
+venta_usd,Bacardi,marca,2026,0,ventana_reciente,4800427.33,4981067.04,4721382.12,4880795.91,4542645.62,5072837.39,-3.63,False,False
+venta_usd,Captain Morgan,marca,2026,0,ventana_reciente,16169967.89,16389273.81,15769348.15,16580765.35,14876096.87,17576375.3,-1.34,False,False
+venta_usd,Malibu,marca,2026,0,ventana_reciente,4287858.92,4217031.8,4158007.85,4421765.14,3871178.57,4749389.32,1.68,False,False
+venta_usd,Ron,ron,2027,1,ventana_reciente,31762394.66,33851775.04,29160246.7,34596748.27,27747512.61,36358203.66,-6.17,False,False
+venta_usd,Ron blanco,linea,2027,1,ventana_reciente,4725587.38,5151305.75,4264758.36,5236211.34,4017956.21,5557844.56,-8.26,False,False
+venta_usd,Ron especiado,linea,2027,1,ventana_reciente,19934074.94,20681045.09,17718749.03,22426376.89,16546585.94,24015065.42,-3.61,False,False
+venta_usd,Ron saborizado,linea,2027,1,ventana_reciente,5591773.27,6236023.92,4696368.24,6657895.35,4243568.64,7368309.77,-10.33,False,False
+venta_usd,Ron oro / añejo,linea,2027,1,ventana_reciente,1758104.99,1783400.28,1604337.6,1926610.17,1521256.31,2031829.29,-1.42,False,False
+venta_usd,Ron mini (≤100 ml),formato,2027,1,ventana_reciente,855469.14,785708.2,734299.59,996633.34,671949.01,1089111.59,8.88,True,False
+venta_usd,Ron 200–375 ml,formato,2027,1,ventana_reciente,2231825.94,2306929.61,2049846.23,2429961.3,1951014.39,2553054.99,-3.26,False,False
+venta_usd,Ron 750 ml,formato,2027,1,ventana_reciente,8090034.13,8939931.36,7133999.74,9174187.64,6631344.55,9869590.07,-9.51,False,False
+venta_usd,Ron 1 L,formato,2027,1,ventana_reciente,7024380.98,7802911.01,6231944.78,7917581.09,5813286.19,8487785.83,-9.98,False,False
+venta_usd,Ron 1.75 L o más,formato,2027,1,ventana_reciente,13646953.14,14016294.86,11453309.73,16260743.34,10344648.98,18003446.05,-2.64,False,False
+venta_usd,Bacardi,marca,2027,1,ventana_reciente,4577673.65,4981067.04,4123040.73,5082437.31,3879943.16,5400877.06,-8.1,False,False
+venta_usd,Captain Morgan,marca,2027,1,ventana_reciente,15505853.39,16389273.81,13239004.5,18160843.54,12077490.82,19907404.02,-5.39,False,False
+venta_usd,Malibu,marca,2027,1,ventana_reciente,4162712.17,4217031.8,3429570.08,5052578.67,3064488.57,5654507.18,-1.29,False,False
+venta_usd,Ron,ron,2028,2,ventana_reciente,29179840.47,33851775.04,26110555.19,32609919.01,24418991.46,34868888.48,-13.8,False,False
+venta_usd,Ron blanco,linea,2028,2,ventana_reciente,4553974.61,5151305.75,3985208.45,5203914.68,3677335.84,5639594.98,-11.6,False,False
+venta_usd,Ron especiado,linea,2028,2,ventana_reciente,18381210.21,20681045.09,15770698.55,21423837.86,14380043.53,23495679.12,-11.12,False,False
+venta_usd,Ron saborizado,linea,2028,2,ventana_reciente,5256653.15,6236023.92,4189566.13,6595528.4,3654121.25,7561982.9,-15.71,False,False
+venta_usd,Ron oro / añejo,linea,2028,2,ventana_reciente,1711644.66,1783400.28,1519606.45,1927951.45,1414439.12,2071299.79,-4.02,False,False
+venta_usd,Ron mini (≤100 ml),formato,2028,2,ventana_reciente,872342.37,785708.2,715223.91,1063976.2,634549.94,1199245.58,11.03,True,False
+venta_usd,Ron 200–375 ml,formato,2028,2,ventana_reciente,2216493.99,2306929.61,1984438.76,2475685.17,1856490.46,2646308.03,-3.92,False,False
+venta_usd,Ron 750 ml,formato,2028,2,ventana_reciente,7596584.44,8939931.36,6450656.78,8946080.56,5845296.01,9872570.2,-15.03,False,False
+venta_usd,Ron 1 L,formato,2028,2,ventana_reciente,6651309.37,7802911.01,5692669.04,7771383.87,5183003.98,8535574.46,-14.76,False,False
+venta_usd,Ron 1.75 L o más,formato,2028,2,ventana_reciente,12613050.13,14016294.86,10043088.98,15840647.62,8754525.15,18172205.9,-10.01,False,False
+venta_usd,Bacardi,marca,2028,2,ventana_reciente,4384107.86,4981067.04,3826624.9,5022807.88,3525491.63,5451835.86,-11.98,False,False
+venta_usd,Captain Morgan,marca,2028,2,ventana_reciente,14058009.71,16389273.81,11446595.16,17265189.72,10113246.25,19541463.94,-14.22,False,False
+venta_usd,Malibu,marca,2028,2,ventana_reciente,4046482.94,4217031.8,3145440.9,5205637.2,2702421.15,6059020.14,-4.04,False,False
+venta_usd,Ron,ron,2029,3,ventana_reciente,28163919.55,33851775.04,24535452.94,32328988.02,23030615.6,34441387.86,-16.8,False,False
+venta_usd,Ron blanco,linea,2029,3,ventana_reciente,4331121.24,5151305.75,3670265.27,5110968.77,3401732.58,5514428.53,-15.92,False,False
+venta_usd,Ron especiado,linea,2029,3,ventana_reciente,18052289.03,20681045.09,14927158.69,21831692.57,13680166.88,23821722.51,-12.71,False,False
+venta_usd,Ron saborizado,linea,2029,3,ventana_reciente,4868529.09,6236023.92,3673748.98,6451876.7,3228416.78,7341857.35,-21.93,False,False
+venta_usd,Ron oro / añejo,linea,2029,3,ventana_reciente,1660819.92,1783400.28,1432797.06,1925131.53,1338908.45,2060128.02,-6.87,False,False
+venta_usd,Ron mini (≤100 ml),formato,2029,3,ventana_reciente,891033.84,785708.2,696409.02,1140050.29,621937.64,1276560.94,13.41,True,False
+venta_usd,Ron 200–375 ml,formato,2029,3,ventana_reciente,2204115.94,2306929.61,1921457.21,2528355.6,1804171.01,2692719.85,-4.46,False,False
+venta_usd,Ron 750 ml,formato,2029,3,ventana_reciente,7096862.96,8939931.36,5793455.04,8693510.78,5278299.84,9541986.13,-20.62,False,False
+venta_usd,Ron 1 L,formato,2029,3,ventana_reciente,6267003.78,7802911.01,5166297.25,7602221.57,4728086.06,8306815.04,-19.68,False,False
+venta_usd,Ron 1.75 L o más,formato,2029,3,ventana_reciente,12460716.71,14016294.86,9391668.88,16532680.49,8248746.25,18823401.31,-11.1,False,False
+venta_usd,Bacardi,marca,2029,3,ventana_reciente,4147475.92,4981067.04,3503353.03,4910026.59,3242242.36,5305450.55,-16.74,False,False
+venta_usd,Captain Morgan,marca,2029,3,ventana_reciente,13663640.5,16389273.81,10587914.6,17632846.38,9418524.78,19822113.98,-16.63,False,False
+venta_usd,Malibu,marca,2029,3,ventana_reciente,3889770.91,4217031.8,2845532.62,5317218.15,2465250.82,6137435.41,-7.76,False,False
+venta_usd,Ron,ron,2026,0,ridge_boosting,33042257.28,33851775.04,32474470.25,33619971.56,31467916.53,34695362.34,-2.39,False,False
+venta_usd,Ron blanco,linea,2026,0,ridge_boosting,5000306.48,5151305.75,4917513.31,5084493.6,4770608.98,5241063.56,-2.93,False,False
+venta_usd,Ron especiado,linea,2026,0,ridge_boosting,19850209.09,20681045.09,19442166.11,20266815.9,18722285.29,21046084.66,-4.02,False,False
+venta_usd,Ron saborizado,linea,2026,0,ridge_boosting,6214966.86,6236023.92,5976876.92,6462541.15,5567471.15,6937766.18,-0.34,False,False
+venta_usd,Ron oro / añejo,linea,2026,0,ridge_boosting,1888072.01,1783400.28,1838858.06,1938603.09,1752718.25,2033878.47,5.87,False,False
+venta_usd,Ron mini (≤100 ml),formato,2026,0,ridge_boosting,910593.73,785708.2,864867.42,958737.64,787598.19,1052796.91,15.89,True,False
+venta_usd,Ron 200–375 ml,formato,2026,0,ridge_boosting,2213292.25,2306929.61,2178379.19,2248764.85,2116361.77,2314662.2,-4.06,False,False
+venta_usd,Ron 750 ml,formato,2026,0,ridge_boosting,8848610.85,8939931.36,8612742.01,9090939.21,8200248.84,9548236.35,-1.02,False,False
+venta_usd,Ron 1 L,formato,2026,0,ridge_boosting,7463017.67,7802911.01,7258656.23,7673132.73,6901638.54,8070059.37,-4.36,False,False
+venta_usd,Ron 1.75 L o más,formato,2026,0,ridge_boosting,13512762.9,14016294.86,13076383.63,13963704.83,12319425.35,14821694.68,-3.59,False,False
+venta_usd,Bacardi,marca,2026,0,ridge_boosting,4906576.05,4981067.04,4784806.45,5031444.59,4571288.19,5266456.1,-1.5,False,False
+venta_usd,Captain Morgan,marca,2026,0,ridge_boosting,15803813.16,16389273.81,15385885.08,16233093.46,14654779.68,17042938.62,-3.57,False,False
+venta_usd,Malibu,marca,2026,0,ridge_boosting,4418700.35,4217031.8,4234072.11,4611379.37,3918201.03,4983131.95,4.78,False,False
+venta_usd,Ron,ron,2027,1,ridge_boosting,35398753.07,33851775.04,32967988.14,38008740.9,31120133.12,40265628.5,4.57,False,False
+venta_usd,Ron blanco,linea,2027,1,ridge_boosting,5042522.19,5151305.75,4708551.77,5400180.63,4454066.36,5708722.77,-2.11,False,False
+venta_usd,Ron especiado,linea,2027,1,ridge_boosting,20755229.02,20681045.09,19059220.19,22602159.35,17786326.9,24219701.69,0.36,False,False
+venta_usd,Ron saborizado,linea,2027,1,ridge_boosting,7327443.54,6236023.92,6242023.45,8601606.41,5481124.9,9795695.2,17.5,False,False
+venta_usd,Ron oro / añejo,linea,2027,1,ridge_boosting,2052924.13,1783400.28,1842024.4,2287970.51,1687032.83,2498171.6,15.11,False,False
+venta_usd,Ron mini (≤100 ml),formato,2027,1,ridge_boosting,989183.59,785708.2,800650.77,1222111.07,674499.43,1450681.98,25.9,True,False
+venta_usd,Ron 200–375 ml,formato,2027,1,ridge_boosting,2623973.22,2306929.61,2458205.48,2800919.41,2331515.39,2953116.01,13.74,False,False
+venta_usd,Ron 750 ml,formato,2027,1,ridge_boosting,9542833.42,8939931.36,8541204.49,10661923.58,7806763.28,11664971.3,6.74,False,False
+venta_usd,Ron 1 L,formato,2027,1,ridge_boosting,8002469.35,7802911.01,7140582.07,8968388.71,6510364.94,9836547.75,2.56,False,False
+venta_usd,Ron 1.75 L o más,formato,2027,1,ridge_boosting,14099842.1,14016294.86,12322577.55,16133438.52,11047340.59,17995783.3,0.6,False,False
+venta_usd,Bacardi,marca,2027,1,ridge_boosting,5113648.22,4981067.04,4612496.78,5669250.17,4242434.55,6163771.73,2.66,False,False
+venta_usd,Captain Morgan,marca,2027,1,ridge_boosting,16351124.47,16389273.81,14647929.85,18252358.81,13398056.69,19955078.38,-0.23,False,False
+venta_usd,Malibu,marca,2027,1,ridge_boosting,5322678.09,4217031.8,4467371.01,6341739.25,3875837.73,7309620.28,26.22,False,False
+venta_usd,Ron,ron,2028,2,ridge_boosting,35703350.36,33851775.04,32364075.01,39387166.98,30469297.04,41836515.79,5.47,False,False
+venta_usd,Ron blanco,linea,2028,2,ridge_boosting,4950192.65,5151305.75,4503426.35,5441280.8,4249177.5,5766858.95,-3.9,False,False
+venta_usd,Ron especiado,linea,2028,2,ridge_boosting,20861823.24,20681045.09,18545964.11,23466866.78,17252529.66,25226194.5,0.87,False,False
+venta_usd,Ron saborizado,linea,2028,2,ridge_boosting,7632626.8,6236023.92,6117390.61,9523176.73,5339730.87,10910098.89,22.4,False,False
+venta_usd,Ron oro / añejo,linea,2028,2,ridge_boosting,2114374.96,1783400.28,1820538.45,2455636.94,1660642.08,2692080.09,18.56,False,False
+venta_usd,Ron mini (≤100 ml),formato,2028,2,ridge_boosting,1065891.45,785708.2,796072.78,1427161.7,665386.03,1707466.85,35.66,True,False
+venta_usd,Ron 200–375 ml,formato,2028,2,ridge_boosting,2781910.81,2306929.61,2542278.89,3044130.12,2405407.1,3217346.35,20.59,False,False
+venta_usd,Ron 750 ml,formato,2028,2,ridge_boosting,9357190.2,8939931.36,8029187.33,10904840.67,7308551.15,11980077.4,4.67,False,False
+venta_usd,Ron 1 L,formato,2028,2,ridge_boosting,7890789.83,7802911.01,6742295.3,9234920.96,6121216.24,10171926.91,1.13,False,False
+venta_usd,Ron 1.75 L o más,formato,2028,2,ridge_boosting,14487595.92,14016294.86,12029011.96,17448684.58,10730219.66,19560683.97,3.36,False,False
+venta_usd,Bacardi,marca,2028,2,ridge_boosting,5065940.2,4981067.04,4393684.18,5841054.81,4025695.21,6374985.88,1.7,False,False
+venta_usd,Captain Morgan,marca,2028,2,ridge_boosting,16408131.18,16389273.81,14096757.52,19098489.02,12841240.96,20965790.58,0.12,False,False
+venta_usd,Malibu,marca,2028,2,ridge_boosting,5662669.38,4217031.8,4446402.77,7211632.9,3832579.25,8366643.57,34.28,False,False
+venta_usd,Ron,ron,2029,3,ridge_boosting,35440159.79,33851775.04,31603448.58,39742654.14,30096563.17,41732503.45,4.69,False,False
+venta_usd,Ron blanco,linea,2029,3,ridge_boosting,4830073.3,5151305.75,4325344.17,5393699.82,4126507.12,5653596.96,-6.24,False,False
+venta_usd,Ron especiado,linea,2029,3,ridge_boosting,20715515.41,20681045.09,18057865.56,23764302.44,17031040.94,25197084.55,0.17,False,False
+venta_usd,Ron saborizado,linea,2029,3,ridge_boosting,7608763.64,6236023.92,5877203.68,9850481.16,5264464.2,10996994.56,22.01,False,False
+venta_usd,Ron oro / añejo,linea,2029,3,ridge_boosting,2144496.28,1783400.28,1800946.91,2553581.27,1671746.07,2750934.72,20.25,False,False
+venta_usd,Ron mini (≤100 ml),formato,2029,3,ridge_boosting,1128495.05,785708.2,802767.14,1586389.16,694260.6,1834327.16,43.63,True,False
+venta_usd,Ron 200–375 ml,formato,2029,3,ridge_boosting,2893657.58,2306929.61,2604953.49,3214358.41,2490786.92,3361690.27,25.43,False,False
+venta_usd,Ron 750 ml,formato,2029,3,ridge_boosting,9206062.46,8939931.36,7700322.64,11006238.29,7135692.87,11877134.78,2.98,False,False
+venta_usd,Ron 1 L,formato,2029,3,ridge_boosting,7664205.2,7802911.01,6379056.97,9208264.12,5898870.05,9957846.32,-1.78,False,False
+venta_usd,Ron 1.75 L o más,formato,2029,3,ridge_boosting,14564173.26,14016294.86,11723131.75,18093726.76,10687101.11,19847771.68,3.91,False,False
+venta_usd,Bacardi,marca,2029,3,ridge_boosting,4974332.08,4981067.04,4212957.2,5873304.3,3924859.65,6304424.07,-0.14,False,False
+venta_usd,Captain Morgan,marca,2029,3,ridge_boosting,16187248.7,16389273.81,13559107.86,19324798.0,12572568.55,20841168.57,-1.23,False,False
+venta_usd,Malibu,marca,2029,3,ridge_boosting,5832839.14,4217031.8,4398922.72,7734169.15,3900313.02,8722892.82,38.32,False,False
+venta_usd,Ron,ron,2026,0,ridge_var,33369203.5,33851775.04,32960965.0,33782498.25,31457024.35,35397618.35,-1.43,False,False
+venta_usd,Ron blanco,linea,2026,0,ridge_var,4935192.0,5151305.75,4877652.42,4993410.35,4665383.79,5220603.75,-4.2,False,False
+venta_usd,Ron especiado,linea,2026,0,ridge_var,20550679.14,20681045.09,20262501.61,20842955.19,19205436.91,21990148.68,-0.63,False,False
+venta_usd,Ron saborizado,linea,2026,0,ridge_var,6009985.82,6236023.92,5857091.57,6166871.24,5311559.23,6800249.78,-3.62,False,False
+venta_usd,Ron oro / añejo,linea,2026,0,ridge_var,1840704.46,1783400.28,1808829.31,1873141.31,1692835.29,2001490.0,3.21,False,False
+venta_usd,Ron mini (≤100 ml),formato,2026,0,ridge_var,880753.6,785708.2,859332.96,902708.2,782695.23,991097.02,12.1,True,False
+venta_usd,Ron 200–375 ml,formato,2026,0,ridge_var,2182571.27,2306929.61,2157183.99,2208257.32,2063521.92,2308488.85,-5.39,False,False
+venta_usd,Ron 750 ml,formato,2026,0,ridge_var,8693588.99,8939931.36,8501796.97,8889707.65,7811839.42,9674864.71,-2.76,False,False
+venta_usd,Ron 1 L,formato,2026,0,ridge_var,7217778.08,7802911.01,7068219.29,7370501.43,6528441.15,7979901.97,-7.5,False,False
+venta_usd,Ron 1.75 L o más,formato,2026,0,ridge_var,14341325.09,14016294.86,14103240.95,14583428.46,13235349.16,15539718.89,2.32,False,False
+venta_usd,Bacardi,marca,2026,0,ridge_var,4833864.04,4981067.04,4762138.78,4906669.59,4499560.83,5193004.92,-2.96,False,False
+venta_usd,Captain Morgan,marca,2026,0,ridge_var,16605338.26,16389273.81,16303644.95,16912614.31,15208039.85,18131018.95,1.32,False,False
+venta_usd,Malibu,marca,2026,0,ridge_var,4255406.49,4217031.8,4138781.56,4375317.74,3724644.09,4861802.61,0.91,False,False
+venta_usd,Ron,ron,2027,1,ridge_var,33037077.91,33851775.04,30850165.1,35379017.05,29616836.57,36852299.02,-2.41,False,False
+venta_usd,Ron blanco,linea,2027,1,ridge_var,4793548.99,5151305.75,4490752.63,5116761.89,4319544.31,5319568.52,-6.94,False,False
+venta_usd,Ron especiado,linea,2027,1,ridge_var,20276152.94,20681045.09,18743969.2,21933581.61,17886839.86,22984629.0,-1.96,False,False
+venta_usd,Ron saborizado,linea,2027,1,ridge_var,6050332.34,6236023.92,5242172.45,6983082.26,4813021.39,7605725.9,-2.98,False,False
+venta_usd,Ron oro / añejo,linea,2027,1,ridge_var,1837320.13,1783400.28,1667149.29,2024860.81,1573364.86,2145557.81,3.02,False,False
+venta_usd,Ron mini (≤100 ml),formato,2027,1,ridge_var,864954.98,785708.2,754221.73,991945.86,695116.67,1076290.01,10.09,True,False
+venta_usd,Ron 200–375 ml,formato,2027,1,ridge_var,2298044.38,2306929.61,2153212.59,2452618.01,2071311.17,2549596.63,-0.39,False,False
+venta_usd,Ron 750 ml,formato,2027,1,ridge_var,8510684.28,8939931.36,7517257.19,9635395.62,6981483.54,10374836.03,-4.8,False,False
+venta_usd,Ron 1 L,formato,2027,1,ridge_var,7035378.16,7802911.01,6261698.3,7904651.97,5841872.87,8472718.75,-9.84,False,False
+venta_usd,Ron 1.75 L o más,formato,2027,1,ridge_var,14306228.95,14016294.86,13033879.49,15702783.44,12330379.14,16598693.73,2.07,False,False
+venta_usd,Bacardi,marca,2027,1,ridge_var,4711267.01,4981067.04,4335256.51,5119890.1,4125685.15,5379963.83,-5.42,False,False
+venta_usd,Captain Morgan,marca,2027,1,ridge_var,16323539.39,16389273.81,14740389.49,18076723.04,13871259.21,19209354.7,-0.4,False,False
+venta_usd,Malibu,marca,2027,1,ridge_var,4401491.88,4217031.8,3770959.06,5137454.54,3439150.28,5633115.49,4.37,False,False
+venta_usd,Ron,ron,2028,2,ridge_var,32935903.08,33851775.04,29837993.68,36355450.82,27962472.46,38793912.57,-2.71,False,False
+venta_usd,Ron blanco,linea,2028,2,ridge_var,4656624.28,5151305.75,4238373.78,5116148.51,3984171.52,5442574.35,-9.6,False,False
+venta_usd,Ron especiado,linea,2028,2,ridge_var,20249118.78,20681045.09,18079611.59,22678961.28,16781989.25,24432551.18,-2.09,False,False
+venta_usd,Ron saborizado,linea,2028,2,ridge_var,6080271.24,6236023.92,4944403.87,7477079.0,4316095.47,8565542.3,-2.5,False,False
+venta_usd,Ron oro / añejo,linea,2028,2,ridge_var,1876705.66,1783400.28,1631233.75,2159116.77,1487666.58,2367482.2,5.23,False,False
+venta_usd,Ron mini (≤100 ml),formato,2028,2,ridge_var,921576.03,785708.2,756349.14,1122897.26,664245.08,1278597.92,17.29,True,False
+venta_usd,Ron 200–375 ml,formato,2028,2,ridge_var,2400917.15,2306929.61,2185753.56,2637261.24,2054958.4,2805119.14,4.07,False,False
+venta_usd,Ron 750 ml,formato,2028,2,ridge_var,8340897.53,8939931.36,6973736.21,9976083.05,6199685.44,11221629.27,-6.7,False,False
+venta_usd,Ron 1 L,formato,2028,2,ridge_var,6802385.56,7802911.01,5750262.16,8047015.59,5149073.17,8986558.89,-12.82,False,False
+venta_usd,Ron 1.75 L o más,formato,2028,2,ridge_var,14526101.66,14016294.86,12700064.72,16614689.3,11626862.95,18148285.61,3.64,False,False
+venta_usd,Bacardi,marca,2028,2,ridge_var,4596787.77,4981067.04,4077128.28,5182681.63,3768026.66,5607831.3,-7.71,False,False
+venta_usd,Captain Morgan,marca,2028,2,ridge_var,16272349.46,16389273.81,14045869.69,18851759.47,12751233.36,20765783.93,-0.71,False,False
+venta_usd,Malibu,marca,2028,2,ridge_var,4535905.96,4217031.8,3629245.71,5669068.59,3134495.44,6563877.11,7.56,False,False
+venta_usd,Ron,ron,2029,3,ridge_var,32665192.38,33851775.04,29008769.44,36782490.75,27159708.2,39286681.05,-3.51,False,False
+venta_usd,Ron blanco,linea,2029,3,ridge_var,4515456.3,5151305.75,4032579.5,5056154.66,3787310.75,5383594.57,-12.34,False,False
+venta_usd,Ron especiado,linea,2029,3,ridge_var,20051760.24,20681045.09,17498664.93,22977358.0,16225149.34,24780855.95,-3.04,False,False
+venta_usd,Ron saborizado,linea,2029,3,ridge_var,6113826.73,6236023.92,4768516.4,7838680.67,4154337.14,8997555.09,-1.96,False,False
+venta_usd,Ron oro / añejo,linea,2029,3,ridge_var,1899053.44,1783400.28,1604624.53,2247506.45,1461439.27,2467707.04,6.48,False,False
+venta_usd,Ron mini (≤100 ml),formato,2029,3,ridge_var,937789.91,785708.2,739576.3,1189126.68,648288.95,1356570.89,19.36,True,False
+venta_usd,Ron 200–375 ml,formato,2029,3,ridge_var,2508066.29,2306929.61,2240451.95,2807646.25,2104493.67,2989030.86,8.72,False,False
+venta_usd,Ron 750 ml,formato,2029,3,ridge_var,8156641.73,8939931.36,6577744.4,10114531.71,5837646.68,11396853.56,-8.76,False,False
+venta_usd,Ron 1 L,formato,2029,3,ridge_var,6579498.78,7802911.01,5376445.85,8051751.18,4806611.35,9006304.25,-15.68,False,False
+venta_usd,Ron 1.75 L o más,formato,2029,3,ridge_var,14598964.29,14016294.86,12422441.57,17156833.24,11358102.25,18764557.12,4.16,False,False
+venta_usd,Bacardi,marca,2029,3,ridge_var,4468242.82,4981067.04,3868338.03,5161181.29,3570967.44,5590976.18,-10.3,False,False
+venta_usd,Captain Morgan,marca,2029,3,ridge_var,16076734.4,16389273.81,13471089.81,19186375.6,12212240.24,21164125.81,-1.91,False,False
+venta_usd,Malibu,marca,2029,3,ridge_var,4679529.47,4217031.8,3579426.86,6117738.1,3084883.88,7098483.1,10.97,False,False
+venta_usd,Ron,ron,2026,0,ensamble,33314110.22,33851775.04,32866549.05,33767766.07,31322795.98,35432020.2,-1.59,False,True
+venta_usd,Ron blanco,linea,2026,0,ensamble,4936678.78,5151305.75,4875118.46,4999016.45,4662310.46,5227193.15,-4.17,False,True
+venta_usd,Ron especiado,linea,2026,0,ensamble,20524586.18,20681045.09,20244103.46,20808955.01,19277160.0,21852733.39,-0.76,False,True
+venta_usd,Ron saborizado,linea,2026,0,ensamble,6005321.11,6236023.92,5827183.5,6188904.41,5235320.71,6888571.62,-3.7,False,True
+venta_usd,Ron oro / añejo,linea,2026,0,ensamble,1831203.1,1783400.28,1795326.72,1867796.42,1673320.15,2003982.81,2.68,False,True
+venta_usd,Ron mini (≤100 ml),formato,2026,0,ensamble,878542.45,785708.2,855517.24,902187.36,778401.4,991566.61,11.82,True,True
+venta_usd,Ron 200–375 ml,formato,2026,0,ensamble,2170740.77,2306929.61,2146717.68,2195032.7,2063404.46,2283660.62,-5.9,False,True
+venta_usd,Ron 750 ml,formato,2026,0,ensamble,8701593.09,8939931.36,8478270.99,8930797.6,7729381.21,9796091.07,-2.67,False,True
+venta_usd,Ron 1 L,formato,2026,0,ensamble,7211975.79,7802911.01,7036021.96,7392329.8,6444246.45,8071167.86,-7.57,False,True
+venta_usd,Ron 1.75 L o más,formato,2026,0,ensamble,14324664.89,14016294.86,14054698.38,14599816.98,13135032.12,15622042.05,2.2,False,True
+venta_usd,Bacardi,marca,2026,0,ensamble,4830481.61,4981067.04,4757599.78,4904479.92,4507164.68,5176991.35,-3.02,False,True
+venta_usd,Captain Morgan,marca,2026,0,ensamble,16579567.23,16389273.81,16279173.65,16885503.86,15254137.74,18020163.07,1.16,False,True
+venta_usd,Malibu,marca,2026,0,ensamble,4243641.4,4217031.8,4109129.5,4382556.54,3664316.67,4914556.78,0.63,False,True
+venta_usd,Ron,ron,2027,1,ensamble,33148047.43,33851775.04,30962902.58,35487404.5,30122843.79,36477068.9,-2.08,False,True
+venta_usd,Ron blanco,linea,2027,1,ensamble,4865857.27,5151305.75,4567545.83,5183651.76,4452462.97,5317633.66,-5.54,False,True
+venta_usd,Ron especiado,linea,2027,1,ensamble,20387323.09,20681045.09,19020893.63,21851914.57,18496020.61,22472019.86,-1.42,False,True
+venta_usd,Ron saborizado,linea,2027,1,ensamble,6025494.37,6236023.92,5176758.76,7013381.18,4869262.78,7456279.13,-3.38,False,True
+venta_usd,Ron oro / añejo,linea,2027,1,ensamble,1829510.94,1783400.28,1655809.77,2021434.07,1590506.77,2104430.08,2.59,False,True
+venta_usd,Ron mini (≤100 ml),formato,2027,1,ensamble,870643.14,785708.2,761531.29,995388.49,721492.85,1050626.46,10.81,True,True
+venta_usd,Ron 200–375 ml,formato,2027,1,ensamble,2228477.33,2306929.61,2106885.31,2357086.64,2059739.8,2411038.14,-3.4,False,True
+venta_usd,Ron 750 ml,formato,2027,1,ensamble,8610140.73,8939931.36,7552322.45,9816122.64,7163379.85,10349098.47,-3.69,False,True
+venta_usd,Ron 1 L,formato,2027,1,ensamble,7120775.83,7802911.01,6286996.42,8065130.78,5978998.57,8480592.16,-8.74,False,True
+venta_usd,Ron 1.75 L o más,formato,2027,1,ensamble,14307116.82,14016294.86,12998455.92,15747531.32,12505126.96,16368773.56,2.07,False,True
+venta_usd,Bacardi,marca,2027,1,ensamble,4769183.1,4981067.04,4417282.39,5149117.81,4282803.5,5310798.73,-4.25,False,True
+venta_usd,Captain Morgan,marca,2027,1,ensamble,16438667.8,16389273.81,14990988.42,18026149.53,14443806.11,18709043.64,0.3,False,True
+venta_usd,Malibu,marca,2027,1,ensamble,4316684.1,4217031.8,3669617.88,5077847.94,3436947.33,5421602.32,2.36,False,True
+venta_usd,Ron,ron,2028,2,ensamble,33097460.01,33851775.04,30008823.62,36503992.06,28608362.15,38290967.28,-2.23,False,True
+venta_usd,Ron blanco,linea,2028,2,ensamble,4797394.92,5151305.75,4380601.86,5253843.81,4190612.13,5492037.26,-6.87,False,True
+venta_usd,Ron especiado,linea,2028,2,ensamble,20373806.0,20681045.09,18441214.06,22508928.63,17566045.56,23630359.47,-1.49,False,True
+venta_usd,Ron saborizado,linea,2028,2,ensamble,6040463.83,6236023.92,4856806.2,7512591.97,4366583.09,8356008.0,-3.14,False,True
+venta_usd,Ron oro / añejo,linea,2028,2,ensamble,1849203.71,1783400.28,1602308.84,2134141.86,1494111.73,2288687.17,3.69,False,True
+venta_usd,Ron mini (≤100 ml),formato,2028,2,ensamble,898953.66,785708.2,741647.62,1089624.87,675215.88,1196828.61,14.41,True,True
+venta_usd,Ron 200–375 ml,formato,2028,2,ensamble,2279913.71,2306929.61,2103357.93,2471289.58,2022254.61,2570401.63,-1.17,False,True
+venta_usd,Ron 750 ml,formato,2028,2,ensamble,8525247.36,8939931.36,7061936.08,10291772.91,6442074.35,11282055.84,-4.64,False,True
+venta_usd,Ron 1 L,formato,2028,2,ensamble,7004279.53,7802911.01,5856905.1,8376425.93,5367405.86,9140343.21,-10.24,False,True
+venta_usd,Ron 1.75 L o más,formato,2028,2,ensamble,14417053.17,14016294.86,12561130.33,16547190.95,11744428.84,17697874.04,2.86,False,True
+venta_usd,Bacardi,marca,2028,2,ensamble,4711943.48,4981067.04,4220642.11,5260434.49,3999896.19,5550746.88,-5.4,False,True
+venta_usd,Captain Morgan,marca,2028,2,ensamble,16413072.83,16389273.81,14377226.31,18737199.64,13477720.34,19987724.4,0.15,False,True
+venta_usd,Malibu,marca,2028,2,ensamble,4383891.14,4217031.8,3471680.22,5535792.55,3098208.15,6203102.12,3.96,False,True
+venta_usd,Ron,ron,2029,3,ensamble,32962104.66,33851775.04,29150749.74,37271780.44,28154520.2,38590618.35,-2.63,False,True
+venta_usd,Ron blanco,linea,2029,3,ensamble,4726810.93,5151305.75,4217535.66,5297582.12,4083647.86,5471270.37,-8.24,False,True
+venta_usd,Ron especiado,linea,2029,3,ensamble,20275126.73,20681045.09,17892622.46,22974874.98,17270734.78,23802158.35,-1.96,False,True
+venta_usd,Ron saborizado,linea,2029,3,ensamble,6057241.57,6236023.92,4607527.09,7963094.9,4264294.57,8604043.38,-2.87,False,True
+venta_usd,Ron oro / añejo,linea,2029,3,ensamble,1860377.6,1783400.28,1554300.95,2226727.59,1477214.43,2342926.48,4.32,False,True
+venta_usd,Ron mini (≤100 ml),formato,2029,3,ensamble,907060.6,785708.2,712610.45,1154570.41,665579.23,1236154.77,15.44,True,True
+venta_usd,Ron 200–375 ml,formato,2029,3,ensamble,2333488.28,2306929.61,2109106.22,2581741.74,2049619.97,2656671.8,1.15,False,True
+venta_usd,Ron 750 ml,formato,2029,3,ensamble,8433119.46,8939931.36,6658973.83,10679949.42,6228426.62,11418213.32,-5.67,False,True
+venta_usd,Ron 1 L,formato,2029,3,ensamble,6892836.14,7802911.01,5507373.19,8626833.23,5168524.25,9192409.23,-11.66,False,True
+venta_usd,Ron 1.75 L o más,formato,2029,3,ensamble,14453484.49,14016294.86,12159208.23,17180659.29,11578767.18,18041921.95,3.12,False,True
+venta_usd,Bacardi,marca,2029,3,ensamble,4647671.0,4981067.04,4048113.28,5336027.98,3892946.14,5548714.25,-6.69,False,True
+venta_usd,Captain Morgan,marca,2029,3,ensamble,16315265.3,16389273.81,13818253.43,19263496.88,13183729.21,20190636.31,-0.45,False,True
+venta_usd,Malibu,marca,2029,3,ensamble,4455702.89,4217031.8,3325294.84,5970384.35,3061023.05,6485834.31,5.66,False,True

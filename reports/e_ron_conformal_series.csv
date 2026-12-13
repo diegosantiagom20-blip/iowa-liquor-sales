@@ -1,0 +1,209 @@
+variable,modelo,serie,factor,cobertura_80_pct,cobertura_95_pct,cobertura_comun_80_pct,cobertura_comun_95_pct,cobertura_ramses_80_pct,cobertura_ramses_95_pct
+litros,baseline,Bacardi,0.868,79.31,96.552,89.655,100.0,86.207,100.0
+litros,baseline,Captain Morgan,0.825,82.759,93.103,89.655,96.552,93.103,100.0
+litros,baseline,Malibu,1.369,86.207,93.103,72.414,96.552,86.207,100.0
+litros,baseline,Ron,0.677,72.414,93.103,93.103,96.552,86.207,100.0
+litros,baseline,Ron 1 L,1.372,79.31,93.103,62.069,89.655,86.207,100.0
+litros,baseline,Ron 1.75 L o más,0.806,79.31,93.103,86.207,93.103,93.103,100.0
+litros,baseline,Ron 200–375 ml,0.844,82.759,96.552,100.0,100.0,86.207,100.0
+litros,baseline,Ron 750 ml,1.41,79.31,96.552,55.172,89.655,86.207,100.0
+litros,baseline,Ron blanco,0.971,75.862,96.552,79.31,100.0,86.207,100.0
+litros,baseline,Ron especiado,0.592,79.31,93.103,93.103,96.552,89.655,100.0
+litros,baseline,Ron mini (≤100 ml),0.932,,,,,,
+litros,baseline,Ron oro / añejo,0.991,72.414,93.103,72.414,100.0,86.207,100.0
+litros,baseline,Ron saborizado,1.277,75.862,100.0,62.069,100.0,86.207,100.0
+litros,ensamble,Bacardi,0.74,79.31,96.552,89.655,100.0,86.207,100.0
+litros,ensamble,Captain Morgan,1.039,82.759,96.552,82.759,96.552,89.655,100.0
+litros,ensamble,Malibu,1.492,82.759,100.0,65.517,93.103,86.207,100.0
+litros,ensamble,Ron,0.712,79.31,93.103,93.103,96.552,89.655,100.0
+litros,ensamble,Ron 1 L,1.281,82.759,86.207,58.621,89.655,89.655,100.0
+litros,ensamble,Ron 1.75 L o más,0.831,82.759,93.103,93.103,93.103,93.103,100.0
+litros,ensamble,Ron 200–375 ml,0.669,82.759,100.0,100.0,100.0,86.207,100.0
+litros,ensamble,Ron 750 ml,1.433,75.862,96.552,65.517,89.655,86.207,100.0
+litros,ensamble,Ron blanco,0.799,75.862,93.103,89.655,100.0,86.207,100.0
+litros,ensamble,Ron especiado,0.701,79.31,93.103,86.207,96.552,89.655,100.0
+litros,ensamble,Ron mini (≤100 ml),1.349,,,,,,
+litros,ensamble,Ron oro / añejo,0.962,75.862,100.0,75.862,100.0,86.207,100.0
+litros,ensamble,Ron saborizado,1.341,79.31,96.552,62.069,89.655,86.207,100.0
+litros,lineal,Bacardi,0.879,86.207,96.552,93.103,100.0,86.207,100.0
+litros,lineal,Captain Morgan,1.091,86.207,93.103,82.759,93.103,93.103,100.0
+litros,lineal,Malibu,1.53,75.862,93.103,65.517,89.655,86.207,100.0
+litros,lineal,Ron,0.672,72.414,96.552,89.655,100.0,89.655,100.0
+litros,lineal,Ron 1 L,1.114,75.862,93.103,68.966,93.103,93.103,100.0
+litros,lineal,Ron 1.75 L o más,1.086,82.759,96.552,82.759,93.103,93.103,100.0
+litros,lineal,Ron 200–375 ml,0.565,72.414,89.655,89.655,100.0,86.207,100.0
+litros,lineal,Ron 750 ml,1.211,72.414,89.655,65.517,93.103,86.207,100.0
+litros,lineal,Ron blanco,0.657,79.31,100.0,96.552,100.0,86.207,100.0
+litros,lineal,Ron especiado,0.782,86.207,96.552,86.207,100.0,89.655,100.0
+litros,lineal,Ron mini (≤100 ml),2.473,,,,,,
+litros,lineal,Ron oro / añejo,1.049,86.207,100.0,89.655,100.0,86.207,100.0
+litros,lineal,Ron saborizado,1.366,75.862,89.655,65.517,89.655,86.207,100.0
+litros,ridge_boosting,Bacardi,0.876,86.207,100.0,86.207,100.0,86.207,100.0
+litros,ridge_boosting,Captain Morgan,1.072,86.207,93.103,86.207,93.103,93.103,100.0
+litros,ridge_boosting,Malibu,1.501,75.862,96.552,68.966,89.655,86.207,100.0
+litros,ridge_boosting,Ron,0.671,75.862,96.552,89.655,100.0,89.655,100.0
+litros,ridge_boosting,Ron 1 L,1.181,72.414,89.655,65.517,93.103,93.103,100.0
+litros,ridge_boosting,Ron 1.75 L o más,1.087,82.759,96.552,82.759,93.103,93.103,100.0
+litros,ridge_boosting,Ron 200–375 ml,0.548,79.31,89.655,89.655,100.0,86.207,100.0
+litros,ridge_boosting,Ron 750 ml,1.192,75.862,89.655,65.517,89.655,86.207,100.0
+litros,ridge_boosting,Ron blanco,0.648,75.862,100.0,100.0,100.0,86.207,100.0
+litros,ridge_boosting,Ron especiado,0.774,86.207,96.552,86.207,96.552,89.655,100.0
+litros,ridge_boosting,Ron mini (≤100 ml),2.852,,,,,,
+litros,ridge_boosting,Ron oro / añejo,1.099,89.655,100.0,82.759,100.0,86.207,100.0
+litros,ridge_boosting,Ron saborizado,1.35,79.31,93.103,68.966,89.655,86.207,100.0
+litros,ridge_var,Bacardi,0.785,79.31,100.0,93.103,100.0,86.207,100.0
+litros,ridge_var,Captain Morgan,1.219,82.759,96.552,79.31,96.552,89.655,100.0
+litros,ridge_var,Malibu,1.537,75.862,93.103,58.621,89.655,86.207,100.0
+litros,ridge_var,Ron,0.696,72.414,93.103,89.655,96.552,89.655,100.0
+litros,ridge_var,Ron 1 L,1.266,79.31,93.103,65.517,93.103,93.103,100.0
+litros,ridge_var,Ron 1.75 L o más,0.929,89.655,93.103,86.207,96.552,89.655,100.0
+litros,ridge_var,Ron 200–375 ml,0.626,75.862,89.655,89.655,100.0,86.207,100.0
+litros,ridge_var,Ron 750 ml,1.331,79.31,100.0,58.621,96.552,86.207,100.0
+litros,ridge_var,Ron blanco,0.614,75.862,100.0,100.0,100.0,86.207,100.0
+litros,ridge_var,Ron especiado,0.826,79.31,96.552,89.655,96.552,86.207,100.0
+litros,ridge_var,Ron mini (≤100 ml),1.509,,,,,,
+litros,ridge_var,Ron oro / añejo,0.868,79.31,100.0,82.759,100.0,86.207,100.0
+litros,ridge_var,Ron saborizado,1.304,82.759,93.103,65.517,89.655,86.207,100.0
+litros,tendencia_larga,Bacardi,0.848,82.759,100.0,86.207,100.0,86.207,100.0
+litros,tendencia_larga,Captain Morgan,1.086,86.207,93.103,86.207,93.103,93.103,100.0
+litros,tendencia_larga,Malibu,1.507,75.862,96.552,68.966,89.655,86.207,100.0
+litros,tendencia_larga,Ron,0.682,75.862,96.552,89.655,100.0,89.655,100.0
+litros,tendencia_larga,Ron 1 L,1.146,65.517,89.655,65.517,93.103,93.103,100.0
+litros,tendencia_larga,Ron 1.75 L o más,1.094,82.759,96.552,82.759,93.103,93.103,100.0
+litros,tendencia_larga,Ron 200–375 ml,0.562,82.759,89.655,89.655,100.0,89.655,100.0
+litros,tendencia_larga,Ron 750 ml,1.192,75.862,89.655,65.517,89.655,86.207,100.0
+litros,tendencia_larga,Ron blanco,0.641,79.31,100.0,100.0,100.0,86.207,100.0
+litros,tendencia_larga,Ron especiado,0.797,86.207,96.552,86.207,96.552,89.655,100.0
+litros,tendencia_larga,Ron mini (≤100 ml),2.852,,,,,,
+litros,tendencia_larga,Ron oro / añejo,1.079,89.655,100.0,89.655,100.0,86.207,100.0
+litros,tendencia_larga,Ron saborizado,1.365,75.862,93.103,62.069,89.655,86.207,100.0
+litros,tendencia_reciente,Bacardi,0.851,100.0,100.0,100.0,100.0,100.0,100.0
+litros,tendencia_reciente,Captain Morgan,1.239,75.0,75.0,75.0,75.0,100.0,100.0
+litros,tendencia_reciente,Malibu,1.976,75.0,75.0,75.0,75.0,100.0,100.0
+litros,tendencia_reciente,Ron,0.679,100.0,100.0,100.0,100.0,100.0,100.0
+litros,tendencia_reciente,Ron 1 L,1.001,75.0,75.0,100.0,100.0,100.0,100.0
+litros,tendencia_reciente,Ron 1.75 L o más,1.033,75.0,75.0,75.0,75.0,100.0,100.0
+litros,tendencia_reciente,Ron 200–375 ml,1.031,100.0,100.0,100.0,100.0,100.0,100.0
+litros,tendencia_reciente,Ron 750 ml,0.912,100.0,100.0,100.0,100.0,100.0,100.0
+litros,tendencia_reciente,Ron blanco,0.196,75.0,75.0,100.0,100.0,100.0,100.0
+litros,tendencia_reciente,Ron especiado,0.792,75.0,75.0,100.0,100.0,100.0,100.0
+litros,tendencia_reciente,Ron mini (≤100 ml),0.606,,,,,,
+litros,tendencia_reciente,Ron oro / añejo,0.283,75.0,75.0,100.0,100.0,100.0,100.0
+litros,tendencia_reciente,Ron saborizado,2.007,75.0,75.0,75.0,75.0,100.0,100.0
+litros,ventana_reciente,Bacardi,0.771,82.759,96.552,86.207,100.0,89.655,100.0
+litros,ventana_reciente,Captain Morgan,1.328,79.31,96.552,79.31,96.552,89.655,100.0
+litros,ventana_reciente,Malibu,1.516,79.31,100.0,62.069,86.207,86.207,100.0
+litros,ventana_reciente,Ron,0.603,75.862,93.103,96.552,100.0,89.655,100.0
+litros,ventana_reciente,Ron 1 L,1.246,72.414,93.103,68.966,89.655,93.103,100.0
+litros,ventana_reciente,Ron 1.75 L o más,1.095,82.759,96.552,82.759,93.103,93.103,100.0
+litros,ventana_reciente,Ron 200–375 ml,0.582,79.31,93.103,93.103,100.0,86.207,100.0
+litros,ventana_reciente,Ron 750 ml,1.108,75.862,96.552,72.414,96.552,86.207,100.0
+litros,ventana_reciente,Ron blanco,0.848,86.207,100.0,93.103,100.0,86.207,100.0
+litros,ventana_reciente,Ron especiado,0.883,82.759,93.103,82.759,96.552,93.103,100.0
+litros,ventana_reciente,Ron mini (≤100 ml),1.675,,,,,,
+litros,ventana_reciente,Ron oro / añejo,0.755,82.759,100.0,93.103,100.0,86.207,100.0
+litros,ventana_reciente,Ron saborizado,1.265,79.31,89.655,65.517,89.655,86.207,100.0
+venta_usd,baseline,Bacardi,0.805,79.31,93.103,86.207,100.0,86.207,100.0
+venta_usd,baseline,Captain Morgan,0.763,86.207,96.552,93.103,96.552,89.655,100.0
+venta_usd,baseline,Malibu,1.525,82.759,93.103,51.724,89.655,86.207,100.0
+venta_usd,baseline,Ron,0.639,79.31,89.655,96.552,96.552,89.655,100.0
+venta_usd,baseline,Ron 1 L,1.314,75.862,96.552,68.966,89.655,86.207,100.0
+venta_usd,baseline,Ron 1.75 L o más,0.968,79.31,93.103,79.31,93.103,93.103,100.0
+venta_usd,baseline,Ron 200–375 ml,0.93,82.759,100.0,93.103,100.0,86.207,100.0
+venta_usd,baseline,Ron 750 ml,1.283,75.862,96.552,58.621,100.0,86.207,100.0
+venta_usd,baseline,Ron blanco,0.76,75.862,93.103,96.552,100.0,86.207,100.0
+venta_usd,baseline,Ron especiado,0.61,86.207,96.552,93.103,96.552,89.655,100.0
+venta_usd,baseline,Ron mini (≤100 ml),0.986,,,,,,
+venta_usd,baseline,Ron oro / añejo,0.985,79.31,100.0,79.31,100.0,86.207,100.0
+venta_usd,baseline,Ron saborizado,1.417,75.862,96.552,65.517,96.552,89.655,100.0
+venta_usd,ensamble,Bacardi,0.772,82.759,93.103,86.207,100.0,86.207,100.0
+venta_usd,ensamble,Captain Morgan,0.929,79.31,96.552,79.31,96.552,89.655,100.0
+venta_usd,ensamble,Malibu,1.636,79.31,96.552,65.517,93.103,89.655,100.0
+venta_usd,ensamble,Ron,0.687,79.31,89.655,89.655,96.552,89.655,100.0
+venta_usd,ensamble,Ron 1 L,1.254,79.31,93.103,72.414,96.552,89.655,100.0
+venta_usd,ensamble,Ron 1.75 L o más,0.966,89.655,93.103,89.655,93.103,93.103,100.0
+venta_usd,ensamble,Ron 200–375 ml,0.565,75.862,96.552,100.0,100.0,86.207,100.0
+venta_usd,ensamble,Ron 750 ml,1.32,79.31,96.552,55.172,100.0,86.207,100.0
+venta_usd,ensamble,Ron blanco,0.637,68.966,93.103,93.103,100.0,86.207,100.0
+venta_usd,ensamble,Ron especiado,0.699,82.759,96.552,86.207,96.552,89.655,100.0
+venta_usd,ensamble,Ron mini (≤100 ml),1.349,,,,,,
+venta_usd,ensamble,Ron oro / añejo,1.005,82.759,100.0,82.759,100.0,86.207,100.0
+venta_usd,ensamble,Ron saborizado,1.529,79.31,96.552,62.069,89.655,86.207,100.0
+venta_usd,lineal,Bacardi,0.931,82.759,100.0,93.103,100.0,86.207,100.0
+venta_usd,lineal,Captain Morgan,1.018,86.207,96.552,86.207,96.552,89.655,100.0
+venta_usd,lineal,Malibu,1.558,75.862,93.103,68.966,93.103,89.655,100.0
+venta_usd,lineal,Ron,0.646,72.414,93.103,89.655,100.0,89.655,100.0
+venta_usd,lineal,Ron 1 L,0.952,79.31,93.103,75.862,96.552,93.103,100.0
+venta_usd,lineal,Ron 1.75 L o más,1.215,86.207,96.552,79.31,89.655,93.103,100.0
+venta_usd,lineal,Ron 200–375 ml,0.731,82.759,89.655,86.207,100.0,86.207,100.0
+venta_usd,lineal,Ron 750 ml,1.031,72.414,89.655,68.966,100.0,86.207,100.0
+venta_usd,lineal,Ron blanco,0.635,86.207,93.103,93.103,100.0,86.207,100.0
+venta_usd,lineal,Ron especiado,0.781,86.207,96.552,86.207,100.0,89.655,100.0
+venta_usd,lineal,Ron mini (≤100 ml),2.245,,,,,,
+venta_usd,lineal,Ron oro / añejo,1.05,75.862,89.655,79.31,100.0,86.207,100.0
+venta_usd,lineal,Ron saborizado,1.452,79.31,93.103,68.966,93.103,89.655,100.0
+venta_usd,ridge_boosting,Bacardi,0.947,82.759,100.0,82.759,100.0,86.207,100.0
+venta_usd,ridge_boosting,Captain Morgan,1.01,86.207,96.552,86.207,96.552,89.655,100.0
+venta_usd,ridge_boosting,Malibu,1.609,79.31,93.103,68.966,93.103,89.655,100.0
+venta_usd,ridge_boosting,Ron,0.653,75.862,93.103,89.655,100.0,89.655,100.0
+venta_usd,ridge_boosting,Ron 1 L,1.046,75.862,86.207,72.414,93.103,93.103,100.0
+venta_usd,ridge_boosting,Ron 1.75 L o más,1.237,86.207,96.552,79.31,93.103,93.103,100.0
+venta_usd,ridge_boosting,Ron 200–375 ml,0.599,75.862,89.655,89.655,100.0,86.207,100.0
+venta_usd,ridge_boosting,Ron 750 ml,1.018,75.862,89.655,75.862,100.0,86.207,100.0
+venta_usd,ridge_boosting,Ron blanco,0.629,82.759,96.552,93.103,100.0,86.207,100.0
+venta_usd,ridge_boosting,Ron especiado,0.783,86.207,96.552,86.207,100.0,93.103,100.0
+venta_usd,ridge_boosting,Ron mini (≤100 ml),1.942,,,,,,
+venta_usd,ridge_boosting,Ron oro / añejo,0.995,75.862,89.655,75.862,100.0,86.207,100.0
+venta_usd,ridge_boosting,Ron saborizado,1.472,79.31,93.103,68.966,93.103,89.655,100.0
+venta_usd,ridge_var,Bacardi,0.838,72.414,96.552,89.655,100.0,86.207,100.0
+venta_usd,ridge_var,Captain Morgan,1.027,82.759,96.552,79.31,96.552,89.655,100.0
+venta_usd,ridge_var,Malibu,1.557,79.31,89.655,55.172,82.759,86.207,100.0
+venta_usd,ridge_var,Ron,0.69,75.862,93.103,89.655,96.552,89.655,100.0
+venta_usd,ridge_var,Ron 1 L,1.173,79.31,93.103,68.966,96.552,93.103,100.0
+venta_usd,ridge_var,Ron 1.75 L o más,0.938,82.759,93.103,82.759,96.552,89.655,100.0
+venta_usd,ridge_var,Ron 200–375 ml,0.656,72.414,93.103,89.655,100.0,86.207,100.0
+venta_usd,ridge_var,Ron 750 ml,1.25,79.31,96.552,65.517,100.0,86.207,100.0
+venta_usd,ridge_var,Ron blanco,0.657,82.759,100.0,100.0,100.0,86.207,100.0
+venta_usd,ridge_var,Ron especiado,0.791,82.759,96.552,82.759,96.552,89.655,100.0
+venta_usd,ridge_var,Ron mini (≤100 ml),1.38,,,,,,
+venta_usd,ridge_var,Ron oro / añejo,0.979,82.759,93.103,82.759,100.0,86.207,100.0
+venta_usd,ridge_var,Ron saborizado,1.444,79.31,93.103,58.621,89.655,86.207,100.0
+venta_usd,tendencia_larga,Bacardi,0.928,82.759,100.0,89.655,100.0,86.207,100.0
+venta_usd,tendencia_larga,Captain Morgan,1.02,86.207,96.552,86.207,96.552,93.103,100.0
+venta_usd,tendencia_larga,Malibu,1.623,75.862,93.103,68.966,93.103,89.655,100.0
+venta_usd,tendencia_larga,Ron,0.664,72.414,96.552,86.207,100.0,89.655,100.0
+venta_usd,tendencia_larga,Ron 1 L,1.013,72.414,82.759,72.414,96.552,93.103,100.0
+venta_usd,tendencia_larga,Ron 1.75 L o más,1.25,86.207,96.552,79.31,93.103,93.103,100.0
+venta_usd,tendencia_larga,Ron 200–375 ml,0.604,79.31,89.655,89.655,100.0,86.207,100.0
+venta_usd,tendencia_larga,Ron 750 ml,1.009,72.414,89.655,68.966,100.0,86.207,100.0
+venta_usd,tendencia_larga,Ron blanco,0.61,82.759,96.552,93.103,100.0,86.207,100.0
+venta_usd,tendencia_larga,Ron especiado,0.789,86.207,96.552,86.207,100.0,93.103,100.0
+venta_usd,tendencia_larga,Ron mini (≤100 ml),1.929,,,,,,
+venta_usd,tendencia_larga,Ron oro / añejo,0.993,75.862,89.655,79.31,100.0,86.207,100.0
+venta_usd,tendencia_larga,Ron saborizado,1.499,75.862,93.103,68.966,93.103,89.655,100.0
+venta_usd,tendencia_reciente,Bacardi,0.683,75.0,75.0,100.0,100.0,100.0,100.0
+venta_usd,tendencia_reciente,Captain Morgan,0.947,75.0,75.0,100.0,100.0,100.0,100.0
+venta_usd,tendencia_reciente,Malibu,2.058,100.0,100.0,75.0,75.0,100.0,100.0
+venta_usd,tendencia_reciente,Ron,0.763,100.0,100.0,100.0,100.0,100.0,100.0
+venta_usd,tendencia_reciente,Ron 1 L,0.846,75.0,75.0,100.0,100.0,100.0,100.0
+venta_usd,tendencia_reciente,Ron 1.75 L o más,1.38,75.0,75.0,75.0,75.0,100.0,100.0
+venta_usd,tendencia_reciente,Ron 200–375 ml,0.579,75.0,75.0,100.0,100.0,100.0,100.0
+venta_usd,tendencia_reciente,Ron 750 ml,1.012,75.0,75.0,100.0,100.0,100.0,100.0
+venta_usd,tendencia_reciente,Ron blanco,0.596,100.0,100.0,100.0,100.0,100.0,100.0
+venta_usd,tendencia_reciente,Ron especiado,0.778,100.0,100.0,100.0,100.0,100.0,100.0
+venta_usd,tendencia_reciente,Ron mini (≤100 ml),0.639,,,,,,
+venta_usd,tendencia_reciente,Ron oro / añejo,0.524,75.0,75.0,100.0,100.0,100.0,100.0
+venta_usd,tendencia_reciente,Ron saborizado,1.834,100.0,100.0,75.0,75.0,100.0,100.0
+venta_usd,ventana_reciente,Bacardi,0.818,79.31,96.552,82.759,100.0,86.207,100.0
+venta_usd,ventana_reciente,Captain Morgan,1.236,79.31,96.552,79.31,96.552,89.655,100.0
+venta_usd,ventana_reciente,Malibu,1.515,79.31,93.103,62.069,93.103,86.207,100.0
+venta_usd,ventana_reciente,Ron,0.669,82.759,93.103,86.207,100.0,89.655,100.0
+venta_usd,ventana_reciente,Ron 1 L,0.936,79.31,86.207,79.31,93.103,93.103,100.0
+venta_usd,ventana_reciente,Ron 1.75 L o más,1.371,86.207,96.552,75.862,93.103,89.655,100.0
+venta_usd,ventana_reciente,Ron 200–375 ml,0.665,82.759,100.0,96.552,100.0,89.655,100.0
+venta_usd,ventana_reciente,Ron 750 ml,0.984,72.414,93.103,72.414,96.552,89.655,100.0
+venta_usd,ventana_reciente,Ron blanco,0.803,79.31,100.0,86.207,100.0,86.207,100.0
+venta_usd,ventana_reciente,Ron especiado,0.922,79.31,96.552,82.759,100.0,93.103,100.0
+venta_usd,ventana_reciente,Ron mini (≤100 ml),1.195,,,,,,
+venta_usd,ventana_reciente,Ron oro / añejo,0.716,82.759,89.655,89.655,100.0,86.207,100.0
+venta_usd,ventana_reciente,Ron saborizado,1.365,75.862,93.103,65.517,89.655,86.207,100.0

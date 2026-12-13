@@ -1,0 +1,109 @@
+variable,periodo,modelo,horizonte,n_cortes,mejora_pts,mejora_de,cortes_que_gana_pct
+litros,todos los cortes,ensamble,0,8,0.301,0.379,87.5
+litros,todos los cortes,ensamble,1,8,0.887,0.658,100.0
+litros,todos los cortes,ensamble,2,7,1.911,1.754,100.0
+litros,todos los cortes,ensamble,3,6,2.097,1.116,100.0
+venta_usd,todos los cortes,ensamble,0,8,0.247,0.358,87.5
+venta_usd,todos los cortes,ensamble,1,8,0.473,0.938,75.0
+venta_usd,todos los cortes,ensamble,2,7,1.394,1.816,85.714
+venta_usd,todos los cortes,ensamble,3,6,1.815,1.695,83.333
+litros,todos los cortes,lineal,0,8,-0.12,0.903,62.5
+litros,todos los cortes,lineal,1,8,-0.003,2.728,50.0
+litros,todos los cortes,lineal,2,7,2.461,3.355,85.714
+litros,todos los cortes,lineal,3,6,3.665,3.698,83.333
+venta_usd,todos los cortes,lineal,0,8,-0.133,0.847,50.0
+venta_usd,todos los cortes,lineal,1,8,-0.643,2.179,37.5
+venta_usd,todos los cortes,lineal,2,7,1.001,1.796,71.429
+venta_usd,todos los cortes,lineal,3,6,2.307,2.157,83.333
+litros,todos los cortes,ridge_boosting,0,8,-0.128,0.935,62.5
+litros,todos los cortes,ridge_boosting,1,8,0.084,2.542,37.5
+litros,todos los cortes,ridge_boosting,2,7,2.407,3.224,71.429
+litros,todos los cortes,ridge_boosting,3,6,3.763,3.598,83.333
+venta_usd,todos los cortes,ridge_boosting,0,8,-0.116,0.856,50.0
+venta_usd,todos los cortes,ridge_boosting,1,8,-0.574,2.002,25.0
+venta_usd,todos los cortes,ridge_boosting,2,7,0.925,1.732,71.429
+venta_usd,todos los cortes,ridge_boosting,3,6,2.494,2.58,83.333
+litros,todos los cortes,ridge_var,0,8,0.405,0.513,87.5
+litros,todos los cortes,ridge_var,1,8,1.101,1.108,87.5
+litros,todos los cortes,ridge_var,2,7,2.732,2.355,100.0
+litros,todos los cortes,ridge_var,3,6,3.156,1.557,100.0
+venta_usd,todos los cortes,ridge_var,0,8,0.329,0.507,75.0
+venta_usd,todos los cortes,ridge_var,1,8,0.134,1.51,50.0
+venta_usd,todos los cortes,ridge_var,2,7,1.274,2.877,57.143
+venta_usd,todos los cortes,ridge_var,3,6,1.852,2.928,83.333
+litros,todos los cortes,tendencia_larga,0,8,-0.09,0.952,50.0
+litros,todos los cortes,tendencia_larga,1,8,0.116,2.52,50.0
+litros,todos los cortes,tendencia_larga,2,7,2.478,3.214,85.714
+litros,todos los cortes,tendencia_larga,3,6,3.802,3.643,83.333
+venta_usd,todos los cortes,tendencia_larga,0,8,-0.075,0.853,50.0
+venta_usd,todos los cortes,tendencia_larga,1,8,-0.486,1.938,25.0
+venta_usd,todos los cortes,tendencia_larga,2,7,0.997,1.632,71.429
+venta_usd,todos los cortes,tendencia_larga,3,6,2.552,2.583,100.0
+litros,todos los cortes,tendencia_reciente,0,2,-1.407,0.406,0.0
+litros,todos los cortes,tendencia_reciente,1,2,1.741,0.437,100.0
+litros,todos los cortes,tendencia_reciente,2,1,4.256,,100.0
+venta_usd,todos los cortes,tendencia_reciente,0,2,-1.444,0.313,0.0
+venta_usd,todos los cortes,tendencia_reciente,1,2,-1.646,2.292,0.0
+venta_usd,todos los cortes,tendencia_reciente,2,1,-4.59,,0.0
+litros,todos los cortes,ventana_reciente,0,8,-0.038,0.723,75.0
+litros,todos los cortes,ventana_reciente,1,8,0.513,1.913,62.5
+litros,todos los cortes,ventana_reciente,2,7,1.756,2.167,71.429
+litros,todos los cortes,ventana_reciente,3,6,2.304,1.154,100.0
+venta_usd,todos los cortes,ventana_reciente,0,8,-0.037,0.716,62.5
+venta_usd,todos los cortes,ventana_reciente,1,8,-0.257,1.881,37.5
+venta_usd,todos los cortes,ventana_reciente,2,7,0.131,2.565,71.429
+venta_usd,todos los cortes,ventana_reciente,3,6,0.588,2.398,83.333
+litros,cortes de 2020 en adelante,ensamble,0,5,0.433,0.439,80.0
+litros,cortes de 2020 en adelante,ensamble,1,5,0.735,0.776,100.0
+litros,cortes de 2020 en adelante,ensamble,2,4,2.459,2.243,100.0
+litros,cortes de 2020 en adelante,ensamble,3,3,2.421,1.57,100.0
+venta_usd,cortes de 2020 en adelante,ensamble,0,5,0.35,0.433,80.0
+venta_usd,cortes de 2020 en adelante,ensamble,1,5,0.146,0.973,60.0
+venta_usd,cortes de 2020 en adelante,ensamble,2,4,1.208,2.541,75.0
+venta_usd,cortes de 2020 en adelante,ensamble,3,3,0.983,2.244,66.667
+litros,cortes de 2020 en adelante,lineal,0,5,-0.449,0.997,40.0
+litros,cortes de 2020 en adelante,lineal,1,5,-0.189,3.461,60.0
+litros,cortes de 2020 en adelante,lineal,2,4,4.131,3.535,100.0
+litros,cortes de 2020 en adelante,lineal,3,3,5.914,3.154,100.0
+venta_usd,cortes de 2020 en adelante,lineal,0,5,-0.481,0.896,20.0
+venta_usd,cortes de 2020 en adelante,lineal,1,5,-1.037,2.452,40.0
+venta_usd,cortes de 2020 en adelante,lineal,2,4,1.342,2.077,75.0
+venta_usd,cortes de 2020 en adelante,lineal,3,3,2.961,3.206,66.667
+litros,cortes de 2020 en adelante,ridge_boosting,0,5,-0.437,1.072,40.0
+litros,cortes de 2020 en adelante,ridge_boosting,1,5,-0.177,3.237,40.0
+litros,cortes de 2020 en adelante,ridge_boosting,2,4,4.019,3.473,75.0
+litros,cortes de 2020 en adelante,ridge_boosting,3,3,5.982,3.165,100.0
+venta_usd,cortes de 2020 en adelante,ridge_boosting,0,5,-0.437,0.948,20.0
+venta_usd,cortes de 2020 en adelante,ridge_boosting,1,5,-0.931,2.256,20.0
+venta_usd,cortes de 2020 en adelante,ridge_boosting,2,4,1.258,2.12,75.0
+venta_usd,cortes de 2020 en adelante,ridge_boosting,3,3,3.467,3.712,66.667
+litros,cortes de 2020 en adelante,ridge_var,0,5,0.58,0.597,80.0
+litros,cortes de 2020 en adelante,ridge_var,1,5,0.908,1.078,80.0
+litros,cortes de 2020 en adelante,ridge_var,2,4,3.519,2.941,100.0
+litros,cortes de 2020 en adelante,ridge_var,3,3,3.674,1.98,100.0
+venta_usd,cortes de 2020 en adelante,ridge_var,0,5,0.482,0.608,80.0
+venta_usd,cortes de 2020 en adelante,ridge_var,1,5,-0.397,1.156,40.0
+venta_usd,cortes de 2020 en adelante,ridge_var,2,4,0.817,3.758,50.0
+venta_usd,cortes de 2020 en adelante,ridge_var,3,3,0.542,3.945,66.667
+litros,cortes de 2020 en adelante,tendencia_larga,0,5,-0.399,1.091,40.0
+litros,cortes de 2020 en adelante,tendencia_larga,1,5,-0.091,3.221,60.0
+litros,cortes de 2020 en adelante,tendencia_larga,2,4,4.127,3.404,100.0
+litros,cortes de 2020 en adelante,tendencia_larga,3,3,6.1,3.062,100.0
+venta_usd,cortes de 2020 en adelante,tendencia_larga,0,5,-0.397,0.946,20.0
+venta_usd,cortes de 2020 en adelante,tendencia_larga,1,5,-0.834,2.22,20.0
+venta_usd,cortes de 2020 en adelante,tendencia_larga,2,4,1.371,1.984,75.0
+venta_usd,cortes de 2020 en adelante,tendencia_larga,3,3,3.623,3.631,100.0
+litros,cortes de 2020 en adelante,tendencia_reciente,0,2,-1.407,0.406,0.0
+litros,cortes de 2020 en adelante,tendencia_reciente,1,2,1.741,0.437,100.0
+litros,cortes de 2020 en adelante,tendencia_reciente,2,1,4.256,,100.0
+venta_usd,cortes de 2020 en adelante,tendencia_reciente,0,2,-1.444,0.313,0.0
+venta_usd,cortes de 2020 en adelante,tendencia_reciente,1,2,-1.646,2.292,0.0
+venta_usd,cortes de 2020 en adelante,tendencia_reciente,2,1,-4.59,,0.0
+litros,cortes de 2020 en adelante,ventana_reciente,0,5,-0.254,0.849,60.0
+litros,cortes de 2020 en adelante,ventana_reciente,1,5,0.173,2.353,40.0
+litros,cortes de 2020 en adelante,ventana_reciente,2,4,1.965,2.765,75.0
+litros,cortes de 2020 en adelante,ventana_reciente,3,3,2.32,1.361,100.0
+venta_usd,cortes de 2020 en adelante,ventana_reciente,0,5,-0.279,0.817,40.0
+venta_usd,cortes de 2020 en adelante,ventana_reciente,1,5,-0.86,2.06,20.0
+venta_usd,cortes de 2020 en adelante,ventana_reciente,2,4,-0.643,3.167,50.0
+venta_usd,cortes de 2020 en adelante,ventana_reciente,3,3,-0.941,2.566,66.667

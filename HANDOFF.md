@@ -270,6 +270,227 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-13 (Miranda, 5): la central del ron pasa a los modelos de Ramsés
+
+**Decisión de Miranda: se adoptan `ridge_var` como central en litros y `ensamble` como central en dólares**, porque son los que mejor predicen el ron según la regla.
+
+- **`modelos.py`:** `ridge_var` y `ensamble` están en `MODELOS` (función `modelo_ramses`). Llaman al `proyectar` de Ramsés sin cambiar su código, con el escenario larga.
+  - El sistema son las 12 series sin minis.
+  - Los minis se proyectan solos, con los meses desde agosto de 2019, y necesitan 48 meses. Con estos modelos se validan solo con los cortes de 2023 y 2024. `validacion.py` salta las filas de minis sin proyección.
+- **La regla los elige sola:** en litros `ridge_var` (cumplen también el `ensamble` y la Ridge de 5 años) y en dólares el `ensamble` (es el único que cumple).
+- **Escenarios:** siguen siendo la Ridge con tendencia, desde 2012 y con quiebre en 2022.
+- **Los 5 modelos de Ramsés** (`modelos_ramses.py`): su `ridge_tendencia` y su `gbm_var` no cumplen la regla con el ron.
+- **2029 contra 2025, central:**
+
+  | Serie | Litros (`ridge_var`) | Dólares (`ensamble`) |
+  |---|---|---|
+  | Ron | −7.1% (IC 80%: 1,834 a 2,338 mil L) | −2.6% |
+  | Bacardi | −11.7% (253 a 333 mil L) | −6.7% (4.0 a 5.3 millones) |
+  | Ron blanco | −15.3% | |
+
+  Escenarios del ron en litros: larga −0.8%, reciente −19.0%.
+- **MAPE a 1 y 3 años en litros:** `ridge_var` 5.7% y 10.0%, contra 6.8% y 13.1% del baseline.
+- **Cobertura del intervalo al 80%:** 76% a 81% según el horizonte; por serie, 72% a 90%.
+- **Ojo para el reporte:**
+  - `ridge_var` deja los rezagos casi en cero y crece al ritmo interanual promedio desde 2014 (−1.6% al año en el ron). Es más lento que la caída de 2021–2025: si esa caída sigue, la central se queda corta, y el escenario reciente (−19%) es el riesgo.
+  - A 3 años, en 2023–2025, `ridge_var` sobreestimó 12.1%.
+- **Actualizado:** `graficas.py`, `informe.py` (resumen, modelos, validación, investigación y limitaciones), `METODO.md` (§3.5 nueva y tablas) y `TAREAS.md`.
+- **Pruebas: pasan 67 de 67.** Nueva: `test_modelos_de_ramses`. La de fuga ya cubre los dos modelos.
+
+**Pendiente**
+- PR de `rama_miranda` a `main` (Miranda pidió esperar).
+- Avisar a Ramsés:
+  - su `ridge_var` y su `ensamble` son la central del ron;
+  - en el ron, en litros, `ridge_var` sí cumple su regla.
+
+### 2026-12-13 (Miranda, 4): los modelos de Ramsés, probados con el ron
+
+`src/e_proyecciones_ron/modelos_ramses.py` corre el `ingenuo`, el `ridge_var` y el `ensamble` de Ramsés con su propio código (`proyectar`, escenario larga). Usa las 12 series del ron sin minis como sistema, los mismos cortes y la misma regla. Salidas: `reports/e_ron_modelos_ramses*.csv`. Tarda unos 25 segundos. **No cambia la salida oficial.**
+
+**Comprobación:** su `ingenuo` es idéntico a nuestro baseline (diferencia de 0.0000% en 696 filas).
+
+**Con los modelos de Ramsés como candidatos, la regla cambia la central en las dos variables.**
+
+| Variable | Central actual | Central con la regla | Mejora del ganador sobre el baseline (desde 2020, h = 1/2/3) | Mejora de la central actual |
+|---|---|---|---|---|
+| Litros | `ventana_reciente` | `ridge_var` | +0.9 / +3.5 / +3.7 puntos (gana en 80%/100%/100% de los cortes) | +0.2 / +2.0 / +2.3 (gana en 40%/75%/100%) |
+| Dólares | baseline | `ensamble` | +0.1 / +1.2 / +1.0 (gana en 60%/75%/67%) | — |
+
+En dólares el `ensamble` cumple la regla por poco, igual que en la parte de Ramsés.
+
+**2029 contra 2025 si se adoptan:**
+
+| Variable | Ron | Bacardi |
+|---|---|---|
+| Litros, `ridge_var` | −7.1% (hoy −19.2%) | −11.7% (hoy −16.8%) |
+| Dólares, `ensamble` | −2.6% (hoy −1.8%) | −6.7% (hoy −3.1%) |
+
+**Lectura:**
+- El `ridge_var` deja los rezagos casi en cero (coeficiente máximo de 0.06, estandarizado). En la práctica es "crecer al ritmo interanual promedio desde 2014": −1.6% al año en litros del ron, más pandemia y calendario. Ramsés vio lo mismo.
+- Cambiar la central suavizaría mucho la caída en litros.
+- Para el ron, sus modelos son una prueba fuera de muestra: se definieron con otras series.
+
+**Pendiente**
+- ~~Decidir si se adoptan como central~~: se adoptaron (entrada de arriba).
+
+### 2026-12-13 (Miranda, 3): el ron, en dólares y con el contrato de Ramsés
+
+**Decisión de Miranda: el ron usa el contrato nuevo de Ramsés, con los dólares como variable principal.**
+- `data/proyecciones_2029_ron.parquet` tiene ahora las 8 columnas de `data/proyecciones_2029.parquet` en su orden: `serie, anio, variable, escenario, modelo, valor, li_80, ls_80`. Les siguen `grupo, li_95, ls_95`. Son 312 filas: 2 variables × 13 series × 3 escenarios × 4 años. `venta_usd` va primero.
+- La regla de la central se aplica por variable, sin cambios:
+  - en dólares, ningún modelo del ron cumple y la central es `ingenuo`;
+  - en litros sigue `ridge_ventana_5a`.
+
+  Los escenarios siguen con `ridge_tendencia`. No se adoptaron el `ensamble` ni el `ridge_var` de Ramsés.
+- **2029 contra 2025 en dólares, central:**
+  - ron −1.8%: 33.3 millones (IC 80%: 29.2 a 37.9);
+  - Bacardi −3.1%: 4.8 millones (4.1 a 5.7).
+
+  Escenarios del ron: larga +4.5%, reciente −15.4%. Los números en litros no cambiaron (ron −19.2%, Bacardi −16.8%).
+- **Ojo para el reporte:** la central en dólares casi no cae porque es el baseline, mientras que la de litros cae 19%. Los dólares mezclan volumen y precio.
+- La tabla de 2029 en dólares se agregó a `reports/e_ron_proyecciones.html` y a la tabla 4.2 de `reports/e_ron_informe.html`. El resto del informe sigue analizando en litros.
+- **Resumen del informe** (`5ebd464`): suma un indicador en dólares, explica por qué dólares y litros difieren y anota el criterio de la central.
+  - Por qué difieren: con el mismo modelo las dos variables dan casi lo mismo. Con el baseline el ron da −1.8% en dólares y −2.5% en litros; con la Ridge de 5 años, −16.8% y −19.2%. La brecha viene de qué modelo ganó en cada variable. El precio por litro del ron subió solo 7.7% de 2019 a 2025.
+  - Criterio de la central: el modelo que mejor predice cada parte, no el mismo modelo.
+- `test_contrato_proyecciones` revisa las dos variables y la central de cada una.
+- `informe.py` falla al imprimir "≈" en una consola cp1252 de Windows. Se corre con `PYTHONIOENCODING=utf-8`.
+
+**Pendiente**
+- PR de `rama_miranda` a `main`.
+- ~~Igualar la central en dólares al `ensamble` de Ramsés~~. **Decisión de Miranda: no tienen que usar el mismo modelo, sino el que mejor predice cada serie** (lo que ya hace la regla). Opcional: probar el `ensamble` y el `ridge_var` de Ramsés con las series del ron, porque hoy no están entre los candidatos.
+- Avisar a Ramsés y a Diego (ver las entradas anteriores).
+
+### 2026-12-13 (Miranda, 2): se junta `main` con el PR #4 de Ramsés
+
+Se juntó `origin/main` (`e02c34c`) en `rama_miranda`. Solo hubo conflicto en `HANDOFF.md` y `TAREAS.md`; se conservaron los dos lados. El código no choca (`src/e_proyecciones/` contra `src/e_proyecciones_ron/`).
+
+Después de la revisión del ron (hasta `ec27787`), Ramsés cambió su parte:
+- **Variable principal: dólares**; los litros, como anexo.
+- **Contrato nuevo** de `data/proyecciones_2029.parquet`: `serie, anio, variable (venta_usd|litros), escenario, modelo, valor, li_80, ls_80`.
+- Central en dólares: `ensamble` (baseline + Ridge sobre crecimientos); en litros: `ingenuo`. Escenarios con `ridge_var`.
+
+**`data/proyecciones_2029_ron.parquet` ya no sigue ese contrato:** solo trae litros, con columna `litros` y sin `variable`. Su central en litros es `ridge_ventana_5a`, y sus escenarios, `ridge_tendencia`.
+
+**Pendiente**
+- ~~Decidir si el ron también va en dólares~~ hecho (entrada de arriba).
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda. Falta el PR a `main`.
+- Los pendientes de la entrada anterior siguen abiertos.
+
+### 2026-12-13 (Miranda): Parte 3 del ron homologada con la de Ramsés
+
+Se revisó `origin/rama_ramses` (hasta `ec27787`) y se igualó la parte del ron a la suya.
+- **Horizonte 2026–2029** (antes 2030) y **validación igual a la suya:** cortes en octubre de 2017 a 2024, horizontes 0 a 3.
+- **Salida:** `data/proyecciones_2029_ron.parquet` (se borró `proyecciones_2030_ron.parquet`). Las 7 columnas de Ramsés en su orden, más `grupo, li_95, ls_95`. Como en su tabla, solo la central lleva intervalo.
+- **Regla de la central:** la suya (`elegir_central`), con el corte como unidad y todos los cortes y desde 2020. Nueva salida: `reports/e_ron_validacion_vs_baseline.csv`.
+- **Escenario reciente:** ahora es el quiebre de pendiente en enero de 2022 (`tendencia_post`, el `t_post` de Ramsés). La ventana de 5 años queda como modelo `ventana_reciente`.
+- **Decisión de Miranda: aplicar la regla tal cual.** En litros la cumple la Ridge con los últimos 5 años, que pasa a ser la central (`modelo` = `ridge_ventana_5a`). Su ventaja a 1 año es mínima: +0.2 ± 2.4 puntos de MAPE desde 2020, gana en 2 de 5 cortes. En dólares, la central sigue siendo el baseline.
+- **2029 contra 2025, central:**
+  - ron −19.2% (IC 80%: 1,600 a 2,028 mil L);
+  - Bacardi −16.8% (235 a 319 mil L);
+  - ron blanco −18.4%.
+  
+  Con el baseline serían −2.5% y −3.5%. Escenarios para el ron: larga −0.8%, reciente −19.0%.
+- **Intervalo:** se probó el método de Ramsés (cuantil con solo los 6 a 8 errores de cada serie) con las series del ron. Cobertura al 80% por serie:
+  - el de Ramsés: 86% a 93%; al 95% no existe;
+  - el normalizado: 72% a 86%.
+  
+  Se queda el normalizado, pero se adoptó su regla de que el ancho no baje con el horizonte.
+- **Modelos del curso:** se agregaron Elastic Net, PCR, SVR y Extra Trees. LightGBM no está instalado en esta máquina. PCR también cumple la regla; no se usa como central (comparación de 15 modelos más).
+- **Cruce con el código de Ramsés:**
+  - nuestro baseline es idéntico a su `ingenuo`;
+  - nuestras Ridges difieren de las suyas 0–3%, salvo Malibu con tendencia larga (18% en 2029, por la elección de α);
+  - su `ridge_var` difiere de nuestro quiebre 6% o menos en el ron, Bacardi y el ron blanco. No se adoptó porque usa rezagos.
+- **Pruebas: pasan 47 de 47** en el repo. Nuevas: validación como la de Ramsés, quiebre de 2022, regla de la central, cuantil monótono, cuantil de Ramsés y el contrato nuevo. La de fuga ya cubre los 6 modelos.
+
+**Pendiente**
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `958bf1b`). Falta el PR a `main`.
+- Avisar a Ramsés:
+  - la central del ron no es el baseline: su regla la elige;
+  - su método de intervalo, con 6 a 8 errores por serie, da intervalos al 80% con cobertura de 86% a 93% en el ron.
+- Al juntar con `rama_ramses` habrá conflicto en `TAREAS.md` (Parte 3) y en `HANDOFF.md`.
+- Avisar a Diego de lo de los minis en el EDA.
+- `test_sin_fuga_temporal` del bloque B sigue sin poder fallar.
+
+### 2026-12-12 (noche, Miranda, 3): Parte 3 del ron, central, intervalos por serie y modelos del curso
+
+Cambios tras revisar `rama_ramses` (mercado, tequila, whisky y vodka):
+- **Tabla de salida con las columnas de Ramsés.** `data/proyecciones_2030_ron.parquet` ahora tiene `serie, anio, escenario, modelo, litros, li_80, ls_80` más `grupo, li_95, ls_95`. `escenario` ∈ central (`modelo` = ingenuo), larga y reciente (`modelo` = ridge_tendencia); los tres con intervalo. La lineal y la Ridge + boosting quedan solo en `reports/e_ron_proyecciones.csv`.
+- **Decisión de Miranda: la central es el baseline**, igual que en la parte de Ramsés. Con el corte como unidad, la Ridge (tendencia larga) mejora al baseline 0.0 ± 2.4 puntos de MAPE a 1 año y +4.6 ± 4.0 a 4 años. Sin los cortes de 2019 a 2021 (baseline con años de pandemia), queda en −0.7 ± 2.0 y +1.4 ± 2.8. Bacardi 2030, central: −3.5% contra 2025 (IC 80%: 260 a 388 mil L).
+- **Intervalos con ancho por serie** (conformal normalizado): intervalo = proyección · exp(±q·f), con f = error medio de la serie / error medio de las 12. Cobertura por serie al 80%: antes 59% a 100%, ahora 69% a 90%; Malibu f ≈ 1.6. Salida nueva: `reports/e_ron_conformal_series.csv`.
+- **Modelos del curso** (`modelos_clase.py`, `otros_modelos.py` → `reports/e_ron_otros_modelos*.csv`): polinomial, Lasso, KNN, árbol, Random Forest, Gradient Boosting y MLP, directos y sobre los residuos de la Ridge. Ninguno mejora a la Ridge:
+  - los directos de árboles y KNN no extrapolan (15% a 16% a 4 años, como el baseline);
+  - la MLP directa es inestable (36% a 1 año); es `MLPRegressor` porque TensorFlow no está instalado;
+  - sobre los residuos, todos dan lo mismo que la Ridge.
+- Informe (`reports/e_ron_informe.html`) y `METODO.md` actualizados. Pruebas nuevas: intervalo por serie, contrato nuevo y fuga para los 11 modelos del curso (alteran el panel completo, así que sí pueden fallar). **Pasan 38 de 38** en el repo.
+- `proyeccion.py` tarda ≈3 min en esta máquina (no ≈20 s como decía antes); `otros_modelos.py`, varios minutos.
+
+**Pendiente**
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `02500aa`). Falta el PR a `main` y avisar a Ramsés que la tabla del ron ya usa sus columnas.
+- Avisar a Diego de lo de los minis en el EDA.
+- `test_sin_fuga_temporal` del bloque B sigue sin poder fallar.
+
+### 2026-12-12 (noche, Miranda, 2): informe de la Parte 3 del ron, con investigación
+
+**Hecho**
+- `src/e_proyecciones_ron/informe.py` → **`reports/e_ron_informe.html`**: informe explicativo para el equipo y el reporte final. Trae:
+  - resumen;
+  - qué se estima;
+  - modelos;
+  - resultados con gráficas de las 13 series;
+  - todas las pruebas (datos, validación por horizonte, años antiguos contra recientes, error por serie, cobertura conformal, coherencia);
+  - lo que se descartó (VAR, árboles solos, KFold);
+  - limitaciones y referencias.
+- Al generarse corre `pytest` y muestra el resultado de cada prueba: hoy pasan 26 de 26 (≈2 min).
+- **Investigación con fuentes externas** (sección 4.4). Las cifras de Iowa salen de `data/`; las externas se verificaron leyendo las páginas:
+  - según Impact Databank (vía Vinetur, sept. 2026), el ron en EE. UU. cayó **20.9%** de 2021 a 2025, y en Iowa cayó **21.0%**: misma caída, no es algo local;
+  - la industria atribuye la caída sobre todo al ron blanco en venta para llevar; en Iowa el blanco cayó 26.5% y Bacardi 24.7%;
+  - NielsenIQ (mar. 2026): en bares, el ron bajó a 8.8% de las ventas de destilados;
+  - DISCUS (feb. 2026): en 2025 los destilados cayeron 2.2% en ingresos y los RTD con destilado crecieron 16.4%.
+- **Conclusión de la investigación:** la evidencia externa favorece el escenario de **tendencia reciente** como central. La decisión sigue siendo de la Parte 2.
+- No se citan The Spirits Business ni BevNET: sus páginas negaron el acceso y no se pudieron verificar.
+
+**Pendiente**
+- ~~Push a `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `b6f9fb4`). Falta el PR a `main`.
+- Avisar a Diego de lo de los minis en el EDA.
+
+### 2026-12-12 (noche, Miranda): Parte 3 del ron, proyecciones a 2030
+
+**Qué se estima:** los litros por año de 2026 a 2030 (dólares como segunda vista), con intervalo, de 13 series: el ron, sus 4 líneas, sus 5 formatos y Bacardi, Captain Morgan y Malibu. El mercado, el tequila, el whisky y el vodka los hace el compañero.
+
+**Hecho**
+- Se unió `origin/main` (bloque C, EDA nuevo, plan replanteado) a `rama_miranda`; conflictos de `HANDOFF.md` y `README.md` resueltos conservando las dos partes.
+- `src/e_proyecciones_ron/`: `series.py` → `validacion.py` (≈1.5 min) → `proyeccion.py` (≈20 s) → `graficas.py`. El método completo, con lo que se usó de las notas del curso, está en `METODO.md`.
+- **Decisión de Miranda: solo variables temporales**, sin series de tiempo ni modelos autorregresivos (se probó un VAR y se quitó). Variables: tendencia, mes, días hábiles, festivos y pandemia. Modelos sobre log(litros), con datos mensuales sumados a años:
+  - baseline (repetir el último año);
+  - regresión lineal;
+  - Ridge con `tendencia_larga` (desde 2012);
+  - Ridge con `tendencia_reciente` (últimos 60 meses);
+  - Ridge + Gradient Boosting sobre los residuos.
+- Validación con origen en octubre de 2016 a 2024, horizontes de 0 a 4 años (2030 = h4). MAPE del total anual a 4 años:
+  - baseline: 15.0%;
+  - lineal, Ridge con tendencia larga y Ridge + boosting: 10.4%;
+  - tendencia reciente: 12.0%.
+  
+  A 1 año casi empatan. La regularización y el boosting no mejoran a la lineal; se reporta la Ridge por interpretable.
+- **Advertencia:** en 2023–2025 todos los modelos sobreestimaron (9% a 14% a 2–4 años). La tendencia larga proyecta un rebote en Malibu y el saborizado. El escenario central lo decide la Parte 2.
+- 2030 contra 2025, en litros (tendencia larga / reciente):
+  - Ron: −2% / −24%;
+  - Bacardi: −7% / −21%;
+  - Captain Morgan: −8% / −26%;
+  - Malibu: +29% / −12%.
+- Intervalos conformales por modelo y horizonte. Cobertura dejando un origen fuera: 78–82% (nominal 80%) y 94–98% (nominal 95%).
+- Coherencia: las líneas suman el ron (<0.2% con tendencia larga, 3.3% con reciente); Bacardi de abajo hacia arriba (línea × su parte) difiere de su proyección directa entre −1.7% y +2.3%.
+- **Minis:** su registro cambia en **agosto de 2019**, y los litros tampoco son comparables (el EDA dice que sí lo son: avisar a Diego). Llevan una indicadora y su intervalo es aproximado.
+- Salidas: `data/proyecciones_2030_ron.parquet` (serie, grupo, anio, escenario, litros, li_80, ls_80, li_95, ls_95), `reports/e_ron_*.csv` y `reports/e_ron_proyecciones.html`.
+- `tests/test_e_proyecciones_ron.py`: 10 pruebas (incluye una de fuga que sí altera los datos que reciben los modelos). En total pasan las 26 del repo.
+
+**Pendiente**
+- Que el compañero use las mismas columnas para el mercado, el tequila, el whisky y el vodka, para juntar las dos tablas.
+- La Parte 2 decide el escenario central.
+- Avisar a Diego de lo de los minis en el EDA.
+- `test_sin_fuga_temporal` del bloque B sigue sin poder fallar (ver la revisión del 12 de diciembre); falta corregirla.
+- ~~Push de `rama_miranda`~~ hecho con autorización de Miranda (GitHub en `2d6fef6`). Falta el PR a `main`.
+
 ### 2026-12-13: parte 3, proyecciones a 2029 del mercado, tequila, whisky y vodka (Ramsés)
 
 - **Alcance acordado:** esta es solo una parte de la parte 3: esas 4 series. El ron, sus líneas, sus formatos y las marcas los va a hacer Miranda (pendiente). Se usan modelos de ML con variables temporales (no ARIMA, ETS ni GARCH). **El horizonte es de 3 años** (cierre de 2026 y 2027–2029), no 2030: a 5 años solo había 4 cortes para validar. Código en `src/e_proyecciones/`; metodología y números en su `README.md`.
@@ -346,6 +567,16 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 **Pendiente**
 - La rama `rama_miranda` tiene un commit que no está en `main` (`24a0081`: Ridge con rezagos y conformal). Falta su pull request.
 - D puede sustituir su supuesto por `data/pronostico_2027.parquet` y `data/tiendas_riesgo.parquet`.
+
+### 2026-12-12 (2): bloque B con técnicas del curso
+
+**Hecho**
+- `modelos.py`: nuevo modelo `ridge_rezagos`. Usa calendario + rezago de 1 mes + rezago de 12 + media móvil de 12, dentro de un `Pipeline` (`StandardScaler` + `Ridge`). `alpha` se elige con `GridSearchCV` y `TimeSeriesSplit` (notebooks 04, 05 y 09; notas 4.8.1). Pronostica de forma recursiva. **Quedó segundo** en las dos variables (MASE 0.64 en dólares y 0.55 en litros): le gana a Holt-Winters, a la regresión y al ingenuo, pero no a SARIMA. El titular no cambia.
+- La regresión ahora incluye `festivos`, como en la lista de modelos.
+- `validacion.py` agrega MAE y R² (notebooks 01 y 07) y guarda las predicciones mes a mes en `reports/b_validacion_predicciones.csv`.
+- `conformal.py` (nuevo): Split Conformal Prediction (notebook 18). Se calibra con los errores relativos fuera de muestra de 2023–2025. La cobertura, medida dejando un año fuera, sale cerca de la nominal: 80.6% en dólares y 83.3% en litros con el de 80%, y 97.2% en las dos con el de 95%. Salidas: `reports/b_conformal_cobertura.csv` y `reports/b_intervalos_conformales.csv` (no cambian el contrato de `pronostico_2027.parquet`).
+- `reports/b_pronostico.html` agrega el análisis de residuos (2 de cada 3 meses el modelo sobreestimó) y las tablas conformales.
+- Orden para correr: `serie.py` → `validacion.py` → `pronostico.py` → `conformal.py` → `graficas.py`. `pytest`: 8 pruebas, pasan.
 
 ### 2026-12-12: bloque B terminado (rama `rama_miranda`)
 
