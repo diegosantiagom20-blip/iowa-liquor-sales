@@ -31,6 +31,7 @@ Limitaciones que van en el reporte: son ventas del estado a tiendas (*sell-in*),
 - **Formatos y canal:** los minis ya son 21% de las botellas del mercado y solo 4.7% de las de Bacardi. La conveniencia (Casey's, Kum & Go) creció 162% en litros y ahí Bacardi bajó de 17% a 11% del ron.
 - **La línea de ron explica casi toda la caída** (hallazgo del EDA nuevo, `reports/eda_exploracion.html`). De los 186 mil litros que perdió Bacardi, 52% es que cayó todo el ron, 36% es que sus líneas cayeron más que el resto (el ron blanco perdió 42% y Bacardi es 69% blanco) y 12% es participación perdida dentro de sus líneas. Por eso se replanteó el plan.
 - **Malibu le ganó litros a las demás marcas en las mismas tiendas** (parte 4, `reports/f_tendencias.html`). En las 912 tiendas que compraban ron en 2014 y en 2021, Malibu creció 70% en litros, Bacardi cayó 13% y el ron entero se quedó igual. Las tiendas nuevas compran ~4 veces menos ron que las de siempre, así que la venta por tienda baja para todas las marcas; lo que separa a Bacardi es que pierde litros en las tiendas de siempre (−42% de 2012 a 2025 en las que siguen).
+- **Ninguna acción sola revierte la caída** (parte 5, `reports/d_negocio.html`). La parte 3 proyecta a Bacardi de $4.98 M (2025) a $4.65 M (2029). Recuperar la participación de 2019 en el ron saborizado es la acción que más vale: $150 mil en 2029 con 50% de efectividad (supuesto), seguida del 1.75 L ($112 mil), la conveniencia ($100 mil) y el especiado ($91 mil). Las acciones se traslapan y no se suman.
 - **Bacardi USA como empresa** compensa con Patrón (1.26× el ron Bacardi), aunque Patrón también cae desde 2023.
 
 Los reportes completos están en `reports/` (abrir en el navegador):
@@ -39,6 +40,7 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 - `reports/e_proyecciones.html`: proyecciones a 2029 de la venta en dólares del mercado, tequila, whisky y vodka (litros en un anexo), con su validación a 0–3 años y la comparación de los modelos del temario (parte 3).
 - `reports/e_ron_proyecciones.html` y `reports/e_ron_informe.html`: proyecciones a 2029 del ron, sus líneas, sus formatos y Bacardi, Captain Morgan y Malibu, en dólares y en litros. El informe trae la validación, los modelos probados, las pruebas y la investigación externa (parte 3).
 - `reports/f_tendencias.html`: qué movió las tendencias de Malibu y del tequila: año de quiebre (regresión por tramos con BIC), por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio) y fuentes externas cruzadas con el dato (parte 4).
+- `reports/d_negocio.html`: cuánto vale en 2029 cada acción para Bacardi (especiado, saborizado, conveniencia, 1.75 L), con un comparable del dato, los supuestos marcados, el gasto máximo que se paga, la sensibilidad y la recomendación (parte 5).
 
 ## Plan de trabajo
 
@@ -71,6 +73,8 @@ src/
                            (-> data/proyecciones_2029.parquet, reports/e_proyecciones.html; ver su README.md)
   f_tendencias/            parte 4: tendencias.py -> informe.py (solo necesita data/; ~10 s)
                            (-> reports/f_*.csv, reports/f_tendencias.html)
+  d_negocio/               parte 5: acciones.py -> informe.py (necesita data/ y, para la evidencia, reports/f_*.csv; ~5 s)
+                           (-> reports/d_*.csv, reports/d_negocio.html)
 data/
   DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
   iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal

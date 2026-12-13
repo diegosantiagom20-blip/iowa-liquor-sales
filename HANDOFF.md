@@ -85,6 +85,8 @@ Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las ruta
 El pronóstico mensual de 2027 (B) y las tiendas en riesgo (C) se hicieron y se quitaron el 12 de diciembre. La parte 3 ya da el total anual de 2027 de Bacardi, y el plan nuevo no usa el modelo por tienda. El código, sus contratos y sus reportes están en el historial de git (último commit que los tiene: `0bef2cb`).
 
 ### Bloque D: caso de negocio → `src/d_negocio/`
+> **Reemplazado por la parte 5 (hecha, Carlos, 13 de diciembre).** Ver la bitácora (§8). La lista de abajo es la del plan anterior.
+
 - [ ] **D1. Escenario base:** sale de las proyecciones de la parte 3 (`data/proyecciones_2029_ron.parquet`).
 - [ ] **D2. Palancas,** cada una dimensionada con un comparable del propio dataset:
   - **Ejecución:** recuperar una fracción de la caída por tienda (el modelo de tiendas en riesgo ya no está en el repo).
@@ -210,6 +212,31 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 ## 8. Bitácora de avance (se actualiza en cada sesión)
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-13 (Carlos): parte 5, oportunidad y acciones para Bacardi
+
+**Hecho:** `src/d_negocio/` con `acciones.py` (cálculo, unos 2 s) e `informe.py`. Salidas: `reports/d_negocio.html` y `reports/d_acciones.csv`, `d_sensibilidad.csv`, `d_contexto.csv`, `d_supuestos.csv`. Lee `data/iowa_mensual_marca.parquet`, `data/proyecciones_2029_ron.parquet` y, para la evidencia del informe, `reports/f_*.csv` de la parte 4.
+
+**Método**
+- **Meta** de cada acción: una participación de Bacardi en el segmento que ya se vio en el dato.
+  - Especiado: la marca que entró a la línea con más éxito (menos de 0.5% en 2019, la mayor en 2025, sin Bacardi ni Members Mark / Kirkland). Sale Calypso.
+  - Saborizado: la participación de Bacardi en 2019.
+  - Conveniencia y 1.75 L: la participación de Bacardi en el resto de los canales o formatos.
+- **Valor de la meta en 2029** = (meta − participación de 2025) × tamaño del segmento en 2029 (parte 3, central). La conveniencia no está proyectada: ron proyectado × la parte del canal en 2025 (supuesto).
+- **Economía:** valor esperado = valor × efectividad (supuesto, 50%). Lo que le llega a Bacardi = venta del estado / 1.5 (Iowa Code § 123.24: recargo de hasta 50% en promedio). Gasto máximo anual = eso × margen (supuesto, 50%). No hay costo inventado.
+- **Sensibilidad:** un factor a la vez: efectividad, margen y brecha ±50%; el segmento a li_80, ls_80 y al escenario reciente.
+
+**Resultados**
+- Bacardi: $4.98 M (2025) → $4.65 M en 2029 (−6.7%; en litros −11.7%).
+- Valor esperado en 2029, en dólares: saborizado $150 mil (meta 21.6% vs 17.0% en litros), 1.75 L $112 mil, conveniencia $100 mil, especiado $91 mil. Gasto máximo: de $30 mil a $50 mil al año.
+- El orden en dólares no cambia en ningún caso de la sensibilidad. En litros, el especiado sube al segundo lugar porque Calypso es barata.
+- Recomendación: recuperar el saborizado (en 750 ml y 1.75 L), cerrar la brecha en 1.75 L, conveniencia como participación y no apostar al especiado.
+
+**Para el reporte:** las acciones se traslapan (no se suman); las metas son comparables, no pruebas de que funcionen. Se usa 2029 y no 2030 porque las proyecciones llegan a 2029.
+
+**Pruebas:** `tests/test_d_negocio.py`, 11 pruebas (participaciones entre 0 y 1 y que suman 1, brecha y valor de la meta, tamaños iguales a la parte 3, conveniencia, comparable sin Bacardi ni marcas propias, economía, sensibilidad en la dirección esperada). En el repo pasan las 77.
+
+**Pendiente:** reporte escrito (15 secciones) y presentación.
 
 ### 2026-12-13 (Carlos): parte 4, qué movió las tendencias
 
