@@ -1,12 +1,14 @@
 # Ron Bacardi en Iowa — proyecto de Aprendizaje Estadístico
 
-Pronosticar la venta de una marca de destilados para 2027 y convertir el pronóstico en un caso de negocio: cuánto cae o crece, por qué, y qué palancas comerciales lo corrigen. Usamos datos públicos (no de nuestros trabajos).
+Proyectar a 2029 la venta del ron Bacardi en Iowa y de lo que la rodea (el mercado, los licores principales, el ron, sus líneas, sus formatos y sus marcas), ubicar qué movió las tendencias y de ahí sacar qué puede hacer la marca. Usamos datos públicos (no de nuestros trabajos).
+
+> **Limpieza del 12 de diciembre (Diego).** Se quitó del repo lo que era del plan anterior: el pronóstico mensual de 2027 (bloque B, `src/b_pronostico/`), las tiendas en riesgo (bloque C, `src/c_riesgo/`), los reportes del primer EDA (`historia_bacardi.html`, `vias_litros.html` y los scripts `02`, `03` y `04`) y tres tablas de `data/` que ningún script leía. Todo sigue en el historial de git: el último commit que lo tiene es `0bef2cb`.
 
 ## La propuesta
 
 Usamos **Iowa Liquor Sales**, un dataset público del gobierno de Iowa. Iowa es el único mayorista de destilados de su estado y publica cada venta que le hace a cada tienda: fecha, tienda, condado, categoría, proveedor, producto, tamaño de botella, botellas, litros y dólares, de 2012 a 2026 (~35 millones de registros).
 
-Tomamos una marca (de arranque, el **ron Bacardi**), pronosticamos su venta de 2027 y la descomponemos en KPIs: **tiendas que la venden × venta por tienda × precio por litro**, más su share dentro de la categoría. Tratamos a cada tienda como una "cuenta" para detectar cuáles están en riesgo y estimar cuánto se recupera con palancas comerciales (portafolio, formatos, canal, ejecución).
+Tomamos una marca, el **ron Bacardi**. En el EDA descomponemos su venta en **tiendas que la venden × venta por tienda × precio por litro**, más su participación dentro del ron y de cada línea de ron. Después proyectamos a 2029 la marca y lo que la rodea, en dólares (los litros van como comparación). Las partes 4 (qué movió las tendencias) y 5 (acciones para Bacardi) del plan están sin hacer; ver [`TAREAS.md`](TAREAS.md).
 
 Limitaciones que van en el reporte: son ventas del estado a tiendas (*sell-in*), no al consumidor; sin bares ni restaurantes; solo Iowa.
 
@@ -28,17 +30,17 @@ Limitaciones que van en el reporte: son ventas del estado a tiendas (*sell-in*),
 - **Bacardi se encogió a su ron blanco.** El especiado es el 58% de los litros de ron y Bacardi tiene el 0.3% de ese segmento; Bacardi Spiced (2020) vendió 3 mil litros contra 901 mil de Captain Morgan. Malibu (sabores) subió de 8% a 12.5% del ron.
 - **Formatos y canal:** los minis ya son 21% de las botellas del mercado y solo 4.7% de las de Bacardi. La conveniencia (Casey's, Kum & Go) creció 162% en litros y ahí Bacardi bajó de 17% a 11% del ron.
 - **La línea de ron explica casi toda la caída** (hallazgo del EDA nuevo, `reports/eda_exploracion.html`). De los 186 mil litros que perdió Bacardi, 52% es que cayó todo el ron, 36% es que sus líneas cayeron más que el resto (el ron blanco perdió 42% y Bacardi es 69% blanco) y 12% es participación perdida dentro de sus líneas. Por eso se replanteó el plan.
+- **Malibu le ganó litros a las demás marcas en las mismas tiendas** (parte 4, `reports/f_tendencias.html`). En las 912 tiendas que compraban ron en 2014 y en 2021, Malibu creció 70% en litros, Bacardi cayó 13% y el ron entero se quedó igual. Las tiendas nuevas compran ~4 veces menos ron que las de siempre, así que la venta por tienda baja para todas las marcas; lo que separa a Bacardi es que pierde litros en las tiendas de siempre (−42% de 2012 a 2025 en las que siguen).
+- **Ninguna acción sola revierte la caída** (parte 5, `reports/d_negocio.html`). La parte 3 proyecta a Bacardi de $4.98 M (2025) a $4.65 M (2029). Recuperar la participación de 2019 en el ron saborizado es la acción que más vale: $150 mil en 2029 con 50% de efectividad (supuesto), seguida del 1.75 L ($112 mil), la conveniencia ($100 mil) y el especiado ($91 mil). Las acciones se traslapan y no se suman.
 - **Bacardi USA como empresa** compensa con Patrón (1.26× el ron Bacardi), aunque Patrón también cae desde 2023.
 
 Los reportes completos están en `reports/` (abrir en el navegador):
 
-- `reports/historia_bacardi.html`: la historia de Bacardi, capítulo por capítulo.
-- `reports/vias_litros.html`: las vías de negocio vistas en litros.
 - `reports/eda_exploracion.html`: explorador interactivo de series (por familia, marca, canal y formato), el ron por marca, ranking de marcas, qué series se dejan pronosticar, tiendas y condados. Sale solo de `data/`, sin el dato completo.
-- `reports/b_pronostico.html`: el pronóstico de 2027 y su validación (bloque B).
-- `reports/c_riesgo.html`: las tiendas en riesgo, la validación de los modelos y qué explica el riesgo (bloque C).
 - `reports/e_proyecciones.html`: proyecciones a 2029 de la venta en dólares del mercado, tequila, whisky y vodka (litros en un anexo), con su validación a 0–3 años y la comparación de los modelos del temario (parte 3).
 - `reports/e_ron_proyecciones.html` y `reports/e_ron_informe.html`: proyecciones a 2029 del ron, sus líneas, sus formatos y Bacardi, Captain Morgan y Malibu, en dólares y en litros. El informe trae la validación, los modelos probados, las pruebas y la investigación externa (parte 3).
+- `reports/f_tendencias.html`: qué movió las tendencias de Malibu y del tequila: año de quiebre (regresión por tramos con BIC), por dónde llegó el crecimiento (tiendas, venta por tienda, formatos, canales, marcas, volumen o precio) y fuentes externas cruzadas con el dato (parte 4).
+- `reports/d_negocio.html`: cuánto vale en 2029 cada acción para Bacardi (especiado, saborizado, conveniencia, 1.75 L), con un comparable del dato, los supuestos marcados, el gasto máximo que se paga, la sensibilidad y la recomendación (parte 5).
 
 ## Plan de trabajo
 
@@ -49,8 +51,8 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 
 Si vas a escribir código con agentes de IA (Claude Code u otros), **empieza por [`HANDOFF.md`](HANDOFF.md)**. Es la guía operativa para los agentes y dice:
 
-- **Qué falta**, tarea por tarea (bloques B, C, D e integración), con los archivos que lee y produce cada una y cuándo está terminada.
-- **Contratos de salida** entre bloques: `data/pronostico_2027.parquet` y `data/tiendas_riesgo.parquet`, con columnas fijas.
+- **Qué falta**, tarea por tarea, con los archivos que lee y produce cada una y cuándo está terminada. Las secciones de los bloques B y C describen trabajo que ya se quitó del repo.
+- **Contrato de salida** de las proyecciones: `data/proyecciones_2029.parquet` y `data/proyecciones_2029_ron.parquet`, con las mismas columnas.
 - **Pruebas de cordura** que hay que pasar antes de tocar código.
 - **Trampas de los datos** que el código debe respetar: nada de interpolar, validación siempre temporal, usar `litros`, entre otras.
 - **El esquema de trabajo:** Opus 5.5 orquesta y revisa, los agentes `programador` (Sonnet) escriben el código y un agente `revisor` (Opus) hace una revisión independiente. Trae las definiciones de los agentes y los prompts listos para pegar.
@@ -61,25 +63,24 @@ Si vas a escribir código con agentes de IA (Claude Code u otros), **empieza por
 src/
   00_descargar.py          baja los zips anuales del Iowa Data Hub (~9 GB, ~30 min)
   01_convertir_parquet.py  zips -> un Parquet por año, sin duplicados
-  02_eda_html.py           -> tablas mensuales chicas en data/ (su reporte HTML ya no se versiona; el EDA es el de 06)
-  03_historia_bacardi.py   -> reports/historia_bacardi.html
-  04_vias_litros.py        -> reports/vias_litros.html
   05_exportar_dataset.py   -> dataset limpio consolidado + tablas mensuales en data/
+  marcas_curadas.py        lista de marcas que usa 05 para la columna marca
   06_eda_exploracion.py    -> reports/eda_exploracion.html (solo necesita data/)
-  b_pronostico/            bloque B: serie.py -> validacion.py -> pronostico.py -> conformal.py -> graficas.py
-                           (-> data/pronostico_2027.parquet, reports/b_pronostico.html)
   e_proyecciones_ron/      parte 3 (ron, líneas, formatos, Bacardi/Captain Morgan/Malibu):
                            series.py -> validacion.py -> proyeccion.py -> otros_modelos.py -> graficas.py -> informe.py;
                            método en METODO.md (-> data/proyecciones_2029_ron.parquet, reports/e_ron_proyecciones.html, reports/e_ron_informe.html)
-  c_riesgo/                bloque C: panel.py -> validacion.py -> riesgo.py -> graficas.py
-                           (-> data/tiendas_riesgo.parquet, reports/c_riesgo.html)
   e_proyecciones/          parte 3: series.py -> validacion.py -> proyeccion.py -> graficas.py
                            (-> data/proyecciones_2029.parquet, reports/e_proyecciones.html; ver su README.md)
+  f_tendencias/            parte 4: tendencias.py -> informe.py (solo necesita data/; ~10 s)
+                           (-> reports/f_*.csv, reports/f_tendencias.html)
+  d_negocio/               parte 5: acciones.py -> informe.py (necesita data/ y, para la evidencia, reports/f_*.csv; ~5 s)
+                           (-> reports/d_*.csv, reports/d_negocio.html)
 data/
   DICCIONARIO.md                   qué es cada columna y qué limpieza se aplicó
   iowa_mensual_marca.parquet       mes × familia × segmento × marca × formato × canal
-  iowa_mensual_tienda_ron.parquet  mes × tienda × marca de ron (para el modelo de "cuentas")
-  mensual_*.parquet                series mensuales agregadas (total, categoría, Bacardi)
+  iowa_mensual_tienda_ron.parquet  mes × tienda × marca de ron (para la parte de tiendas del EDA)
+  proyecciones_2029.parquet        proyecciones del mercado, tequila, whisky y vodka
+  proyecciones_2029_ron.parquet    proyecciones del ron, sus líneas, formatos y marcas
   cpi_fred.csv                     inflación de EE.UU. (FRED) para precios reales
 reports/                           HTML generados
 clase/                             material del curso (notebooks, tareas) y APUNTES_CLASE.md: teoría aplicada al proyecto
@@ -105,7 +106,7 @@ bacardi = marca[(marca.familia == "Ron") & (marca.marca == "Bacardi")].groupby("
 1. Pedir la carpeta `parquet/` por Drive y copiarla a `~/Datos/iowa_liquor_sales/parquet/`.
 2. Bajarla desde cero: `python3 src/00_descargar.py` y luego `python3 src/01_convertir_parquet.py`.
 
-Después, cualquiera de `02` a `05` corre en segundos o pocos minutos.
+Después, `05` corre en pocos minutos.
 
 ## Ojo con los datos
 

@@ -2,6 +2,8 @@
 
 > **El reparto, las fechas, el alcance y las decisiones vigentes están en [`TAREAS.md`](TAREAS.md).** Si algo de este documento lo contradice, manda `TAREAS.md`.
 
+> **Limpieza del 12 de diciembre (Diego).** Se quitó del repo lo que era del plan anterior: el pronóstico mensual de 2027 (bloque B, `src/b_pronostico/`), las tiendas en riesgo (bloque C, `src/c_riesgo/`), los reportes del primer EDA (`historia_bacardi.html`, `vias_litros.html` y los scripts `02`, `03` y `04`) y tres tablas de `data/` que ningún script leía. Todo sigue en el historial de git: el último commit que lo tiene es `0bef2cb`. Las entradas viejas de la bitácora (§8) y los ejemplos de §5 todavía los nombran: son historia, no instrucciones.
+
 Para quien toma el proyecto. Léelo completo antes de escribir código. Complementa a `README.md` (datos y hallazgos), `PLAN.md` (el plan vigente, replanteado el 12 de diciembre) y `AGENTS.md` (reglas para cualquier IA).
 
 ---
@@ -78,75 +80,16 @@ Cada tarea dice qué se lee, qué se produce y cuándo está terminada. Las ruta
   - Terminado cuando: hay 99 condados por año y ningún nulo en `fips`.
 - [ ] **A2. Sección de datos del reporte:** fuente, limpieza y limitaciones. Ya están documentadas en `README.md` y `data/DICCIONARIO.md`.
 
-### Bloque B: pronóstico 2027 → `src/b_pronostico/`
+### Bloques B y C (quitados del repo)
 
-**B1. Serie objetivo** (`src/b_pronostico/serie.py`)
-- [ ] Serie mensual del ron Bacardi en `venta_usd` y `litros`, a partir de `data/iowa_mensual_marca.parquet` con el filtro `familia=="Ron" & marca=="Bacardi"`.
-- [ ] Revisar octubre de 2026: el dato llega al 30 de octubre, pero el 31 es sábado y las tiendas piden en días hábiles. Compararlo contra octubre de 2025 antes de tratarlo como mes completo.
-- [ ] Variables de calendario: mes, días hábiles del mes, festivos de EE.UU. (4 de julio, Thanksgiving, Navidad, Año Nuevo) y una indicadora de pandemia (mar 2020 – dic 2021).
-
-**B2. Modelos** (`src/b_pronostico/modelos.py`)
-
-> Alcance mínimo para la entrega: baseline, Holt-Winters y SARIMA (ver `TAREAS.md`). El resto es opcional.
-
-- [ ] **Base ingenuo estacional:** el valor del mismo mes del año anterior.
-- [ ] **Holt-Winters:** `statsmodels.tsa.holtwinters.ExponentialSmoothing`, con tendencia aditiva amortiguada y estacionalidad multiplicativa de 12 meses.
-- [ ] **SARIMA:** `statsmodels.tsa.statespace.SARIMAX`. Elegir órdenes con AIC sobre el set de entrenamiento únicamente.
-- [ ] **Regresión:** tendencia + mes + calendario + pandemia (con `statsmodels` OLS, o SARIMAX con variables exógenas).
-- [ ] **Versión de negocio:** pronosticar por separado `tiendas_activas` y `venta por tienda`, y multiplicarlas. Las tiendas activas se calculan del dato de tiendas, contando tiendas distintas por mes; no se suman celdas de `tiendas_activas`.
-- [ ] Probar en logaritmos y en niveles. Reportar ambos y elegir uno con justificación.
-
-**B3. Validación** (`src/b_pronostico/validacion.py`)
-- [ ] Origen móvil: entrenar hasta dic 2022 → probar 2023; hasta dic 2023 → probar 2024; hasta dic 2024 → probar 2025.
-- [ ] Métricas por año y promedio: MAPE, RMSE y MASE (contra el base ingenuo).
-- [ ] Decidir con datos si conviene toda la serie con indicadora de pandemia, o cortar en 2022. Documentar la decisión.
-
-**B4. Pronóstico final** (`src/b_pronostico/pronostico.py`)
-- [ ] Reentrenar el modelo elegido con todo el dato y pronosticar del primer mes faltante hasta **dic 2027**.
-- [ ] Produce `data/pronostico_2027.parquet` con columnas `mes, variable (venta_usd|litros), modelo, esperado, li, ls`, donde `li`/`ls` son el intervalo al 80% y al 95% en columnas separadas.
-- [ ] La cifra del titular: el % de cambio de 2027 contra 2025, con su intervalo.
-- [ ] Terminado cuando: el modelo elegido le gana al base ingenuo en los 3 años de prueba (o se explica por qué no), y el script corre de cero en menos de 2 minutos.
-
-### Bloque C: tiendas en riesgo → `src/c_riesgo/`
-
-**C1. Panel tienda-periodo** (`src/c_riesgo/panel.py`)
-- [ ] Partir de `data/iowa_mensual_tienda_ron.parquet`.
-- [ ] Usar periodos de **12 meses que terminan en octubre** (nov–oct). Así se aprovecha 2026 hasta octubre sin mezclar meses incompletos.
-- [ ] Variables del periodo *t* (solo con información de *t* y anteriores):
-  - venta y litros de Bacardi;
-  - cambio contra *t−1* y *t−2*;
-  - meses activos;
-  - share de Bacardi en el ron de la tienda;
-  - venta de Captain Morgan y Malibu en la tienda;
-  - venta total de ron (tamaño);
-  - canal, condado (más A1 si existe) y mix de formatos.
-- [ ] **Objetivo:** en *t+1*, la compra de Bacardi cae más de 20% o la tienda deja de comprar. Solo cuenta para tiendas con compra de Bacardi en *t* mayor a $0.
-- [ ] Terminado cuando: hay una fila por tienda-periodo y se comprueba que ninguna variable usa datos de *t+1* (escribir un test que lo verifique).
-
-**C2. Modelos** (`src/c_riesgo/modelos.py`)
-
-> Alcance mínimo para la entrega: la logística y Random Forest o HistGradientBoosting (ver `TAREAS.md`). El resto es opcional.
-
-- [ ] Regresión logística (base) con variables estandarizadas.
-- [ ] Logística con Lasso (`penalty="l1"`, `solver="saga"`) para seleccionar variables.
-- [ ] Árbol de decisión poco profundo (`max_depth` ≤ 4), para tener reglas explicables.
-- [ ] `RandomForestClassifier` y `HistGradientBoostingClassifier`.
-- [ ] Desbalance: usar `class_weight="balanced"` o ajustar el umbral. Nunca sobremuestrear antes de partir los datos.
-- [ ] Fijar `random_state=42` en todo.
-
-**C3. Validación** (`src/c_riesgo/validacion.py`)
-- [ ] Temporal: entrenar con periodos hasta *t*, probar en *t+1*. Hacerlo en al menos 2 cortes.
-- [ ] Métricas: AUC, PR-AUC, precisión en el top 100 y top 300, y curva de calibración.
-
-**C4. Lista final**
-- [ ] Puntuar el último periodo (nov 2025 – oct 2026).
-- [ ] Produce `data/tiendas_riesgo.parquet` con columnas `tienda, periodo, prob_riesgo, venta_actual, venta_en_riesgo (= prob × venta_actual), canal, condado`.
-- [ ] Explicación global (coeficientes e importancia por permutación) y perfiles de las tiendas de mayor riesgo.
+El pronóstico mensual de 2027 (B) y las tiendas en riesgo (C) se hicieron y se quitaron el 12 de diciembre. La parte 3 ya da el total anual de 2027 de Bacardi, y el plan nuevo no usa el modelo por tienda. El código, sus contratos y sus reportes están en el historial de git (último commit que los tiene: `0bef2cb`).
 
 ### Bloque D: caso de negocio → `src/d_negocio/`
-- [ ] **D1. Escenario base:** sale de `data/pronostico_2027.parquet`. Mientras B no entregue, usar un supuesto marcado (por ejemplo, −8% anual).
+> **Reemplazado por la parte 5 (hecha, Carlos, 13 de diciembre).** Ver la bitácora (§8). La lista de abajo es la del plan anterior.
+
+- [ ] **D1. Escenario base:** sale de las proyecciones de la parte 3 (`data/proyecciones_2029_ron.parquet`).
 - [ ] **D2. Palancas,** cada una dimensionada con un comparable del propio dataset:
-  - **Ejecución:** recuperar una fracción de la caída en las tiendas del top de `tiendas_riesgo`.
+  - **Ejecución:** recuperar una fracción de la caída por tienda (el modelo de tiendas en riesgo ya no está en el repo).
   - **Minis y conveniencia:** llevar el % de botellas mini de Bacardi en conveniencia al de Captain Morgan (hoy 4.7% contra 7.8%).
   - **Especiado y sabores:** que Bacardi Spiced alcance en N tiendas la venta por tienda de Malibu.
 - [ ] **D3. ROI:** tabla de supuestos explícita (costo por tienda, % de recuperación), venta recuperada y ROI por palanca.
@@ -191,7 +134,7 @@ Esta es la lista completa. README y AGENTS apuntan aquí.
 ```markdown
 ---
 name: programador
-description: Implementa una tarea acotada del HANDOFF.md (un script o módulo de src/b_pronostico, src/c_riesgo o src/d_negocio) y la corre sobre los datos reales.
+description: Implementa una tarea acotada del HANDOFF.md (un script o módulo de src/) y la corre sobre los datos reales.
 model: sonnet
 ---
 Eres programador del proyecto de Iowa Liquor Sales. Antes de escribir, lee AGENTS.md, PLAN.md y la sección del HANDOFF.md de tu tarea.
@@ -199,7 +142,7 @@ Eres programador del proyecto de Iowa Liquor Sales. Antes de escribir, lee AGENT
 Reglas:
 - Implementa SOLO la tarea asignada, en la ruta indicada. No toques src/00–05 ni archivos de otro bloque.
 - Respeta todas las trampas de la sección 4 del HANDOFF.md.
-- Código en español (nombres y comentarios), con el estilo de src/03_historia_bacardi.py: funciones cortas, sin clases innecesarias, rutas relativas.
+- Código en español (nombres y comentarios), con el estilo de src/06_eda_exploracion.py: funciones cortas, sin clases innecesarias, rutas relativas.
 - Corre tu script de principio a fin sobre los datos reales antes de terminar.
 - Escribe pruebas mínimas en tests/ (pytest) para lo verificable: formas, columnas del contrato, ausencia de fuga temporal.
 
@@ -258,7 +201,7 @@ Pégalo tal cual en Claude Code (con Opus 5.5 seleccionado):
 
 - Una rama por persona: `rama_<nombre>` (por ejemplo, `rama_miranda`). Cada integrante hace commit con **su** cuenta.
 - Cada bloque entra a `main` por pull request revisado por otro integrante.
-- Los archivos de `data/` que producen B, C y la parte 3 son el contrato: `pronostico_2027`, `tiendas_riesgo`, `proyecciones_2029` y `proyecciones_2029_ron`. Si cambia una columna, se avisa antes del merge.
+- Los archivos de `data/` que produce la parte 3 son el contrato: `proyecciones_2029` y `proyecciones_2029_ron`. Si cambia una columna, se avisa antes del merge.
 
 ## 7. Pendiente de decidir en equipo
 
@@ -269,6 +212,76 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 ## 8. Bitácora de avance (se actualiza en cada sesión)
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
+
+### 2026-12-13 (Carlos): parte 5, oportunidad y acciones para Bacardi
+
+**Hecho:** `src/d_negocio/` con `acciones.py` (cálculo, unos 2 s) e `informe.py`. Salidas: `reports/d_negocio.html` y `reports/d_acciones.csv`, `d_sensibilidad.csv`, `d_contexto.csv`, `d_supuestos.csv`. Lee `data/iowa_mensual_marca.parquet`, `data/proyecciones_2029_ron.parquet` y, para la evidencia del informe, `reports/f_*.csv` de la parte 4.
+
+**Método**
+- **Meta** de cada acción: una participación de Bacardi en el segmento que ya se vio en el dato.
+  - Especiado: la marca que entró a la línea con más éxito (menos de 0.5% en 2019, la mayor en 2025, sin Bacardi ni Members Mark / Kirkland). Sale Calypso.
+  - Saborizado: la participación de Bacardi en 2019.
+  - Conveniencia y 1.75 L: la participación de Bacardi en el resto de los canales o formatos.
+- **Valor de la meta en 2029** = (meta − participación de 2025) × tamaño del segmento en 2029 (parte 3, central). La conveniencia no está proyectada: ron proyectado × la parte del canal en 2025 (supuesto).
+- **Economía:** valor esperado = valor × efectividad (supuesto, 50%). Lo que le llega a Bacardi = venta del estado / 1.5 (Iowa Code § 123.24: recargo de hasta 50% en promedio). Gasto máximo anual = eso × margen (supuesto, 50%). No hay costo inventado.
+- **Sensibilidad:** un factor a la vez: efectividad, margen y brecha ±50%; el segmento a li_80, ls_80 y al escenario reciente.
+
+**Resultados**
+- Bacardi: $4.98 M (2025) → $4.65 M en 2029 (−6.7%; en litros −11.7%).
+- Valor esperado en 2029, en dólares: saborizado $150 mil (meta 21.6% vs 17.0% en litros), 1.75 L $112 mil, conveniencia $100 mil, especiado $91 mil. Gasto máximo: de $30 mil a $50 mil al año.
+- El orden en dólares no cambia en ningún caso de la sensibilidad. En litros, el especiado sube al segundo lugar porque Calypso es barata.
+- Recomendación: recuperar el saborizado (en 750 ml y 1.75 L), cerrar la brecha en 1.75 L, conveniencia como participación y no apostar al especiado.
+
+**Para el reporte:** las acciones se traslapan (no se suman); las metas son comparables, no pruebas de que funcionen. Se usa 2029 y no 2030 porque las proyecciones llegan a 2029.
+
+**Pruebas:** `tests/test_d_negocio.py`, 11 pruebas (participaciones entre 0 y 1 y que suman 1, brecha y valor de la meta, tamaños iguales a la parte 3, conveniencia, comparable sin Bacardi ni marcas propias, economía, sensibilidad en la dirección esperada). En el repo pasan las 77.
+
+**Pendiente:** reporte escrito (15 secciones) y presentación.
+
+### 2026-12-13 (Carlos): parte 4, qué movió las tendencias
+
+**Hecho:** `src/f_tendencias/` con `tendencias.py` (cálculo, unos 10 s) e `informe.py`. Salidas: `reports/f_tendencias.html` y `reports/f_*.csv`. Solo lee `data/`.
+
+**Método**
+- **Año de quiebre:** regresión lineal por tramos, continua, sobre el log de la serie anual de 2012 a 2025.
+  - Admite 0, 1 o 2 quiebres, con al menos 3 años por tramo, y se elige por BIC.
+  - Cada quiebre cuenta como 3 parámetros. Con 2, la simulación de `calibrar()` da quiebres falsos en 28% de las rectas con ruido de 2–3%; con 3, en 10%. Acierta los dos quiebres, a ±1 año, en 96–100% de los casos. Ver `reports/f_calibracion.csv`.
+- **Por dónde llegó el crecimiento:** factores que se multiplican, cuyos logaritmos suman exacto.
+  - Venta = litros × precio.
+  - Precio = precio dentro de la marca o formato × mezcla.
+  - Litros = tiendas que compran ron × cobertura × litros por tienda.
+  - Además, el cambio en litros se parte entre tiendas continuas, nuevas y las que salen, y se reparte por formato, canal y marca.
+- **Fuentes externas:** 11 hechos citados, cada uno cruzado con el dato (Tabla 4.8). Consultadas el 13 de diciembre.
+
+**Resultados**
+- **Malibu:** cambia de tendencia en 2014.
+  - De 2014 a 2021 crece 8.2% al año en litros; desde 2021 cae 5.4% al año.
+  - En las 912 tiendas que compraban ron en 2014 y en 2021 creció 69.9%, contra Bacardi −13.4%, Captain Morgan −2.4% y el ron −0.4%. Le ganó litros a otras marcas en las mismas tiendas.
+  - El crecimiento vino del 750 ml (44%) y del 1.75 L (42%), con el precio real a la baja (−7%).
+- **Tiendas nuevas:** son unas 4 veces más chicas (598 L de ron contra 2,423 L en 2021). Por eso la venta por tienda baja en todas las marcas.
+- **Bacardi:** de 2012 a 2025, en las tiendas que siguen, cae 41.8%; Malibu sube 11.2%.
+  - Alerta: su cobertura bajó de 95% a 85% de las tiendas de ron entre 2021 y 2025.
+- **Tequila:** crece 4.6% al año hasta 2019, acelera a 18.9% en 2019–2021 y baja a 2.2% después.
+  - De 2012 a 2025: dólares +226%, litros +94% y precio por litro +69% (la mezcla +41%, el precio dentro de cada marca +20%; el precio real +20%).
+  - De 2021 a 2025 crecen Don Julio y Teremana y caen Juárez y Patrón. Patrón es de Bacardi: en el dato aparece con su proveedor desde 2020.
+- **Bacardí Spiced:** se relanzó en 2020, pero su especiado en Iowa bajó de 6.7 mil L (2020) a 3.3 mil L (2025).
+
+**Para el reporte:** son cuentas contables, no causales. Los quiebres de 2021 coinciden con la pandemia. El tequila no tiene la cuenta por tiendas porque la tabla por tienda solo trae ron.
+
+**Pruebas:** `tests/test_f_tendencias.py`, 15 pruebas (quiebre conocido, recta sin quiebre, calibración, identidades de las descomposiciones y cuadre entre la tabla por tienda y la tabla por marca). En el repo pasan las 66 (después de que `main` quitó los bloques B y C).
+
+**Pendiente:** parte 5, que usa la sección 6 del informe como insumo.
+
+### 2026-12-12 (noche, Diego): limpieza del repo, fuera lo del plan anterior
+
+- **Se quitó:** `src/b_pronostico/`, `src/c_riesgo/`, sus pruebas, `data/pronostico_2027.parquet`, `data/tiendas_riesgo.parquet`, los `reports/b_*` y `reports/c_*`; `src/02_eda_html.py`, `src/03_historia_bacardi.py`, `src/04_vias_litros.py`, `reports/historia_bacardi.html`, `reports/vias_litros.html`; y `data/mensual_total.parquet`, `data/mensual_categoria.parquet` y `data/mensual_bacardi_ron.parquet`. `clase/` no se tocó.
+- **Por qué:** eran del plan anterior al replanteamiento. El bloque B daba $4.61M para Bacardi en 2027 y la parte 3 da $4.77M; `mensual_bacardi_ron.parquet` definía Bacardi por proveedor y no por marca ($5.16M contra $4.98M en 2025) y nadie lo leía.
+- **Dos piezas que lo vigente sí usaba se movieron sin cambios:**
+  - el calendario de días hábiles, festivos y pandemia, de `src/b_pronostico/serie.py` a `src/e_proyecciones_ron/calendario_base.py` (lo carga `series.py` del ron). Comprobado: da lo mismo para los 216 meses de 2012 a 2029;
+  - la lista curada de marcas, de `src/03_historia_bacardi.py` a `src/marcas_curadas.py` (la importa `05_exportar_dataset.py`). Comprobado: son las mismas 100 marcas. **Aviso por la regla de no tocar `05`:** solo cambió de dónde lee la lista, no la limpieza; `05` no se pudo correr aquí porque necesita el dato completo.
+- **Regenerado:** `reports/eda_exploracion.html` (sin los enlaces a los dos reportes viejos) y `reports/e_ron_informe.html` (ya no nombra el bloque B y lista las pruebas que quedan).
+- **Pruebas:** pasan las 51 que quedan (`tests/test_e_proyecciones.py` y `tests/test_e_proyecciones_ron.py`).
+- **Para recuperar algo:** `git show 0bef2cb:<ruta>` o `git checkout 0bef2cb -- <ruta>`.
 
 ### 2026-12-12 (noche, Miranda, 9): fechas corregidas, documentos al día y rama lista para el PR
 

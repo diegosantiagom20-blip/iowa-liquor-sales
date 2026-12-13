@@ -67,7 +67,7 @@ PRUEBAS = {  # qué revisa cada prueba automática de tests/test_e_proyecciones_
         "Datos completos y cifras de control",
         "Hay 178 meses sin huecos, las 13 series están en el orden esperado, las cuatro líneas "
         "suman exactamente el ron y los litros de Bacardi en 2025 son 329 mil, la misma cifra "
-        "que el bloque B y el EDA."),
+        "que el EDA."),
     "test_corte_de_minis": (
         "Cambio de registro de los minis",
         "Los litros de minis de julio de 2019 son más de 5 veces los de agosto de 2019, y la "
@@ -514,7 +514,7 @@ estiman.</div>
 <tr><td>Marcas</td><td>Bacardi, Captain Morgan, Malibu</td></tr></tbody></table>
 <p><b>Datos:</b> <code>data/iowa_mensual_marca.parquet</code>, ventas del estado de Iowa a las tiendas
 (<i>sell-in</i>), de enero de 2012 a octubre de 2026: {len(panel)} meses por serie. Se modela por mes y luego se
-suman los meses de cada año, como Ramsés. Mismas definiciones que el EDA y el bloque B.</p>
+suman los meses de cada año, como Ramsés. Mismas definiciones que el EDA.</p>
 <p><b>Salida:</b> <code>data/proyecciones_2029_ron.parquet</code>, con las columnas de
 <code>data/proyecciones_2029.parquet</code> de Ramsés (<code>serie, anio, variable, escenario, modelo, valor,
 li_80, ls_80</code>) más <code>grupo, li_95, ls_95</code>, con <code>variable</code> = <code>venta_usd</code> (la
@@ -530,7 +530,7 @@ los modelos propios son:</p>
 <tr><td>Quiebre: años desde enero de 2022 (0 antes)</td><td>Solo en el escenario reciente: la pendiente de después de la pandemia (el <code>t_post</code> de Ramsés).</td></tr>
 <tr><td>Mes del año (11 indicadoras)</td><td>La estacionalidad: diciembre vende más que enero.</td></tr>
 <tr><td>Días hábiles y festivos</td><td>Un mes con más días de surtido vende más.</td></tr>
-<tr><td>Pandemia (mar 2020 – dic 2021)</td><td>El salto de 2020–2021; vale 0 en el futuro. Misma definición que Ramsés y el bloque B.</td></tr>
+<tr><td>Pandemia (mar 2020 – dic 2021)</td><td>El salto de 2020–2021; vale 0 en el futuro. Misma definición que Ramsés.</td></tr>
 <tr><td>Registro de minis (desde ago 2019)</td><td>Solo en minis: el cambio en cómo se registraban (ver §5.1).</td></tr></tbody></table>
 <p>Todos los modelos predicen el <b>logaritmo de los litros</b>, así la tendencia es un % constante y la
 proyección nunca es negativa. Se comparan ocho (No Free Lunch: se elige comparando):</p>
@@ -612,7 +612,7 @@ regresa a su tendencia de 2012–2026, es el menos respaldado.</div>
 se detiene: no se interpola.</li>
 <li><b>Las líneas suman el ron:</b> blanco + especiado + saborizado + oro / añejo = ron total, en cada año.</li>
 <li><b>Cifra de control:</b> Bacardi vendió {num(real.loc[2025, 'Bacardi'] / 1e3, 0)} mil litros en 2025, igual
-que el bloque B y el EDA.</li>
+que el EDA.</li>
 <li><b>El corte de los minis:</b> los minis pasan de {num(minis['2019-07-01'], 0)} L en julio de 2019 a
 {num(minis['2019-08-01'], 0)} L en agosto y se quedan en ese nivel. Es el cambio en cómo se registraban
 (<code>HANDOFF.md</code> §4, trampa 3), no venta perdida. <b>El EDA dice que los litros de minis sí son

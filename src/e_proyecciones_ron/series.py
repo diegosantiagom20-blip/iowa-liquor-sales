@@ -8,12 +8,12 @@ Grupos y series (13):
 - ron:     Ron (todo el ron).
 - linea:   Ron blanco, Ron especiado, Ron saborizado, Ron oro / añejo (columna segmento_ron).
 - formato: Ron mini (≤100 ml), Ron 200–375 ml, Ron 750 ml, Ron 1 L, Ron 1.75 L o más.
-- marca:   Bacardi, Captain Morgan, Malibu (columna marca, igual que en el bloque B).
+- marca:   Bacardi, Captain Morgan, Malibu (columna marca).
 
 Variables temporales por mes (las mismas para todas las series):
 - tendencia: años desde enero de 2012 (0, 1/12, 2/12, ...);
 - mes_del_anio: 1–12 (los modelos lo vuelven indicadoras);
-- dias_habiles: lunes a viernes menos festivos federales entre semana (de b_pronostico/serie.py);
+- dias_habiles: lunes a viernes menos festivos federales entre semana (de calendario_base.py);
 - pandemia: 1 de marzo de 2020 a diciembre de 2021;
 - tendencia_post: años desde enero de 2022 (0 antes). Es el quiebre de tendencia después de la
   pandemia, igual que t_post en la parte de Ramsés (src/e_proyecciones); solo lo usa el
@@ -34,17 +34,17 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 
 
-def _calendario_del_bloque_b():
-    """Reusa el calendario del bloque B (días hábiles, festivos, pandemia) sin poner su carpeta
-    en sys.path: B también tiene un modelos.py y se confundiría con el de esta carpeta."""
-    ruta = RAIZ / "src" / "b_pronostico" / "serie.py"
-    spec = importlib.util.spec_from_file_location("b_pronostico_serie", ruta)
+def _calendario_base():
+    """Carga calendario_base.py (días hábiles, festivos, pandemia) por su ruta, para que
+    funcione igual desde los scripts y desde las pruebas."""
+    ruta = Path(__file__).resolve().parent / "calendario_base.py"
+    spec = importlib.util.spec_from_file_location("e_proyecciones_ron_calendario_base", ruta)
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
     return modulo.calendario
 
 
-calendario_b = _calendario_del_bloque_b()
+calendario_b = _calendario_base()
 
 RUTA_MARCA = RAIZ / "data" / "iowa_mensual_marca.parquet"
 INICIO = pd.Timestamp("2012-01-01")

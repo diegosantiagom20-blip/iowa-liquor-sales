@@ -59,7 +59,7 @@ Se repartió en dos. Ramsés hizo el mercado, el tequila, el whisky y el vodka (
   - los formatos del ron;
   - Bacardi, Captain Morgan y Malibu.
 - **Variable principal: dólares**, porque el caso de negocio se mide en dinero. Los litros se proyectan igual y van como anexo.
-- **Horizonte:** cierre de 2026 y 2027–2029, es decir, 3 años. A 5 años, para 2030, solo había 4 cortes para validar. El detalle mensual de 2027 del ron Bacardi ya existe (`data/pronostico_2027.parquet`).
+- **Horizonte:** cierre de 2026 y 2027–2029, es decir, 3 años. A 5 años, para 2030, solo había 4 cortes para validar.
 - **Modelos:** de ML con variables temporales, del temario del curso, sin ARIMA ni ETS. El **baseline** repite los últimos 12 meses.
 - **Central:** cada parte usa el modelo que mejor predice sus propias series, no el mismo en todas. La regla común (`elegir_central`) cambia el baseline solo por un modelo que le gane a 1, 2 y 3 años, tanto con todos los cortes como con los cortes desde 2020.
 - **Escenarios:** tendencia larga (desde 2012) y tendencia reciente (quiebre en 2022). No llevan intervalo.
@@ -80,20 +80,21 @@ Se repartió en dos. Ramsés hizo el mercado, el tequila, el whisky y el vodka (
 ### Parte 5. Oportunidad y acciones para Bacardi
 
 - **Pregunta:** ¿en qué líneas, canales y formatos le conviene estar a Bacardi en 2030 y cuánto vale?
-- **Insumos:** las proyecciones de la parte 3, los casos de la parte 4 y las tiendas en riesgo (`data/tiendas_riesgo.parquet`).
+- **Insumos:** las proyecciones de la parte 3 y los casos de la parte 4.
 - **Acciones a dimensionar,** cada una con un comparable del propio dato:
   - empujar el especiado, donde está más de la mitad del ron;
   - recuperar el saborizado, donde la línea aguanta y Bacardi perdió casi la mitad de sus litros;
   - conveniencia / gasolinera, el único canal donde el ron crece;
   - la botella de 1.75 L, el formato que aguanta.
 - **Lo que no se puede probar con estos datos** (más mercadotecnia, mejorar sabores, una estrategia nueva): se dice cuánto vale la meta en litros y dólares de 2030, y el costo y la efectividad se marcan como **supuesto**, con análisis de sensibilidad.
-- **Dónde ejecutar:** el modelo de tiendas en riesgo dice en qué tiendas.
 - **Entrega:** la tabla de acciones con su valor, sus supuestos y su sensibilidad; la recomendación; el reporte y la presentación.
 
-### Lo que ya estaba hecho y cómo se usa
+### Lo que se hizo con el plan anterior y ya no está en el repo
 
-- **Pronóstico 2027 del ron Bacardi** (`src/b_pronostico/`, Miranda): es el detalle mensual de 2027. Su validación de origen móvil y su regresión fueron la base del código de la parte 3.
-- **Tiendas en riesgo** (`src/c_riesgo/`): entra en la parte 5 para decir dónde ejecutar.
+- **Pronóstico mensual de 2027 del ron Bacardi** (bloque B, Miranda): su validación de origen móvil y su regresión fueron la base del código de la parte 3.
+- **Tiendas en riesgo** (bloque C): modelo de clasificación por tienda.
+
+Los dos se quitaron el 12 de diciembre y siguen en el historial de git (último commit que los tiene: `0bef2cb`).
 
 ## 4. Forma de trabajo
 
