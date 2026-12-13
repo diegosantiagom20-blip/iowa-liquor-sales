@@ -1,7 +1,7 @@
 # Parte 3: proyecciones a 2029 (mercado, tequila, whisky y vodka)
 
 **Alcance acordado con el equipo (13 de diciembre):**
-- Solo se hacen **el mercado, el tequila, el whisky y el vodka**, de la lista de la parte 3 de `PLAN.md`. El ron, sus líneas, sus formatos y las marcas quedan fuera; el código acepta más series si se agregan a `SERIES` en `series.py`.
+- Solo se hacen **el mercado, el tequila, el whisky y el vodka**, de la lista de la parte 3 de `PLAN.md`. El ron, sus líneas, sus formatos y las marcas los va a hacer Miranda (pendiente); el código acepta más series si se agregan a `SERIES` en `series.py`.
 - No se usan modelos de series de tiempo (ARIMA, ETS, GARCH): se usan **modelos de aprendizaje de máquina con variables temporales**.
 - **El horizonte es de 3 años:** el cierre de 2026 y los años 2027, 2028 y 2029. `PLAN.md` proponía 2030. Se recortó porque a 5 años solo había 4 cortes para validar y ningún modelo funcionaba; 3 años bastan para decidir hacia dónde mover a Bacardi.
 - **La variable principal es la venta en dólares (`venta_usd`)**, porque es la que cuenta para el caso de negocio. Los litros se corren igual y quedan como vista alternativa (anexo del reporte y archivos `_litros`).
