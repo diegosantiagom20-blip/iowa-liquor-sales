@@ -31,6 +31,24 @@ NOMBRES_MODELO = {
     "tendencia_reciente": "Ridge, tendencia reciente",
     "ridge_boosting": "Ridge + Gradient Boosting",
 }
+NOMBRES_CLASE = {
+    "baseline": ("Baseline (repetir el último año)", "Notebook 01"),
+    "lineal": ("Regresión lineal", "Notebook 02"),
+    "tendencia_larga": ("Ridge, tendencia larga", "Notebooks 04, 05, 09"),
+    "tendencia_reciente": ("Ridge, tendencia reciente", "Notebooks 04, 05, 09"),
+    "polinomial": ("Ridge con tendencia²", "Notebooks 03, 05"),
+    "lasso": ("Lasso", "Notebook 04"),
+    "knn": ("KNN", "Notebook 06"),
+    "arbol": ("Árbol de regresión", "Notebook 08"),
+    "random_forest": ("Random Forest", "Notebook 16"),
+    "gbm": ("Gradient Boosting", "Notebook 16"),
+    "mlp": ("Red neuronal (MLP)", "Notebook 17"),
+    "ridge_boosting": ("Ridge + Gradient Boosting en residuos", "Notebook 16"),
+    "ridge_rf": ("Ridge + Random Forest en residuos", "Notebook 16"),
+    "ridge_arbol": ("Ridge + árbol en residuos", "Notebook 08"),
+    "ridge_knn": ("Ridge + KNN en residuos", "Notebook 06"),
+    "ridge_mlp": ("Ridge + MLP en residuos", "Notebook 17"),
+}
 COLORES_MODELO = {"baseline": "#999999", "lineal": "#257de0", "tendencia_larga": "#f47230",
                   "tendencia_reciente": "#8a3ffc", "ridge_boosting": "#1a9e77"}
 PRUEBAS = {  # qué revisa cada prueba automática de tests/test_e_proyecciones_ron.py
@@ -57,11 +75,23 @@ PRUEBAS = {  # qué revisa cada prueba automática de tests/test_e_proyecciones_
         "Cuantil conforme",
         "El cuantil de los intervalos usa la misma fórmula del notebook 18 y nunca queda por "
         "debajo del cuantil teórico."),
+    "test_intervalo_por_serie": (
+        "Intervalo con ancho por serie",
+        "Con datos inventados de dos series, una con el triple de error que la otra, el factor "
+        "de cada una es su error entre el promedio (0.5 y 1.5), el cuantil normalizado es el "
+        "mismo y cada serie queda cubierta con su propio ancho."),
     "test_contrato_proyecciones": (
         "Contrato del archivo de salida",
-        "data/proyecciones_2030_ron.parquet tiene las columnas acordadas, los años 2026–2030, "
-        "las 13 series y los 5 modelos, sin vacíos, y cada intervalo al 95% contiene al de 80%, "
-        "que contiene a la proyección."),
+        "data/proyecciones_2030_ron.parquet tiene las columnas de la parte de Ramsés (más grupo "
+        "y el 95%), los años 2026–2030, las 13 series y la central (ingenuo) y los escenarios "
+        "larga y reciente (ridge_tendencia), sin vacíos. Cada intervalo al 95% contiene al de "
+        "80%, que contiene a la proyección; la central es plana de 2027 a 2030 y el intervalo "
+        "de Malibu es más ancho que el del ron."),
+    "test_modelos_clase_sin_fuga": (
+        "Modelos del curso sin fuga de información",
+        "Lo mismo que la prueba de fuga, para cada uno de los 11 modelos de comparación "
+        "(polinomial, Lasso, KNN, árbol, Random Forest, GBM, MLP y los 4 sobre residuos), con "
+        "Bacardi para que sea rápido."),
 }
 
 
@@ -199,6 +229,8 @@ if __name__ == "__main__":
     conformal = pd.read_csv(REPORTES / "e_ron_conformal.csv")
     coherencia = pd.read_csv(REPORTES / "e_ron_coherencia.csv")
     tendencias = pd.read_csv(REPORTES / "e_ron_tendencias.csv")
+    conformal_series = pd.read_csv(REPORTES / "e_ron_conformal_series.csv")
+    otros = pd.read_csv(REPORTES / "e_ron_otros_modelos.csv").set_index(["modelo", "horizonte"])
     print("Corriendo las pruebas automáticas (≈2 min)…")
     pruebas = correr_pruebas()
 
@@ -237,10 +269,30 @@ if __name__ == "__main__":
     ps = ps.reset_index().rename(columns={"serie": "Serie"})
     t_tend = tend.reindex(SERIES)[["tendencia_larga", "tendencia_reciente"]].reset_index()
     t_tend.columns = ["Serie", "Tendencia larga (% por año)", "Tendencia reciente (% por año)"]
+    filas_otros = []
+    for m, (nombre, nb) in NOMBRES_CLASE.items():
+        fila = {"Modelo": nombre, "Del curso": nb}
+        for h in [1, 4]:
+            o = otros.loc[(m, h)]
+            fila[f"MAPE {h} año{'s' if h > 1 else ''} %"] = o["mape"]
+            fila[f"Mejora {h}a, todos los cortes"] = f"{o['mejora_todos']:+.1f} ± {o['de_todos']:.1f}"
+            fila[f"Mejora {h}a, sin 2019–2021"] = f"{o['mejora_sin_pandemia']:+.1f} ± {o['de_sin_pandemia']:.1f}"
+        filas_otros.append(fila)
+    t_otros = pd.DataFrame(filas_otros)
+    mo = lambda m, h: otros.loc[(m, h), "mape"]  # noqa: E731
+    cs = conformal_series[(conformal_series["variable"] == "litros")
+                          & (conformal_series["modelo"] == "tendencia_larga")].set_index("serie").reindex(SERIES)
+    t_cs = pd.DataFrame({"Serie": SERIES, "Factor de la serie": cs["factor"].to_numpy(),
+                         "Cobertura 80%, ancho común": cs["cobertura_comun_80_pct"].to_numpy(),
+                         "Cobertura 80%, ancho por serie": cs["cobertura_80_pct"].to_numpy(),
+                         "Cobertura 95%, ancho común": cs["cobertura_comun_95_pct"].to_numpy(),
+                         "Cobertura 95%, ancho por serie": cs["cobertura_95_pct"].to_numpy()})
+    cs12 = cs.drop(index=SERIE_MINIS)
     filas30 = []
     for s in SERIES:
         fila = {"Serie": s, "2025 real (mil L)": real.loc[2025, s] / 1e3}
-        for e, corto in [("tendencia_larga", "T. larga"), ("tendencia_reciente", "T. reciente")]:
+        for e, corto in [("baseline", "Central"), ("tendencia_larga", "T. larga"),
+                         ("tendencia_reciente", "T. reciente")]:
             f = p30.loc[(s, e)]
             fila[f"{corto} 2030 (mil L)"] = f["valor"] / 1e3
             fila[f"{corto} cambio %"] = f["cambio_vs_2025_pct"]
@@ -273,7 +325,7 @@ if __name__ == "__main__":
     leyenda = " &nbsp; ".join(
         [f'<span style="color:{AZUL}">━━</span> Real']
         + [f'<span style="color:{c}">{"┈┈" if t == "dot" else "━━"}</span> {n}' for n, c, t in ESCENARIOS.values()]
-        + ['<span style="color:#bbb">██</span> Rango de los 2 escenarios con su intervalo al 80%'])
+        + ['<span style="color:#bbb">██</span> Rango de la central y los 2 escenarios con su intervalo al 80%'])
 
     html_doc = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <title>Parte 3 (ron): resultados y pruebas de las proyecciones a 2030</title>
@@ -317,9 +369,15 @@ Captain Morgan y Malibu. Generado por <code>src/e_proyecciones_ron/informe.py</c
 <li><b>Bacardi cae en los dos escenarios</b> ({cambio('Bacardi', 'tendencia_larga'):+.0f}% y
 {cambio('Bacardi', 'tendencia_reciente'):+.0f}%), porque su línea principal, el ron blanco, es la que más cae
 ({cambio('Ron blanco', 'tendencia_larga'):+.0f}% y {cambio('Ron blanco', 'tendencia_reciente'):+.0f}%).</li>
-<li><b>Los modelos le ganan al baseline a 2–4 años</b> (≈{hl.loc[('tendencia_larga', 4), 'mejora_vs_baseline_pct']:.0f}% menos error a 4 años), pero a 1 año casi empatan.</li>
+<li><b>La proyección central es el baseline</b> (repetir los últimos 12 meses): Bacardi queda en
+{num(p30.loc[('Bacardi', 'baseline'), 'valor'] / 1e3, 0)} mil L por año ({cambio('Bacardi', 'baseline'):+.0f}% contra 2025).
+Es el mismo criterio que la parte del mercado, el tequila, el whisky y el vodka: ningún modelo le gana en
+todos los horizontes. A 2–4 años la Ridge tiene menos error, pero esa ventaja sale sobre todo de los cortes de
+2019–2021, cuando el baseline repetía años de la pandemia (§5.2). La central es plana a propósito: es el último
+año observado, no un pronóstico de que el ron se detiene; la tendencia larga y la reciente son los escenarios.</li>
+<li><b>Se probaron los modelos de regresión del curso</b> (polinomial, Lasso, KNN, árbol, Random Forest,
+Gradient Boosting, red neuronal y combinaciones con la Ridge): ninguno mejora a la Ridge (§5.3).</li>
 <li><b>Hay que leerlos con cautela:</b> en 2023–2025 todos los modelos se pasaron. El riesgo de las proyecciones está hacia abajo.</li>
-<li><b>Cuál escenario es el central</b> lo decide la Parte 2 del plan (efecto de la pandemia).</li>
 </ul>
 
 <h2 id="que">2. Qué se estima</h2>
@@ -354,6 +412,8 @@ proyección nunca es negativa. Se comparan cinco (No Free Lunch: se elige compar
 <tr><td>Ridge, tendencia reciente</td><td>El mismo modelo, entrenado solo con los últimos 5 años (nov 2021 – oct 2026: después de la pandemia).</td><td>Notebooks 04, 05, 09</td></tr>
 <tr><td>Ridge + Gradient Boosting</td><td>La Ridge da la tendencia; el boosting aprende lo que queda en los residuos solo con calendario. Los árboles no extrapolan, así que no se les pide proyectar la tendencia.</td><td>Notebooks 06, 08, 16</td></tr>
 </tbody></table>
+<p>Además se probaron los demás modelos de regresión del curso como comparación (§5.3). La <b>central</b> es el
+baseline y los <b>escenarios</b> son la Ridge con tendencia larga y con tendencia reciente (§5.2).</p>
 <p class="nota">El método completo, con ecuaciones, está en <code>src/e_proyecciones_ron/METODO.md</code>.</p>
 
 <h2 id="resultados">4. Resultados</h2>
@@ -404,8 +464,7 @@ categorías.</td></tr>
 <div class="caja"><b>Qué significa para las proyecciones.</b> Que Iowa caiga lo mismo que todo el país después
 de 2021 sugiere que la caída reciente es un cambio del mercado de EE. UU. y no un accidente de Iowa. Eso hace
 más creíble el escenario de <b>tendencia reciente</b> que el de tendencia larga, que supone que el ron regresa a
-su tendencia de 2012–2025. La decisión final del escenario central es de la Parte 2; esta evidencia externa es
-un argumento a favor de la reciente.</div>
+su tendencia de 2012–2025: si se aleja de la central, lo más probable es que sea hacia abajo.</div>
 
 <h2 id="pruebas">5. Pruebas realizadas</h2>
 
@@ -446,8 +505,45 @@ queda patrón de calendario para los árboles. Se reporta la Ridge porque su ten
 </ul>
 <h4>Mejora contra el baseline</h4>
 {tabla_html(t_mejora)}
+<div class="aviso"><b>Por qué la central es el baseline.</b> Los casos de arriba no son independientes: el ron
+contiene a sus líneas, formatos y marcas, y sus errores se mueven juntos. Con el corte como unidad (se promedia
+el error de las 12 series en cada corte), la Ridge con tendencia larga mejora al baseline
+{otros.loc[('tendencia_larga', 4), 'mejora_todos']:+.1f} ± {otros.loc[('tendencia_larga', 4), 'de_todos']:.1f} puntos
+de MAPE a 4 años ({int(otros.loc[('tendencia_larga', 4), 'cortes_todos'])} cortes). Sin los cortes de 2019–2021, en los
+que el baseline repite años de la pandemia, la mejora baja a
+{otros.loc[('tendencia_larga', 4), 'mejora_sin_pandemia']:+.1f} ± {otros.loc[('tendencia_larga', 4), 'de_sin_pandemia']:.1f}
+({int(otros.loc[('tendencia_larga', 4), 'cortes_sin_pandemia'])} cortes), y a 1 año es
+{otros.loc[('tendencia_larga', 1), 'mejora_sin_pandemia']:+.1f}. La proyección final parte de un año normal
+(octubre de 2026), así que la comparación que importa es la de sin pandemia: la dispersión es mayor que la
+mejora. Con la regla de la parte del mercado (un modelo reemplaza al baseline solo si mejora en todos los
+horizontes), ninguno lo reemplaza.</div>
 
-<h3>5.3 Años antiguos contra años recientes</h3>
+<h3>5.3 Los demás modelos del curso</h3>
+<p>Se probaron los modelos de regresión del temario con la misma validación, las mismas variables temporales y
+el logaritmo de los litros (<code>src/e_proyecciones_ron/modelos_clase.py</code> y <code>otros_modelos.py</code>).
+Se usan de dos formas: <b>directos</b> (reciben también la tendencia) y <b>sobre los residuos</b> de la Ridge
+(la Ridge pone la tendencia y el segundo modelo aprende lo que queda, solo con calendario). La red neuronal se
+hizo con <code>MLPRegressor</code> de scikit-learn, la misma red densa del notebook 17, porque TensorFlow no está
+en el entorno del equipo. Los hiperparámetros se eligieron con validación cruzada temporal, solo con los meses
+de entrenamiento.</p>
+{tabla_html(t_otros)}
+<p class="nota">MAPE % del total anual, 12 series sin minis. Mejora = MAPE del baseline − MAPE del modelo, en
+puntos, promedio ± desviación entre cortes (positivo = mejor que el baseline).</p>
+<ul>
+<li><b>Lineal, Ridge y Lasso dan lo mismo</b> ({num(mo('lineal', 4))}%, {num(mo('tendencia_larga', 4))}% y
+{num(mo('lasso', 4))}% a 4 años): con 16 variables y más de 100 meses, la penalización casi no cambia nada.</li>
+<li><b>Los árboles, Random Forest, Gradient Boosting y KNN directos no extrapolan</b>: para 2030 repiten lo que
+vieron al final del entrenamiento, así que se comportan como el baseline o peor ({num(mo('random_forest', 4))}%,
+{num(mo('gbm', 4))}%, {num(mo('arbol', 4))}% y {num(mo('knn', 4))}% a 4 años, contra {num(mo('baseline', 4))}% del baseline).</li>
+<li><b>La tendencia² empeora a 4 años</b> ({num(mo('polinomial', 4))}%): la curva que ajusta en el pasado se
+extrapola de más (sobreajuste, notebook 03).</li>
+<li><b>La red neuronal directa es la peor</b> ({num(mo('mlp', 1))}% a 1 año): con 100 a 170 meses no es estable y
+extrapola mal la tendencia. Solo se probó una arquitectura chica con 3 valores de regularización.</li>
+<li><b>Sobre los residuos, todos dan lo mismo que la Ridge sola</b> ({num(mo('ridge_rf', 4))}% a
+{num(mo('ridge_mlp', 4))}% a 4 años): en el residuo no queda patrón de calendario que aprender.</li>
+</ul>
+
+<h3>5.4 Años antiguos contra años recientes</h3>
 <p>El promedio esconde algo importante. Al separar por el año que se proyectaba:</p>
 {fig(figura_sesgo(reciente))}
 <div class="aviso"><b>En 2023–2025 todos los modelos se pasaron.</b> A 4 años, la Ridge con tendencia larga
@@ -459,25 +555,38 @@ ningún modelo entrenado antes la anticipa. La tendencia reciente salió peor en
 ventanas de 5 años contenían el auge de 2020–2021; en la proyección final su ventana ya es toda posterior a la
 pandemia, así que esta validación no la puede juzgar del todo. Por eso se reportan los dos escenarios.</div>
 
-<h3>5.4 Error por serie a 4 años</h3>
+<h3>5.5 Error por serie a 4 años</h3>
 <p class="nota">MAPE % del total anual a 4 años adelante. Las series que más se equivocan son las que cambiaron
 de dirección o de ritmo (saborizado, Malibu, oro / añejo, 750 ml). Minis: solo orígenes desde 2020.</p>
 {tabla_html(ps)}
 
-<h3>5.5 Intervalos conformales y su cobertura</h3>
-<div class="caja"><b>Cómo se hicieron</b> (Split Conformal, notebook 18). Para cada modelo y cada horizonte se
-tomaron los errores relativos de la validación, |log(proyectado) − log(real)|, se calculó su cuantil con la
-corrección de muestra finita y el intervalo es proyección × exp(±cuantil). Por eso se abre con el horizonte:
-con la tendencia larga, el intervalo al 80% es ±{num(q_larga.loc[0])}% en 2026 y ±{num(q_larga.loc[4])}% en 2030.
-<br><b>Cómo se probaron.</b> Se calibró dejando fuera un origen a la vez y se midió cuántas veces el valor
-real del origen excluido cayó dentro.</div>
+<h3>5.6 Intervalos conformales y su cobertura</h3>
+<div class="caja"><b>Cómo se hicieron</b> (Split Conformal normalizado, notebook 18). Para cada modelo y cada
+horizonte se tomaron los errores relativos de la validación, |log(proyectado) − log(real)|. Cada serie tiene un
+<b>factor</b>: su error medio entre el error medio de las 12 series. Los errores se dividen entre el factor, se
+calcula su cuantil con la corrección de muestra finita y el intervalo es proyección × exp(±cuantil × factor).
+Se abre con el horizonte y con la volatilidad de la serie: con la tendencia larga, para una serie de factor 1,
+el intervalo al 80% es ±{num(q_larga.loc[0])}% en 2026 y ±{num(q_larga.loc[4])}% en 2030.
+<br><b>Cómo se probaron.</b> Se calibró dejando fuera un origen a la vez (factores y cuantil recalculados sin
+él) y se midió cuántas veces el valor real del origen excluido cayó dentro.</div>
 {fig(figura_cobertura(conformal))}
 <p><b>Resultado:</b> los intervalos al 80% contuvieron el valor real entre {num(cob80.min())}% y
 {num(cob80.max())}% de las veces, y los de 95% entre {num(cob95.min())}% y {num(cob95.max())}%: muy cerca de lo
-nominal. Advertencia: una serie con tendencia no cumple del todo el supuesto de intercambiabilidad, así que la
+nominal.</p>
+<p><b>Por qué un ancho por serie.</b> Con un ancho común, la cobertura global ya era la nominal, pero la de cada
+serie no: con la tendencia larga, Malibu quedaba cubierta en {num(cs.loc['Malibu', 'cobertura_comun_80_pct'], 0)}% de
+los casos al 80% y el ron total en {num(cs.loc['Ron', 'cobertura_comun_80_pct'], 0)}%. Con el factor, Malibu sube a
+{num(cs.loc['Malibu', 'cobertura_80_pct'], 0)}% y las 12 series quedan entre
+{num(cs12['cobertura_80_pct'].min(), 0)}% y {num(cs12['cobertura_80_pct'].max(), 0)}%. Es lo mismo que encontró la
+parte del mercado con el tequila. Un cuantil propio de cada serie no sirve: con 6 errores a 4 años sería el error
+máximo.</p>
+{tabla_html(t_cs)}
+<p class="nota">Tendencia larga, todos los horizontes. Minis: factor con sus orígenes desde 2020 y fuera de la
+calibración; su intervalo es aproximado.</p>
+<p>Advertencia: una serie con tendencia no cumple del todo el supuesto de intercambiabilidad, así que la
 cobertura es aproximada; además los años recientes se sobreestimaron.</p>
 
-<h3>5.6 Coherencia entre series</h3>
+<h3>5.7 Coherencia entre series</h3>
 <ul>
 <li><b>Las líneas deben sumar el ron.</b> Se proyectan por separado, así que no está garantizado. En 2030 la
 suma de las cuatro líneas difiere de la proyección directa del ron en
@@ -502,8 +611,8 @@ corrió al generarse: <b>{int((propias['estado'] == 'Pasa').sum())} de {len(prop
 <li><b>VAR (vector autorregresivo).</b> Se probó un VAR por grupo de series (líneas, formatos, marcas). Se
 quitó por decisión del equipo: el proyecto usa solo variables temporales, sin modelos autorregresivos. Al
 probarlo, además, el VAR de formatos se volvía inestable por el corte de los minis.</li>
-<li><b>Árboles, Random Forest o KNN sobre los litros.</b> No se usaron solos: predicen con promedios de lo ya
-visto y no pueden proyectar una tendencia a 2030. Por eso el boosting se usa solo sobre los residuos.</li>
+<li><b>Árboles, Random Forest, Gradient Boosting, KNN y red neuronal.</b> Se probaron (§5.3) y ninguno mejora a la
+Ridge: los directos no extrapolan la tendencia y, sobre los residuos, no encuentran nada que la Ridge no tenga.</li>
 <li><b>Validación cruzada aleatoria (KFold).</b> No aplica: barajar meses mete el futuro en el entrenamiento.
 Se usó validación temporal en todo, incluida la elección de parámetros.</li>
 <li><b>Fecha del corte de los minis.</b> Primero se supuso enero de 2020; la serie mensual mostró que el
@@ -531,10 +640,10 @@ Datos de Impact Databank y Southern Glazer's.
 <li>Distilled Spirits Council of the United States, DISCUS (5 de febrero de 2026). <i>Annual Economic Briefing
 2025</i>. <a href="https://distilledspirits.org/news/distilled-spirits-council-annual-economic-briefing-2025/">distilledspirits.org</a></li>
 <li>Iowa Alcoholic Beverages Division. <i>Iowa Liquor Sales</i>, vía Iowa Data Hub (fuente de los datos del proyecto).</li>
-<li>Material del curso: notebooks 01, 02, 04–09, 16 y 18, y notas 2.10, 4.5, 4.7 y 4.8 (<code>clase/</code>).</li>
+<li>Material del curso: notebooks 01–09, 16, 17 y 18, y notas 2.10, 4.5, 4.7 y 4.8 (<code>clase/</code>).</li>
 </ol>
 <p class="nota">Para reproducir: <code>python src/e_proyecciones_ron/validacion.py</code> →
-<code>proyeccion.py</code> → <code>graficas.py</code> → <code>informe.py</code>, desde la raíz del repo.</p>
+<code>proyeccion.py</code> → <code>otros_modelos.py</code> → <code>graficas.py</code> → <code>informe.py</code>, desde la raíz del repo.</p>
 </body></html>"""
     SALIDA.write_text(html_doc, encoding="utf-8")
     print(f"Escrito {SALIDA.relative_to(RAIZ)}  ({pasan} de {total} pruebas pasan)")

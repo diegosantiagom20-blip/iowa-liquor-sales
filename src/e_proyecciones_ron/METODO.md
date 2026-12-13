@@ -18,7 +18,8 @@ Para correrlo, desde la raíz del repo:
 ```
 python src/e_proyecciones_ron/series.py       # revisa las series (opcional)
 python src/e_proyecciones_ron/validacion.py   # ≈1.5 min, usa todos los núcleos
-python src/e_proyecciones_ron/proyeccion.py   # ≈20 s
+python src/e_proyecciones_ron/proyeccion.py   # ≈3 min
+python src/e_proyecciones_ron/otros_modelos.py  # los demás modelos del curso (varios minutos)
 python src/e_proyecciones_ron/graficas.py     # reports/e_ron_proyecciones.html
 python src/e_proyecciones_ron/informe.py      # reports/e_ron_informe.html (≈2 min: corre las pruebas)
 ```
@@ -76,7 +77,7 @@ Al volver a litros con `exp`, el resultado es la mediana, no la media. Con error
 
 ## 3. Modelos
 
-Se comparan cinco modelos con la misma validación. Ninguno es mejor en todos los problemas, así que se elige comparando (No Free Lunch, notas 4.5).
+Se comparan cinco modelos con la misma validación, más los demás modelos de regresión del curso (§4.2). Ninguno es mejor en todos los problemas, así que se elige comparando (No Free Lunch, notas 4.5).
 
 ### 3.1 Baseline: repetir el último año
 Cada mes futuro vale lo mismo que ese mes en los últimos 12 meses observados. Cumple el papel del `DummyRegressor` del notebook 01: todo modelo tiene que ganarle.
@@ -162,7 +163,39 @@ La proyección final parte de **octubre de 2026**. La validación repite esa mis
 
 **La advertencia importante** (`reports/e_ron_validacion_reciente.csv`): al separar por año objetivo, en **2023–2025 todos los modelos sobreestimaron**. A 2–4 años, la tendencia larga sobreestimó 9% y el baseline entre 12% y 14%. La caída del ron se aceleró después de 2021 y ningún modelo entrenado antes la anticipa.
 
-La tendencia reciente salió peor en esos cortes, pero porque sus ventanas de 5 años contenían el auge de 2020–2021. En la proyección final su ventana ya es toda posterior a la pandemia, y la validación no puede juzgar del todo ese escenario. Por eso se reportan los dos escenarios. Cuál es el central lo decide la Parte 2 (efecto de la pandemia).
+La tendencia reciente salió peor en esos cortes, pero porque sus ventanas de 5 años contenían el auge de 2020–2021. En la proyección final su ventana ya es toda posterior a la pandemia, y la validación no puede juzgar del todo ese escenario. Por eso se reportan los dos escenarios.
+
+### 4.1 La proyección central es el baseline
+
+Mismo criterio que la parte del mercado, el tequila, el whisky y el vodka (`src/e_proyecciones/README.md`, Ramsés): un modelo reemplaza al baseline solo si mejora en todos los horizontes. Aquí ninguno lo hace.
+- **La unidad es el corte, no cada serie.** El ron contiene a sus líneas, formatos y marcas, y sus errores se mueven juntos (correlación media de 0.6). En cada corte se promedia el error de las 12 series y se mide la dispersión entre cortes (`reports/e_ron_otros_modelos.csv`).
+- **Mejora de la Ridge con tendencia larga contra el baseline, en puntos de MAPE:** a 1 año, 0.0 ± 2.4 (9 cortes); a 4 años, +4.6 ± 4.0 (6 cortes).
+- **Esa ventaja viene de los cortes de 2019 a 2021**, cuando el baseline repetía años de la pandemia. Sin ellos, la mejora es −0.7 ± 2.0 a 1 año y +1.4 ± 2.8 a 4 años (3 cortes): la dispersión es mayor que la mejora. La proyección final parte de un año normal, así que esa es la comparación que importa.
+
+Por eso la **central** es repetir los últimos 12 meses (noviembre de 2025 a octubre de 2026), plana a propósito. La **tendencia larga** y la **tendencia reciente** son escenarios: "si el ron regresa a su ritmo de 2012–2026" y "si sigue la caída de después de la pandemia".
+
+### 4.2 Los demás modelos del curso
+
+`modelos_clase.py` y `otros_modelos.py` prueban los demás modelos de regresión del temario con la misma validación, las mismas variables temporales y log(litros). Los hiperparámetros se eligen con `GridSearchCV` y `TimeSeriesSplit(5)`. No cambian la proyección oficial.
+
+| Modelo | Del curso | MAPE a 1 año | MAPE a 4 años |
+|---|---|---|---|
+| Baseline | 01 | 6.5% | 15.0% |
+| Ridge, tendencia larga | 04, 05, 09 | 6.4% | 10.4% |
+| Lasso | 04 | 6.7% | 10.7% |
+| Ridge con tendencia² (polinomial) | 03, 05 | 6.7% | 15.2% |
+| KNN directo | 06 | 9.8% | 15.8% |
+| Árbol directo | 08 | 8.1% | 15.4% |
+| Random Forest directo | 16 | 7.2% | 15.0% |
+| Gradient Boosting directo | 16 | 6.4% | 15.8% |
+| Red neuronal (MLP) directa | 17 | 36.1% | 37.0% |
+| Ridge + KNN / árbol / Random Forest / MLP en residuos | 06, 08, 16, 17 | 6.5% | 10.3–10.4% |
+
+- **Lineal, Ridge y Lasso dan lo mismo:** con 16 variables y más de 100 meses, la penalización casi no cambia los coeficientes.
+- **Los modelos de árboles y KNN directos no extrapolan:** para 2030 repiten lo que vieron al final del entrenamiento y quedan como el baseline o peor.
+- **La tendencia² se extrapola de más** a 4 años (sobreajuste, notebook 03).
+- **La red neuronal directa es inestable** con 100 a 170 meses. Es `MLPRegressor` de scikit-learn, la misma red densa del notebook 17, porque TensorFlow no está en el entorno del equipo. Solo se probó una arquitectura chica (16 y 8 neuronas) con 3 valores de regularización.
+- **Sobre los residuos, todos dan lo mismo que la Ridge sola:** en el residuo no queda patrón de calendario que aprender.
 
 **Rebote de la tendencia larga:** en Malibu y el saborizado, que crecieron hasta 2021 y caen desde entonces, la tendencia larga regresa a la de 2012–2021. Malibu pasa de 257 mil L en 2026 a 295 mil L en 2027. Ese rebote es un supuesto del modelo, no algo que muestren los datos recientes.
 
@@ -171,14 +204,18 @@ La tendencia reciente salió peor en esos cortes, pero porque sus ventanas de 5 
 Se usa Split Conformal, uno por modelo y horizonte:
 
 1. **Score de no conformidad:** |log(proyectado) − log(real)| del total anual en la validación, es decir, el error relativo.
-2. **Calibración:** para cada modelo y horizonte se juntan los scores de las 12 series y todos los orígenes (de 72 a 108). No es una partición aleatoria: son errores fuera de muestra de la validación temporal, como pide tu apunte §4.
-3. **Cuantil conforme** con la corrección de muestra finita y el mismo código del notebook 18: `np.quantile(scores, ⌈(n+1)(1−α)⌉/n, method="higher")`. Con la interpolación de numpy, este valor es igual o un poco mayor que el ⌈(n+1)(1−α)⌉-ésimo score más chico, así que es ligeramente conservador.
-4. **Intervalo:** proyección × exp(±q). Se abre con el horizonte. Con la tendencia larga, el ancho al 80% va de ±2.7% en 2026 a ±20.1% en 2030; con la reciente, de ±2.2% a ±23.6%.
-5. **Revisión de calibración:** la cobertura se mide dejando fuera un origen a la vez. Sale entre 78% y 82% para el nominal de 80%, y entre 94% y 98% para el de 95% (`reports/e_ron_conformal.csv`).
+2. **Factor de cada serie (f):** en cada horizonte, el score medio de la serie entre el score medio de las 12 series; f es el promedio de esas razones en los horizontes 0 a 4 (`reports/e_ron_conformal_series.csv`). Con la tendencia larga, Malibu tiene f ≈ 1.6 y el ron total f ≈ 0.7.
+3. **Calibración:** para cada modelo y horizonte se juntan los scores normalizados (score / f) de las 12 series y todos los orígenes (de 72 a 108). No es una partición aleatoria: son errores fuera de muestra de la validación temporal, como pide tu apunte §4.
+4. **Cuantil conforme** con la corrección de muestra finita y el mismo código del notebook 18: `np.quantile(scores, ⌈(n+1)(1−α)⌉/n, method="higher")`. Con la interpolación de numpy, este valor es igual o un poco mayor que el ⌈(n+1)(1−α)⌉-ésimo score más chico, así que es ligeramente conservador.
+5. **Intervalo:** proyección × exp(±q·f). Se abre con el horizonte (q) y con la volatilidad de la serie (f).
+6. **Revisión de calibración:** la cobertura se mide dejando fuera un origen a la vez; f y q se recalculan sin ese origen (`reports/e_ron_conformal.csv` y `reports/e_ron_conformal_series.csv`).
+
+**Por qué un ancho por serie** (idea de la parte de Ramsés, `src/e_proyecciones/README.md`, donde el tequila quedaba mal cubierto con un ancho común): con el mismo ancho para las 12 series, la cobertura global era la nominal, pero no la de cada serie. Al 80%, la cobertura de las 12 series iba de 59% a 100% según la serie y el modelo (central o escenarios); las series volátiles (Malibu, el saborizado, el 750 ml) quedaban muy abajo y el ron total muy arriba. Con el factor va de 69% a 90%, y la global se mantiene cerca de la nominal. Un cuantil propio de cada serie no sirve: con 6 errores a 4 años sería el error máximo.
 
 **Advertencias:**
 - La garantía supone intercambiabilidad, que una serie con tendencia no cumple del todo (notas 4.7), así que la cobertura es aproximada.
-- Los errores de las 12 series se juntan: el intervalo de una serie más volátil (Malibu, saborizado) queda algo angosto y el de una más estable (especiado, Captain Morgan), algo ancho.
+- El factor de cada serie se estima con pocos errores (6 a 9 orígenes por horizonte) y supone que la volatilidad relativa de cada serie se mantiene.
+- Los errores de las series no son independientes (correlación media de 0.6 entre series; el ron contiene a sus líneas, formatos y marcas), así que hay menos información de la que sugieren los 72 a 108 scores.
 - Los años recientes se sobreestimaron, así que el riesgo está sobre todo hacia abajo.
 
 ## 6. Coherencia
@@ -189,12 +226,14 @@ Revisada en `reports/e_ron_coherencia.csv`:
 
 ## 7. Resultados: 2030 contra 2025, en litros
 
-| Serie | Tendencia larga | Tendencia reciente |
-|---|---|---|
-| Ron | −2% | −24% |
-| Bacardi | −7% | −21% |
-| Captain Morgan | −8% | −26% |
-| Malibu | +29% | −12% |
+La central (baseline) es el total de noviembre de 2025 a octubre de 2026, el mismo cada año de 2027 a 2030.
+
+| Serie | Central (IC 80%, miles de L) | Tendencia larga | Tendencia reciente |
+|---|---|---|---|
+| Ron | −2.5% (1,857–2,540) | −2% | −24% |
+| Bacardi | −3.5% (260–388) | −7% | −21% |
+| Captain Morgan | +2.0% (771–1,096) | −8% | −26% |
+| Malibu | −0.8% (172–358) | +29% | −12% |
 
 La tabla completa, con intervalos, está en `reports/e_ron_proyecciones.html`.
 
@@ -202,10 +241,12 @@ La tabla completa, con intervalos, está en `reports/e_ron_proyecciones.html`.
 
 | Archivo | Qué es |
 |---|---|
-| `data/proyecciones_2030_ron.parquet` | Contrato de la Parte 3: `serie, grupo, anio, escenario, litros, li_80, ls_80, li_95, ls_95` (2026–2030; `escenario` ∈ baseline, lineal, tendencia_larga, tendencia_reciente, ridge_boosting). |
+| `data/proyecciones_2030_ron.parquet` | Contrato de la Parte 3, con las columnas de `data/proyecciones_2030.parquet` de Ramsés: `serie, anio, escenario, modelo, litros, li_80, ls_80`, más `grupo, li_95, ls_95`. `escenario` ∈ central (`modelo` = ingenuo, el baseline), larga y reciente (`modelo` = ridge_tendencia). Los tres llevan intervalo. La lineal y la Ridge + boosting quedan solo en `reports/e_ron_proyecciones.csv`. |
 | `reports/e_ron_proyecciones.csv` | Lo mismo en litros y dólares, con el real de 2025 y el cambio %. |
+| `reports/e_ron_otros_modelos.csv`, `reports/e_ron_otros_modelos_detalle.csv` | Los demás modelos del curso: MAPE y mejora contra el baseline por corte, por modelo y horizonte. |
 | `reports/e_ron_validacion_*.csv` | Detalle por origen, resumen por serie, por horizonte y por periodo (antiguo contra reciente). |
-| `reports/e_ron_conformal.csv` | Cuantiles conformes y cobertura. |
+| `reports/e_ron_conformal.csv` | Cuantiles conformes (normalizados) y cobertura, con la del ancho común para comparar. |
+| `reports/e_ron_conformal_series.csv` | Factor de cada serie y su cobertura, con el ancho por serie y con el común. |
 | `reports/e_ron_tendencias.csv` | Tendencia y efectos de calendario de cada Ridge. |
 | `reports/e_ron_coherencia.csv` | Las dos revisiones de coherencia. |
 | `reports/e_ron_proyecciones.html` | Gráficas y tablas para el reporte. |
@@ -224,7 +265,8 @@ La tabla completa, con intervalos, está en `reports/e_ron_proyecciones.html`.
 | Métricas (notebook 07) | MAPE y sesgo del total anual. |
 | Validación cruzada y búsqueda de hiperparámetros (notebook 09) | `GridSearchCV` con `TimeSeriesSplit`, no `KFold`. |
 | Árboles no extrapolan (notebooks 06 y 08) y Gradient Boosting (notebook 16) | Modelo `ridge_boosting`: el boosting solo modela los residuos. |
-| No Free Lunch (notas 4.5) | Se comparan cinco modelos con la misma validación. |
+| Polinomial y sobreajuste (03), Lasso (04), KNN (06), árboles (08), Random Forest y boosting (16), MLP (17) | Comparación en `otros_modelos.py` (§4.2), directos y sobre los residuos. |
+| No Free Lunch (notas 4.5) | Se comparan 16 modelos con la misma validación. |
 | Conformal y calibración (notebook 18, notas 4.7) | Intervalos y su revisión de cobertura. |
 | La importancia no es causalidad (notas 4.8) | Las tendencias describen; no dicen por qué cae el ron. |
 

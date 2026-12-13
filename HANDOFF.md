@@ -270,6 +270,24 @@ Movido a [`TAREAS.md`](TAREAS.md), en las secciones "Decisiones tomadas" y "Pend
 
 Para retomar si se corta una sesión. Lo más reciente va arriba.
 
+### 2026-12-12 (noche, Miranda, 3): Parte 3 del ron, central, intervalos por serie y modelos del curso
+
+Cambios tras revisar `rama_ramses` (mercado, tequila, whisky y vodka):
+- **Tabla de salida con las columnas de Ramsés.** `data/proyecciones_2030_ron.parquet` ahora tiene `serie, anio, escenario, modelo, litros, li_80, ls_80` más `grupo, li_95, ls_95`. `escenario` ∈ central (`modelo` = ingenuo), larga y reciente (`modelo` = ridge_tendencia); los tres con intervalo. La lineal y la Ridge + boosting quedan solo en `reports/e_ron_proyecciones.csv`.
+- **Decisión de Miranda: la central es el baseline**, igual que en la parte de Ramsés. Con el corte como unidad, la Ridge (tendencia larga) mejora al baseline 0.0 ± 2.4 puntos de MAPE a 1 año y +4.6 ± 4.0 a 4 años. Sin los cortes de 2019 a 2021 (baseline con años de pandemia), queda en −0.7 ± 2.0 y +1.4 ± 2.8. Bacardi 2030, central: −3.5% contra 2025 (IC 80%: 260 a 388 mil L).
+- **Intervalos con ancho por serie** (conformal normalizado): intervalo = proyección · exp(±q·f), con f = error medio de la serie / error medio de las 12. Cobertura por serie al 80%: antes 59% a 100%, ahora 69% a 90%; Malibu f ≈ 1.6. Salida nueva: `reports/e_ron_conformal_series.csv`.
+- **Modelos del curso** (`modelos_clase.py`, `otros_modelos.py` → `reports/e_ron_otros_modelos*.csv`): polinomial, Lasso, KNN, árbol, Random Forest, Gradient Boosting y MLP, directos y sobre los residuos de la Ridge. Ninguno mejora a la Ridge:
+  - los directos de árboles y KNN no extrapolan (15% a 16% a 4 años, como el baseline);
+  - la MLP directa es inestable (36% a 1 año); es `MLPRegressor` porque TensorFlow no está instalado;
+  - sobre los residuos, todos dan lo mismo que la Ridge.
+- Informe (`reports/e_ron_informe.html`) y `METODO.md` actualizados. Pruebas nuevas: intervalo por serie, contrato nuevo y fuga para los 11 modelos del curso (alteran el panel completo, así que sí pueden fallar). **Pasan 38 de 38** en el repo.
+- `proyeccion.py` tarda ≈3 min en esta máquina (no ≈20 s como decía antes); `otros_modelos.py`, varios minutos.
+
+**Pendiente**
+- PR de `rama_miranda` a `main`, y avisar a Ramsés que la tabla del ron ya usa sus columnas.
+- Avisar a Diego de lo de los minis en el EDA.
+- `test_sin_fuga_temporal` del bloque B sigue sin poder fallar.
+
 ### 2026-12-12 (noche, Miranda, 2): informe de la Parte 3 del ron, con investigación
 
 **Hecho**

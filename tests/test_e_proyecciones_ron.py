@@ -16,15 +16,18 @@ def _importar():
     bloques corren juntas, en cualquier orden.
     """
     ruta = str(RAIZ / "src" / "e_proyecciones_ron")
-    nombres = ("series", "modelos", "validacion", "proyeccion")
+    nombres = ("series", "modelos", "validacion", "proyeccion", "modelos_clase",
+               "otros_modelos")
     previos = {nombre: sys.modules.pop(nombre, None) for nombre in nombres}
     sys.path.insert(0, ruta)
     try:
         import modelos
+        import modelos_clase
+        import otros_modelos
         import proyeccion
         import series
         import validacion
-        return series, modelos, validacion, proyeccion
+        return series, modelos, validacion, proyeccion, modelos_clase, otros_modelos
     finally:
         sys.path.remove(ruta)
         for nombre in nombres:
@@ -33,7 +36,7 @@ def _importar():
                 sys.modules[nombre] = previos[nombre]
 
 
-series, modelos, validacion, proyeccion = _importar()
+series, modelos, validacion, proyeccion, modelos_clase, otros_modelos = _importar()
 
 
 @pytest.fixture(scope="module")
@@ -88,17 +91,55 @@ def test_cuantil_conforme():
     assert proyeccion.cuantil_conforme(scores[:10], 0.95) == scores[9]  # ⌈11·0.95⌉ > n → el máximo
 
 
+def test_intervalo_por_serie():
+    """El factor de cada serie es su error medio entre el de las 12; el intervalo usa q · f."""
+    filas = []
+    for origen in [2016, 2017, 2018]:
+        for serie, score in [("A", 0.10), ("B", 0.30)]:
+            filas.append({"variable": "litros", "modelo": "m", "serie": serie, "origen": origen,
+                          "horizonte": 1, "score": score})
+    detalle = pd.DataFrame(filas)
+    f = proyeccion.factores_serie(detalle)
+    assert np.isclose(f[("litros", "m", "A")], 0.5) and np.isclose(f[("litros", "m", "B")], 1.5)
+    conformal, por_serie, _ = proyeccion.calibrar(detalle)
+    assert np.allclose(conformal["q_log"], 0.2)  # scores normalizados: todos 0.2
+    assert (por_serie["cobertura_80_pct"] == 100).all()  # cada serie cubierta con su ancho
+
+
 def test_contrato_proyecciones():
+    """Mismas columnas que data/proyecciones_2030.parquet de Ramsés, más grupo y el 95%."""
     ruta = RAIZ / "data" / "proyecciones_2030_ron.parquet"
     if not ruta.exists():
         pytest.skip("Primero corre src/e_proyecciones_ron/proyeccion.py")
     p = pd.read_parquet(ruta)
-    assert list(p.columns) == ["serie", "grupo", "anio", "escenario", "litros",
-                               "li_80", "ls_80", "li_95", "ls_95"]
+    assert list(p.columns) == ["serie", "anio", "escenario", "modelo", "litros", "li_80", "ls_80",
+                               "grupo", "li_95", "ls_95"]
     assert set(p["anio"]) == set(range(2026, 2031))
     assert set(p["serie"]) == set(series.SERIES)
-    assert set(p["escenario"]) == set(modelos.MODELOS)
+    assert set(zip(p["escenario"], p["modelo"])) == {
+        ("central", "ingenuo"), ("larga", "ridge_tendencia"), ("reciente", "ridge_tendencia")}
     assert p[["litros", "li_80", "ls_80", "li_95", "ls_95"]].notna().all().all()
     assert (p["li_95"] <= p["li_80"]).all() and (p["li_80"] <= p["litros"]).all()
     assert (p["litros"] <= p["ls_80"]).all() and (p["ls_80"] <= p["ls_95"]).all()
-    assert len(p) == 13 * len(modelos.MODELOS) * 5  # series × modelos × años
+    assert len(p) == 13 * 3 * 5  # series × (central, larga, reciente) × años
+    # La central repite los últimos 12 meses: de 2027 a 2030 es el mismo total cada año.
+    central = p[(p["escenario"] == "central") & (p["anio"] >= 2027)]
+    assert (central.groupby("serie")["litros"].nunique() == 1).all()
+    # El intervalo de una serie volátil es más ancho que el del ron total.
+    ancho = (p["ls_80"] / p["litros"]).where(p["anio"] == 2030)
+    assert ancho[p["serie"] == "Malibu"].max() > ancho[p["serie"] == "Ron"].max()
+
+
+@pytest.mark.parametrize("modelo", modelos_clase.MODELOS_CLASE)
+def test_modelos_clase_sin_fuga(panel, modelo, monkeypatch):
+    """Los modelos de comparación tampoco ven el futuro: se alteran los meses posteriores a
+    octubre de 2019 en el panel completo y se valida desde ese origen (solo Bacardi, para que
+    sea rápido). otros_modelos.evaluar es quien recorta el entrenamiento."""
+    monkeypatch.setattr(otros_modelos, "SERIES", ["Bacardi"])
+    solo = panel.loc[:, [("litros", "Bacardi")]]
+    alterado = solo.copy()
+    alterado.loc[alterado.index > "2019-10-01"] *= 10
+    original = pd.DataFrame(otros_modelos.evaluar(solo, modelo, 2019))
+    cambiado = pd.DataFrame(otros_modelos.evaluar(alterado, modelo, 2019))
+    assert len(original) == 5  # horizontes 0 a 4
+    assert np.allclose(original["proyectado"], cambiado["proyectado"])
