@@ -2,7 +2,7 @@
 
 Lee data/iowa_mensual_marca.parquet y devuelve una tabla ancha indexada por mes
 (ene 2012 – oct 2026), con una columna por serie, en la variable pedida
-(litros por omisión; venta_usd como segunda vista).
+(venta_usd por omisión, que es la variable principal; litros como vista alternativa).
 
 - mercado: todas las familias.
 - tequila: familia "Tequila/Mezcal".
@@ -29,9 +29,25 @@ SERIES = {
 }
 INICIO_PANDEMIA, FIN_PANDEMIA = "2020-03-01", "2021-12-01"  # igual que el bloque B
 ULTIMO_ANIO_COMPLETO = 2025
+# Variable principal: dólares (venta_usd). Litros queda como vista alternativa.
+VARIABLES = ["venta_usd", "litros"]
 
 
-def cargar_series(variable: str = "litros") -> pd.DataFrame:
+def sufijo(variable: str) -> str:
+    """Sufijo de los archivos de reports/ para cada variable (e_*_venta_usd.csv, e_*_litros.csv)."""
+    return f"_{variable}"
+
+
+def variables_de_argv(argv) -> list:
+    """Variables pedidas en la línea de comandos; sin argumentos, las dos (dólares primero)."""
+    pedidas = argv[1:] or VARIABLES
+    for v in pedidas:
+        if v not in VARIABLES:
+            raise ValueError(f"Variable desconocida: {v} (usar {VARIABLES})")
+    return pedidas
+
+
+def cargar_series(variable: str = "venta_usd") -> pd.DataFrame:
     """Tabla mes × serie con la suma mensual de la variable."""
     marca = pd.read_parquet(RUTA_MARCA, columns=["mes", "familia", variable])
     marca["mes"] = pd.to_datetime(marca["mes"])
@@ -59,7 +75,7 @@ def anual(tabla: pd.DataFrame) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    for var in ["litros", "venta_usd"]:
+    for var in VARIABLES:
         t = cargar_series(var)
         print(f"\n{var}: {len(t)} meses ({t.index.min():%Y-%m} a {t.index.max():%Y-%m})")
         print((anual(t) / 1e3).round(0).to_string())

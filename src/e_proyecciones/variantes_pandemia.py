@@ -13,17 +13,19 @@ cambio (indicadora en t menos indicadora en t−12), igual que en modelos_proyec
 
 No cambia los modelos ni las salidas oficiales: sustituye las funciones que arman las
 variables dentro de cada proceso y vuelve a cargar el módulo en cada corrida.
-Salida: reports/e_variantes_pandemia.csv. Uso: python src/e_proyecciones/variantes_pandemia.py
-(~45 s).
+Salida: reports/e_variantes_pandemia_<variable>.csv.
+Uso: python src/e_proyecciones/variantes_pandemia.py [venta_usd] [litros]  (sin argumentos: las dos;
+~45 s cada una).
 """
 import importlib
+import sys
 from pathlib import Path
 
 import pandas as pd
 from joblib import Parallel, delayed
 
 import modelos_proyeccion as mp
-from series import anual, cargar_series
+from series import ULTIMO_ANIO_COMPLETO, anual, cargar_series, sufijo, variables_de_argv
 from validacion import CORTES, HORIZONTE_MAX, fecha_corte
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -62,12 +64,12 @@ def _instalar(periodos):
     mp._x_tendencia, mp._x_crecimiento = nueva_tendencia, nuevo_crecimiento
 
 
-def correr(variante, modelo, anio_corte):
+def correr(variable, variante, modelo, anio_corte):
     _instalar(VARIANTES[variante])
-    tabla = cargar_series()
+    tabla = cargar_series(variable)
     real = anual(tabla)
     corte = fecha_corte(anio_corte)
-    fin = min(anio_corte + HORIZONTE_MAX, 2025)
+    fin = min(anio_corte + HORIZONTE_MAX, ULTIMO_ANIO_COMPLETO)
     a = mp.anual_proyectado(tabla, mp.proyectar(modelo, tabla, corte, f"{fin}-12-01"), corte)
     return [{"variante": variante, "modelo": modelo, "anio_corte": anio_corte,
              "horizonte": anio - anio_corte, "serie": s,
@@ -75,12 +77,13 @@ def correr(variante, modelo, anio_corte):
             for anio in a.index for s in tabla.columns]
 
 
-if __name__ == "__main__":
-    res = Parallel(n_jobs=-1)(delayed(correr)(v, m, c)
+def comparar_variantes(variable):
+    res = Parallel(n_jobs=-1)(delayed(correr)(variable, v, m, c)
                               for v in VARIANTES for m in MODELOS for c in CORTES["larga"])
     d = pd.DataFrame([f for r in res for f in r])
-    d.to_csv(RAIZ / "reports" / "e_variantes_pandemia.csv", index=False)
+    d.to_csv(RAIZ / "reports" / f"e_variantes_pandemia{sufijo(variable)}.csv", index=False)
     d["ape"] = d["error_pct"].abs()
+    print(f"\n===== {variable} =====")
     for titulo, sub in [("Todos los cortes (2017–2024)", d),
                         ("Solo cortes 2020–2024 (ven la pandemia al entrenar)", d[d["anio_corte"] >= 2020])]:
         t = sub[sub["horizonte"].between(1, HORIZONTE_MAX)].pivot_table(
@@ -88,3 +91,8 @@ if __name__ == "__main__":
         t["promedio_1_a_3"] = t.mean(axis=1)
         print(f"\nMAPE del total anual (%), {titulo}:")
         print(t.round(2).to_string())
+
+
+if __name__ == "__main__":
+    for v in variables_de_argv(sys.argv):
+        comparar_variantes(v)

@@ -37,7 +37,7 @@ Los reportes completos están en `reports/` (abrir en el navegador):
 - `reports/eda_exploracion.html`: explorador interactivo de series (por familia, marca, canal y formato), el ron por marca, ranking de marcas, qué series se dejan pronosticar, tiendas y condados. Sale solo de `data/`, sin el dato completo.
 - `reports/b_pronostico.html`: el pronóstico de 2027 y su validación (bloque B).
 - `reports/c_riesgo.html`: las tiendas en riesgo, la validación de los modelos y qué explica el riesgo (bloque C).
-- `reports/e_proyecciones.html`: proyecciones a 2029 del mercado, tequila, whisky y vodka, con su validación a 0–3 años y la comparación de los modelos del temario (parte 3).
+- `reports/e_proyecciones.html`: proyecciones a 2029 de la venta en dólares del mercado, tequila, whisky y vodka (litros en un anexo), con su validación a 0–3 años y la comparación de los modelos del temario (parte 3).
 
 ## Plan de trabajo
 

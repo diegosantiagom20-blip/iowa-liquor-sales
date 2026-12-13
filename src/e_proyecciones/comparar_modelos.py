@@ -26,9 +26,10 @@ Se compara contra el baseline con el corte como unidad y se aplica la regla de
 validacion.elegir_central: un modelo solo reemplaza al baseline si le gana en promedio en
 todos los horizontes, con todos los cortes y con los de 2020 en adelante.
 
-Salidas: reports/e_comparacion_modelos_detalle.csv y reports/e_comparacion_modelos.csv.
-Uso: python src/e_proyecciones/comparar_modelos.py  (~2–3 min; usa todos los núcleos)
+Salidas: reports/e_comparacion_modelos_detalle_<variable>.csv y reports/e_comparacion_modelos_<variable>.csv.
+Uso: python src/e_proyecciones/comparar_modelos.py [venta_usd] [litros]  (sin argumentos: las dos; ~1 min)
 """
+import sys
 import warnings
 from pathlib import Path
 
@@ -48,7 +49,7 @@ from sklearn.svm import SVR
 from sklearn.tree import DecisionTreeRegressor
 
 from modelos_proyeccion import SEMILLA, anual_proyectado, cv_por_meses, proyectar, proyectar_crecimiento
-from series import ULTIMO_ANIO_COMPLETO, anual, cargar_series
+from series import ULTIMO_ANIO_COMPLETO, anual, cargar_series, sufijo, variables_de_argv
 from validacion import CORTES, HORIZONTE_MAX, comparar_con_baseline, fecha_corte
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -140,14 +141,14 @@ def evaluar(nombre, tabla, real, anio_corte):
             for anio in a.index for s in tabla.columns]
 
 
-if __name__ == "__main__":
-    tabla = cargar_series("litros")
+def comparar(variable):
+    tabla = cargar_series(variable)
     real = anual(tabla)
     nombres = ["ingenuo", "knn_niveles"] + list(MODELOS)
     res = Parallel(n_jobs=-1)(delayed(evaluar)(n, tabla, real, c)
                               for n in nombres for c in CORTES["larga"])
     detalle = pd.DataFrame([f for r in res for f in r])
-    detalle.to_csv(REP / "e_comparacion_modelos_detalle.csv", index=False)
+    detalle.to_csv(REP / f"e_comparacion_modelos_detalle{sufijo(variable)}.csv", index=False)
 
     detalle["ape"] = detalle["error_pct"].abs()
     mape = detalle.pivot_table(index="modelo", columns="horizonte", values="ape")
@@ -161,11 +162,17 @@ if __name__ == "__main__":
                                               & (comp["horizonte"] >= 1)].groupby("modelo")["mejora_pts"].min()
     tabla_res["cumple_regla"] = pasa.reindex(tabla_res.index).fillna(False)
     tabla_res = tabla_res.sort_values(f"mape_h{h}")
-    tabla_res.reset_index().to_csv(REP / "e_comparacion_modelos.csv", index=False)
+    tabla_res.reset_index().to_csv(REP / f"e_comparacion_modelos{sufijo(variable)}.csv", index=False)
 
+    print(f"\n===== {variable} =====")
     print("MAPE del total anual (%), todos los cortes 2017–2024:")
     print(mape.loc[tabla_res.index].round(2).to_string())
     print("\nMAPE con cortes de 2020 en adelante:")
     print(mape_post.loc[tabla_res.index].round(2).to_string())
     print(f"\nMejora a {HORIZONTE_MAX} años (todos los cortes), peor mejora desde 2020 y si cumple la regla:")
     print(tabla_res[[f"mejora_h{HORIZONTE_MAX}_todos", "peor_mejora_desde2020", "cumple_regla"]].round(2).to_string())
+
+
+if __name__ == "__main__":
+    for v in variables_de_argv(sys.argv):
+        comparar(v)

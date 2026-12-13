@@ -273,18 +273,16 @@ Para retomar si se corta una sesión. Lo más reciente va arriba.
 ### 2026-12-13: parte 3, proyecciones a 2029 del mercado, tequila, whisky y vodka (Ramsés)
 
 - **Alcance acordado:** solo esas 4 series, con modelos de ML con variables temporales (no ARIMA, ETS ni GARCH). **El horizonte es de 3 años** (cierre de 2026 y 2027–2029), no 2030: a 5 años solo había 4 cortes para validar. Código en `src/e_proyecciones/`; metodología y números en su `README.md`.
-- **Validación:** cortes en **octubre** de 2017 a 2024, igual que el dato real (que termina en octubre de 2026). Así 2026 se valida como horizonte 0 y 2027–2029 como horizontes 1–3. La unidad es el corte, porque las 4 series no son independientes (correlación de errores mercado–whisky: 0.97).
-- **Resultado en litros: ningún modelo le gana claramente al baseline** (repetir los últimos 12 meses):
-  - se probaron los 4 modelos del flujo principal y los 14 de regresión del temario (`comparar_modelos.py`): regresión lineal, Ridge, Lasso, Elastic Net, PCR, KNN en crecimientos y en niveles, árbol, Random Forest, Extra Trees, HistGradientBoosting, LightGBM, SVR y MLP;
-  - los lineales le ganan con todos los cortes (Lasso a 3 años: 8.9% contra 9.8%), pero con cortes de 2020 en adelante ninguno le gana a 1–3 años;
-  - la regla para reemplazar al baseline está en `validacion.elegir_central`.
-- **Proyección central = baseline**, con intervalo conformal al 80% por serie. En 2029: ±14% para el mercado y el whisky, ±12% para el vodka y ±47% para el tequila.
-- **Escenarios sin intervalo** (Ridge sobre crecimientos, que en la práctica es "crecer al ritmo promedio"). Ritmo 2012–2026 / ritmo desde 2022, 2029 contra 2025: mercado +1.9% / −6.9%; tequila +15.8% / +8.4%; whisky +1.7% / −10.0%; vodka +6.4% / −0.6%.
-- **Dólares:** el promedio baseline + Ridge sí cumple la regla (el precio por litro sigue subiendo); desde 2020 su ventaja es chica (+0.1 a +1.9 puntos).
+- **Variable principal: dólares corrientes (`venta_usd`)**, porque el caso de negocio se mide en dinero. Los litros se corren igual y van como anexo. Ojo: los dólares mezclan volumen y precio (de 2019 a 2025 el mercado subió +21.6% en dólares y bajó −0.5% en litros; descontando el CPI, −3.4%).
+- **Validación:** cortes en **octubre** de 2017 a 2024, igual que el dato real (que termina en octubre de 2026). Así 2026 se valida como horizonte 0 y 2027–2029 como horizontes 1–3. La unidad es el corte, porque las 4 series no son independientes (correlación de errores mercado–whisky: 0.97 a 0.98).
+- **Dólares: central = promedio de baseline y Ridge sobre crecimientos** (`ensamble`), el único que cumple la regla de `validacion.elegir_central`. Mejora contra el baseline a 1, 2 y 3 años: +1.3, +2.9 y +5.0 puntos con todos los cortes; +0.1, +0.7 y +1.9 desde 2020 (chica frente a su dispersión). En 2029 (millones de dólares, contra 2025): mercado 445.0 (+4.8%, 80%: 370–535), tequila 49.3 (+11.5%, 31–78), whisky 175.6 (+7.9%, 146–211), vodka 95.0 (+4.1%, 86–105).
+- **Litros (anexo): ningún modelo le gana al baseline** desde 2020, así que la central es repetir los últimos 12 meses (2029 contra 2025: mercado −2.8%, tequila −2.2%, whisky −2.9%, vodka −1.7%).
+- **Modelos del temario** (`comparar_modelos.py`, en las dos variables): regresión lineal, Ridge, Lasso, Elastic Net, PCR, KNN en crecimientos y en niveles, árbol, Random Forest, Extra Trees, HistGradientBoosting, LightGBM, SVR y MLP. Ninguno cumple la regla en ninguna variable; en dólares PCR es el que más se acerca.
+- **Escenarios sin intervalo** (Ridge sobre crecimientos, que en la práctica es "crecer al ritmo promedio"). En dólares, ritmo 2012–2026 / ritmo desde 2022, 2029 contra 2025: mercado +11.4% / +1.7%; tequila +26.6% / +16.8%; whisky +16.8% / +4.8%; vodka +10.1% / +0.7%.
 - **El VAR no encontró relaciones entre series:** Ridge dejó los rezagos casi en cero. No venderlo como tal en el reporte.
-- **Indicadora de pandemia:** se probaron 4 variantes (`variantes_pandemia.py`); la actual (mar 2020 – dic 2021) es la mejor o empata.
-- **Contrato** `data/proyecciones_2029.parquet` (antes `proyecciones_2030.parquet`): `serie, anio (2026–2029), escenario (central|larga|reciente), modelo, litros, li_80, ls_80`. Los límites solo vienen en la central.
-- **Pruebas:** `tests/test_e_proyecciones.py` (9 casos: la serie, la ausencia de fuga temporal en cada uno de los 5 modelos, el ensamble, el baseline y el contrato). Con B y C pasan las 24.
+- **Indicadora de pandemia** (`variantes_pandemia.py`): en litros la actual (mar 2020 – dic 2021) es la mejor o empata; en dólares al `ensamble` le va algo mejor sin indicadora. No se cambió (sería ajustar a la validación); queda como sensibilidad.
+- **Contrato** `data/proyecciones_2029.parquet`: `serie, anio (2026–2029), variable (venta_usd|litros), escenario (central|larga|reciente), modelo, valor, li_80, ls_80`. Los límites solo vienen en la central. **Cambió el 13 de diciembre:** antes la columna era `litros` y no había `variable`; ahora hay que filtrar `variable == "venta_usd"` para la vista principal. Los CSV de `reports/` llevan sufijo `_venta_usd` o `_litros`.
+- **Pruebas:** `tests/test_e_proyecciones.py` (17 casos: la serie y la ausencia de fuga temporal en los 5 modelos, para cada variable, más el ensamble, el baseline y el contrato). Con B y C pasan las 32.
 - **Pendiente:** la parte 2 debe decir cómo leer los escenarios.
 
 ### 2026-12-12 (noche): replanteamiento del plan después del EDA (Diego)

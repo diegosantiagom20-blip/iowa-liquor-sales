@@ -17,12 +17,12 @@ Por serie, modelo, horizonte y corte se guarda el error del total anual:
 - error_log = log(real / proyectado), que se usa para los intervalos conformales.
 
 Salidas:
-- reports/e_validacion_detalle.csv: una fila por serie × modelo × escenario × corte × horizonte.
-- reports/e_validacion_resumen.csv: por modelo, escenario, horizonte (y serie), el MAPE,
+- reports/e_validacion_detalle_<variable>.csv: una fila por serie × modelo × escenario × corte × horizonte.
+- reports/e_validacion_resumen_<variable>.csv: por modelo, escenario, horizonte (y serie), el MAPE,
   el sesgo, el número de errores y la mejora contra el baseline (1 − MAPE / MAPE_ingenuo).
-- reports/e_validacion_vs_baseline.csv: mejora contra el baseline con el corte como
+- reports/e_validacion_vs_baseline_<variable>.csv: mejora contra el baseline con el corte como
   unidad (las 4 series no son independientes), con todos los cortes y desde 2020.
-Uso: python src/e_proyecciones/validacion.py [litros|venta_usd]
+Uso: python src/e_proyecciones/validacion.py [venta_usd] [litros]  (sin argumentos: las dos)
 """
 import sys
 from pathlib import Path
@@ -32,7 +32,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 
 from modelos_proyeccion import MODELOS, anual_proyectado, proyectar
-from series import ULTIMO_ANIO_COMPLETO, anual, cargar_series
+from series import ULTIMO_ANIO_COMPLETO, anual, cargar_series, sufijo, variables_de_argv
 
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = RAIZ / "reports"
@@ -75,7 +75,7 @@ def resumir(detalle: pd.DataFrame, por: list) -> pd.DataFrame:
     return res.drop(columns="mape_ingenuo")
 
 
-def validar(variable: str = "litros") -> tuple[pd.DataFrame, pd.DataFrame]:
+def validar(variable: str = "venta_usd") -> tuple[pd.DataFrame, pd.DataFrame]:
     tabla = cargar_series(variable)
     real_anual = anual(tabla)
     tareas = [(m, e, c) for e, cortes in CORTES.items() for m in MODELOS for c in cortes]
@@ -128,20 +128,21 @@ def elegir_central(comparacion: pd.DataFrame) -> str:
 
 
 if __name__ == "__main__":
-    variable = sys.argv[1] if len(sys.argv) > 1 else "litros"
-    sufijo = "" if variable == "litros" else f"_{variable}"
-    detalle, resumen = validar(variable)
-    comparacion = comparar_con_baseline(detalle)
-    detalle.to_csv(SALIDA / f"e_validacion_detalle{sufijo}.csv", index=False)
-    resumen.to_csv(SALIDA / f"e_validacion_resumen{sufijo}.csv", index=False)
-    comparacion.to_csv(SALIDA / f"e_validacion_vs_baseline{sufijo}.csv", index=False)
-    tabla = resumen[resumen["serie"] == "(las 4)"].pivot_table(
-        index=["escenario", "horizonte"], columns="modelo", values="mape")
-    print(f"MAPE del total anual (%), las 4 series juntas — {variable}")
-    print(tabla.round(2).to_string())
-    print("\nMejora contra el baseline en puntos de MAPE (promedio entre cortes ± desv. est.):")
-    c = comparacion.assign(txt=comparacion["mejora_pts"].map("{:+.1f}".format) + " ± "
-                           + comparacion["mejora_de"].map("{:.1f}".format))
-    print(c.pivot_table(index=["periodo", "horizonte"], columns="modelo", values="txt",
-                        aggfunc="first").to_string())
-    print(f"\nProyección central: {elegir_central(comparacion)}")
+    for variable in variables_de_argv(sys.argv):
+        suf = sufijo(variable)
+        detalle, resumen = validar(variable)
+        comparacion = comparar_con_baseline(detalle)
+        detalle.to_csv(SALIDA / f"e_validacion_detalle{suf}.csv", index=False)
+        resumen.to_csv(SALIDA / f"e_validacion_resumen{suf}.csv", index=False)
+        comparacion.to_csv(SALIDA / f"e_validacion_vs_baseline{suf}.csv", index=False)
+        tabla = resumen[resumen["serie"] == "(las 4)"].pivot_table(
+            index=["escenario", "horizonte"], columns="modelo", values="mape")
+        print(f"\n===== {variable} =====")
+        print("MAPE del total anual (%), las 4 series juntas:")
+        print(tabla.round(2).to_string())
+        print("\nMejora contra el baseline en puntos de MAPE (promedio entre cortes ± desv. est.):")
+        c = comparacion.assign(txt=comparacion["mejora_pts"].map("{:+.1f}".format) + " ± "
+                               + comparacion["mejora_de"].map("{:.1f}".format))
+        print(c.pivot_table(index=["periodo", "horizonte"], columns="modelo", values="txt",
+                            aggfunc="first").to_string())
+        print(f"\nProyección central ({variable}): {elegir_central(comparacion)}")

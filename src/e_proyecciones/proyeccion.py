@@ -1,13 +1,16 @@
 """Parte 3. Proyecciones anuales a 2029: una central con intervalo y dos escenarios.
 
 Horizonte: el cierre de 2026 y los 3 años siguientes (2027–2029). El dato real llega a
-octubre de 2026.
+octubre de 2026. Variable principal: dólares (venta_usd); litros como vista alternativa.
+Se corre la misma receta para las dos y la regla de validación elige la central de cada una
+(hoy: en dólares, el promedio baseline + ridge_var; en litros, el baseline).
 
 1. Proyección central: el modelo que dicta la regla de validacion.elegir_central (un
    modelo reemplaza al baseline solo si le gana en promedio en todos los horizontes de 1 a
-   3 años, con todos los cortes y con los de 2020 en adelante). Con los datos actuales
-   ninguno cumple, así que la central es el baseline: repetir los últimos 12 meses
-   observados (noviembre de 2025 a octubre de 2026).
+   3 años, con todos los cortes y con los de 2020 en adelante). Con los datos actuales:
+   - dólares: el promedio de baseline y ridge_var ("ensamble");
+   - litros: ninguno cumple, así que es el baseline, repetir los últimos 12 meses
+     observados (noviembre de 2025 a octubre de 2026).
 2. Intervalo conformal al 80%, POR SERIE. La validación se hace con cortes en octubre,
    igual que la proyección real, así que el horizonte h = año − 2026 tiene sus propios
    errores: 2026 es h = 0 (cierre del año), 2027 es h = 1, …, 2029 es h = 3. Para la serie s
@@ -22,11 +25,12 @@ octubre de 2026.
    - reciente: al ritmo posterior a enero de 2022.
 
 Salidas:
-- data/proyecciones_2029.parquet: serie, anio, escenario (central|larga|reciente), modelo,
-  litros, li_80, ls_80 (los límites solo en la central).
-- reports/e_proyecciones_anual.csv: historia 2012–2025 y todos los modelos y escenarios.
-- reports/e_cuantiles_conformales.csv (por serie y horizonte) y reports/e_coeficientes_var.csv.
-Uso: python src/e_proyecciones/proyeccion.py [litros|venta_usd]
+- data/proyecciones_2029.parquet: serie, anio, variable (venta_usd|litros), escenario
+  (central|larga|reciente), modelo, valor, li_80, ls_80 (los límites solo en la central).
+  Solo se escribe cuando se corren las dos variables.
+- reports/e_proyecciones_anual_<variable>.csv: historia 2012–2025 y todos los modelos y escenarios.
+- reports/e_cuantiles_conformales_<variable>.csv y reports/e_coeficientes_var_<variable>.csv.
+Uso: python src/e_proyecciones/proyeccion.py [venta_usd] [litros]  (sin argumentos: las dos)
 """
 import sys
 from math import ceil
@@ -36,7 +40,7 @@ import numpy as np
 import pandas as pd
 
 from modelos_proyeccion import ESCENARIOS, MODELOS, anual_proyectado, coeficientes_ridge_var, proyectar
-from series import ULTIMO_ANIO_COMPLETO, anual, cargar_series
+from series import ULTIMO_ANIO_COMPLETO, VARIABLES, anual, cargar_series, sufijo, variables_de_argv
 from validacion import comparar_con_baseline, elegir_central
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -45,6 +49,7 @@ HASTA = "2029-12-01"
 ANIO_CORTE = 2026  # el último dato es octubre de 2026
 NIVEL = 0.80
 MODELO_ESCENARIOS = "ridge_var"
+COLUMNAS_CONTRATO = ["serie", "anio", "variable", "escenario", "modelo", "valor", "li_80", "ls_80"]
 
 
 def cuantiles_conformales(detalle: pd.DataFrame, modelo: str) -> pd.DataFrame:
@@ -96,11 +101,11 @@ def tabla_final(proy: pd.DataFrame, central: str) -> pd.DataFrame:
     return pd.concat([c, e], ignore_index=True)
 
 
-if __name__ == "__main__":
-    variable = sys.argv[1] if len(sys.argv) > 1 else "litros"
-    sufijo = "" if variable == "litros" else f"_{variable}"
+def proyectar_variable(variable: str) -> pd.DataFrame:
+    """Proyección central + escenarios de una variable; escribe sus CSV y devuelve la tabla final."""
+    suf = sufijo(variable)
     tabla = cargar_series(variable)
-    detalle = pd.read_csv(REPORTES / f"e_validacion_detalle{sufijo}.csv")
+    detalle = pd.read_csv(REPORTES / f"e_validacion_detalle{suf}.csv")
     central = elegir_central(comparar_con_baseline(detalle))
     q = cuantiles_conformales(detalle, central)
 
@@ -111,23 +116,29 @@ if __name__ == "__main__":
     historia = historia.assign(escenario="real", modelo="real")
     otros = proy.assign(escenario=proy["escenario"].map({"larga": "modelo_larga", "reciente": "modelo_reciente"}))
     completo = pd.concat([historia, final, otros], ignore_index=True).drop(columns="proyectado_meses")
-    completo.to_csv(REPORTES / f"e_proyecciones_anual{sufijo}.csv", index=False)
-    q.to_csv(REPORTES / f"e_cuantiles_conformales{sufijo}.csv", index=False)
-    coeficientes_ridge_var(tabla, tabla.index.max()).to_csv(REPORTES / f"e_coeficientes_var{sufijo}.csv")
+    completo.to_csv(REPORTES / f"e_proyecciones_anual{suf}.csv", index=False)
+    q.to_csv(REPORTES / f"e_cuantiles_conformales{suf}.csv", index=False)
+    coeficientes_ridge_var(tabla, tabla.index.max()).to_csv(REPORTES / f"e_coeficientes_var{suf}.csv")
 
-    if variable == "litros":
-        contrato = final.rename(columns={"valor": "litros"})
-        contrato = contrato[["serie", "anio", "escenario", "modelo", "litros", "li_80", "ls_80"]]
-        contrato.to_parquet(RAIZ / "data" / "proyecciones_2029.parquet", index=False)
-
+    print(f"\n===== {variable} =====")
     print(f"Proyección central: {central}; escenarios: {MODELO_ESCENARIOS}")
-    print("\nCuantiles conformales al 80% por serie (± %):")
+    print("Cuantiles conformales al 80% por serie (± %):")
     print(q.pivot_table(index="horizonte", columns="serie", values="ancho_pct").round(1).to_string())
     base = anual(tabla).loc[ULTIMO_ANIO_COMPLETO]
     f = final.copy()
     f["cambio_vs_2025_pct"] = (f["valor"] / f["serie"].map(base) - 1) * 100
     for col in ["valor", "li_80", "ls_80"]:
-        f[col] = f[col] / 1e3
-    print(f"\n{variable} (miles):")
+        f[col] = f[col] / 1e6
+    print(f"{variable} (millones):")
     print(f[f["anio"].isin([2026, 2027, 2029])][["escenario", "serie", "anio", "valor", "li_80", "ls_80",
-                                                 "cambio_vs_2025_pct"]].round(1).to_string(index=False))
+                                                 "cambio_vs_2025_pct"]].round(2).to_string(index=False))
+    return final.drop(columns="proyectado_meses").assign(variable=variable)
+
+
+if __name__ == "__main__":
+    finales = [proyectar_variable(v) for v in variables_de_argv(sys.argv)]
+    ruta = RAIZ / "data" / "proyecciones_2029.parquet"
+    if len(finales) == len(VARIABLES):  # el contrato solo se escribe con las dos variables
+        contrato = pd.concat(finales, ignore_index=True)[COLUMNAS_CONTRATO]
+        contrato.to_parquet(ruta, index=False)
+        print(f"\nEscrito {ruta.relative_to(RAIZ)} ({len(contrato)} filas)")

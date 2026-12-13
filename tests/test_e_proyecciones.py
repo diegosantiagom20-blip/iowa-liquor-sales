@@ -10,12 +10,12 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src" / "e_proyecciones"))
 
 from modelos_proyeccion import MODELOS, anual_proyectado, proyectar  # noqa: E402
-from series import SERIES, cargar_series  # noqa: E402
+from series import SERIES, VARIABLES, cargar_series  # noqa: E402
 
 
-@pytest.fixture(scope="module")
-def tabla():
-    return cargar_series("litros")
+@pytest.fixture(scope="module", params=VARIABLES)
+def tabla(request):
+    return cargar_series(request.param)
 
 
 def test_series(tabla):
@@ -62,11 +62,12 @@ def test_contrato_parquet():
     if not ruta.exists():
         pytest.skip("correr antes validacion.py y proyeccion.py")
     p = pd.read_parquet(ruta)
-    assert list(p.columns) == ["serie", "anio", "escenario", "modelo", "litros", "li_80", "ls_80"]
+    assert list(p.columns) == ["serie", "anio", "variable", "escenario", "modelo", "valor", "li_80", "ls_80"]
     assert set(p["serie"]) == set(SERIES)
+    assert set(p["variable"]) == set(VARIABLES)
     assert set(p["escenario"]) == {"central", "larga", "reciente"}
     assert sorted(p["anio"].unique()) == [2026, 2027, 2028, 2029]
     c = p[p["escenario"] == "central"]
-    assert (c["li_80"] <= c["litros"]).all() and (c["litros"] <= c["ls_80"]).all()
+    assert (c["li_80"] <= c["valor"]).all() and (c["valor"] <= c["ls_80"]).all()
     assert p.loc[p["escenario"] != "central", ["li_80", "ls_80"]].isna().all().all()
-    assert len(p) == 4 * 3 * 4
+    assert len(p) == 4 * 3 * 4 * 2  # series × escenarios × años × variables

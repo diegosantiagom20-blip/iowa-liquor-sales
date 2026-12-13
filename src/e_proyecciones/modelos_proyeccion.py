@@ -9,7 +9,7 @@ Modelos
 - ingenuo: el baseline. Repite los últimos 12 meses observados, mes a mes. Con corte en
   diciembre (todos los cortes de validación) es "repetir el último año"; con el corte
   final (octubre de 2026) repite noviembre de 2025 a octubre de 2026.
-- ridge_tendencia: una regresión Ridge por serie sobre log(litros) con tendencia lineal,
+- ridge_tendencia: una regresión Ridge por serie sobre el log de la serie (dólares o litros) con tendencia lineal,
   indicadoras de mes, días hábiles e indicadora de pandemia. Es el modelo de PLAN.md §3.
 - ridge_var: idea de un VAR, estimado con Ridge. La variable objetivo es el crecimiento
   interanual g_t = log y_t − log y_{t−12} de cada serie, y las variables son los
